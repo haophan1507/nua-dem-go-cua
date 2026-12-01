@@ -1,0 +1,12 @@
+{
+  "name": "Âm Dương Audio",
+  "introText": "Chào mừng bạn đến với {name}. Chúc bạn nghe truyện vui vẻ.",
+  "partLabel": "Phần {n}/{total}",
+  "chapterLabel": "Chương {n}",
+  "accent": "#D62839",
+  "accent2": "#2F7BFF",
+  "voice": {
+    "speed": 1.2
+  },
+  "watermark": "brand/watermark.png"
+}

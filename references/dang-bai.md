@@ -1,0 +1,126 @@
+# Tiêu đề, ảnh bìa, mô tả (tham khảo)
+
+Việc đăng do người làm tay. File giữ chuẩn tiêu đề và ảnh bìa dùng ở bước 2 và 7, cùng mô tả, caption, lịch để tham khảo khi đăng. Quan sát thể loại: `research/phan-tich-4-kenh.md` (2026-12-01); quy định YouTube đọc 2026-11-19, ghi rõ chỗ nào là ước đoán.
+
+## 1. Tiêu đề YouTube
+
+Công thức: `<TÊN TRUYỆN>: <câu móc> | Âm Dương Audio <số>`
+- `<TÊN TRUYỆN>` in hoa, 2–6 từ, trùng chữ bìa. Ưu tiên **nghịch lý hoặc đảo vai**: `ĐẠO SĨ GIẢ, ĐẠI SƯ THẬT`, `QUỶ GIẢ DẠNG THẦN TÀI`, `MA CÓ BẰNG TIẾN SĨ`. Quan sát 2026-12-01 trên cùng một kênh: tên nghịch lý 63–73k lượt, tên danh từ trơn 2 chữ (`GHÉP XÁC`, `TRẠI QUỶ`) 2–5k.
+- `<câu móc>` viết thường kiểu câu, ngôi "tôi", nêu luật cấm hoặc điềm lạ, không nêu kết: `hai vị thần tài cùng gõ cửa, ông nội dặn thế là mạng vong`.
+- `<số>` 4 chữ số điền lúc đăng (`0001`). Series thì thêm tên series trước đuôi: `… | Mệnh Thiên Sát 2 | Âm Dương Audio 0007`.
+- Cả tiêu đề ≤ 100 ký tự (NFC). Phần trước `|` đầu tiên (tên + câu móc) ≤ 78 ký tự. Xung đột nằm trong ~45 ký tự đầu (điện thoại cắt tiêu đề).
+- Từ khóa thể loại trong câu móc khi tự nhiên (âm hôn, quỷ, đạo sĩ, thiên sư, xem bói, bát tự).
+- **Đúng với truyện**: chữ trong tiêu đề phải có thật ở chương 1–2.
+- Không viết né từ khóa bằng dấu chấm (`Kinh D.ị`) trừ khi đăng bị hạn chế thật; chưa kiểm chứng tác dụng.
+
+**Mỗi tập một tiêu đề**, không A/B test. Ghi vào `dang-bai.md` của tập, mục "Tiêu đề YouTube" (đầu file, trong khối ```), số để `XXXX`.
+
+Khuôn tên truyện:
+- `<Vai giả>, <vai thật>`: Đạo sĩ giả, đại sư thật.
+- `<Quỷ/ma> <hành động của người>`: Quỷ giả dạng thần tài, Ma nữ phá án, Mạnh Bà ham ăn.
+- `<Nghề> + <cõi âm>`: Thương nhân cõi âm, Tiệm ảnh âm dương, Phú bà âm phủ.
+- `<Tình huống đời thường> + <tâm linh>`: Sau khi chết, tôi theo crush phá án; Âm sai bắt nhầm tôi xuống âm phủ.
+
+## 2. Ảnh bìa (1280×720)
+
+Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố định cho mọi tập:
+
+| Vùng | Nội dung |
+|---|---|
+| Nền | Gần đen `#07070B`, ánh đỏ góc dưới trái, ánh xanh góc trên phải, khói mờ, vòng bát quái rất mờ sau cột chữ |
+| Phải ~60% | Ảnh nhân vật (`thumbBg`) tràn mép phải, trên, dưới, mờ dần sang trái; mặt đặt bằng `thumbFace` (mục Neo mặt), nằm quanh (1.000, 300) |
+| Trái: nhãn | `thumbTag` (mặc định "Truyện linh dị" cho `ld`, "Huyền môn" cho `hm`), chữ nhỏ giãn, chấm đỏ và xanh hai bên |
+| Trái: series | Có `series` thì nhãn đỏ "TÊN SERIES" + ô xanh số tập |
+| Trái: tên truyện | `thumbText`: in hoa, Oswald đậm, trắng, bóng đen; `*cụm*` đỏ có quầng sáng (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 4 dòng) |
+| Trái: đáy | Logo + tên kênh |
+| Góc dưới phải | Thuộc ảnh; YouTube đặt nhãn thời lượng ở đây, không đặt chi tiết quan trọng |
+
+### Neo mặt
+
+`"thumbFace": "x% y%"` = tâm mặt đo trên ảnh gốc; bìa đặt điểm đó vào (1.000, 300) trên bìa YouTube và (540, 1.400) trên bìa TikTok. `thumbZoom` (mặc định 1) = bề rộng ảnh / bề rộng ô ảnh 760 px; `coverZoom` (mặc định 1,1) cho bìa TikTok (ô ảnh 1.080 px); `coverFace` để khác vị trí ở bìa TikTok. Zoom nhỏ nhất mà ảnh vẫn phủ kín ô, xem trước: `npx remotion still src/index.ts Thumbnail out.png --props=<episode.json>`.
+
+### Ảnh nhân vật
+
+Người dùng tự tìm hoặc tự tạo ảnh. Tiêu chí:
+1. **Minh họa kiểu anime hoặc bán thực, tông tối**, một nhân vật chính diện: mỹ nữ ma mắt đỏ, thiên sư áo đen cầm bùa, đạo sĩ đội nón, cô dâu áo đỏ. Kiểu ảnh này phủ cả bốn kênh trong mẫu ở bìa; khung cắt từ footage không dùng.
+2. **Đúng truyện**: vật hoặc trang phục trên ảnh có trong truyện (bùa, chuông, hỉ phục, đèn lồng).
+3. **Rõ ở cỡ nhỏ**: mặt chiếm ≥ 1/3 chiều cao ảnh, mắt có thần; có điểm đỏ hoặc xanh hợp tông kênh.
+4. **Đặt được vào nửa phải**: ảnh dọc hoặc vuông từ 1.000 px, mặt ở nửa trên, không bị cắt; bìa TikTok chỉ thấy phần giữa và dưới của ảnh trong ô dưới.
+5. Không chữ, không logo lớn trên ảnh.
+
+Chuẩn hóa ảnh đã chọn: `node scripts/prep-thumb.mjs <mã> raw/anh.jpg` → `public/<mã>/thumb-bg.jpg`. Ghi nguồn ảnh vào `tap.md`.
+
+Prompt mẫu khi tự tạo ảnh AI (thay phần trong ngoặc):
+```
+Dark Chinese supernatural illustration, semi-realistic anime style, [a beautiful female ghost in a red wedding dress / a young Taoist exorcist in black robes holding a yellow talisman],
+[bối cảnh: red paper lanterns at night, misty temple, old graveyard], cinematic rim light in crimson red and cold blue, glowing eyes, smoke,
+face clearly visible, subject on the right half, upper body, no text, no watermark, 3:4 vertical
+```
+
+### Kiểm tra trước khi tải lên
+
+- [ ] Thu nhỏ còn ~160 px ngang vẫn đọc được tên truyện và nhận ra mặt nhân vật.
+- [ ] Tên truyện trùng phần đầu tiêu đề; ảnh có trong truyện.
+- [ ] Mặt không bị cắt, không bị chữ đè; góc dưới phải không che mặt.
+- [ ] Đặt cạnh bìa các tập trước vẫn cùng một mẫu.
+
+```bash
+node scripts/render-episode.mjs ld001 --only=thumb    # out/thumb.png
+```
+
+## 3. Mô tả YouTube
+
+Ghi vào `dang-bai.md` trong thư mục tập, hai mục "Mô tả YouTube" và "Câu hỏi ghim bình luận".
+
+```
+🎧 Truyện audio linh dị: <văn án rút gọn 1–2 câu, ~130–165 ký tự, có từ khóa chính, không nêu kết>
+
+<Tóm tắt 3–5 câu, ~250–350 ký tự: tôi là ai, vụ gì, luật cấm hoặc điềm lạ, 1–2 nút thắt; dừng trước cao trào>
+
+🔔 Đăng ký Âm Dương Audio và bật chuông để nghe truyện linh dị mới mỗi ngày.
+
+⚠️ Nội dung hư cấu, mang tính giải trí.
+
+☯️ #truyenaudio #truyenlinhdi #amduongaudio #<thể loại hoặc motif>
+```
+
+- Mô tả riêng cho từng video. 150 ký tự đầu phải tự đứng một mình.
+- Hashtag: 3 bắt buộc `#truyenaudio #truyenlinhdi #amduongaudio`, thêm 1 theo thể loại (`#truyenhuyenmon`, `#truyenkinhdi`) hoặc motif (`#amhon`, `#thiensu`). Đổi tên kênh thì đổi hashtag kênh.
+- Câu hỏi ghim: bám đúng lựa chọn trong truyện ("Nếu là bạn, bạn có mở cửa cho vị thần tài thứ hai không?"); không lộ kết.
+
+## 4. TikTok
+
+**Bìa từng phần** (`tiktok-NN-cover.png`, 1080×1920, composition `TikTokCover`): cùng tông tối; từ trên xuống: logo + tên kênh, nhãn đỏ "PHẦN n/N", nhãn series (nếu có), hook phần (`parts[].hook`, dùng được `|` và `*cụm*`) ở y 580–1.140; ảnh nhân vật tràn nửa dưới, mờ dần lên trên. Chữ nằm trong dải y ~240–1.680 (lưới hồ sơ cắt còn 3:4, ước đoán).
+
+```
+<hook của phần> (Phần n/N)
+#truyenaudio #truyenlinhdi #<motif>
+Nghe trọn truyện trên YouTube: Âm Dương Audio
+```
+
+- Câu đầu caption là hook; 3–5 hashtag cụ thể. Một lời kêu gọi mỗi phần; link YouTube ở bio.
+- Chỉ 3 phần (~50–60% truyện, dừng ở câu treo, `edit-yeu-cau.md` mục TikTok). Phần 3 dẫn về YouTube bằng đúng điều người xem đang tò mò.
+
+## 5. Lịch
+
+Chưa chốt. Gợi ý ban đầu: mỗi ngày 1 tập YouTube cùng giờ (kênh trong mẫu đăng 1 tập/ngày), TikTok mỗi ngày một phần. Chọn nhịp giữ được ≥ 12 tuần; chỉnh giờ theo analytics. Truyện linh dị được nghe nhiều buổi tối (ước đoán): thử khung 19:00–22:00.
+
+## 6. Khai báo AI và nội dung hàng loạt (YouTube)
+
+- **Phải khai báo** ("AI use" trong Studio) khi cảnh trông thật mà chưa từng xảy ra, làm người thật nói hoặc làm điều họ không làm. **Không cần** khi dùng AI viết kịch bản, tiêu đề, bìa minh họa, hoặc giọng đọc tổng hợp kể truyện hư cấu. Kiểm tra lại trước khi đăng tập đầu (support.google.com/youtube/answer/14328491).
+- Quy tắc kiếm tiền yêu cầu nội dung không hàng loạt, giống nhau: mô tả riêng mỗi video, đổi footage và cách mở giữa các tập, kịch bản viết lại bằng lời kể riêng (`van-phong.md`) (support.google.com/youtube/answer/1311392).
+
+## 7. Trước khi bấm đăng
+
+- [ ] Tiêu đề dạng `<TÊN TRUYỆN>: <câu móc> | Âm Dương Audio <số>`, khớp chương 1–2.
+- [ ] Bìa qua checklist mục 2, tên truyện trùng tiêu đề.
+- [ ] Mô tả riêng cho tập, hashtag cuối.
+- [ ] Mục "AI use" trong Studio đúng với nội dung.
+- [ ] Lịch đăng TikTok các phần và ghim bình luận dẫn về YouTube.
+
+## 8. Đo và sửa
+
+- **CTR hiển thị**: phần lớn kênh nằm trong 2–10%; chỉ sửa tiêu đề hoặc bìa khi CTR dưới ~2% kéo dài.
+- **Chẩn đoán**: hiển thị nhiều mà CTR thấp → sửa bìa và tên truyện; CTR cao mà giữ chân thấp → tiêu đề hứa quá lời hoặc văn án yếu; giữ chân tụt mạnh trong 30 giây đầu → văn án hỏng; lõm ở giữa → thiếu điểm ngoặt hoặc trả câu móc quá muộn (đích là phút 4–6).
+- Series: so lượt xem 7 ngày mỗi tập với tập 1 (`truyen.md` mục 6).
+- Mỗi tập ghi vào `tap.md`: lượt xem sau 7 ngày, CTR, giữ chân. Sau 10 tập, so `ld` với `hm` để chọn hướng.

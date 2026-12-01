@@ -1,0 +1,27 @@
+# Phụ thuộc và khóa
+node_modules/
+.env
+
+# Hệ điều hành, editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# File sinh ra hoặc nặng: dựng lại được từ kịch bản
+.tmp/
+raw/
+public/*
+!public/brand/
+episodes/*/*/audio/
+episodes/*/*/out/*.mp4
+
+# Footage thô và log tạm
+raw_*/
+scratch_logs/
+
+# Dữ liệu thô phân tích kênh (phụ đề, ảnh bìa tải về), tái tạo được bằng research/analysis-scripts
+research/data/
+
+# Video chờ tải lên YouTube (hardlink tới out/)
+upload/

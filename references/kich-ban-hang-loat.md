@@ -1,0 +1,42 @@
+# Sinh sẵn kịch bản hàng loạt (bước 1–4)
+
+Làm trước bước 1–4 cho nhiều truyện, mỗi truyện một agent riêng. Agent không dừng chờ duyệt dàn ý và chương 1: tự soát theo bảng soát, ghi "chưa duyệt" vào `tap.md`; người dùng duyệt khi tới lượt làm video.
+
+## Điều phối (phiên chính)
+
+1. Mở tập: `node scripts/new-episode.mjs <mã> [...]`.
+2. Mỗi đợt 4–5 agent song song, mỗi agent một mã. Phát trước họ riêng cho từng agent (các agent không thấy nhau nên dễ đặt trùng tên), lấy họ chưa có trong `node scripts/names.mjs --surnames`. Prompt: "Làm theo `references/kich-ban-hang-loat.md` mục Brief cho tập `<mã>`. Họ dành cho tập này: nhân vật "tôi" `<họ>`, kẻ ác `<họ>`." Tập thuộc series thì giữ tên nhân vật chính của series, chỉ phát họ cho nhân vật mới.
+3. Hết đợt: `node scripts/status.mjs` (mỗi tập ở bước 5), `node scripts/names.mjs` (không trùng tên giữa các tập), đọc lướt văn án và chương 1 của vài tập, commit.
+
+## Brief cho agent (một tập)
+
+Chỉ ghi trong thư mục tập `episodes/<thể-loại>/<mã>-*/`. Không commit, không sửa file ngoài thư mục tập.
+
+**Đọc trước**: `SKILL.md`; `references/truyen.md` mục 2–6; `references/van-phong.md`; `references/dang-bai.md` mục 1; file truyện nguồn ghi ở `tap.md`, đọc toàn văn.
+
+**Bước 1. Chấm điểm** theo `truyen.md` mục 2. Dưới 15/25 thì ghi lý do vào `tap.md`, dừng, báo lại.
+
+**Bước 2. Dàn ý** `outline.md` theo `truyen.md` mục 5:
+- Tổng chương, chữ, phút; cách đủ độ dài; văn án.
+- Bảng tên Hán Việt mới (dùng đúng họ được giao; không trùng họ trong `names.mjs --surnames`, không trùng bảng ví dụ trong `van-phong.md`).
+- Luật cấm hoặc nghi lễ trung tâm, một câu nguyên văn.
+- Mỗi chương: `### Chương N. Tiêu đề (số chữ)`, hook mở, nội dung, câu treo.
+- `## Chia phần TikTok`: 3 phần, mỗi phần 1–2 chương, 50–60% số chữ, dừng ở câu treo mạnh.
+- `## Tiêu đề YouTube`: một câu theo `dang-bai.md` mục 1.
+- Tổng nhắm ≥ 7.300 chữ, 8–12 chương, 900–1.400 chữ mỗi chương. Truyện mỏng thì thêm cảnh điều tra, điềm lạ, một lần phạm luật; không lặp ý.
+
+**Bước 3. Viết chương** `script/chNN.tts.txt` lần lượt theo prompt `van-phong.md` mục 6:
+- Mở đúng hook, kết đúng câu treo của chương.
+- Chương 1 theo `edit-yeu-cau.md` mục Đoạn mở; đoạn cuối chương 1 là câu "Các bạn đang nghe truyện tại Âm Dương Audio, đừng quên đăng ký kênh nha."
+- Chương cuối kết bằng câu treo cuối, câu hỏi cho người nghe, nhắc đăng ký.
+- Chỉ văn bản thuần: không tiêu đề, markdown, ngoặc. Viết từ khung, không dịch câu bản gốc.
+- Sau mỗi chương đếm chữ và soát theo `van-phong.md` mục 7.
+
+**Bước 4. Soát**: `node scripts/normalize-vi.mjs <mã> --fix`, chạy lại không `--fix`, xử lý tay cảnh báo còn lại. `node scripts/status.mjs <mã>` phải báo bước 5.
+
+**Ghi kết quả**:
+- `episode.json`: `title`, `chapters[].title`, `parts[]` (khớp bảng TikTok), `thumbText` (tên truyện in hoa, thêm `*cụm*`), `series` nếu có. Giữ nguyên các khóa khác.
+- `dang-bai.md`: mục "Tiêu đề YouTube" gồm một dòng trong khối ```, số để `XXXX`.
+- `tap.md`: điền bảng Quyết định (trừ giọng, footage, ảnh bìa); tick bước 1–4; bước hiện tại 5; nhật ký: "<ngày>: sinh sẵn bước 1–4; N chương, ~X chữ, ~Y phút; chưa duyệt."
+
+**Báo lại** (dưới 150 chữ): điểm, số chương, tổng chữ và phút, văn án, chỗ lệch khỏi khung hoặc còn băn khoăn.

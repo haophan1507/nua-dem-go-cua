@@ -1,0 +1,27 @@
+{
+  "title": "Tên tập nội bộ (tiêu đề đăng bài ở dang-bai.md)",
+  "footageTag": "",
+  "dim": 0.15,
+  "captionsSrc": "",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1.0,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {"title": "Tên chương 1"},
+    {"title": "Tên chương 2"}
+  ],
+  "parts": [
+    {"chapters": [1, 2], "hook": "Hook của Phần 1"}
+  ],
+  "series": null,
+  "thumbText": "Tên truyện in hoa, *cụm nhấn* tô đỏ",
+  "thumbTag": "Truyện linh dị",
+  "thumbFocus": "50% 30%",
+  "thumbBg": null,
+  "introSec": 0
+}

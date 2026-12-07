@@ -20,7 +20,8 @@ const {w, h} = base;
 const bb = alphaBox(base), vb = alphaBox(vr);
 const s0 = (bb[3] - bb[1]) / (vb[3] - vb[1]);
 const gray = (d, i) => (d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114) / 1000; // như PIL convert('L'), bỏ qua alpha
-const Y0 = 80, Y1 = 300, X0 = 100, X1 = 400;
+// vùng so khớp: ô mặt nới thêm 40 px mỗi phía (gồm viền tóc, tai để khớp chính xác)
+const X0 = Math.max(0, box[0] - 40), Y0 = Math.max(0, box[1] - 40), X1 = Math.min(w, box[2] + 40), Y1 = Math.min(h, box[3] + 40);
 const bl = new Float32Array((Y1 - Y0) * (X1 - X0));
 for (let y = Y0; y < Y1; y++) for (let x = X0; x < X1; x++) bl[(y - Y0) * (X1 - X0) + x - X0] = gray(base.data, y * w + x);
 
@@ -41,8 +42,10 @@ if (opt.tile) {
       }
       return sum / bl.length;
     };
+    // điểm xuất phát: khớp góc trên trái khung hình, rồi dò quanh đó
+    const bx = Math.round(bb[0] - vb[0] * s1), by = Math.round(bb[1] - vb[1] * s1);
     let cur = [Infinity, 0, 0];
-    for (let oy = -12; oy <= 12; oy += 2) for (let ox = -12; ox <= 12; ox += 2) { const e = err(ox, oy); if (e < cur[0]) cur = [e, ox, oy]; }
+    for (let oy = by - 16; oy <= by + 16; oy += 2) for (let ox = bx - 16; ox <= bx + 16; ox += 2) { const e = err(ox, oy); if (e < cur[0]) cur = [e, ox, oy]; }
     const [, cx, cy] = cur;
     for (let oy = cy - 1; oy <= cy + 1; oy++) for (let ox = cx - 1; ox <= cx + 1; ox++) { const e = err(ox, oy); if (e < cur[0]) cur = [e, ox, oy]; }
     if (cur[0] < best[0]) best = [cur[0], s1, cur[1], cur[2]];

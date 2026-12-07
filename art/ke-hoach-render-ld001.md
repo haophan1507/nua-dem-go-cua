@@ -139,16 +139,17 @@ Tên file viết tắt: `5-1` là `public/kho/<mã-vai>/tu-the-5-1.webp`. Dấu 
 | | cầm bát (hai tay) | `4-3` | 30 |
 | | hất bát | `4-4` | 30 |
 | Kiều Hạnh `dv-ma-nu-ao-do` | đứng ướt, đi, bước ra đưa tay | `1-1`, `1-2`, `1-3` | 29 |
-| Hạnh áo thô `dv-co-gai-lang` | đứng mỉm cười, quỳ lạy | `1-1`, `1-4` (mờ, chưa làm lại được) | 35 |
+| Hạnh áo thô `dv-co-gai-lang` | đứng chắp tay mỉm cười, đi, đứng cúi nhìn rơi lệ, lạy sát đất | `2-1`, `2-2`, `2-3`, `2-4` | 35 |
 | Ông Mạc `dv-dan-ong-gay` | cầm gậy khều giấy | `3-1` | 9 |
 | | ngồi lưng còng | `3-2`; ngồi nhìn nghiêng `2-2` | 21, 36 |
 | | đứng | `1-1` | 29 |
 | Cậu Tần `dv-chang-trai-quyen-quy` | nằm ngửa nhắm mắt, mở mắt, mỉm cười | `4-1`, `4-2`, `4-3` | 27, 31 |
-| Quản gia `dv-quan-gia` | cúi chào, đứng, ôm sổ, đứng canh | `1-3`, `1-1`, `2-4`, `2-6` (mờ, chưa làm lại được) | 3, 23, 32 |
+| Quản gia `dv-quan-gia` | cúi chào (cúi nhẹ, khăn trắng vắt tay), đứng, ôm sổ, đứng canh tay sau lưng | `3-1`, `3-2`, `3-3`, `3-4` | 3, 23, 32 |
 | Công an `dv-cong-an` | ngồi (sổ ghi để trên bàn ở nền) | `2-2` | 32 |
 | Dân làng, người hầu | đứng, nhìn, giật mình, ngồi xổm | `dv-dan-lang-nam` và `dv-dan-lang-nu` `1-1` đến `1-8` (mờ, đám đông đứng xa nên giữ) | 23, 27, 29 |
 | Đồng lúc sáu tuổi `dv-be-gai` | đứng nhìn | `1-1` | 9 |
 | Cận cảnh | Đồng ôm cô Hà | `public/ld001/cc-dong-om-co-ha.webp` (ngồi chứ không quỳ, lửa cam) | 31 |
+| Cận cảnh | tay buộc lụa đỏ vào cột kiệu | `public/ld001/cc-buoc-lua.webp` (đã cắt viền giấy kem quanh khung bằng tay; chạy lại `cat-hang-loat --lai` sẽ mất bước này) | 28 |
 
 Đồ vật tách ra từ bảng tư thế: đôi giày giấy `dv-ong-cu/tu-the-4-5` dùng được làm đạo cụ. Không dùng: `dv-phu-nu-trung-nien/tu-the-4` có bóng gối thừa, đã xóa hình đó khỏi kho (chạy lại `cat-hang-loat` sẽ sinh lại `tu-the-4-3`, xóa đi).
 
@@ -160,15 +161,7 @@ Tên file viết tắt: `5-1` là `public/kho/<mã-vai>/tu-the-5-1.webp`. Dấu 
 | Đồng | đọc đơn | `2-1` (hai tay khum trước ngực), tờ đơn thêm bằng ảnh đạo cụ | 7 |
 | Đồng | nấp | `2-3` đặt khuất sau vật ở nền | 17 |
 
-### Còn phải tạo (Gemini lỗi cả hai tài khoản tối 2026-12-07)
-
-Prompt sẵn ở `art/prompt-dot4.md` (ảnh tham chiếu: bảng xoay thu nhỏ JPEG 1600 px).
-
-| Ảnh | Nội dung | Ghi chú |
-|---|---|---|
-| `dv-quan-gia-tu-the-3` | cúi chào, đứng, ôm sổ, đứng canh tay sau lưng | làm lại 4 hình mờ |
-| `dv-co-gai-lang-tu-the-2` | quỳ lạy, đứng chắp tay, đi, đứng cúi nhìn rơi lệ | làm lại hình mờ |
-| `cc-buoc-lua` | cận cảnh hai tay buộc lụa đỏ vào cán kiệu | 6 lần lỗi hoặc từ chối; thử tả "tay buộc lụa đỏ vào cột gỗ sơn đỏ" |
+Prompt đợt 4: `art/prompt-dot4.md` (ảnh tham chiếu: bảng xoay thu nhỏ JPEG 1600 px). Mọi tư thế ld001 cần đã có; hình mờ chỉ còn ở dân làng (đám đông đứng xa).
 
 ## Prompt sửa mặt (làm sau khi cắt ảnh)
 

@@ -161,6 +161,8 @@ Tên file viết tắt: `5-1` là `public/kho/<mã-vai>/tu-the-5-1.webp`. Dấu 
 | Đồng | đọc đơn | `2-1` (hai tay khum trước ngực), tờ đơn thêm bằng ảnh đạo cụ | 7 |
 | Đồng | nấp | `2-3` đặt khuất sau vật ở nền | 17 |
 
+Sửa tay trong `public/` (chạy lại `cat-hang-loat --lai` sẽ mất): `dv-phu-nu-trung-nien/tu-the-4-4` mắt phải mất tròng đen, đã chép tròng mắt trái sang.
+
 Prompt đợt 4: `art/prompt-dot4.md` (ảnh tham chiếu: bảng xoay thu nhỏ JPEG 1600 px). Mọi tư thế ld001 cần đã có; hình mờ chỉ còn ở dân làng (đám đông đứng xa).
 
 ## Prompt sửa mặt (làm sau khi cắt ảnh)

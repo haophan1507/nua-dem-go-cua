@@ -1,0 +1,51 @@
+{
+  "title": "Nửa chiếc kiệu hoa",
+  "footageTag": "",
+  "dim": 0.15,
+  "captionsSrc": "",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.1
+  },
+  "chapters": [
+    {
+      "title": "Tên chương 1"
+    },
+    {
+      "title": "Tên chương 2"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Nhà giàu đặt một *cô dâu giấy*, số đo y hệt tôi"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Người bán *ngày sinh của tôi* lại là cô ruột tôi"
+    },
+    {
+      "chapters": [
+        7,
+        9
+      ],
+      "hook": "Đêm hạ nguyên, họ cần *một cô dâu sống*"
+    }
+  ],
+  "series": null,
+  "thumbText": "Tên truyện in hoa, *cụm nhấn* tô đỏ",
+  "thumbTag": "Truyện linh dị",
+  "thumbFocus": "50% 30%",
+  "thumbBg": null,
+  "introSec": 0
+}

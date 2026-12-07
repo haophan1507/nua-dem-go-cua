@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu ảnh hoạt hình</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday work sheet: a production bible handed to an illustrator
+   IDEA the studio's style bible pinned on a dark workshop wall, each prompt a card you copy
+   PICTURE the opening scene of ld001 built from its three layers: background + character + effects
+   COLOUR night indigo ground, paper cream cards, oil-lamp orange as the action colour, blood red rare
+   TYPE Be Vietnam Pro 800 for titles, 400 for text (full Vietnamese diacritics)
+   LAYOUT title over full-width composite scene, layer strip beneath; then steps, palette, prompt groups; phone stacks */
+:root{color-scheme:dark;--bg:#141925;--panel:#1f2535;--line:#323a50;--ink:#ece6da;--mute:#a9a69e;--paper:#e8dcc2;--lamp:#e8913a;--blood:#c2362b;--moon:#7d9cc9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.lead{color:var(--mute);font-size:17px}
+.scene{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0c0f17;aspect-ratio:16/9;margin-top:22px}
+.scene svg{display:block;width:100%;height:100%}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.part{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.part svg{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:repeating-conic-gradient(#2a3042 0 25%,#232838 0 50%) 0 0/16px 16px}
+.part b{display:block;margin-top:8px}
+.part span{color:var(--mute);font-size:14px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:#10141e;border-block:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--panel)}
+.nav a:hover{background:var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
+.step{background:var(--panel);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lamp);color:#1b1208;font-weight:800;margin-bottom:8px}
+.step p{font-size:15px;color:var(--mute);margin:0}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:16px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sw i{display:block;height:72px}
+.sw div{padding:10px 12px;font-size:14px}
+.sw code{color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.rules ul{margin:0;padding-left:20px}
+.rules li{margin-bottom:6px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.yes h3{color:#8fc98a}.no h3{color:#e07a6f}
+.toggle{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 4px}
+.toggle button,.copy,select{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--lamp);color:#1b1208;border-color:var(--lamp);font-weight:700}
+.toggle button:focus-visible,.copy:focus-visible,select:focus-visible,.nav a:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
+.card{background:var(--paper);color:#241d14;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{color:#241d14}
+.card .use{font-size:14px;color:#5d5243;margin:0}
+.card .file{font-size:13px;color:#7a6b55}
+.card pre{margin:0;background:#f5eedf;border:1px solid #d6c8aa;border-radius:8px;padding:10px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.card .copy{align-self:flex-start;background:#241d14;color:var(--paper);border-color:#241d14}
+.card .copy.ok{background:#3f6b3a;border-color:#3f6b3a}
+.composer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.composer label{font-size:14px;color:#5d5243;display:grid;gap:4px}
+.composer select{background:#f5eedf;color:#241d14;border-color:#d6c8aa;width:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:720px){.parts{grid-template-columns:1fr 1fr}.parts .part:last-child{grid-column:1/-1}.rules,.composer{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.ember{animation:rise 6s linear infinite}@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-120px)}}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <radialGradient id="glow" cx="0.2" cy="0.3" r="0.6"><stop offset="0" stop-color="#e8913a" stop-opacity=".55"/><stop offset="1" stop-color="#e8913a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2232"/><stop offset="1" stop-color="#262c3e"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2a33"/><stop offset="1" stop-color="#17171e"/></linearGradient>
+  <linearGradient id="moonray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d9cc9" stop-opacity=".35"/><stop offset="1" stop-color="#7d9cc9" stop-opacity="0"/></linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+  <clipPath id="burnt"><path d="M440 120 L520 120 L520 300 L470 300 C460 260 452 230 462 200 C470 170 446 150 440 120Z"/></clipPath>
+  <symbol id="bg" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="url(#wall)"/>
+    <g id="planks"></g>
+    <rect x="0" y="40" width="640" height="10" fill="#141824"/>
+    <rect x="520" y="70" width="60" height="40" fill="#0f1320"/>
+    <g stroke="#2a3246" stroke-width="4"><line x1="535" y1="70" x2="535" y2="110"/><line x1="550" y1="70" x2="550" y2="110"/><line x1="565" y1="70" x2="565" y2="110"/></g>
+    <polygon points="520,70 580,70 470,300 330,300" fill="url(#moonray)"/>
+    <polygon points="0,270 640,270 640,360 0,360" fill="url(#floor)"/>
+    <g fill="#2d2a2a"><rect x="20" y="215" width="70" height="60" rx="8"/><rect x="60" y="195" width="60" height="80" rx="10" fill="#36312d"/><rect x="580" y="225" width="70" height="50" rx="6" fill="#2a2730"/></g>
+    <line x1="120" y1="40" x2="120" y2="96" stroke="#0c0e14" stroke-width="2"/>
+    <rect x="110" y="96" width="20" height="26" rx="4" fill="#5a4630"/>
+    <ellipse cx="120" cy="108" rx="6" ry="8" fill="#ffd28a"/>
+    <rect width="640" height="360" fill="url(#glow)"/>
+  </symbol>
+  <symbol id="prop" viewBox="0 0 640 360">
+    <ellipse cx="450" cy="302" rx="110" ry="10" fill="#000" opacity=".45"/>
+    <rect x="360" y="282" width="190" height="8" rx="3" fill="#4a3424"/>
+    <g>
+      <rect x="380" y="150" width="140" height="135" fill="#9e2a22"/>
+      <rect x="380" y="150" width="140" height="135" fill="#000" opacity=".18" clip-path="url(#burnt)"/>
+      <path d="M368 152 Q450 92 532 152 Z" fill="#b8352a"/>
+      <path d="M392 165 h116 v110 h-116z" fill="#c2362b"/>
+      <path d="M400 170 q50 30 100 0 v100 h-100z" fill="#7b1d17"/>
+      <g fill="#e9c46a"><circle cx="410" cy="200" r="7"/><circle cx="436" cy="190" r="6"/><circle cx="420" cy="232" r="6"/></g>
+      <g clip-path="url(#burnt)"><rect x="360" y="90" width="180" height="210" fill="#1d1a1b"/><path d="M450 120 C470 180 440 220 470 300" stroke="#3a2a26" stroke-width="6" fill="none"/></g>
+      <path d="M440 120 C446 150 470 170 462 200 C452 230 460 260 470 300" stroke="#e8913a" stroke-width="2" fill="none" opacity=".8"/>
+    </g>
+  </symbol>
+  <symbol id="char" viewBox="0 0 640 360">
+    <ellipse cx="262" cy="300" rx="34" ry="6" fill="#000" opacity=".5"/>
+    <path d="M244 246 h12 v52 h-12z M266 246 h12 v52 h-12z" fill="#3b3026"/>
+    <path d="M234 186 Q262 172 290 186 L296 252 H228Z" fill="#2c3a5c"/>
+    <path d="M242 196 H284 L288 258 H238Z" fill="#d9c9a6"/>
+    <path d="M286 192 L300 236" stroke="#2c3a5c" stroke-width="11" stroke-linecap="round"/>
+    <path d="M236 192 L226 236" stroke="#2c3a5c" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="262" cy="158" r="22" fill="#e6c3a0"/>
+    <path d="M240 156 Q244 128 266 132 Q286 134 286 154 Q276 146 262 146 Q248 148 240 156Z" fill="#14121a"/>
+    <path d="M240 156 Q236 176 246 184 L248 160Z" fill="#14121a"/>
+    <path d="M270 160 q4 -2 8 0" stroke="#2a1d14" stroke-width="2" fill="none"/>
+    <path d="M262 136 Q282 140 285 158 Q284 168 278 176 Q290 160 284 146Z" fill="#e8913a" opacity=".45"/>
+  </symbol>
+  <symbol id="fx" viewBox="0 0 640 360">
+    <g id="embers"></g>
+    <path d="M470 140 C440 100 500 80 470 40" stroke="#c9c3b8" stroke-width="10" fill="none" opacity=".12" stroke-linecap="round"/>
+    <path d="M500 150 C520 110 480 90 510 50" stroke="#c9c3b8" stroke-width="7" fill="none" opacity=".1" stroke-linecap="round"/>
+    <rect width="640" height="360" fill="url(#vig)"/>
+  </symbol>
+</defs>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Bộ mẫu ảnh AI cho kênh hoạt hình</h1>
+    <p class="lead">Mỗi cảnh trong video ghép từ ba lớp. AI vẽ nền và nhân vật đã tách nền, còn lửa, tàn tro, mưa, khói, rung lắc và máy quay di chuyển thì làm bằng code. Vì vậy mọi prompt dưới đây đều yêu cầu nền trống hoặc nhân vật đứng trên nền xám phẳng.</p>
+    <p class="lead">Kênh dùng <b>kho hình chung</b>: một đoàn diễn viên cố định (mỗi vai đóng nhiều truyện), kho bối cảnh và kho đạo cụ dùng lại giữa các tập. Mỗi tập chỉ thêm 5–10 ảnh riêng. <b>Hồn ma làm bằng code</b> (da xám xanh, mờ, chân tan thành tro, viền sáng lạnh), không vẽ riêng; ngoại lệ duy nhất là vai ma nữ áo đỏ. Danh sách vai và nền: <code>art/doan-dien-vien.md</code>.</p>
+    <div class="scene" role="img" aria-label="Cảnh mẫu: vai dv-co-gai-tre đứng trong nền nen-kho, trước chiếc kiệu hoa cháy dở">
+      <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><use href="#bg"/><use href="#prop"/><use href="#char"/><use href="#fx"/></svg>
+    </div>
+    <div class="parts">
+      <div class="part"><svg viewBox="0 0 640 360"><use href="#bg"/></svg><b>Lớp nền</b><span>AI vẽ, không có người, chừa khoảng trống giữa</span></div>
+      <div class="part"><svg viewBox="0 0 640 360"><use href="#char"/><use href="#prop"/></svg><b>Nhân vật, đạo cụ</b><span>AI vẽ trên nền xám, tôi tách nền rồi ghép</span></div>
+      <div class="part"><svg viewBox="0 0 640 360"><use href="#fx"/></svg><b>Hiệu ứng</b><span>Code làm: tàn lửa, khói, rung kiệu, góc tối</span></div>
+    </div>
+    <p class="note">Hình trên là phác thảo bố cục để minh họa cách ghép lớp, không phải nét vẽ cuối cùng.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#cach-dung">Cách dùng</a><a href="#phong-cach">Phong cách</a><a href="#khoa">1. Khóa phong cách</a><a href="#nhan-vat">2. Đoàn diễn viên</a><a href="#tu-the">3. Tư thế</a><a href="#nen">4. Bối cảnh chung</a><a href="#dao-cu">5. Đạo cụ chung</a><a href="#can-canh">6. Ảnh riêng của tập</a><a href="#giao-file">Gửi file</a>
+</nav>
+
+<section class="band" id="cach-dung">
+  <div class="wrap">
+    <h2>Làm theo đúng thứ tự này</h2>
+    <p class="lead">Thứ tự quan trọng vì mỗi bước lấy ảnh của bước trước làm ảnh tham chiếu. Nhờ vậy nhân vật giữ được cùng một khuôn mặt qua hàng trăm cảnh.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Khóa phong cách</h3><p>Chạy hai prompt A và B, mỗi prompt lấy 4 ảnh. Chọn một ảnh ưng nhất làm "ảnh phong cách" rồi gửi tôi.</p></div>
+      <div class="step"><div class="n">2</div><h3>Bảng xoay diễn viên</h3><p>Mỗi vai một bảng 4 góc nhìn. Luôn đính kèm ảnh phong cách. Chọn bảng tốt nhất làm ảnh gốc của vai đó.</p></div>
+      <div class="step"><div class="n">3</div><h3>Biểu cảm và tư thế</h3><p>Đính kèm ảnh gốc nhân vật. Mỗi tư thế một ảnh riêng, toàn thân, trên nền xám phẳng.</p></div>
+      <div class="step"><div class="n">4</div><h3>Bối cảnh, đạo cụ chung</h3><p>Nền không có người. Đạo cụ đứng riêng trên nền xám. Mỗi nền làm bản đêm trước; bản ngày chỉ làm khi cần, còn lại code chỉnh màu.</p></div>
+      <div class="step"><div class="n">5</div><h3>Ảnh riêng của tập</h3><p>Mỗi tập 5–10 ảnh: cận cảnh, đạo cụ đặc thù, bìa. Vẽ thành khung hoàn chỉnh, không tách lớp. Ảnh bìa để nhân vật bên phải.</p></div>
+    </div>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Công cụ</th><th>Gắn ảnh phong cách</th><th>Gắn ảnh nhân vật</th><th>Tỉ lệ khung</th></tr></thead>
+      <tbody>
+        <tr><td>ChatGPT, Gemini</td><td>Đính kèm ảnh, thêm câu "Match the art style of the attached image exactly."</td><td>Đính kèm ảnh gốc nhân vật, thêm "Same character as the attached reference."</td><td>Ghi trong prompt: "wide 16:9" hoặc "square"</td></tr>
+        <tr><td>Midjourney</td><td>Thêm <code>--sref</code> kèm link ảnh phong cách</td><td>Thêm <code>--oref</code> kèm link ảnh gốc nhân vật</td><td><code>--ar 16:9</code> cho nền, <code>--ar 1:1</code> hoặc <code>--ar 2:3</code> cho nhân vật</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Tên tham số Midjourney có thể đổi theo phiên bản, bạn kiểm tra lại trên bản đang dùng. Prompt viết bằng tiếng Anh vì các công cụ tạo ảnh hiểu tiếng Anh tốt hơn. Đừng bao giờ yêu cầu AI viết chữ lên hình, chữ tiếng Việt sẽ bị sai dấu; chữ thêm bằng code.</p>
+  </div>
+</section>
+
+<section class="band" id="phong-cach" style="background:#10141e">
+  <div class="wrap">
+    <h2>Quy chuẩn phong cách</h2>
+    <p class="lead">Lấy độ chỉn chu của kênh motion graphics (đổ bóng hai tông, nét viền đều, chất giấy), nhưng tông màu đêm và ánh sáng một nguồn để giữ không khí rợn.</p>
+    <div class="pal" id="pal"></div>
+    <div class="rules">
+      <div class="box yes"><h3>Nên có</h3><ul>
+        <li>Nét viền nâu sẫm, dày đều, không dùng đen tuyền.</li>
+        <li>Đổ bóng hai tông rõ ràng, có viền sáng ấm ở mép hướng về đèn.</li>
+        <li>Chỉ một nguồn sáng ấm (đèn dầu, bếp, đèn lồng), phần còn lại chìm trong bóng xanh.</li>
+        <li>Vân giấy mịn phủ toàn khung.</li>
+        <li>Trang phục, nhà cửa, đồ vật của làng quê miền Bắc Việt Nam hiện nay.</li>
+      </ul></div>
+      <div class="box no"><h3>Không có</h3><ul>
+        <li>Nét anime, manga, ảnh dựng 3D, ảnh chụp thật.</li>
+        <li>Viền đen dày kiểu hoạt hình đơn giản.</li>
+        <li>Bóng loáng, đánh bóng kiểu airbrush.</li>
+        <li>Trang phục, kiến trúc Trung Quốc, Nhật, Hàn.</li>
+        <li>Chữ, logo, watermark trên hình.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="khoa">
+  <div class="wrap">
+    <h2>1. Khóa phong cách: chọn A hay B</h2>
+    <p class="lead">Hai bản chỉ khác tỉ lệ nhân vật. A gần với nét của kênh motion graphics bạn thích (đầu to, mắt to, dễ thương hơn). B nghiêm và rợn hơn. Chạy cả hai, xem ảnh rồi bấm chọn bên dưới: mọi prompt ở các mục sau sẽ tự đổi theo bản bạn chọn.</p>
+    <div class="toggle" role="group" aria-label="Chọn phong cách">
+      <span>Đang dùng:</span>
+      <button type="button" id="pickA" aria-pressed="true">Bản A, bán chibi</button>
+      <button type="button" id="pickB" aria-pressed="false">Bản B, bán thực</button>
+    </div>
+    <div class="cards" id="g-khoa"></div>
+  </div>
+</section>
+
+<section class="band" id="nhan-vat" style="background:#10141e">
+  <div class="wrap">
+    <h2>2. Đoàn diễn viên: bảng xoay và biểu cảm</h2>
+    <p class="lead">16 vai cố định, mỗi vai làm hai ảnh. Tên nhân vật trong truyện chỉ là nhãn gắn vào vai (ví dụ ld001: Mạc Đồng là <code>dv-co-gai-tre</code>). Hồn ma lấy ảnh diễn viên rồi thêm hiệu ứng bằng code, nên đừng vẽ hồn ma, trừ vai <code>dv-ma-nu-ao-do</code>. Bảng xoay 4 góc nhìn làm trước. Sau khi chọn được bảng xoay ưng ý, đính kèm nó khi tạo bảng biểu cảm. Biểu cảm "đang nói" và "nhắm mắt" dùng để code làm nhép miệng và chớp mắt. Trang phục: hiện chỉ làm bộ thường ngày, bộ cưới và bộ tang làm sau.</p>
+    <div class="cards" id="g-nv"></div>
+  </div>
+</section>
+
+<section class="band" id="tu-the">
+  <div class="wrap">
+    <h2>3. Tư thế: chọn nhân vật và động tác</h2>
+    <p class="lead">Vai chính cần khoảng 8–10 tư thế. Vai phụ chỉ cần 3–4 tư thế. Nhớ đính kèm ảnh gốc của vai.</p>
+    <div class="cards"><div class="card">
+      <div class="composer">
+        <label for="selChar">Vai<select id="selChar"></select></label>
+        <label for="selPose">Tư thế<select id="selPose"></select></label>
+      </div>
+      <pre id="posePrompt"></pre>
+      <span class="file" id="poseFile"></span>
+      <button type="button" class="copy" data-target="posePrompt">Chép prompt</button>
+    </div></div>
+  </div>
+</section>
+
+<section class="band" id="nen" style="background:#10141e">
+  <div class="wrap">
+    <h2>4. Bối cảnh chung</h2>
+    <p class="lead">16 nền dùng chung cho mọi tập. Nền không có người, khoảng giữa phía dưới để trống làm sân khấu cho nhân vật. Bản đêm vẽ trước; muốn có bản ban ngày thì đổi "at night" thành "on an overcast afternoon".</p>
+    <div class="cards" id="g-nen"></div>
+  </div>
+</section>
+
+<section class="band" id="dao-cu">
+  <div class="wrap">
+    <h2>5. Đạo cụ chung</h2>
+    <p class="lead">Đồ vật hay gặp trong truyện linh dị. Vật nào cần chuyển động riêng (đèn lay, nhang cháy, chỉ đỏ nóng lên) thì vẽ tách riêng để code điều khiển.</p>
+    <div class="cards" id="g-dc"></div>
+  </div>
+</section>
+
+<section class="band" id="can-canh" style="background:#10141e">
+  <div class="wrap">
+    <h2>6. Ảnh riêng của tập (ví dụ ld001)</h2>
+    <p class="lead">Đây là những khoảnh khắc quan trọng, vẽ thành một khung hoàn chỉnh và chỉ thêm hiệu ứng nhẹ. Mỗi tập chỉ thêm 5–10 ảnh loại này. Các mục dưới là ví dụ của ld001; tập khác viết lại theo cảnh của mình. Bảng dưới cho thấy đoạn mở chương 1 của ld001 được ghép từ những ảnh nào.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Lời kể</th><th>Hình ghép</th><th>Code làm thêm</th></tr></thead>
+      <tbody>
+        <tr><td>"Cha tôi mất trong đám cháy tiệm hàng mã đã mười năm."</td><td>Nền <code>nen-pho-tran</code>, bản đêm</td><td>Lửa cũ chớp tắt, máy quay đẩy chậm vào</td></tr>
+        <tr><td>"Đêm thứ ba, họ khóa tôi trong kho."</td><td>Nền <code>nen-kho</code>, vai <code>dv-co-gai-tre</code> đứng, kiệu hoa cháy dở (ảnh riêng)</td><td>Bóng cửa đóng sập, ánh đèn dầu lay</td></tr>
+        <tr><td>"Nó tự rung lên. Bên trong có người ho."</td><td>Kiệu hoa (ảnh riêng), vai <code>dv-co-gai-tre</code> tư thế lùi</td><td>Kiệu rung, tàn tro bay, màn rèm phồng</td></tr>
+        <tr><td>"Tôi áp tay lên tấm màn cháy xém."</td><td>Cận cảnh bàn tay trên màn kiệu</td><td>Tia lửa nhỏ ở mép màn</td></tr>
+        <tr><td>"Trên bậc cửa có đôi giày giấy mới, còn ướt keo."</td><td>Cận cảnh đôi giày giấy</td><td>Ánh keo lấp lánh, gió thổi tàn giấy</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cards" id="g-cc"></div>
+  </div>
+</section>
+
+<section class="band" id="giao-file">
+  <div class="wrap">
+    <h2>Gửi file cho tôi</h2>
+    <div class="rules">
+      <div class="box"><h3>Nơi lưu và cách đặt tên</h3><ul>
+        <li>Diễn viên: <code>raw/art/doan-dien-vien/</code>. Bối cảnh và đạo cụ chung: <code>raw/art/kho-chung/</code>. Ảnh riêng của tập: <code>raw/art/&lt;mã tập&gt;/</code>, ví dụ <code>raw/art/ld001/</code>. Thư mục <code>raw/</code> không đưa lên git.</li>
+        <li>Đặt tên đúng như dòng "Lưu thành" dưới mỗi prompt, ví dụ <code>dv-co-gai-tre-xoay.png</code>.</li>
+        <li>Có nhiều bản muốn giữ thì thêm số: <code>nen-kho-dem-2.png</code>.</li>
+      </ul></div>
+      <div class="box"><h3>Kích thước và định dạng</h3><ul>
+        <li>Nền và cận cảnh: khung 16:9, cạnh dài từ 1920 px trở lên.</li>
+        <li>Nhân vật, đạo cụ: chiều cao từ 1024 px, nền xám phẳng. Tôi tự tách nền.</li>
+        <li>PNG hoặc JPG chất lượng cao. Không cắt sát mép nhân vật.</li>
+      </ul></div>
+    </div>
+    <p class="note">Bắt đầu từ bước 1. Bạn chỉ cần gửi ảnh phong cách đã chọn là tôi dựng thử được 30 giây đầu của ld001.</p>
+  </div>
+</section>
+
+<script>
+{
+const STYLE={
+A:"Polished 2D digital illustration for a Vietnamese folk-horror animated story. Clean cel shading with soft two-tone shadows and a thin warm rim light, smooth even-weight dark brown line art. Stylized semi-chibi proportions: head about one quarter of body height, large expressive eyes with visible iris and highlight, small simple nose, subtle blush. Muted night palette: deep indigo, ash grey, aged paper cream, oil-lamp orange glow, rare blood-red accents. One warm light source, everything else falls into cool blue shadow. Fine paper grain texture over the whole image. Rural northern Vietnam in the present day.",
+B:"Polished 2D digital illustration for a Vietnamese folk-horror animated story. Clean cel shading with soft two-tone shadows and a thin warm rim light, smooth even-weight dark brown line art. Semi-realistic proportions: head about one sixth of body height, narrow eyes with visible iris, defined cheekbones and nose, restrained expressions. Muted night palette: deep indigo, ash grey, aged paper cream, oil-lamp orange glow, rare blood-red accents. One warm light source, everything else falls into cool blue shadow. Fine paper grain texture over the whole image. Rural northern Vietnam in the present day."};
+const AVOID="Avoid: anime or manga look, 3D render, photorealism, thick black cartoon outlines, glossy airbrushed shading, Chinese, Japanese or Korean costume or architecture, any text, letters, watermark or logo, extra fingers.";
+const ISO="Plain flat light grey background (#D9D9D9), no ground shadow, no scenery, whole figure visible with margin around it.";
+const STAGE="Empty scene with no people, wide 16:9 composition, eye-level camera, keep the lower middle third clear as a stage for characters, deep focus.";
+let pick="A";
+try{const s=localStorage.getItem("artStyle");if(s==="A"||s==="B")pick=s}catch(e){}
+
+const PAL=[["Đêm chàm","#1E2433","nền, bóng tối"],["Tro xám","#6B6F7A","tường, đá, khói"],["Giấy cũ","#E8DCC2","giấy, vải sáng, da sáng"],["Đèn dầu","#E8913A","nguồn sáng duy nhất"],["Đỏ máu","#B3261E","kiệu, áo cưới, chỉ đỏ: dùng ít"],["Trăng","#7D9CC9","ánh trăng, hồn ma"]];
+
+const CH=[
+["dv-co-gai-tre","Cô gái trẻ","Vai chính hoặc người kể","a Vietnamese woman about 24 years old, slim with narrow shoulders, shoulder-length straight black hair tied low at the nape, calm tired eyes, plain dark indigo long-sleeve shirt and brown trousers"],
+["dv-co-gai-tre-2","Cô gái trẻ 2","Dự phòng, khác kiểu vai trên","a lively Vietnamese woman about 22 years old, short bob haircut with a side fringe, bright alert eyes, light grey hoodie and dark jeans, a small shoulder bag"],
+["dv-chang-trai-tre","Chàng trai trẻ","Vai nam trẻ giản dị","a Vietnamese young man about 25 years old, lean build, messy short black hair, tired friendly eyes, plain grey t-shirt and dark trousers"],
+["dv-chang-trai-quyen-quy","Chàng trai quyền quý","Con nhà giàu","a Vietnamese young man about 25 years old from a rich family, neat side-parted hair, cold composed face, tailored dark shirt buttoned to the collar and slim trousers, a thin silver watch"],
+["dv-dan-ong-gay","Đàn ông gầy","Người cha, người lao động","a gaunt Vietnamese man around 50, short grey stubble, hollow cheeks, faded brown work shirt, worn trousers, rolled-up sleeves"],
+["dv-phu-nu-trung-nien","Phụ nữ trung niên","Cô, dì, người mẹ","a Vietnamese woman about 45, round face, short permed hair, faded floral blouse, small gold earrings, worried darting eyes, clutching a cheap handbag"],
+["dv-dai-gia","Đại gia","Người giàu có quyền thế","a heavyset Vietnamese man about 60, grey hair slicked back, thin polite smile that does not reach his eyes, dark expensive jacket over a white shirt, a large jade ring on his right hand"],
+["dv-ong-cu","Ông cụ","Người già làng, thợ lão luyện","an old Vietnamese man about 70, bald with a thin white tuft of hair, deep wrinkles, loose grey shirt, rough hands"],
+["dv-ba-cu","Bà cụ","Người già làng, bà ngoại","an old Vietnamese woman about 70, white hair in a small bun, brown ao ba ba blouse and dark trousers, slightly stooped back, kind but watchful eyes"],
+["dv-thay-cung","Thầy cúng","Thầy cúng, thầy pháp","a thin Vietnamese ritual master about 55, long sparse goatee, black traditional silk robe (ao the) and a folded black turban (khan xep), a coil of red thread around his wrist, holding a small brass bell"],
+["dv-cong-an","Công an","Cán bộ điều tra","a Vietnamese police officer about 35, short neat hair, serious focused face, olive-green police uniform with epaulettes, a notebook in the breast pocket"],
+["dv-can-bo-xa","Cán bộ xã","Trưởng thôn, cán bộ địa phương","a Vietnamese commune official about 50, thin-framed glasses, short grey-black hair, white short-sleeve shirt tucked into dark trousers, a cardboard document folder under the arm"],
+["dv-be-gai","Bé gái","Nhân vật nhỏ tuổi","a Vietnamese girl about 7 years old, two short ponytails, round cheeks, big curious eyes, a plain pink t-shirt and dark shorts, sandals"],
+["dv-be-trai","Bé trai","Nhân vật nhỏ tuổi","a Vietnamese boy about 8 years old, buzz-cut hair, a scraped knee, white t-shirt and navy shorts, sandals"],
+["dv-ma-nu-ao-do","Ma nữ áo đỏ","Vai ma duy nhất vẽ riêng, không dùng hiệu ứng code","a ghost of an 18-year-old Vietnamese girl who drowned, long wet black hair covering half her face, pale grey-blue skin, a soaked red Vietnamese wedding ao dai with a red round headdress (khan van), barefoot, water dripping from the hem"],
+["dv-dan-lang","Dân làng","Đám đông, người qua đường","a middle-aged Vietnamese villager, weathered face, brown work shirt, a worn conical hat (non la) held in one hand, plain and easy to recognise as a background crowd member"]];
+
+const POSES=[["dung","Đứng thẳng, nhìn về trước","standing still, facing three-quarter left, arms relaxed"],["di","Đi bộ","walking to the left, mid-stride, side view"],["ngoi-xom","Ngồi xổm làm việc","squatting low, both hands working on something in front of the body"],["quy","Quỳ","kneeling on both knees, back straight, hands on thighs"],["cam","Cầm vật trước ngực","standing, holding an object with both hands in front of the chest (leave the hands empty, the object is added later)"],["chi","Chỉ tay","standing, pointing forward with the right arm extended"],["lui","Lùi lại sợ hãi","stepping backward in fear, body leaning away, one arm raised to shield the face"],["chay","Chạy","running to the left, side view, dynamic"],["ngoi-ghe","Ngồi ghế","sitting on an invisible chair, side view, hands on knees (no chair drawn)"],["nga","Ngã xuống","collapsed on the ground, lying on one side"]];
+
+const NEN=[
+["nen-pho-tran","Phố trấn","Có bản ngày (dự kiến)","Main street of a small northern Vietnamese river town at night: wet asphalt, shuttered shopfronts with tin awnings, tangled electric wires, a single streetlight."],
+["nen-nha-ong","Nhà ông bà","Trong nhà, không có bản ngày","Interior main room of an old northern Vietnamese country house at night: an ancestral altar with incense burner and faded photos, a dark wooden plank bed and a tea set on a low table, one oil lamp."],
+["nen-nha-san","Sân nhà quê","Có bản ngày (dự kiến)","Front yard of a rural northern Vietnamese house at night: packed earth yard, a stone well, an areca palm, a low brick wall, a tiled-roof house with its door half open in the back."],
+["nen-bep","Bếp củi","Trong nhà, không có bản ngày","Traditional Vietnamese wood-fired kitchen at night: a brick stove with a dim ember glow, soot-stained walls, hanging bundles of dried herbs, a water jar and a low wooden table."],
+["nen-phong-ngu","Phòng ngủ","Trong nhà, không có bản ngày","Bedroom of an old Vietnamese house at night: a carved wooden bed with a mosquito net, a window with wooden bars showing faint rain, a wardrobe, one dim lamp."],
+["nen-kho","Kho cũ","Trong nhà, không có bản ngày","Interior of an old storehouse at night: dark wooden plank walls, rice sacks and furniture under dust sheets along the sides, a narrow barred window letting in thin blue moonlight, a single oil lamp hanging from a beam."],
+["nen-san-dinh","Sân đình","Có bản ngày (dự kiến)","Courtyard of a northern Vietnamese village communal house (dinh) at night: a huge banyan tree, worn stone steps, a tiled roof with curved eaves, an empty paved yard."],
+["nen-mieu","Miếu ven đường","Không có bản ngày","A tiny roadside shrine (mieu) at night: a moss-covered brick hut with an incense bowl and red cloth, a dead tree beside it, a dirt path, two burning incense sticks."],
+["nen-chua","Sân chùa","Có bản ngày (dự kiến)","Courtyard and gate of a small Vietnamese Buddhist pagoda at night: a tiled three-door gate, a stone lantern, a bodhi tree, an empty gravel yard, a hanging bronze bell in the distance."],
+["nen-nghia-dia","Nghĩa địa làng","Có bản ngày (dự kiến)","A rural Vietnamese village cemetery at night: rows of earthen grave mounds and simple concrete headstones, wild grass, a few burnt incense sticks, bare trees, thin mist."],
+["nen-rung","Lối vào rừng","Có bản ngày (dự kiến)","A narrow dirt path entering a dense tropical forest at night: tall bamboo and thin trees, hanging vines, deep blue shadows, thin moonlight between the leaves."],
+["nen-ben-song","Bến sông","Có bản ngày (dự kiến)","Old river landing at the edge of a Vietnamese town at night in light fog: stone steps into dark water, a moored wooden boat, a bamboo grove and reeds."],
+["nen-duong-lang","Đường làng","Có bản ngày (dự kiến)","A rural northern Vietnamese village road at night: a narrow concrete road, rice paddies on both sides, a line of power poles with sagging wires, a few distant house lights."],
+["nen-cho","Chợ quê","Có bản ngày (dự kiến)","A rural Vietnamese market closed for the night: empty wooden stalls, folded tarpaulins, scattered vegetable leaves on the ground, one bare bulb swinging."],
+["nen-don-cong-an","Đồn công an","Trong nhà, không có bản ngày","Office of a small Vietnamese police station at night: a metal desk with a lamp and stacked folders, a wall map, a steel cabinet, a plain wall clock, a window with blinds."],
+["nen-benh-vien","Bệnh viện","Trong nhà, không có bản ngày","Corridor of an old provincial Vietnamese hospital at night: a long hall with green-painted lower walls, a row of plastic waiting chairs, a flickering fluorescent tube, an empty trolley."]];
+
+const DC=[
+["dc-den-dau","Đèn dầu","An old Vietnamese oil lamp with a glass chimney and a small brass base, unlit."],
+["dc-bat-huong","Bát hương và nhang","A small ceramic incense bowl filled with ash and three burnt incense sticks planted in it."],
+["dc-bua-vang","Bùa giấy vàng","A rectangular strip of yellow paper talisman with red ink strokes that look like unreadable marks (no real letters)."],
+["dc-chuong-dong","Chuông đồng","A small brass hand bell with a short wooden handle, used by a ritual master."],
+["dc-chi-do","Chỉ đỏ","A spool of red thread next to a loose coil of the same thread."],
+["dc-den-long-do","Đèn lồng đỏ","A traditional round red paper lantern with a thin bamboo frame and a small tassel."],
+["dc-mam-cung","Mâm cúng","A round lacquered offering tray with a boiled chicken, sticky rice, a plate of fruit, a cup of rice wine and a small bundle of incense."],
+["dc-tien-vang-ma","Tiền vàng mã","A stack of gold and silver paper offerings tied with a string, one corner slightly burnt."],
+["dc-guong-cu","Gương cũ","An old round hand mirror with a cracked wooden frame and slightly cloudy glass."],
+["dc-anh-tho","Ảnh thờ","A small framed black-and-white portrait photo for an altar with a black ribbon on the corner. The portrait is a blurred face with no specific features."],
+["dc-dien-thoai","Điện thoại","A cheap smartphone with a cracked screen corner, screen dark."],
+["dc-den-pin","Đèn pin","A rubber-handled flashlight, switched off, lying at an angle."]];
+
+const CC=[
+["giay-bac-cua","Đôi giày trên bậc cửa","Close-up of the stone doorstep of a burnt shop at night, a tiny pair of new red paper shoes placed neatly on it, fresh glue still shining in the streetlight. Wide 16:9, low camera."],
+["tay-man-kieu","Bàn tay áp lên màn kiệu","Close-up of a young woman's left hand with a crooked little finger pressing against a scorched red curtain of a paper bridal palanquin, warm oil-lamp light from the side, dark background. Wide 16:9."],
+["bat-tay","Ông Tần bóp ngón út","Close-up of a heavy older man's hand wearing a large jade ring, squeezing a young woman's crooked little finger in a handshake that lasts too long. Wide 16:9."],
+["hanh-buoc-ra","Hạnh bước ra từ kiệu","The ghost of a drowned girl in a soaked red Vietnamese wedding ao dai stepping out of a burning paper palanquin at night, red lanterns behind, flames licking the curtain, water dripping from her hair. Wide 16:9."],
+["bia","Ảnh bìa YouTube","Portrait of Mac Dong, a 24-year-old Vietnamese paper craftswoman, half her face lit by orange fire, behind her a half-burnt red bridal palanquin and the faint blue silhouette of her dead father holding a water pipe. Character placed in the right half, left half dark and empty for a title. Wide 16:9."],
+["dc-kieu-hoa","Kiệu hoa cháy dở","A traditional Vietnamese bridal palanquin made of bamboo and red paper, half burnt: the left half still bright red with gold paper flowers and a red curtain, the right half charred black and curled, three-quarter view. Single object, centred."],
+["dc-giay-giay","Đôi giày giấy","A tiny pair of red paper shoes for a young woman, glossy with fresh glue, decorated with small gold paper flowers. Single object, centred."]];
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(id,title,use,prompt,file)=>`<div class="card"><h3>${esc(title)}</h3><p class="use">${esc(use)}</p><pre id="${id}">${esc(prompt)}</pre><span class="file">Lưu thành: ${esc(file)}</span><button type="button" class="copy" data-target="${id}">Chép prompt</button></div>`;
+const S=()=>STYLE[pick];
+
+function render(){
+  document.getElementById("pal").innerHTML=PAL.map(([n,h,u])=>`<div class="sw"><i style="background:${h}"></i><div><b>${n}</b><br><code>${h}</code><br>${u}</div></div>`).join("");
+  const mc=CH[0][3];
+  document.getElementById("g-khoa").innerHTML=["A","B"].map(k=>card("k"+k,"Ảnh thử bản "+k,k==="A"?"Bán chibi, gần kênh motion graphics":"Bán thực, rợn hơn",`Style test scene, wide 16:9: ${mc}, standing in a dark storehouse at night, facing a half-burnt red Vietnamese bridal palanquin, oil-lamp glow on her face, ash floating in the air. ${STYLE[k]} ${AVOID}`,"phong-cach-"+k.toLowerCase()+".png")).join("");
+  document.getElementById("g-nv").innerHTML=CH.map(([id,n,r,d])=>
+    card("x-"+id,n+": bảng xoay",r,`Character turnaround sheet of ${d}. Four views side by side: front, three-quarter, side profile, back. Full body, neutral standing pose, arms slightly away from the body, identical outfit and proportions in every view. ${ISO} ${S()} ${AVOID}`,`${id}-xoay.png`)+
+    card("e-"+id,n+": biểu cảm","Đính kèm bảng xoay đã chọn",`Expression sheet of the same character as the attached reference: ${d}. Head and shoulders, eight panels in a 4 by 2 grid: neutral, scared, crying, angry, surprised, speaking with mouth open, eyes closed, sly smile. Same face, hair and outfit in every panel. ${ISO} ${S()} ${AVOID}`,`${id}-bieu-cam.png`)).join("");
+  document.getElementById("g-nen").innerHTML=NEN.map(([id,n,u,d])=>card("n-"+id,n,u,`${d} ${STAGE} ${S()} ${AVOID}`,`${id}-dem.png`)).join("");
+  document.getElementById("g-dc").innerHTML=DC.map(([id,n,d])=>card("d-"+id,n,"Vẽ tách riêng",`Prop illustration: ${d} Single object, centred. ${ISO} ${S()} ${AVOID}`,`${id}.png`)).join("");
+  document.getElementById("g-cc").innerHTML=CC.map(([id,n,d])=>card("c-"+id,n,id==="bia"?"Khớp mẫu bìa hiện tại: nhân vật bên phải":id.startsWith("dc-")?"Đạo cụ riêng của tập, vẽ tách riêng":"Khung hoàn chỉnh",`${d} ${id.startsWith("dc-")?ISO+" ":""}${S()} ${AVOID}`,id==="bia"?"bia-ld001.png":id.startsWith("dc-")?`${id}.png`:`cc-${id}.png`)).join("");
+  pose();
+  document.getElementById("pickA").setAttribute("aria-pressed",pick==="A");
+  document.getElementById("pickB").setAttribute("aria-pressed",pick==="B");
+}
+const selC=document.getElementById("selChar"),selP=document.getElementById("selPose");
+selC.innerHTML=CH.map(([id,n],i)=>`<option value="${i}">${esc(n)}</option>`).join("");
+selP.innerHTML=POSES.map(([id,n],i)=>`<option value="${i}">${esc(n)}</option>`).join("");
+function pose(){
+  const c=CH[selC.value],p=POSES[selP.value];
+  document.getElementById("posePrompt").textContent=`Same character as the attached reference: ${c[3]}. Full body, ${p[2]}. ${ISO} ${S()} ${AVOID}`;
+  document.getElementById("poseFile").textContent=`Lưu thành: ${c[0]}-${p[0]}.png`;
+}
+selC.addEventListener("change",pose);selP.addEventListener("change",pose);
+const setPick=k=>{pick=k;try{localStorage.setItem("artStyle",k)}catch(e){}render()};
+document.getElementById("pickA").addEventListener("click",()=>setPick("A"));
+document.getElementById("pickB").addEventListener("click",()=>setPick("B"));
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  const el=document.getElementById(b.dataset.target);const t=el.textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent="Đã chép";b.classList.add("ok")}
+  catch(err){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Đã chọn, bấm Cmd+C"}
+  setTimeout(()=>{b.textContent="Chép prompt";b.classList.remove("ok")},1800);
+});
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+document.getElementById("planks").innerHTML=Array.from({length:16},(_,i)=>`<rect x="${i*40}" y="50" width="38" height="220" fill="#1f2536" opacity="${(0.4+rnd()*0.5).toFixed(2)}"/>`).join("");
+document.getElementById("embers").innerHTML=Array.from({length:26},()=>{const x=380+rnd()*180,y=120+rnd()*180,r=(1+rnd()*2.2).toFixed(1);return `<circle class="ember" style="animation-delay:-${(rnd()*6).toFixed(1)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="#e8913a" opacity="${(0.4+rnd()*0.6).toFixed(2)}"/>`}).join("");
+render();
+}
+</script>
+</body>
+</html>

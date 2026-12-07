@@ -14,10 +14,10 @@ Thiết lập đang áp dụng cho mọi tập, **thắng mọi file khác**. Đ
 | Đổi cảnh | Mỗi clip phát liền từ đầu đến hết, mờ chéo 1 giây sang clip sau; hết tag thì quay lại clip đầu | `src/footagePlan.ts` |
 | Chữ trên hình | Không có, ngoài logo và nhãn "Phần n/N" ở TikTok | `src/ui.tsx` |
 | Phụ đề | Tắt (`captionsSrc: ""`) | |
-| Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,2 lúc ghép (~290 chữ/phút) | `episode.json` |
+| Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,1 lúc ghép (~266 chữ/phút, ước tính) | `episode.json` |
 | Độ to | -14 LUFS, đỉnh -1,5 dBTP; `audio.mp3` 48 kHz mono 160 kbps | `scripts/build-audio.mjs` |
 | Mã hóa YouTube | H.264 High 4.2, 8 Mbps, GOP 2 giây; AAC 192 kbps | `scripts/lib/ffmpeg-render.mjs` |
-| Độ dài tập | Nhắm ≥ 7.300 chữ (~25 phút); từ 6.900 chữ là đạt | `scripts/status.mjs` |
+| Độ dài tập | Hơn 30 phút sau khi tăng tốc: nhắm ≥ 9.000 chữ (~34 phút); từ 8.500 chữ là đạt | `scripts/status.mjs` |
 | Thứ tự render | YouTube trước, TikTok sau | |
 
 ## Đoạn mở
@@ -29,10 +29,15 @@ Thiết lập đang áp dụng cho mọi tập, **thắng mọi file khác**. Đ
 
 ## TikTok: phạm vi và số phần
 
-- Chỉ đăng 50–60% truyện tính theo chữ, từ đầu; phần còn lại chỉ có ở YouTube.
-- **Mặc định 3 phần**, mỗi phần 1–2 chương, ~5–9 phút. Khai báo bằng `parts` trong `episode.json`.
-- **Điểm dừng chọn theo độ tò mò**, không theo con số: dừng ở chỗ người nghe muốn biết ngay (luật sắp ứng nghiệm, con quỷ sắp lộ mặt, cánh cửa vừa mở). Lệch tới ~65% được để dừng đúng chỗ treo mạnh nhất.
-- Cuối mỗi phần là một câu treo; phần 3 dẫn về YouTube.
+Chốt 2026-12-06: **đăng full truyện trên TikTok**, chia nhiều phần nối liền.
+
+- Đăng 100% truyện. **Mỗi phần khoảng 15 phút** (11–17 phút, thường 3–4 chương liền nhau); tập 35–40 phút thường 3 phần (chốt 2026-12-06). Khai báo bằng `parts` trong `episode.json` (`[đầu, cuối]`).
+- **Điểm cắt phần đặt ở câu treo cuối chương**; ưu tiên chia đều độ dài các phần, tránh phần cuối quá ngắn.
+- **Lời chuyển phần bằng giọng đọc, render thêm, không viết vào `chNN.tts.txt`** (chương viết liền mạch như truyện dài, `van-phong.md` mục 4):
+  - Cuối phần n (trừ phần cuối): "Mời bạn sang phần <n+1> để nghe tiếp."
+  - Đầu phần n (từ phần 2): "Tiếp tục với phần <n>." rồi vào thẳng câu đầu chương.
+  - Phần cuối kết bằng câu treo cuối truyện và lời mời theo dõi kênh.
+  - Cùng giọng, cùng tốc độ, cùng độ to với tập; nghỉ 0,5 giây giữa lời chuyển và truyện; footage chạy liền qua lời chuyển. Chữ ở `channel.json` (`partIntro`, `partOutro`, `partEnd`); code: `gen-voice`, `build-audio`, `render-episode` (đường ffmpeg) và composition `Clip` (Studio, đường Remotion), cùng độ dài.
 
 ## Footage
 
@@ -59,6 +64,60 @@ Thiết lập đang áp dụng cho mọi tập, **thắng mọi file khác**. Đ
 - Mẫu TikTok: logo + tên kênh, nhãn "PHẦN n/N", nhãn series, hook phần ở nửa trên; ảnh tràn nửa dưới, mờ dần lên.
 - Ảnh là nhân vật minh họa (người dùng tự tìm hoặc tạo); không dùng khung cắt từ footage. Tiêu chí ảnh: `dang-bai.md` mục 2.
 
+## Hoạt hình 2D (đang chuyển, chưa áp dụng)
+
+Chốt 2026-12-06: **cả kênh chuyển từ footage sang hoạt hình 2D cắt ghép**. Các mục Footage, Khung YouTube ở trên vẫn áp dụng cho tới khi dựng xong tập thử.
+
+- **Phong cách A (bán chibi)**: đầu khoảng một phần tư thân, mắt to có tròng, đổ bóng hai tông, viền nâu sẫm đều nét, vân giấy; tông đêm, một nguồn sáng ấm. Nhân vật diễn lại từng cảnh như kênh linh dị hoạt hình, độ chỉn chu như kênh motion graphics.
+- **Ghép ba lớp**: nền AI (không người), nhân vật và đạo cụ AI trên nền xám rồi tách nền, hiệu ứng bằng code.
+- **Prompt và bảng màu**: `art/mau-anh-ai.html`. Sổ vai và kho bối cảnh: `art/doan-dien-vien.md`. Tên file theo trang prompt.
+- Chưa chốt: công cụ tạo ảnh, khung TikTok dọc, phụ đề trên hình.
+
+### Kho hình dùng chung (chốt 2026-12-06)
+
+Không vẽ nhân vật riêng cho từng truyện. Mọi tập lấy hình từ một kho chung, mỗi tập chỉ thêm ít ảnh riêng.
+
+| Loại | Quy tắc | Lưu ở |
+|---|---|---|
+| Đoàn diễn viên | Một nhóm vai cố định (mã `dv-*`), mỗi vai đóng nhiều truyện. Mỗi vai có bảng xoay, bảng biểu cảm, 8–10 tư thế (vai phụ 3–4). Tên nhân vật trong truyện chỉ là nhãn; hình lấy theo vai. Đăng ký vai và phân vai ở `art/doan-dien-vien.md`. | `raw/art/doan-dien-vien/` |
+| Bối cảnh chung | Một kho nền không người (mã `nen-*`), dùng lại giữa các tập. Mỗi nền vẽ bản đêm trước. Một số nền có thêm bản ngày. | `raw/art/kho-chung/` |
+| Đạo cụ chung | Đồ vật hay gặp (đèn dầu, nhang, bùa, chuông, chỉ đỏ...), vẽ tách riêng để code điều khiển. | `raw/art/kho-chung/` |
+| Ảnh riêng của tập | Mỗi tập thêm **5–10 ảnh**: cận cảnh, đạo cụ đặc thù, ảnh bìa. Không thêm nhân vật hay nền mới vào phần này; cần vai hoặc nền mới thì đăng ký vào kho chung. | `raw/art/<mã>/` |
+
+- **Hồn ma làm bằng code**, không vẽ riêng: da xám xanh, mờ, chân tan thành tro, viền sáng lạnh. Dùng ảnh diễn viên đang đóng vai đó rồi thêm hiệu ứng. Ngoại lệ duy nhất: vai `dv-ma-nu-ao-do` có ảnh vẽ riêng.
+- **Đêm và ngày do code chỉnh màu** từ cùng một ảnh nền. Chỉ vẽ thêm bản ngày cho nền ngoài trời cần ánh sáng khác hẳn.
+- **Trang phục**: mỗi diễn viên về sau có 2–3 bộ (thường ngày, cưới, tang). Chưa làm; hiện chỉ có bộ thường ngày.
+- **Tránh vai trái ngược liền nhau**: một diễn viên không đóng hai vai trái ngược (kẻ ác và nạn nhân) ở hai tập liền nhau. Khi phân vai cho tập mới, đối chiếu cột "Các tập đã dùng" ở sổ vai trước, ghi kết quả vào `outline.md`.
+- **Đổi hình một vai** (khuôn mặt, tóc, trang phục): sửa sổ vai và ảnh gốc trước, rồi mới tạo lại tư thế.
+
+### Chuyển động (chốt 2026-12-06)
+
+Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậm và có chủ đích, không theo nhịp video quảng cáo ngắn.
+
+| Mục | Quy tắc |
+|---|---|
+| Đường cong | Không dùng chuyển động tuyến tính. Mọi `interpolate()` có easing và `extrapolateLeft/Right: "clamp"`; nhân vật vào cảnh dùng `spring()` tắt dần, không nảy. |
+| Máy quay | Mọi cảnh có máy quay trôi chậm (phóng 1,00 lên 1,06 kèm trượt nhẹ) suốt thời gian cảnh. Cảnh căng: đẩy vào nhanh hơn, tối đa 1,15. |
+| Thị sai | Nền, nhân vật, hiệu ứng trước mặt trôi ở ba tốc độ khác nhau khi máy quay trượt. |
+| Nhân vật cử động | Chuyển động chính nằm ở nhân vật, không ở máy quay. **Nhân vật là một hình liền khối của tư thế, không cắt rời tay chân** (bản cắt khớp bị chê thô, lộ khớp, chốt bỏ 2026-12-07). Chuyển động chỉ vừa đủ giữ mắt: thở (co giãn dọc khoảng 0,7%), người đung đưa dưới 0,5 độ, giật mình nhún nhẹ rồi tắt dần. Chớp mắt cách nhau 3–6 giây, mỗi lần 3–4 khung hình, bằng ảnh có sẵn mắt nhắm. Đổi biểu cảm: nhờ Gemini sửa ngay trên hình tư thế, giữ nguyên mọi thứ chỉ đổi mặt; căn ảnh sửa vào ảnh gốc (tìm tỉ lệ và dịch chỗ), chỉ lấy vùng da mặt và hòa mép mềm, để không nháy tóc và không có quầng ở viền. Đổi cảm xúc lớn ở nhịp truyện: ngả người nhẹ (khoảng 3 độ, lùi chừng 18 px) cùng lúc mặt hòa dần sang biểu cảm mới trong khoảng 12 khung hình; nhân vật luôn quay mặt về phía vật đang nói tới. Không hòa tan sang một tư thế khác ở giữa cảnh. Công cụ: `scripts/anh/cat-nen.mjs` (tách nền, cắt hình) và `scripts/anh/ghep-mat.mjs` (ghép biểu cảm); chỉ cần Node và gói `sharp`, chạy được trên macOS, Windows, Linux. Mẫu code: `src/ThuConRoi.tsx`. |
+| Liền mạch | Cùng một địa điểm thì giữ một khung liền, không cắt sang khung khác chỉ để giới thiệu vật mới. Vật vốn có trong không gian (kiệu trong kho) có mặt từ đầu, chìm trong tối, rồi lộ ra bằng ánh sáng khi lời kể nhắc tới. Vật hoặc người mới tới thì đi vào khung hoặc hiện dần, không bật ra đột ngột. |
+| Thở | Nhân vật đứng yên quá 2 giây thì thở: co giãn dọc khoảng 1% theo sóng sin, chu kỳ 3–4 giây; chớp mắt mỗi 3–6 giây bằng ảnh biểu cảm "nhắm mắt". |
+| Vào, ra | Nhân vật vào cảnh gồm hai thuộc tính trở lên (mờ dần kèm trượt). Ra nhanh hơn vào. Nhiều vật cùng vào thì lệch nhau vài khung, không vào cùng lúc. |
+| Lớp phủ | Thứ tự từ dưới lên: nền, nhân vật và đạo cụ, hiệu ứng (lửa, khói, mưa, tro), chỉnh màu, hạt nhiễu và góc tối. |
+| Nghỉ | Giữ những khoảnh khắc đứng yên trước cú sợ; đứng yên rồi bật mạnh mới gây giật mình. |
+| Nhịp đổi cảnh | Đổi cảnh theo câu kể, không theo số giây cố định. Không có tiếng vút, tiếng click ở mỗi lần đổi cảnh; chỉ dùng tiếng động nhấn cho cú sợ. |
+| Kiểm tra | Sau mỗi lần dựng thử: xuất vài khung hình bằng `npx remotion still` hoặc ffmpeg, xem bằng mắt, sửa rồi dựng lại. Với tập dài, kiểm tra trên đoạn 30–60 giây trước khi render cả tập. |
+
+Cách viết code Remotion: dùng skill `remotion-best-practices` (cài 2026-12-06 bằng `npx remotion skills add`, nằm ở `.agents/skills/`, liên kết vào `.claude/skills/`). Cập nhật bằng `npx remotion skills add` hoặc skill `remotion-upgrade`.
+
 ## Nhật ký
 
 - 2026-12-01: chốt tông âm dương đỏ xanh, mẫu bìa tối, logo tạm, thể loại `ld`/`hm`, hỗ trợ series, kho footage riêng.
+- 2026-12-01: thêm thể loại `pa` (phá án tâm linh), nhãn bìa "Phá án".
+- 2026-12-01: `tempo` 1,1 (gen vẫn 1,0); độ dài tập hơn 30 phút. Số chữ/phút quy đổi từ 290 ở tốc độ 1,2, chưa đo trên giọng thật.
+- 2026-12-06: chốt chuyển cả kênh sang hoạt hình 2D cắt ghép, phong cách A (bán chibi); prompt ở `art/mau-anh-ai.html`. Chưa sửa code.
+- 2026-12-06: chốt kho hình dùng chung cho hoạt hình 2D: đoàn diễn viên cố định, bối cảnh và đạo cụ chung, hồn ma và đêm/ngày làm bằng code, mỗi tập thêm 5–10 ảnh riêng; sổ vai ở `art/doan-dien-vien.md`. Chưa sửa code.
+- 2026-12-06: thêm quy tắc chuyển động cho hoạt hình 2D; cài bộ skill Remotion chính thức (bỏ maps, saas, license).
+- 2026-12-06: thử bản 2 ld001 (cắt khung 1,5–3 giây, cận mặt đổi biểu cảm, máy quay lia, vòng đỏ): người dùng chê thiếu tự nhiên, zoom cố tình, đổi mặt không mục đích. Bỏ các quy tắc đó; hướng tiếp theo là cho nhân vật tự cử động.
+- 2026-12-06: thử con rối bộ phận rời cho Mạc Đồng (máy quay đứng yên, đầu và tay hai đoạn cử động): người dùng duyệt đúng hướng. Chớp mắt đúng nhịp 3–6 giây, bản thử chớp dày bị chê.
+- 2026-12-07: bỏ con rối cắt khớp (bản 8 bị chê khớp thô); thử hình liền khối, bản 9 hòa tan sang tư thế co rúm bị chê đột ngột và quay sai hướng; bản 10 ngả người và đổi mặt sợ trên cùng một hình được duyệt, chốt làm chuẩn.

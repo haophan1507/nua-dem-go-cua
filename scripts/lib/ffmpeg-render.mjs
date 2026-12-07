@@ -80,13 +80,20 @@ const filterFileArgs = (file) => {
 
 // props: episode đã có audioSec, footage; part 0 = YouTube 1920×1080, part n = TikTok 1080×1920.
 // overlayPng: ảnh trong suốt cùng khung (logo, nhãn). tmpDir: nơi ghi script bộ lọc.
-export async function renderFfmpeg({props, startSec, endSec, overlayPng, backdropPng, output, encoder, tmpDir, onProgress}) {
+// bridge: {in, out, pause} lời chuyển phần TikTok (đường dẫn mp3 hoặc null): đọc "in" trước truyện, "out" sau truyện,
+// cách truyện pause giây. Footage chạy liền qua cả lời chuyển (kéo dài cửa sổ của phần).
+export async function renderFfmpeg({props, startSec, endSec, overlayPng, backdropPng, output, encoder, tmpDir, onProgress, bridge = {}}) {
   const portrait = props.part > 0;
   const [W, H] = portrait ? [1080, 1920] : [1920, 1080];
   const tail = props.part ? 0 : FPS;
-  const outFrames = Math.ceil((endSec - startSec) * FPS) + tail; // = durationInFrames của composition
-  const storyFrames = Math.ceil(props.audioSec * FPS) + FPS;     // = totalFrames của Story
+  const pause = bridge.pause ?? 0.5;
+  const storyLen = endSec - startSec;
+  const leadSec = bridge.in ? probeSec(bridge.in) + pause : 0;
+  const tailSec = bridge.out ? pause + probeSec(bridge.out) : 0;
+  const outFrames = Math.ceil((leadSec + storyLen + tailSec) * FPS) + tail; // = durationInFrames của composition (khi không có lời chuyển)
   const f0 = Math.round(startSec * FPS);
+  // = totalFrames của Story; phần cuối có lời kết thì kế hoạch footage kéo dài cho đủ khung
+  const storyFrames = Math.max(Math.ceil(props.audioSec * FPS) + FPS, f0 + outFrames);
   const segs = windowPlan(fullPlan(props.footage, storyFrames, W, H, props.footageOffset), f0, f0 + outFrames);
   const outSec = outFrames / FPS;
 
@@ -110,7 +117,10 @@ export async function renderFfmpeg({props, startSec, endSec, overlayPng, backdro
     if (r.status !== 0) throw new Error(`ffmpeg không ghép được logo vào nền:\n${r.stderr}`);
   } else args.push('-loop', '1', '-i', overlayPng);
   args.push('-ss', startSec.toFixed(3), '-i', path.join(ROOT, 'public', props.audioSrc));
-  const ov = segs.length, au = bake ? segs.length : segs.length + 1, bdBase = au + 1;
+  const bridgeFiles = [bridge.in, bridge.out].filter(Boolean);
+  for (const b of bridgeFiles) args.push('-i', b);
+  const ov = segs.length, au = bake ? segs.length : segs.length + 1, bdBase = au + 1 + bridgeFiles.length;
+  const auIn = bridge.in ? au + 1 : -1, auOut = bridge.out ? au + 1 + (bridge.in ? 1 : 0) : -1;
   // Mỗi clip cần nền có một đầu vào nền riêng, dài bằng clip. Không dùng một đầu vào + split: các nhánh của clip chưa tới lượt
   // chất khung nền vào bộ nhớ (~90 MB/giây ở 1920×1080), render tràn RAM ở ~100 giây.
   for (const s of segs) if (needsBackdrop(s)) args.push('-framerate', String(FPS), '-i', backdrop);
@@ -169,7 +179,17 @@ export async function renderFfmpeg({props, startSec, endSec, overlayPng, backdro
     });
   }
   f.push(bake ? `[bg]format=yuv420p[v]` : `[bg][${ov}:v]overlay=0:0:shortest=1:format=auto,format=yuv420p[v]`);
-  f.push(`[${au}:a]atrim=duration=${(endSec - startSec).toFixed(3)},apad=whole_dur=${outSec.toFixed(3)}[a]`);
+  if (!bridgeFiles.length) f.push(`[${au}:a]atrim=duration=${storyLen.toFixed(3)},apad=whole_dur=${outSec.toFixed(3)}[a]`);
+  else {
+    // Ghép: [lời vào + nghỉ] [truyện] [nghỉ + lời ra]; cùng 48 kHz mono để concat được
+    const fmt = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=mono';
+    const pieces = [];
+    if (auIn >= 0) { f.push(`[${auIn}:a]${fmt},apad=whole_dur=${leadSec.toFixed(3)}[ain]`); pieces.push('[ain]'); }
+    f.push(`[${au}:a]atrim=duration=${storyLen.toFixed(3)},asetpts=PTS-STARTPTS,${fmt},apad=whole_dur=${storyLen.toFixed(3)}[ast]`);
+    pieces.push('[ast]');
+    if (auOut >= 0) { f.push(`[${auOut}:a]${fmt},adelay=${Math.round(pause * 1000)}:all=1[aout]`); pieces.push('[aout]'); }
+    f.push(`${pieces.join('')}concat=n=${pieces.length}:v=0:a=1,apad=whole_dur=${outSec.toFixed(3)}[a]`);
+  }
   const script = path.join(tmpDir, `${path.basename(output)}.filter.txt`); // tránh giới hạn độ dài dòng lệnh Windows
   fs.writeFileSync(script, f.join(';\n'));
 

@@ -1,12 +1,17 @@
 {
   "ld": {
     "dir": "linh-di",
-    "name": "Linh dị, kỳ án tâm linh (kinh dị nghiêm túc)",
+    "name": "Linh dị (kinh dị nghiêm túc)",
     "thumbTag": "Truyện linh dị"
   },
   "hm": {
     "dir": "huyen-mon",
     "name": "Huyền môn hài (thiên sư, đạo sĩ, xem bói, bắt ma có chất hài)",
     "thumbTag": "Huyền môn"
+  },
+  "pa": {
+    "dir": "pha-an",
+    "name": "Phá án tâm linh (pháp y, hình sự)",
+    "thumbTag": "Phá án"
   }
 }

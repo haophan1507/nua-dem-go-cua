@@ -1,12 +1,15 @@
 {
-  "name": "Âm Dương Audio",
+  "name": "Nửa Đêm Gõ Cửa",
   "introText": "Chào mừng bạn đến với {name}. Chúc bạn nghe truyện vui vẻ.",
   "partLabel": "Phần {n}/{total}",
   "chapterLabel": "Chương {n}",
+  "partIntro": "Tiếp tục với phần {n}.",
+  "partOutro": "Mời bạn sang phần {n} để nghe tiếp.",
+  "partEnd": "Truyện đến đây là hết. Cảm ơn bạn đã nghe, nhớ theo dõi {name} để nghe truyện mới nha.",
   "accent": "#D62839",
   "accent2": "#2F7BFF",
   "voice": {
-    "speed": 1.2
+    "speed": 1.1
   },
   "watermark": "brand/watermark.png"
 }

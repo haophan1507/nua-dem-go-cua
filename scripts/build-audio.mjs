@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {epPaths, CHANNEL, chapterLabel, CHAPTER_GAP} from './lib/paths.mjs';
+import {epPaths, CHANNEL, chapterLabel, CHAPTER_GAP, bridgeLines} from './lib/paths.mjs';
 import {readVoiceMeta} from './lib/voice.mjs';
 
 const E = epPaths(process.argv[2]);
@@ -93,6 +93,22 @@ try {
   fs.rmSync(partAudio, {force: true});
   throw e;
 }
+
+// Lời chuyển phần TikTok: cùng tempo với chương, tăng giảm đúng bằng mức đã áp cho cả tập (cùng giọng nên độ to khớp),
+// chặn đỉnh -1,5 dBTP. Ghi vào public/<tập>/bridge/ cho render-episode.
+const bridgeDir = `${E.pub}/bridge`;
+fs.rmSync(bridgeDir, {recursive: true, force: true});
+const bridges = bridgeLines(data.parts?.length ?? 0);
+const missingBridges = bridges.filter((b) => !fs.existsSync(`${src}/${b.name}.mp3`)).map((b) => b.name);
+if (bridges.length) fs.mkdirSync(bridgeDir, {recursive: true});
+const gainDb = (-14 - Number(m.i)).toFixed(2);
+for (const b of bridges) {
+  if (missingBridges.includes(b.name)) continue;
+  const tempoF = tempo === 1 ? '' : `atempo=${tempo},`;
+  ff('-i', `${src}/${b.name}.mp3`, '-af', `${tempoF}volume=${gainDb}dB,alimiter=limit=0.84:level=false`,
+    '-ar', '48000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '160k', `${bridgeDir}/${b.name}.mp3`);
+}
+if (missingBridges.length) console.warn(`Thiếu lời chuyển phần ${missingBridges.join(', ')}: chạy node scripts/gen-voice.mjs ${E.id} rồi build-audio lại (thiếu thì phần TikTok không có lời chuyển)`);
 
 data.chapters = starts.map((s, i) => ({title: data.chapters?.[i]?.title ?? chapterLabel(i + 1), startSec: s}));
 fs.writeFileSync(epFile, JSON.stringify(data, null, 2) + '\n');

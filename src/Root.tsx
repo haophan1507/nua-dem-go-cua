@@ -6,8 +6,9 @@ import {Story} from './Story';
 import {Clip} from './Clip';
 import {Backdrop, Logo, Thumbnail, TikTokCover} from './Thumbnail';
 import {Overlay} from './ui';
-import {partRange, type EpisodeProps, type FootageItem} from './types';
+import {bridgeFor, bridgeSpan, partRange, type Bridge, type EpisodeProps, type FootageItem} from './types';
 import {validateEpisode} from './validate';
+import {ThuConRoi, CON_ROI_SECONDS} from './ThuConRoi';
 
 export {FPS};
 // YouTube: khung ngang 16:9. TikTok: khung dọc 9:16. Ảnh bìa YouTube 1280×720.
@@ -39,9 +40,21 @@ const loadEpisode: CalculateMetadataFunction<EpisodeProps> = async ({props}) => 
   const full = {...props, footageTag, audioSec, footage, captions};
   const lastStart = props.chapters?.at(-1)?.startSec ?? 0;
   if (audioSec < lastStart) throw new Error(`audio.mp3 dài ${audioSec.toFixed(1)}s nhưng chương cuối bắt đầu ở ${lastStart.toFixed(1)}s: file audio cụt, chạy lại node scripts/build-audio.mjs`);
+  // Lời chuyển phần TikTok: thiếu file thì bỏ qua (giống đường ffmpeg, render-episode in cảnh báo)
+  if (props.part) {
+    const names = bridgeFor(props.part, props.parts.length);
+    const dir = props.audioSrc.split('/')[0];
+    const sec = (name: string | null) => (name ? audioSeconds(staticFile(`${dir}/bridge/${name}.mp3`)).catch(() => 0) : Promise.resolve(0));
+    const [inSec, outSec] = await Promise.all([sec(names.in), sec(names.out)]);
+    const bridge: Bridge = {inSec, outSec};
+    if (inSec > 0) bridge.inSrc = `${dir}/bridge/${names.in}.mp3`;
+    if (outSec > 0) bridge.outSrc = `${dir}/bridge/${names.out}.mp3`;
+    full.bridge = bridge;
+  }
   const {startSec, endSec} = partRange(full);
+  const {lead, tail: tailSec} = bridgeSpan(full.bridge);
   const tail = props.part ? 0 : FPS;
-  return {props: full, durationInFrames: Math.ceil((endSec - startSec) * FPS) + tail};
+  return {props: full, durationInFrames: Math.ceil((lead + endSec - startSec + tailSec) * FPS) + tail};
 };
 
 const defaults: EpisodeProps = {
@@ -58,6 +71,7 @@ export const Root = () => (
   <>
     <Composition id="Episode" component={Story} fps={FPS} {...YOUTUBE}
       durationInFrames={FPS * 60} defaultProps={defaults} calculateMetadata={loadEpisode} />
+    <Composition id="ThuConRoi" component={ThuConRoi} fps={FPS} {...YOUTUBE} durationInFrames={Math.round(CON_ROI_SECONDS * FPS)} />
     <Composition id="Clip" component={Clip} fps={FPS} {...TIKTOK}
       durationInFrames={FPS * 60} defaultProps={{...defaults, part: 1}} calculateMetadata={loadEpisode} />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={defaults} />

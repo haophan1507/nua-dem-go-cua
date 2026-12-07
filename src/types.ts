@@ -30,7 +30,23 @@ export type EpisodeProps = {
   introSec: number; // build-audio điền: độ dài đoạn chào kênh ở đầu bản dài (0 = không có)
   // calculateMetadata điền:
   audioSec: number; footage: FootageItem[]; captions: Caption[];
+  bridge?: Bridge; // lời chuyển phần TikTok của phần đang render (calculateMetadata điền)
 };
+
+// Lời chuyển phần TikTok (edit-yeu-cau.md mục TikTok). File: public/<tập>/bridge/<tên>.mp3, build-audio ghi.
+// Dùng chung cho đường ffmpeg (scripts/render-episode.mjs) và composition Clip để hai đường ra cùng độ dài.
+export const BRIDGE_PAUSE = 0.5; // giây nghỉ giữa lời chuyển và truyện
+export type Bridge = {inSrc?: string; inSec: number; outSrc?: string; outSec: number};
+// Lời chuyển của phần n trên N phần: {in, out} là tên file (không đuôi) hoặc null
+export const bridgeFor = (n: number, total: number) => ({
+  in: n >= 2 ? `part-in-${String(n).padStart(2, '0')}` : null,
+  out: total <= 1 ? null : n < total ? `part-out-${String(n + 1).padStart(2, '0')}` : 'part-end',
+});
+// Độ dài (giây) phần nghe trước truyện và sau truyện, gồm cả khoảng nghỉ
+export const bridgeSpan = (b?: Bridge) => ({
+  lead: b?.inSrc ? b.inSec + BRIDGE_PAUSE : 0,
+  tail: b?.outSrc ? BRIDGE_PAUSE + b.outSec : 0,
+});
 
 // Khoảng thời gian (giây) của bản dài hoặc của Phần n
 export const partRange = (p: EpisodeProps) => {

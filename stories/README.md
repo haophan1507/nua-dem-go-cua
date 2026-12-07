@@ -12,14 +12,15 @@ AI đọc file này để hiểu "truyện số N" và "tập X" là gì. Cách 
 | Tập | `episodes/<thể-loại>/<mã>-slug/` (cùng tên file truyện, bỏ `.md`) | `episodes/linh-di/ld001-quy-gia-dang-than-tai/` |
 | Lệnh | truyền mã ngắn, script tự tìm thư mục | `node scripts/build-audio.mjs ld001` |
 
-**Hai thể loại** (nguồn duy nhất: `stories/genres.json`; thêm thể loại thì thêm một dòng ở đó và tạo thư mục cùng tên trong `stories/` và `episodes/`):
+**Ba thể loại** (nguồn duy nhất: `stories/genres.json`; thêm thể loại thì thêm một dòng ở đó và tạo thư mục cùng tên trong `stories/` và `episodes/`):
 
 | Mã | Thư mục | Thể loại | Gồm các motif |
 |---|---|---|---|
-| `ld` | `linh-di` | Linh dị, kỳ án tâm linh (giọng nghiêm, rùng rợn) | âm hôn, dưỡng quỷ, mượn mệnh, mượn thọ, tà thuật, làng tế người, chiêu hồn phá án, pháp y gặp ma, nghề tẩm liệm, hàng mã |
+| `ld` | `linh-di` | Linh dị (giọng nghiêm, rùng rợn) | âm hôn, dưỡng quỷ, mượn mệnh, mượn thọ, tà thuật, làng tế người, nghề tẩm liệm, hàng mã |
 | `hm` | `huyen-mon` | Huyền môn hài (thiên sư, đạo sĩ, xem bói, có chất hài) | đạo sĩ tham tiền sợ chết, đạo quán nghèo, sạp xem bói, bắt quỷ làm giàu, gia tộc bắt ma, ma có bằng tiến sĩ, đại lão huyền học vả mặt |
+| `pa` | `pha-an` | Phá án tâm linh (pháp y, hình sự) | pháp y nghe người chết, chiêu hồn phá án, đạo sĩ hợp tác cảnh sát, án cũ có điềm, hiện trường phạm luật âm |
 
-Ranh giới: truyện có ma thật và giọng kể châm biếm, nhân vật chính mạnh, người nghe vừa rợn vừa cười thì là `hm`; truyện mà nỗi sợ và bí ẩn là chính, cái giá phải trả có thật thì là `ld`. Trinh thám không có yếu tố tâm linh nằm ngoài phạm vi.
+Ranh giới: trục chính là điều tra một vụ án thì là `pa`, kể cả khi giọng hài hoặc chỉ pha ít tâm linh. Còn lại: truyện có ma thật, giọng châm biếm, nhân vật chính mạnh, người nghe vừa rợn vừa cười thì là `hm`; nỗi sợ và bí ẩn là chính, cái giá phải trả có thật thì là `ld`. Trinh thám hoàn toàn không có tâm linh nằm ngoài phạm vi (`references/truyen.md` mục 1).
 
 - **Số đếm riêng từng thể loại**, tối thiểu 3 chữ số (`ld001` … `ld999`). Truyện mới = số lớn nhất của thể loại đó + 1; không tái dùng số.
 - **Mã không đổi sau khi đặt.** Chỉ chuyển thể loại khi thật sự nhầm (khi đó đổi cả mã và thư mục, sửa `tap.md`).
@@ -38,7 +39,7 @@ Series = nhiều truyện cùng nhân vật chính (cùng thiên sư, cùng ti�
 
 ## Kho nguyên liệu
 
-Mọi file truyện cùng một cấu trúc: tiêu đề `# <mã>. <tên>`, các dòng Thể loại, Series (nếu có), Nguồn, Dạng lưu, Độ dài, Nhân vật, Điểm chấm, Hook gợi ý, Luật cấm / điềm báo, Cần làm ở bước 2; mục `## Khung truyện` (5 bước + Kết); dưới đường `---` là văn bản truyện (`## Bản dịch sát (tiếng Việt)` với chương là `###`, hoặc `## Nguyên văn (tiếng Trung)`). Phút ước theo bản dịch sát: số chữ / 180 (bản cuối đọc ~290 chữ/phút, xem `references/truyen.md`).
+Mọi file truyện cùng một cấu trúc: tiêu đề `# <mã>. <tên>`, các dòng Thể loại, Series (nếu có), Nguồn, Dạng lưu, Độ dài, Nhân vật, Điểm chấm, Hook gợi ý, Luật cấm / điềm báo, Cần làm ở bước 2; mục `## Khung truyện` (5 bước + Kết); dưới đường `---` là văn bản truyện (`## Bản dịch sát (tiếng Việt)` với chương là `###`, hoặc `## Nguyên văn (tiếng Trung)`). Phút ước theo bản dịch sát: số chữ / 180 (bản cuối đọc ~266 chữ/phút, xem `references/truyen.md`).
 
 Nguồn và cách lọc: `references/truyen.md` mục 2.
 

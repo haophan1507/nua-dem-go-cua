@@ -1,0 +1,74 @@
+# Bàn giao: chuyển kênh sang hoạt hình, tập ld001
+
+Lập 2026-12-07 để mở session mới làm tiếp. Đọc file này trước, rồi mở các file nó trỏ tới. Chuẩn hình luôn ở `references/edit-yeu-cau.md` (mục "Hoạt hình 2D" và "Chuyển động").
+
+## Đã chốt
+
+- Cả kênh chuyển từ footage sang hoạt hình 2D cắt ghép, phong cách A (bán chibi). Kho hình dùng chung: đoàn diễn viên (`dv-*`), nền (`nen-*`), đạo cụ (`dc-*`), ảnh riêng của tập.
+- **Nhân vật là một hình liền khối của tư thế, không cắt khớp** (bản con rối bị chê, chốt bỏ 2026-12-07). Chuyển động: thở, đung đưa dưới 0,5 độ, giật mình nhẹ, chớp mắt 3 đến 6 giây một lần. Đổi cảm xúc lớn: ngả người 3 độ, lùi 18 px, mặt hòa sang biểu cảm mới trong 12 khung hình, vẫn quay về phía vật đang nói tới. Không hòa tan sang tư thế khác giữa cảnh.
+- Bản thử được duyệt: `src/ThuConRoi.tsx`, render ở `episodes/linh-di/ld001-nua-chiec-kieu-hoa/out/thu-con-roi-10.mp4` (cảnh kho, câu 3 và 4, khoảng 7,9 giây, giọng tạm của macOS).
+- Công cụ ảnh chỉ dùng Node và `sharp`, để chạy được trên Windows: `scripts/anh/cat-nen.mjs` (tách nền, cắt hình), `scripts/anh/ghep-mat.mjs` (ghép biểu cảm vào hình liền khối). Đã ghi ở `SKILL.md` mục Lệnh.
+- Kế hoạch dựng ld001 và gói render từng nhân vật: `art/ke-hoach-render-ld001.md` (37 cảnh). Các điểm mặc định đã được người dùng chọn (ghi ở đầu file đó): giữ ảnh ông Tần, thầy Thạch, cô Hà; tạo vai quản gia mới; Đồng lúc sáu tuổi dùng `dv-be-gai` hoặc chỉ cận cảnh tay cha; Hạnh bộ áo thô là vai riêng `dv-co-gai-lang`.
+
+## Đã làm xong
+
+**Ảnh (trong `raw/art/`, không lên git; đều 2752×1536 trừ ảnh sửa mặt)**
+
+| Nhóm | Có |
+|---|---|
+| Vai đợt 1 và 2 | Gần như mọi vai trong sổ `art/doan-dien-vien.md`: bảng xoay, biểu cảm, 2 bảng tư thế; bộ tang cho 4 vai |
+| Vai đợt 3 (2026-12-07) | `dv-quan-gia` (xoay, biểu cảm, 2 tư thế), `dv-dan-lang-nam` và `dv-dan-lang-nu` (xoay, 1 bảng tư thế đám đông), `dv-co-gai-lang` (xoay, biểu cảm, 1 tư thế) |
+| Tư thế bù (đợt 3) | `dv-co-gai-tre-tu-the-4`, `dv-phu-nu-trung-nien-tu-the-3`, `dv-ong-cu-tu-the-3`, `dv-dai-gia-tu-the-3`, `dv-thay-cung-tu-the-3`, `dv-chang-trai-quyen-quy-tu-the-3` |
+| Nền | Kho nền đợt 2 (`kho-chung/nen-*`), thêm đợt 3: `nen-tiem-hang-ma-dem`, `nen-tiem-chay-dem`, `nen-san-tiec-dem` |
+| Đạo cụ | `dc-bang-01` đến `dc-bang-11`, `dc-ngua-giay` |
+| Cận cảnh ld001 (`raw/art/ld001/`) | `cc-bat-tay`, `cc-giay-bac-cua`, `cc-hanh-buoc-ra`, `cc-tay-man-kieu`, `cc-dong-chu`, `cc-chu-tren-cat`, `cc-de-giay`, `cc-chau-tro`, `cc-hanh-nam-tay-cau-tan`, `cc-lua-do-buoc-kieu`, `dc-kieu-hoa`, `dc-giay-giay`, `bia-ld001` |
+| Biểu cảm cho cảnh kho | `dv-co-gai-tre-dung-nham`, `dv-co-gai-tre-dung-lo` (đã ghép thành `public/thu-hoat-hinh/gai-1-nham.png`, `gai-1-lo.png`) |
+
+Nhật ký từng ảnh (link cuộc trò chuyện Gemini, đánh giá): `raw/art/doan-dien-vien/nhat-ky-dot-2.md`, `raw/art/kho-chung/nhat-ky.md`, `raw/art/ld001/nhat-ky.md`.
+
+**Kiểm tra ảnh đợt 3 (2026-12-07)**: tên file và thư mục đúng; 29 ảnh mới đều 2752×1536; nội dung khớp tên. Trang phục các vai trong bảng tư thế bù khớp với bảng xoay gốc.
+
+**Code**
+- `src/ThuConRoi.tsx`: cảnh kho hình liền khối. Đã bỏ phần con rối (`Puppet`, `idle`).
+- `src/Root.tsx`: còn composition `ThuConRoi`; đã bỏ `ThuHoatHinh` (bản thử bị loại) và xóa `src/ThuHoatHinh.tsx`.
+- Python đã bỏ hoàn toàn; chỉ còn Node (`npm install` là đủ).
+
+**Dọn dẹp 2026-12-07**: xóa ảnh bộ phận con rối (`dv-co-gai-tre-bo-phan-*`), ảnh `public/thu-hoat-hinh/` của bản thử cũ (còn giữ `gai-1`, `gai-1-nham`, `gai-1-lo`, `kieu-1`, `giong.wav`, `nen/nen-kho-dem.png`...), các video thử cũ (còn giữ `thu-con-roi-10.mp4`), file thử trong `.tmp/`, file Gemini dư trong Downloads.
+
+## Chưa làm
+
+1. **Cắt ảnh** (người dùng tự làm): chạy `node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>` trên mọi bảng tư thế của vai dùng trong ld001, lưu hình riêng vào `public/ld001/<mã-vai>/<tư-thế>.png`.
+2. **Đối chiếu tư thế còn thiếu** sau khi cắt, theo bảng mục 3 của `art/ke-hoach-render-ld001.md`; thiếu thì tạo bù.
+3. **Ảnh sửa mặt** (mắt nhắm, khóc, sợ, sững, cười...) trên hình đã cắt, rồi ghép bằng `ghep-mat.mjs`. Khoảng 50 ảnh, chỉ làm cho tư thế thật sự dùng. Prompt: cuối `art/ke-hoach-render-ld001.md`. Với `dv-co-gai-tre` tư thế đứng đã xong (nhắm, lo).
+4. **Dựng 36 cảnh còn lại** của ld001 (cảnh kho dòng 3 đến 4 đã xong). Cần tách `TrongKho` thành thành phần dùng chung (`NhanVat`: thở, đung đưa, chớp, ngả người cùng đổi mặt) và dữ liệu cảnh khai báo; hiệu ứng dùng chung: hồn ma, tro xếp chữ, lửa trắng, tan thành hơi nước.
+5. **Giọng thật**: chưa có `.env`, bản thử dùng giọng macOS tạm. Cần cấu hình GenMax rồi gen giọng cho 9 chương.
+6. **Đổi tên bước 6 từ "Footage" thành "Cảnh hoạt hình"** trong `SKILL.md`, các file hướng dẫn, `scripts/status.mjs` và script liên quan. Mục Footage và Khung YouTube trong `edit-yeu-cau.md` vẫn áp dụng cho tới khi dựng xong tập hoạt hình đầu tiên.
+7. **Thử chạy script ảnh trên Windows** (`npm install`, thử một ảnh).
+8. **Ghi chuẩn khung hình hoạt hình cho YouTube, TikTok dọc và phụ đề trên hình** (đang ghi "chưa chốt" trong `edit-yeu-cau.md`).
+9. **Commit**: chưa commit gì từ đầu công việc hoạt hình. Nhiều file đang ở trạng thái staged hoặc đã sửa.
+
+## Ảnh còn lỗi, đã chấp nhận dùng (người dùng duyệt 2026-12-07)
+
+| File | Lỗi |
+|---|---|
+| `dv-co-gai-lang-tu-the-1` | Hình 1 to gấp rưỡi các hình khác, hình 4 cắt chân, còn bóng đổ; mặt hình 1 không có búi tóc như bảng xoay |
+| `dv-chang-trai-quyen-quy-tu-the-3` | Các hình nằm nghiêng chéo như lơ lửng, hình ngồi dậy ngồi bệt đất; Gemini từ chối tạo lại 4 lần |
+| `dv-phu-nu-trung-nien-tu-the-3` | Đèn dầu hình 1 có thêm ngọn lửa ở vòi |
+| `dv-thay-cung-tu-the-3` | Hình 8 vẽ cái bục gỗ |
+| `cc-hanh-nam-tay-cau-tan` | Đèn lồng còn một tua đỏ, mắt cậu Tần mở hé |
+| `cc-dong-chu` | Dải lót trống hơi rộng |
+| `dc-bang-09` | Bốn vật xếp so le, có bóng đổ dưới đất |
+| `nen-tiem-hang-ma-dem` | Bàn cắt giấy to ở góc dưới phải, khoảng trống giữa phía dưới chỉ vừa đủ |
+| Mọi ảnh Gemini | Dấu sao mờ ở góc dưới phải, cắt hoặc che khi dùng |
+| `dv-dai-gia-xoay` (đợt 1, phát hiện khi kiểm) | Có dòng chữ lạ ở trên đầu ảnh ("Mr. Tan, tunnarourd"); cắt bỏ khi dùng hoặc tạo lại |
+| `dv-quan-gia-tu-the-2` | Hình lái xe vẽ lơ lửng; hình "ngoái lại" chỉ nhìn nghiêng, không thấy từ sau lưng |
+
+## Cách tạo ảnh bằng Gemini (đã chạy tốt, để session mới khỏi dò lại)
+
+- Hai tài khoản Gemini: "Thị Hương Trà Nguyễn" ở `https://gemini.google.com/u/1/app` và "Phan Văn Hào" ở `/u/0/app`. Chia việc cho hai tài khoản để chia hạn mức (hạn mức một ngày khoảng 95 ảnh, ước tính chưa kiểm chứng).
+- Làm song song bằng subagent, mỗi subagent một tab Chrome riêng; gắn ảnh bằng `file_upload` (không dùng clipboard vì các tác tử tranh nhau; giới hạn khoảng 10 MB mỗi lần, mỗi lần một ảnh).
+- Prompt chuẩn (STYLE.A, AVOID, ISO, STAGE) ở `art/mau-anh-ai.html`. Bảng 8 tư thế chung dùng cho vai chính (đứng cầm đèn nhỏ; ngồi đất ôm gối khóc; hai tay che miệng; cúi vái chắp tay; dang hai tay che chắn; ngồi bệt tựa một tay; quỳ ngước nhìn; ngồi bậc thấp nhìn xuống đất) gắn bảng xoay của vai, 4x2, cùng tỉ lệ, không bóng đổ. Ảnh phong cách tham chiếu: `raw/art/doan-dien-vien/dv-co-gai-tre-xoay.png`.
+- Tải bản gốc 2752 px: chặn `fetch` lấy phản hồi có `=s0-d-I`, nhấn nút "Tải hình ảnh có kích thước đầy đủ xuống" (tiếng Anh: "Download full size image"), lưu bằng `<a download>`. Phải chờ ảnh mới hiện (số nút tải tăng thêm một) rồi mới tải, kẻo tải nhầm ảnh cũ.
+- Gemini có lúc treo hoặc trả lời bằng chữ: tải lại trang hoặc mở chat mới gắn lại ảnh; mở đầu prompt bằng "Generate a new image" khi bị từ chối.
+- Ảnh sửa mặt: gắn đúng hình đã cắt của tư thế, yêu cầu chỉ đổi biểu cảm, giữ nguyên mọi thứ khác.
+- Ảnh tải về là ảnh Gemini tạo, chỉ nhận ảnh tự tạo; không đưa ảnh lạ vào script cắt.

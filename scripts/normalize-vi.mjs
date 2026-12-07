@@ -12,8 +12,10 @@ import {epPaths, ID_RE} from './lib/paths.mjs';
 // ---- Cấu hình: chỉnh theo giọng đọc của kênh ----
 const LE = 'lẻ';        // 105 = "một trăm lẻ năm"; giọng Bắc hay dùng "linh"
 const NGHIN = 'nghìn';  // giọng Nam hay dùng "ngàn"
-export const WORDS_PER_MIN = 290; // giọng 1,2, đo trên 32 tập (2026-11-27)
+export const WORDS_PER_MIN = 266; // gen 1,0 + tempo 1,1; ước tính, đo lại sau tập đầu
 const LONG_SENTENCE = 35; // số chữ
+// Từ nhạy cảm cần nói giảm nói tránh (bảng thay ở references/van-phong.md mục 5). Chỉ báo, không tự sửa.
+export const SENSITIVE = ['chết', 'giết', 'sát hại', 'tự tử', 'tự sát', 'xác chết', 'máu'];
 
 // Viết tắt -> cách đọc. So khớp không phân biệt hoa thường, giữ hoa chữ đầu. Bổ sung dần.
 export const ABBR = [
@@ -186,6 +188,8 @@ export const report = (out) => {
     long: long.map((x) => x.slice(0, 70) + (x.length > 70 ? '…' : '')),
     brackets: out.match(/[(\[][^)\]\n]*[)\]]/g) ?? [],
     digits: top(out.match(/\S*\d\S*/g) ?? []),
+    sensitive: sentences.flatMap((x) => SENSITIVE.filter((w) => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu').test(x))
+      .map((w) => `[${w}] ${x.slice(0, 70)}${x.length > 70 ? '…' : ''}`)),
   };
 };
 
@@ -197,6 +201,7 @@ const printReport = (file, r) => {
   list(`Câu dài hơn ${LONG_SENTENCE} chữ`, r.long);
   list('Ngoặc', r.brackets);
   list('Chữ số còn sót', r.digits);
+  list('Từ nhạy cảm cần nói tránh (van-phong.md mục 5)', r.sensitive);
 };
 
 const main = (argv) => {

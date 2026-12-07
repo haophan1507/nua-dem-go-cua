@@ -22,6 +22,24 @@ export const channelName = () => channelConfig().name;
 export const introText = () => fill(channelConfig().introText, {name: channelName()}); // câu chào đọc ở đầu bản YouTube
 export const chapterLabel = (n) => fill(channelConfig().chapterLabel, {n});            // tên chương mặc định
 
+// Lời chuyển phần TikTok (đăng full truyện, edit-yeu-cau.md mục TikTok). Chữ lấy từ channel.json:
+//   part-in-NN.mp3  đọc ở đầu phần NN (NN ≥ 2): "Tiếp tục với phần NN."
+//   part-out-NN.mp3 đọc ở cuối phần NN-1: "Mời bạn sang phần NN để nghe tiếp."
+//   part-end.mp3    đọc ở cuối phần cuối.
+// gen-voice ghi vào episodes/<tập>/audio/, build-audio chỉnh tốc độ, độ to rồi ghi vào public/<tập>/bridge/.
+export {BRIDGE_PAUSE, bridgeFor} from '../../src/types.ts'; // dùng chung với composition Clip
+export const bridgeLines = (nParts) => {
+  const c = channelConfig();
+  const nn = (n) => String(n).padStart(2, '0');
+  const out = [];
+  for (let n = 2; n <= nParts; n++) {
+    if (c.partIntro) out.push({name: `part-in-${nn(n)}`, text: fill(c.partIntro, {n})});
+    if (c.partOutro) out.push({name: `part-out-${nn(n)}`, text: fill(c.partOutro, {n})});
+  }
+  if (nParts > 1 && c.partEnd) out.push({name: 'part-end', text: fill(c.partEnd, {name: c.name})});
+  return out;
+};
+
 // Thể loại: stories/genres.json {mã 2 chữ: {dir, name}}. Mã truyện/tập = mã thể loại + số, ví dụ ld001.
 export const GENRES = JSON.parse(fs.readFileSync(path.join(ROOT, 'stories', 'genres.json'), 'utf8'));
 export const ID_RE = /^[a-z]{2}[0-9]{3,}/;

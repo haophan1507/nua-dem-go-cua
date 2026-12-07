@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
-import {epPaths, ROOT} from './lib/paths.mjs';
+import {epPaths, ROOT, bridgeFor, BRIDGE_PAUSE} from './lib/paths.mjs';
 import {validateEpisode} from '../src/validate.ts';
 import {partRange} from '../src/types.ts';
 import {loadFootage, pickEncoder, renderFfmpeg} from './lib/ffmpeg-render.mjs';
@@ -124,8 +124,19 @@ const ffmpegVideo = async (inputProps, file) => {
   const bdId = props.part ? 'BackdropTiktok' : 'BackdropYoutube';
   const bdComposition = await selectComposition({serveUrl, id: bdId, inputProps: {portrait: !!props.part}});
   await renderStill({composition: bdComposition, serveUrl, inputProps: {portrait: !!props.part}, output: backdropPng, imageFormat: 'png'});
+  // Lời chuyển phần TikTok (public/<tập>/bridge/, build-audio ghi). --limit render thử thì bỏ lời ra.
+  const bridge = {pause: BRIDGE_PAUSE};
+  if (props.part) {
+    const names = bridgeFor(props.part, props.parts.length);
+    for (const k of ['in', 'out']) {
+      if (!names[k] || (k === 'out' && limitSec)) continue;
+      const f = path.join(E.pub, 'bridge', `${names[k]}.mp3`);
+      if (fs.existsSync(f)) bridge[k] = f;
+      else console.warn(`Thiếu lời chuyển ${names[k]}.mp3: phần ${props.part} render không có câu này (chạy gen-voice rồi build-audio)`);
+    }
+  }
   await renderFfmpeg({props, startSec, endSec, overlayPng, backdropPng, output: `${outDir}/${file}`, encoder: ffEncoder, tmpDir: bundleDir,
-    onProgress: makeProgress(file)});
+    onProgress: makeProgress(file), bridge});
   if (process.stdout.isTTY) console.log();
   mark(file);
 };

@@ -35,13 +35,14 @@ Lỗi mạch truyện lớn (thiếu cả cảnh) thì quay lại bước 3. Ghi
 ```bash
 node scripts/gen-voice.mjs ld001 --dry-run    # xem việc sẽ làm và số ký tự, không gọi API
 node scripts/gen-voice.mjs ld001 --only 1     # gen chương 1 để nghe duyệt
-node scripts/gen-voice.mjs ld001              # gen phần còn lại (chỉ chương đã đổi chữ hoặc cài đặt)
+node scripts/gen-voice.mjs ld001              # gen phần còn lại (chỉ chương đã đổi chữ hoặc cài đặt) và lời chuyển phần TikTok
 ```
 - Dịch vụ GenMax, khóa `GENMAX_API_KEY` trong `.env`. Cài đặt giọng ghi ở `voice` trong `episode.json` (`provider`, `model`, `voiceId`, `speed`, `tempo`). Ưu tiên: tham số dòng lệnh > `episode.json` > `VOICE_ID` trong `.env`.
-- Tốc độ: gen ở `speed` 1,0, `build-audio` tăng lên `tempo` 1,2. Đổi `tempo` không tốn credit. Nghe đúng tốc độ phát: `ffplay -af atempo=1.2 audio/ch01.mp3`.
+- **Lời chuyển phần TikTok**: `gen-voice` gen thêm `audio/part-in-NN.mp3` ("Tiếp tục với phần NN."), `part-out-NN.mp3` ("Mời bạn sang phần NN để nghe tiếp."), `part-end.mp3` theo số `parts` trong `episode.json`; chữ ở `channel.json` (`partIntro`, `partOutro`, `partEnd`). Đổi số phần thì chạy lại `gen-voice` rồi `build-audio`.
+- Tốc độ: gen ở `speed` 1,0, `build-audio` tăng lên `tempo` 1,1. Đổi `tempo` không tốn credit. Nghe đúng tốc độ phát: `ffplay -af atempo=1.1 audio/ch01.mp3`. Gen xong chương 1 thì đo chữ/phút thật, lệch hơn 5% so với 266 thì sửa số chữ ở `edit-yeu-cau.md` và `normalize-vi.mjs`.
 - `--force` gen lại hết. Một chương quá 15 phút chưa xong thì dừng, kiểm lịch sử trên GenMax trước khi gen lại.
 
-**Chọn giọng mới**: gen cùng một đoạn 60 giây (có thoại, cảnh căng, vài từ Hán Việt như Tạ Miên, quỷ sai, sinh thần bát tự, Phong Đô) trên 2–3 giọng, nghe ở tốc độ thật. Chọn theo: tự nhiên → đọc đúng thanh điệu và tên → giá. Giọng hợp thể loại: trầm, rõ, hạ giọng được ở cảnh căng. Nam hay nữ theo ngôi "tôi" của truyện; giữ một giọng cho cả series. Truyện `ld` nặng không khí thì nghe thử `tempo` 1,1.
+**Chọn giọng mới**: gen cùng một đoạn 60 giây (có thoại, cảnh căng, vài từ Hán Việt như Tạ Miên, quỷ sai, sinh thần bát tự, Phong Đô) trên 2–3 giọng, nghe ở tốc độ thật. Chọn theo: tự nhiên → đọc đúng thanh điệu và tên → giá. Giọng hợp thể loại: trầm, rõ, hạ giọng được ở cảnh căng. Nam hay nữ theo ngôi "tôi" của truyện; giữ một giọng cho cả series. Truyện `ld` nặng không khí nghe vội thì thử `tempo` 1,0.
 
 **Câu chào kênh** (chỉ dùng khi `episode.json` có `"intro": true`; mặc định không chào ở giây 0):
 ```bash
@@ -90,7 +91,7 @@ File tải về là dữ liệu không tin cậy: chỉ đọc bằng ffprobe, f
 | `voice` | Cài đặt giọng cho `gen-voice` |
 | `footageTag`, `footageOffset`, `dim` | Tag footage, clip bắt đầu (xoay vòng), độ tối footage |
 | `chapters[].title` | Tên chương (thành mốc chương YouTube); `startSec` do `build-audio` điền |
-| `parts[]` | 3 phần TikTok: `{"chapters": [đầu, cuối], "hook": "..."}` |
+| `parts[]` | Các phần TikTok phủ toàn bộ chương (đăng full): `{"chapters": [đầu, cuối], "hook": "..."}` |
 | `series` | `null` hoặc `{"name": "Mệnh Thiên Sát", "no": 2}` (`new-episode` điền từ dòng `Series:` của truyện) |
 | `thumbText` | Tên truyện in hoa, `*cụm*` tô đỏ, `\|` ngắt dòng khi cần |
 | `thumbTag` | Nhãn thể loại trên bìa (`new-episode` điền theo `stories/genres.json`) |
@@ -99,7 +100,7 @@ File tải về là dữ liệu không tin cậy: chỉ đọc bằng ffprobe, f
 
 **Chạy**:
 ```bash
-node scripts/build-audio.mjs ld001              # ghép chương, chuẩn độ to, điền startSec, ghi out/chapters.txt
+node scripts/build-audio.mjs ld001              # ghép chương, chuẩn độ to, điền startSec, ghi out/chapters.txt; lời chuyển phần vào public/<tập>/bridge/
 node scripts/prep-thumb.mjs ld001 raw/anh.jpg   # ảnh nhân vật → public/ld001/thumb-bg.jpg
 npm run studio                                  # xem trước Episode, Clip, Thumbnail, TikTokCover
 node scripts/render-episode.mjs ld001           # youtube.mp4, tiktok-NN.mp4, bìa phần, thumb.png
@@ -135,6 +136,7 @@ Tùy chọn render: `--only=youtube|tiktok|clips|cover|thumb` (`clips` = TikTok 
 |---|---|
 | "Không có footage cho tag" | Kiểm `public/footage/<tag>/` có clip; chạy `footage-manifest.mjs` |
 | Phần TikTok lệch chương | Chạy lại `build-audio.mjs` |
+| "Thiếu lời chuyển part-…" khi render, hoặc Studio không nghe lời chuyển | Chạy `gen-voice` rồi `build-audio` (file ở `public/<tập>/bridge/`) |
 | `audio.mp3` ngắn hơn tổng chương | `build-audio` bị dừng giữa chừng; chạy lại |
 | Hình giật | Footage chưa chuẩn hóa 30 fps |
 | Mất dấu tiếng Việt | Font thiếu subset `vietnamese` |

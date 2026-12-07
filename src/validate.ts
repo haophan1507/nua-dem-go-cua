@@ -36,6 +36,15 @@ export const validateEpisode = (p: Record<string, any>, opts: {needThumb?: boole
       else if (c.length === 2 && c[0] > c[1]) e.push(`parts[${i}].chapters: chương đầu lớn hơn chương cuối`);
       if (!filled(part?.hook)) e.push(`parts[${i}].hook đang trống`);
     });
+    // TikTok đăng full truyện (edit-yeu-cau.md mục TikTok): các phần nối liền nhau và phủ hết chương 1..n
+    let next = 1;
+    for (const part of p.parts) {
+      const c = part?.chapters;
+      if (!Array.isArray(c) || !Number.isInteger(c[0])) { next = -1; break; }
+      if (c[0] !== next) { e.push(`parts: phần bắt đầu ở chương ${c[0]}, đáng lẽ chương ${next} (các phần phải nối liền, phủ hết truyện)`); next = -1; break; }
+      next = (c[1] ?? c[0]) + 1;
+    }
+    if (next > 0 && n && next !== n + 1) e.push(`parts: phần cuối dừng ở chương ${next - 1}, chưa tới chương ${n} (TikTok đăng full truyện)`);
     if (p.part != null && !(Number.isInteger(p.part) && p.part >= 0 && p.part <= p.parts.length)) e.push(`"part" phải từ 0 đến ${p.parts.length}`);
   }
 

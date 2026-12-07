@@ -1,9 +1,9 @@
-# Âm Dương Audio
+# Nửa Đêm Gõ Cửa
 
-Kênh audio truyện **linh dị** và **huyền môn**: giọng đọc AI kể truyện trên nền footage dễ xem, dựng tự động bằng [Remotion](https://www.remotion.dev).
+Kênh audio truyện **linh dị**, **huyền môn** và **phá án tâm linh**: giọng đọc AI kể truyện trên nền footage dễ xem, dựng tự động bằng [Remotion](https://www.remotion.dev).
 
 Mỗi truyện ra:
-- 1 video YouTube ngang 1920×1080, dài 25–60 phút.
+- 1 video YouTube ngang 1920×1080, dài 30–60 phút.
 - 3 phần TikTok dọc 1080×1920, mỗi phần 5–9 phút.
 - Ảnh bìa YouTube và bìa từng phần TikTok.
 
@@ -43,8 +43,9 @@ Chi tiết từng bước: [SKILL.md](SKILL.md).
 
 | Mã | Thể loại |
 |---|---|
-| `ld` | Linh dị, kỳ án tâm linh: giọng nghiêm, rùng rợn |
+| `ld` | Linh dị: giọng nghiêm, rùng rợn |
 | `hm` | Huyền môn hài: thiên sư, đạo sĩ, xem bói, có chất hài |
+| `pa` | Phá án tâm linh: pháp y, hình sự, điều tra là trục chính |
 
 Truyện có thể đứng lẻ hoặc thuộc một **series** (cùng nhân vật chính, đánh số tập). Quy ước mã và series: [stories/README.md](stories/README.md).
 
@@ -52,8 +53,8 @@ Truyện có thể đứng lẻ hoặc thuộc một **series** (cùng nhân v�
 
 Mọi chữ và màu cố định nằm ở `channel/channel.json`: tên kênh, câu chào, nhãn, màu đỏ `accent`, màu xanh `accent2`.
 
-Tên kênh và logo hiện là **bản tạm**:
-- **Đổi tên kênh:** sửa `name` trong `channel/channel.json`, rồi tìm và thay tên cũ trong `references/`.
+Tên kênh đã chốt là **Nửa Đêm Gõ Cửa** (2026-12-02). Logo hiện là **bản tạm**:
+- **Đổi tên kênh về sau:** sửa `name` trong `channel/channel.json`, rồi tìm và thay tên cũ trong `references/`, `README.md`, `SKILL.md`, `CLAUDE.md`.
 - **Logo:** vẽ bằng code (thái cực đỏ xanh trong vòng bát quái). Render lại bằng `npx remotion still src/index.ts Logo public/brand/watermark.png` và `npx remotion still src/index.ts Avatar channel/brand/avatar.png`. Có logo thật thì thay thẳng hai file đó.
 
 ## Thư mục

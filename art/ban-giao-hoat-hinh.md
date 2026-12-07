@@ -38,14 +38,13 @@ Nhật ký từng ảnh (link cuộc trò chuyện Gemini, đánh giá): `raw/ar
 ## Chưa làm
 
 1. **Cắt ảnh**: đã chốt cắt một lượt vào kho chung (2026-12-07). Chạy `node scripts/anh/cat-hang-loat.mjs` (thêm `--chay-thu` để xem trước). Ra `public/kho/<mã-vai>/tu-the-<n>-<k>.webp`, `public/kho/dc/`, `public/kho/nen/`, `public/ld001/`. Ảnh WebP near-lossless 90 (lệch tối đa 1 mức, nhẹ hơn PNG khoảng 3,4 lần). Cách tách nền (sửa 2026-12-07 theo góp ý): tô loang từ mép, dừng ở nét viền sẫm và ở vải sáng; lỗ trong hình chỉ bỏ khi phần lớn mép là nét viền; mảng không có viền (khói rời) bỏ luôn. Đã sửa lỗi mất chân `dv-co-gai-lang`, vỡ hình `dv-co-gai-tre-tang`, đục thủng áo tang, vụn nền trong vòng hoa, tràng hạt, chìa khóa. Cần xem bằng mắt các hình đã cắt và ghi tên tư thế.
-2. **Đối chiếu tư thế còn thiếu** sau khi cắt, theo bảng mục 3 của `art/ke-hoach-render-ld001.md`; thiếu thì tạo bù.
+2. **Tạo bù 14 tư thế còn thiếu** (đã đối chiếu 2026-12-07): danh sách và cách gom bảng ở mục 4 của `art/ke-hoach-render-ld001.md`. Mục đó cũng là bảng tra tư thế nào dùng file nào.
 3. **Ảnh sửa mặt** (mắt nhắm, khóc, sợ, sững, cười...) trên hình đã cắt, rồi ghép bằng `ghep-mat.mjs`. Khoảng 50 ảnh, chỉ làm cho tư thế thật sự dùng. Prompt: cuối `art/ke-hoach-render-ld001.md`. Với `dv-co-gai-tre` tư thế đứng đã xong (nhắm, lo).
 4. **Dựng 36 cảnh còn lại** của ld001 (cảnh kho dòng 3 đến 4 đã xong). Cần tách `TrongKho` thành thành phần dùng chung (`NhanVat`: thở, đung đưa, chớp, ngả người cùng đổi mặt) và dữ liệu cảnh khai báo; hiệu ứng dùng chung: hồn ma, tro xếp chữ, lửa trắng, tan thành hơi nước.
 5. **Giọng thật**: chưa có `.env`, bản thử dùng giọng macOS tạm. Cần cấu hình GenMax rồi gen giọng cho 9 chương.
 6. **Đổi tên bước 6 từ "Footage" thành "Cảnh hoạt hình"** trong `SKILL.md`, các file hướng dẫn, `scripts/status.mjs` và script liên quan. Mục Footage và Khung YouTube trong `edit-yeu-cau.md` vẫn áp dụng cho tới khi dựng xong tập hoạt hình đầu tiên.
 7. **Thử chạy script ảnh trên Windows** (`npm install`, thử một ảnh).
 8. **Ghi chuẩn khung hình hoạt hình cho YouTube, TikTok dọc và phụ đề trên hình** (đang ghi "chưa chốt" trong `edit-yeu-cau.md`).
-9. **Commit**: chưa commit gì từ đầu công việc hoạt hình. Nhiều file đang ở trạng thái staged hoặc đã sửa.
 
 ## Ảnh còn lỗi, đã chấp nhận dùng (người dùng duyệt 2026-12-07)
 

@@ -1,4 +1,4 @@
-// node scripts/anh/ghep-mat.mjs <hình gốc.png> <ảnh sửa.png> <ảnh ra.png> [x0,y0,x1,y1] [--tile=0.74 --dich=4,4]
+// node scripts/anh/ghep-mat.mjs <hình gốc.png> <ảnh sửa.png> <ảnh ra.webp|png> [x0,y0,x1,y1] [--tile=0.74 --dich=4,4]
 // Ghép biểu cảm mới vào hình tư thế liền khối: chỉ lấy vùng da mặt của ảnh Gemini đã sửa.
 // - Hai ảnh đầu là kết quả của cat-nen.mjs (nền trong suốt).
 // - Ô cuối là hình elip bao quanh mày, mắt, miệng, tính theo điểm ảnh của hình gốc (mặc định: bản đứng của dv-co-gai-tre).
@@ -12,7 +12,7 @@ const argv = process.argv.slice(2);
 const pos = argv.filter((a) => !a.startsWith('--'));
 const opt = Object.fromEntries(argv.filter((a) => a.startsWith('--')).map((a) => a.slice(2).split('=')));
 const [basePath, varPath, outPath, boxArg] = pos;
-if (!basePath || !varPath || !outPath) { console.error('Cách dùng: node scripts/anh/ghep-mat.mjs <gốc.png> <ảnh sửa.png> <ra.png> [x0,y0,x1,y1] [--tile=0.74 --dich=4,4]'); process.exit(1); }
+if (!basePath || !varPath || !outPath) { console.error('Cách dùng: node scripts/anh/ghep-mat.mjs <gốc.png> <ảnh sửa.png> <ra.webp|png> [x0,y0,x1,y1] [--tile=0.74 --dich=4,4]'); process.exit(1); }
 const box = boxArg ? boxArg.split(',').map(Number) : [128, 100, 322, 270];
 
 const base = await readRGBA(basePath), vr = await readRGBA(varPath);

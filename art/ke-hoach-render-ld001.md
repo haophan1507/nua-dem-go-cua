@@ -10,7 +10,7 @@ Mỗi tư thế dùng trong video là **một hình liền khối** và cần m�
 
 | Thành phần | Khi nào cần | Cách làm |
 |---|---|---|
-| Hình gốc (mắt mở, mặt trung tính) | Mọi tư thế | Cắt từ bảng `tu-the-1/2` bằng `cat-nen.mjs` |
+| Hình gốc (mắt mở, mặt trung tính) | Mọi tư thế | Cắt từ bảng `tu-the-n` bằng `cat-hang-loat.mjs`, ra `public/kho/<mã-vai>/tu-the-<n>-<k>.webp` |
 | Mắt nhắm | Tư thế nào đứng hơn 3 giây và thấy mặt | Gemini sửa riêng mắt, ghép bằng `ghep-mat.mjs` |
 | Biểu cảm theo truyện (lo, khóc, sững, cười...) | Chỉ khi lời kể đổi cảm xúc ở tư thế đó | Gemini sửa riêng mặt, ghép bằng `ghep-mat.mjs` |
 | Bản lật trái phải | Khi nhân vật phải quay về hướng ngược lại | Code (`scaleX(-1)`), không tốn ảnh |

@@ -1,5 +1,5 @@
 // node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>
-// Tách nền xám khỏi bảng nhân vật/đạo cụ Gemini và cắt rời từng hình (PNG nền trong suốt).
+// Tách nền xám khỏi bảng nhân vật/đạo cụ Gemini và cắt rời từng hình (WebP near-lossless, nền trong suốt).
 // Nền = điểm ít màu, sáng, nối liền với mép ảnh (tô loang từ mép), nên vùng sáng nằm trong nét viền được giữ.
 // Chỉ nhận ảnh PNG do chính mình tạo (tải từ tài khoản Gemini của mình).
 import fs from 'node:fs';
@@ -50,7 +50,7 @@ for (const [k, b] of keep.entries()) {
     out.data[di * 4] = data[si * 4]; out.data[di * 4 + 1] = data[si * 4 + 1]; out.data[di * 4 + 2] = data[si * 4 + 2];
     out.data[di * 4 + 3] = comp[si] === b.id ? Math.round(alpha[si] * 255) : 0;
   }
-  const file = path.join(outdir, `${prefix}-${k + 1}.png`);
+  const file = path.join(outdir, `${prefix}-${k + 1}.webp`);
   await writeRGBA(out, file);
   console.log(file, `${pw}x${ph}`);
 }

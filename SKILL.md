@@ -53,8 +53,10 @@ node scripts/footage-scan.mjs [thư-mục]        # 6: quét video mới tải v
 node scripts/split-footage.mjs <file> <tag>    # 6: cắt video dài thành clip
 node scripts/footage-pick.mjs [ld001 [tag]]    # 6: chọn tag cho tập
 node scripts/footage-preview.mjs <tag>         # 6: chốt tốc độ footage
-node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>   # hoạt hình: tách nền, cắt từng hình
-node scripts/anh/ghep-mat.mjs <gốc.png> <ảnh-sửa.png> <ra.png> [--tile=0.74 --dich=4,4]   # hoạt hình: ghép biểu cảm vào hình liền khối
+node scripts/anh/cat-hang-loat.mjs [tu-the|dc|nen|ld001] [--chay-thu] [--lai]   # hoạt hình: cắt, bỏ sao Gemini, nén WebP cả kho một lượt
+node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>   # hoạt hình: tách nền, cắt từng hình (WebP)
+node scripts/anh/bo-sao.mjs <ảnh|thư-mục> <ra>   # hoạt hình: bỏ ngôi sao Gemini khỏi ảnh toàn khung
+node scripts/anh/ghep-mat.mjs <gốc.webp> <ảnh-sửa.png> <ra.webp> [--tile=0.74 --dich=4,4]   # hoạt hình: ghép biểu cảm vào hình liền khối
 node scripts/build-audio.mjs ld001             # 7: ghép audio, ghi mốc chương
 node scripts/prep-thumb.mjs ld001 raw/anh.jpg  # 7: ảnh nhân vật cho bìa
 node scripts/render-episode.mjs ld001 [--only=youtube|tiktok|cover|thumb]   # 7: render

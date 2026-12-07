@@ -37,7 +37,7 @@ Nhật ký từng ảnh (link cuộc trò chuyện Gemini, đánh giá): `raw/ar
 
 ## Chưa làm
 
-1. **Cắt ảnh** (người dùng tự làm): chạy `node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>` trên mọi bảng tư thế của vai dùng trong ld001, lưu hình riêng vào `public/ld001/<mã-vai>/<tư-thế>.png`.
+1. **Cắt ảnh**: đã chốt cắt một lượt vào kho chung (2026-12-07). Chạy `node scripts/anh/cat-hang-loat.mjs` (thêm `--chay-thu` để xem trước). Ra `public/kho/<mã-vai>/tu-the-<n>-<k>.webp`, `public/kho/dc/`, `public/kho/nen/`, `public/ld001/`. Ảnh WebP near-lossless 90 (lệch tối đa 1 mức, nhẹ hơn PNG khoảng 3,4 lần). Cần xem bằng mắt các hình đã cắt và ghi tên tư thế.
 2. **Đối chiếu tư thế còn thiếu** sau khi cắt, theo bảng mục 3 của `art/ke-hoach-render-ld001.md`; thiếu thì tạo bù.
 3. **Ảnh sửa mặt** (mắt nhắm, khóc, sợ, sững, cười...) trên hình đã cắt, rồi ghép bằng `ghep-mat.mjs`. Khoảng 50 ảnh, chỉ làm cho tư thế thật sự dùng. Prompt: cuối `art/ke-hoach-render-ld001.md`. Với `dv-co-gai-tre` tư thế đứng đã xong (nhắm, lo).
 4. **Dựng 36 cảnh còn lại** của ld001 (cảnh kho dòng 3 đến 4 đã xong). Cần tách `TrongKho` thành thành phần dùng chung (`NhanVat`: thở, đung đưa, chớp, ngả người cùng đổi mặt) và dữ liệu cảnh khai báo; hiệu ứng dùng chung: hồn ma, tro xếp chữ, lửa trắng, tan thành hơi nước.
@@ -59,8 +59,9 @@ Nhật ký từng ảnh (link cuộc trò chuyện Gemini, đánh giá): `raw/ar
 | `cc-dong-chu` | Dải lót trống hơi rộng |
 | `dc-bang-09` | Bốn vật xếp so le, có bóng đổ dưới đất |
 | `nen-tiem-hang-ma-dem` | Bàn cắt giấy to ở góc dưới phải, khoảng trống giữa phía dưới chỉ vừa đủ |
-| Mọi ảnh Gemini | Dấu sao mờ ở góc dưới phải, cắt hoặc che khi dùng |
+| Mọi ảnh Gemini | Dấu sao ở góc dưới phải: `cat-nen.mjs` tự bỏ trên bảng nhân vật; `bo-sao.mjs` bỏ trên ảnh toàn khung (30/50 ảnh trừ ngược sạch; 20 ảnh nền nhiều chi tiết phải tô che nên còn vệt nhòe mềm ở góc, nhìn kỹ mới thấy) |
 | `dv-dai-gia-xoay` (đợt 1, phát hiện khi kiểm) | Có dòng chữ lạ ở trên đầu ảnh ("Mr. Tan, tunnarourd"); cắt bỏ khi dùng hoặc tạo lại |
+| `dv-co-gai-tre-tang-tu-the-1`, `-tu-the-2` (phát hiện khi cắt hàng loạt 2026-12-07) | Áo tang trắng gần giống nền xám sáng nên cắt vỡ: ra mảnh vụn (nét áo, ống quần, bàn tay lẻ), hình cúi lạy tách làm hai. Ba bộ tang còn lại cắt sạch. Cần cắt tay theo hộp hoặc tạo lại bảng trên nền xám đậm hơn |
 | `dv-quan-gia-tu-the-2` | Hình lái xe vẽ lơ lửng; hình "ngoái lại" chỉ nhìn nghiêng, không thấy từ sau lưng |
 
 ## Cách tạo ảnh bằng Gemini (đã chạy tốt, để session mới khỏi dò lại)

@@ -8,7 +8,10 @@ export async function readRGBA(file) {
 }
 
 export async function writeRGBA(img, file) {
-  await sharp(img.data, {raw: {width: img.w, height: img.h, channels: 4}}).png().toFile(file);
+  const s = sharp(img.data, {raw: {width: img.w, height: img.h, channels: 4}});
+  // .webp: near-lossless 90 (lệch tối đa 1 mức trên thang 255, nhẹ hơn PNG khoảng 3,4 lần); .png: giữ nguyên không mất
+  if (file.toLowerCase().endsWith('.webp')) await s.webp({nearLossless: true, quality: 90, effort: 6}).toFile(file);
+  else await s.png().toFile(file);
 }
 
 export async function resizeRGBA(img, w, h) {

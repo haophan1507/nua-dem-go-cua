@@ -54,7 +54,9 @@ function toChe(img, goc) {
 
 async function xuLy(inFile, outFile) {
   const img = await readRGBA(inFile);
-  if (img.w !== 2752 || img.h !== 1536) { console.log(`${path.basename(inFile)}: bỏ qua, cỡ ${img.w}×${img.h} khác 2752×1536`); return; }
+  if (img.w !== 2752 || img.h !== 1536) { // vị trí sao chỉ biết ở cỡ này: chép nguyên, còn sao
+    fs.mkdirSync(path.dirname(outFile), {recursive: true}); await writeRGBA(img, outFile);
+    console.log(`${path.basename(inFile)}: cỡ ${img.w}×${img.h} khác 2752×1536, chép nguyên (còn sao)`); return; }
   const lum = (idx) => { const p = ((Y0 + Math.floor(idx / W)) * img.w + X0 + (idx % W)) * 4; return (img.data[p] + img.data[p + 1] + img.data[p + 2]) / 3; };
   const mean = (a) => a.reduce((s, i) => s + lum(i), 0) / a.length;
   const lo = mean(outer), li = mean(inner);

@@ -12,7 +12,7 @@ Lập 2026-12-07 để mở session mới làm tiếp. Đọc file này trước
 
 ## Đã làm xong
 
-**Ảnh (trong `raw/art/`, không lên git; đều 2752×1536 trừ ảnh sửa mặt)**
+**Ảnh** (gốc Gemini đã cắt hết vào `public/kho/`, `public/ld001/` và `public/kho/tham-chieu/`, rồi xóa `raw/` ngày 2026-12-08; không lên git)
 
 | Nhóm | Có |
 |---|---|
@@ -21,10 +21,10 @@ Lập 2026-12-07 để mở session mới làm tiếp. Đọc file này trước
 | Tư thế bù (đợt 3) | `dv-co-gai-tre-tu-the-4`, `dv-phu-nu-trung-nien-tu-the-3`, `dv-ong-cu-tu-the-3`, `dv-dai-gia-tu-the-3`, `dv-thay-cung-tu-the-3`, `dv-chang-trai-quyen-quy-tu-the-3` |
 | Nền | Kho nền đợt 2 (`kho-chung/nen-*`), thêm đợt 3: `nen-tiem-hang-ma-dem`, `nen-tiem-chay-dem`, `nen-san-tiec-dem` |
 | Đạo cụ | `dc-bang-01` đến `dc-bang-11`, `dc-ngua-giay` |
-| Cận cảnh ld001 (`raw/art/ld001/`) | `cc-bat-tay`, `cc-giay-bac-cua`, `cc-hanh-buoc-ra`, `cc-tay-man-kieu`, `cc-dong-chu`, `cc-chu-tren-cat`, `cc-de-giay`, `cc-chau-tro`, `cc-hanh-nam-tay-cau-tan`, `cc-lua-do-buoc-kieu`, `dc-kieu-hoa`, `dc-giay-giay`, `bia-ld001` |
+| Cận cảnh ld001 (`public/ld001/`) | `cc-bat-tay`, `cc-giay-bac-cua`, `cc-hanh-buoc-ra`, `cc-tay-man-kieu`, `cc-dong-chu`, `cc-chu-tren-cat`, `cc-de-giay`, `cc-chau-tro`, `cc-hanh-nam-tay-cau-tan`, `cc-lua-do-buoc-kieu`, `dc-kieu-hoa`, `dc-giay-giay`, `bia-ld001` |
 | Biểu cảm cho cảnh kho | `dv-co-gai-tre-dung-nham`, `dv-co-gai-tre-dung-lo` (đã ghép thành `public/thu-hoat-hinh/gai-1-nham.png`, `gai-1-lo.png`) |
 
-Nhật ký từng ảnh (link cuộc trò chuyện Gemini, đánh giá): `raw/art/doan-dien-vien/nhat-ky-dot-2.md`, `raw/art/kho-chung/nhat-ky.md`, `raw/art/ld001/nhat-ky.md`.
+Nhật ký từng ảnh (link cuộc trò chuyện Gemini, đánh giá): `art/nhat-ky/` (doan-dien-vien, doan-dien-vien-dot-2, kho-chung, kho-chung-dot-2, ld001).
 
 **Kiểm tra ảnh đợt 3 (2026-12-07)**: tên file và thư mục đúng; 29 ảnh mới đều 2752×1536; nội dung khớp tên. Trang phục các vai trong bảng tư thế bù khớp với bảng xoay gốc.
 

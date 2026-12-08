@@ -1,6 +1,6 @@
 # Ảnh sửa mặt ld001: một dòng một ảnh. Dùng: node scripts/anh/ghep-mat-hang-loat.mjs art/mat-ld001.tsv
 # cột: vai | tư thế | biểu cảm | ô mặt x0,y0,x1,y1 (điểm ảnh hình gốc) | cách: ghep (chỉ thay mặt) hoặc ca-hinh (dùng cả hình Gemini, khi Gemini xoay đầu) | tùy chọn ghep-mat | mô tả biểu cảm trong prompt
-# ảnh Gemini: raw/art/doan-dien-vien/mat/<vai>-<tư thế>-<biểu cảm>.png; ra: public/kho/<vai>/tu-the-<tư thế>-<biểu cảm>.webp
+# ảnh Gemini: raw/art/doan-dien-vien/mat/<vai>-<tư thế>-<biểu cảm>.png (đã xóa sau khi ghép 2026-12-08; --lai cần tải lại từ link trong art/nhat-ky/); ra: public/kho/<vai>/tu-the-<tư thế>-<biểu cảm>.webp
 dv-co-gai-tre	1-1	nham	128,100,322,270	ghep	-	eyes closed, relaxed (a natural blink)
 dv-co-gai-tre	1-1	lo	128,100,322,270	ghep	-	worried
 dv-co-gai-tre	1-4	khoc	175,120,370,265	ghep	-	crying quietly: tears running down both cheeks, eyebrows raised in the middle, lips pressed together and trembling

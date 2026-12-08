@@ -4,8 +4,10 @@
 //   dc       raw/art/kho-chung/dc-bang-<nn>.png           ->  public/kho/dc/bang-<nn>-<k>.webp       (cat-nen.mjs)
 //   nen      raw/art/kho-chung/nen-*.png                  ->  public/kho/nen/nen-*.webp              (bo-sao.mjs)
 //   ld001    raw/art/ld001/*.png (cận cảnh, đạo cụ, bìa)  ->  public/ld001/*.webp                    (bo-sao.mjs)
+//   tham-chieu raw/art/doan-dien-vien/<vai>-xoay.png, -bieu-cam.png -> public/kho/tham-chieu/*.webp  (bo-sao.mjs, không cắt)
+//   dc: thêm đạo cụ lẻ raw/art/kho-chung/dc-<tên>.png -> public/kho/dc/<tên>-<k>.webp; vai: <vai>.png (bảng đám đông) -> public/kho/<vai>/tu-the-1-<k>.webp
 // Mặc định bỏ qua ảnh đã có kết quả; --lai làm lại tất cả. --chay-thu chỉ in việc sẽ làm.
-// Bảng xoay và bảng biểu cảm không cắt: chỉ để tham chiếu khi tạo ảnh.
+// raw/ chỉ là chỗ tạm: cắt xong, xem bằng mắt rồi xóa ảnh trong raw/ (kho dùng ở public/kho/, tham chiếu ở public/kho/tham-chieu/).
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -25,6 +27,19 @@ if (dung('tu-the')) for (const f of ls('raw/art/doan-dien-vien', /-tu-the-\d+\.p
 if (dung('dc')) for (const f of ls('raw/art/kho-chung', /^dc-bang-\d+\.png$/)) {
   const n = f.match(/(\d+)/)[1];
   viec.push({nhom: 'dc', lenh: 'cat-nen', vao: `raw/art/kho-chung/${f}`, ra: 'public/kho/dc', tienTo: `bang-${n}`, daCo: `public/kho/dc/bang-${n}-1.webp`});
+}
+if (dung('tu-the')) for (const f of ls('raw/art/doan-dien-vien', /^dv-[a-z-]+\.png$/)) {
+  if (/-(xoay|bieu-cam)\.png$|-dung-/.test(f)) continue; // bảng tham chiếu; ảnh sửa mặt cũ
+  const vai = f.replace(/\.png$/, '');
+  viec.push({nhom: 'tu-the', lenh: 'cat-nen', vao: `raw/art/doan-dien-vien/${f}`, ra: `public/kho/${vai}`, tienTo: 'tu-the-1', daCo: `public/kho/${vai}/tu-the-1-1.webp`});
+}
+if (dung('dc')) for (const f of ls('raw/art/kho-chung', /^dc-(?!bang-).*\.png$/)) {
+  const ten = f.replace(/^dc-/, '').replace(/\.png$/, '');
+  viec.push({nhom: 'dc', lenh: 'cat-nen', vao: `raw/art/kho-chung/${f}`, ra: 'public/kho/dc', tienTo: ten, daCo: `public/kho/dc/${ten}-1.webp`});
+}
+if (dung('tham-chieu')) for (const f of ls('raw/art/doan-dien-vien', /-(xoay|bieu-cam)\.png$/)) {
+  const ra = `public/kho/tham-chieu/${f.replace(/\.png$/, '.webp')}`;
+  viec.push({nhom: 'tham-chieu', lenh: 'bo-sao', vao: `raw/art/doan-dien-vien/${f}`, ra, daCo: ra});
 }
 if (dung('nen')) for (const f of ls('raw/art/kho-chung', /^nen-.*\.png$/)) {
   const ra = `public/kho/nen/${f.replace(/\.png$/, '.webp')}`;

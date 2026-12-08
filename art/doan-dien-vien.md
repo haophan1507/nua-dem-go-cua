@@ -2,7 +2,7 @@
 
 Sổ đăng ký vai và nền dùng chung cho mọi tập hoạt hình 2D. Nguyên tắc: `references/edit-yeu-cau.md` mục "Kho hình dùng chung". Prompt tạo ảnh: `art/mau-anh-ai.html`.
 
-Cập nhật lần cuối: 2026-12-06. Cột "Ảnh có sẵn" ghi theo nhật ký ở `raw/art/`; chưa kiểm được thì ghi "đang tạo".
+Cập nhật lần cuối: 2026-12-06. Cột "Ảnh có sẵn" ghi theo nhật ký ở `art/nhat-ky/`; chưa kiểm được thì ghi "đang tạo".
 
 ## Quy tắc
 
@@ -111,4 +111,6 @@ Sân sau tiệm cháy, bờ ao, lò đốt: dùng `nen-nha-san` hoặc `nen-ho-s
 
 - Tên tư thế: `dung`, `di`, `ngoi-xom`, `quy`, `cam`, `chi`, `lui`, `chay`, `ngoi-ghe`, `nga` (danh sách ở `art/mau-anh-ai.html`).
 - Nhiều bản muốn giữ thì thêm số cuối tên: `nen-kho-dem-2.png`.
-- Thư mục `raw/` không đưa lên git.
+- Thư mục `raw/` chỉ là **chỗ tạm** để nhận ảnh Gemini, không đưa lên git. Cắt bằng `node scripts/anh/cat-hang-loat.mjs`, xem bằng mắt, rồi xóa ảnh trong `raw/` (đã dọn hết 2026-12-08).
+- Kho dùng thật ở `public/kho/` (không lên git): tư thế `public/kho/<mã-vai>/tu-the-<n>-<k>.webp`, đạo cụ `public/kho/dc/`, nền `public/kho/nen/`, **bảng xoay và bảng biểu cảm** (tham chiếu khi tạo ảnh mới) `public/kho/tham-chieu/<mã-vai>-xoay.webp`, `-bieu-cam.webp`; ảnh riêng của tập `public/<mã-tập>/`.
+- Nhật ký tạo ảnh (link chat Gemini, đánh giá) ở `art/nhat-ky/`, có lên git.

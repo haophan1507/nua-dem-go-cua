@@ -91,7 +91,7 @@ Thời lượng: khoảng 36 phút, chia cho 37 cảnh thì trung bình hơn 58 
 
 ## 4. Bảng tra tư thế (đối chiếu 2026-12-07, cập nhật sau đợt 4 cùng ngày)
 
-Tên file viết tắt: `5-1` là `public/kho/<mã-vai>/tu-the-5-1.webp`. Dấu **(mờ)**: hình lấy từ bảng 8 hình, cao khoảng 600–730 px, phóng to sẽ nhòe. **Tạm**: dùng được nhưng chưa đúng ý cảnh. Đợt 4 (bảng 4 hình, rõ nét) đã tạo bù tư thế thiếu và làm lại phần lớn hình mờ; nhật ký ở `raw/art/doan-dien-vien/nhat-ky-dot-2.md`.
+Tên file viết tắt: `5-1` là `public/kho/<mã-vai>/tu-the-5-1.webp`. Dấu **(mờ)**: hình lấy từ bảng 8 hình, cao khoảng 600–730 px, phóng to sẽ nhòe. **Tạm**: dùng được nhưng chưa đúng ý cảnh. Đợt 4 (bảng 4 hình, rõ nét) đã tạo bù tư thế thiếu và làm lại phần lớn hình mờ; nhật ký ở `art/nhat-ky/doan-dien-vien-dot-2.md`.
 
 ### Có sẵn
 

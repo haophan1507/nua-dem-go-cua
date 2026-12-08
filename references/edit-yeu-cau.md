@@ -79,10 +79,12 @@ Không vẽ nhân vật riêng cho từng truyện. Mọi tập lấy hình từ
 
 | Loại | Quy tắc | Lưu ở |
 |---|---|---|
-| Đoàn diễn viên | Một nhóm vai cố định (mã `dv-*`), mỗi vai đóng nhiều truyện. Mỗi vai có bảng xoay, bảng biểu cảm, 8–10 tư thế (vai phụ 3–4). Tên nhân vật trong truyện chỉ là nhãn; hình lấy theo vai. Đăng ký vai và phân vai ở `art/doan-dien-vien.md`. | `raw/art/doan-dien-vien/` |
-| Bối cảnh chung | Một kho nền không người (mã `nen-*`), dùng lại giữa các tập. Mỗi nền vẽ bản đêm trước. Một số nền có thêm bản ngày. | `raw/art/kho-chung/` |
-| Đạo cụ chung | Đồ vật hay gặp (đèn dầu, nhang, bùa, chuông, chỉ đỏ...), vẽ tách riêng để code điều khiển. | `raw/art/kho-chung/` |
-| Ảnh riêng của tập | Mỗi tập thêm **5–10 ảnh**: cận cảnh, đạo cụ đặc thù, ảnh bìa. Không thêm nhân vật hay nền mới vào phần này; cần vai hoặc nền mới thì đăng ký vào kho chung. | `raw/art/<mã>/` |
+| Đoàn diễn viên | Một nhóm vai cố định (mã `dv-*`), mỗi vai đóng nhiều truyện. Mỗi vai có bảng xoay, bảng biểu cảm, 8–10 tư thế (vai phụ 3–4). Tên nhân vật trong truyện chỉ là nhãn; hình lấy theo vai. Đăng ký vai và phân vai ở `art/doan-dien-vien.md`. | `public/kho/<mã-vai>/`, tham chiếu ở `public/kho/tham-chieu/` |
+| Bối cảnh chung | Một kho nền không người (mã `nen-*`), dùng lại giữa các tập. Mỗi nền vẽ bản đêm trước. Một số nền có thêm bản ngày. | `public/kho/nen/` |
+| Đạo cụ chung | Đồ vật hay gặp (đèn dầu, nhang, bùa, chuông, chỉ đỏ...), vẽ tách riêng để code điều khiển. | `public/kho/dc/` |
+| Ảnh riêng của tập | Mỗi tập thêm **5–10 ảnh**: cận cảnh, đạo cụ đặc thù, ảnh bìa. Không thêm nhân vật hay nền mới vào phần này; cần vai hoặc nền mới thì đăng ký vào kho chung. | `public/<mã>/` |
+
+Ảnh Gemini tải về vào `raw/art/...` (chỗ tạm), cắt bằng `cat-hang-loat.mjs` vào các thư mục trên, xem bằng mắt rồi xóa bản trong `raw/`.
 
 - **Hồn ma làm bằng code**, không vẽ riêng: da xám xanh, mờ, chân tan thành tro, viền sáng lạnh. Dùng ảnh diễn viên đang đóng vai đó rồi thêm hiệu ứng. Ngoại lệ duy nhất: vai `dv-ma-nu-ao-do` có ảnh vẽ riêng.
 - **Đêm và ngày do code chỉnh màu** từ cùng một ảnh nền. Chỉ vẽ thêm bản ngày cho nền ngoài trời cần ánh sáng khác hẳn.

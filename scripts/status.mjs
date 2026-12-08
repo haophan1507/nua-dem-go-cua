@@ -87,7 +87,7 @@ function differenceCheck(outline, E) {
   return {ok: true, note: hints.length ? `${base2}; nên xem lại: ${hints.join('; ')}` : `${base2}, không trùng khuôn`};
 }
 
-const MIN_TOTAL = 8500;        // ~32 phút ở ~266 chữ/phút (ước tính); mục tiêu 9.000 chữ
+const MIN_TOTAL = 7700;        // ~32 phút ở 239 chữ/phút (đo trên ld001); mục tiêu 8.100 chữ
 
 export function status(arg) {
   const E = epPaths(arg);

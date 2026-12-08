@@ -29,3 +29,6 @@ research/data/
 
 # Video chờ tải lên YouTube (hardlink tới out/)
 upload/
+/out/
+public/*/audio.mp3
+public/*/bridge/

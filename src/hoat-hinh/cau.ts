@@ -36,7 +36,7 @@ export const chiaCanh = (cau: Cau[], canh: DinhNghiaCanh[], fps: number): Khoang
 };
 
 // Trong một cảnh: n('neo') = khung hình (tính từ đầu cảnh) lúc câu bắt đầu; lech: cộng thêm giây. e('neo') = lúc câu kết thúc.
-type Ctx = {cau: Cau[]; i0: number; tu: number; dur: number; fps: number};
+export type Ctx = {cau: Cau[]; i0: number; tu: number; dur: number; fps: number};
 export const CanhCtx = createContext<Ctx | null>(null);
 export const useCanh = () => {
   const c = useContext(CanhCtx);

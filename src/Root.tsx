@@ -10,8 +10,12 @@ import {bridgeFor, bridgeSpan, partRange, type Bridge, type EpisodeProps, type F
 import {validateEpisode} from './validate';
 import {ThuConRoi, CON_ROI_SECONDS} from './ThuConRoi';
 import {HoatHinh, tinhHoatHinh, type HoatHinhProps} from './hoat-hinh/HoatHinh';
+import {ThuPhang, tinhThuPhang} from './hoat-hinh/phang/ThuPhang';
+import {ThuKhuon, tinhThuKhuon} from './hoat-hinh/phang/ThuKhuon';
+import {BangDoanPhang, BangTuThePhang} from './hoat-hinh/phang/BangDoan';
+import {BangDaoCu} from './hoat-hinh/phang/BangDaoCu';
 
-const hoatHinhMacDinh: HoatHinhProps = {ma: 'ld001', canh: [], giong: 'ld001/giong-tam.wav', amThanh: true, cau: []};
+const hoatHinhMacDinh: HoatHinhProps = {ma: 'ld001', canh: [], giong: 'ld001/giong.wav', amThanh: true, cau: []};
 
 export {FPS};
 // YouTube: khung ngang 16:9. TikTok: khung dọc 9:16. Ảnh bìa YouTube 1280×720.
@@ -76,9 +80,14 @@ export const Root = () => (
       durationInFrames={FPS * 60} defaultProps={defaults} calculateMetadata={loadEpisode} />
     <Composition id="HoatHinh" component={HoatHinh} fps={FPS} {...YOUTUBE} durationInFrames={FPS * 60}
       defaultProps={hoatHinhMacDinh} calculateMetadata={tinhHoatHinh} />
+    <Composition id="ThuPhang" component={ThuPhang} fps={FPS} {...YOUTUBE} durationInFrames={FPS * 60} defaultProps={{cau: []}} calculateMetadata={tinhThuPhang} />
+    <Composition id="ThuKhuon" component={ThuKhuon} fps={FPS} {...YOUTUBE} durationInFrames={FPS * 60} defaultProps={{cau: []}} calculateMetadata={tinhThuKhuon} />
     <Composition id="ThuConRoi" component={ThuConRoi} fps={FPS} {...YOUTUBE} durationInFrames={Math.round(CON_ROI_SECONDS * FPS)} />
     <Composition id="Clip" component={Clip} fps={FPS} {...TIKTOK}
       durationInFrames={FPS * 60} defaultProps={{...defaults, part: 1}} calculateMetadata={loadEpisode} />
+    <Still id="BangDoanPhang" component={BangDoanPhang} width={2400} height={1600} />
+    <Still id="BangTuThePhang" component={BangTuThePhang} width={2400} height={2560} />
+    <Still id="BangDaoCu" component={BangDaoCu} width={2400} height={4840} />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={defaults} />
     <Still id="TikTokCover" component={TikTokCover} {...TIKTOK} defaultProps={{...defaults, part: 1}} />
     <Still id="BackdropYoutube" component={Backdrop} {...YOUTUBE} defaultProps={{portrait: false}} />

@@ -71,9 +71,7 @@ if (chapters.length) {
   const paras = first.text.split('\n').map((l) => l.trim()).filter(Boolean);
   const name = channelName().toLowerCase();
   const isCall = (l) => l.toLowerCase().includes(name) || l.toLowerCase().includes('đăng ký kênh');
-  const at = paras.findIndex(isCall);
-  if (at < 0) note(first.f, 'thiếu câu tên kênh + nhắc đăng ký ở cuối chương 1');
-  else if (at !== paras.length - 1) note(first.f, 'câu tên kênh + nhắc đăng ký phải là đoạn cuối của chương 1');
+  if (chapters.length > 1 && paras.some(isCall)) note(first.f, 'bỏ câu mời đăng ký giữa truyện, chỉ mời ở cuối tập (edit-yeu-cau.md, 2026-12-08)');
   const last = chapters[chapters.length - 1];
   if (!/đăng ký|bình luận/iu.test(last.text.slice(-1200))) note(last.f, 'cuối truyện thiếu lời nhắc đăng ký hoặc câu hỏi bình luận');
 }

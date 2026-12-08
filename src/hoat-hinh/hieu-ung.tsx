@@ -72,15 +72,20 @@ export const Lua: React.FC<{x: number; y: number; rong: number; muc?: number; ma
   return (
     <div style={{position: 'absolute', left: x, top: y}}>
       <div style={{position: 'absolute', width: rong * 4, height: rong * 4, translate: '-50% -60%', borderRadius: '50%', background: `radial-gradient(closest-side, rgba(${m[1]},0.45), rgba(${m[2]},0))`, mixBlendMode: 'screen', opacity: 0.7 + 0.2 * Math.sin(frame / 3) * random(`${seed}-g${Math.floor(frame / 3)}`)}} />
-      {Array.from({length: 7}, (_, k) => {
+      {Array.from({length: 9}, (_, k) => {
         const r = (s: string) => random(`${seed}-${k}-${s}`);
-        const dx = (k / 6 - 0.5) * rong * 0.8;
-        const h = cao * (0.55 + 0.45 * Math.sin(frame / (4 + r('a') * 3) + r('b') * 6) ** 2) * (1 - Math.abs(k / 6 - 0.5));
-        const w = rong * 0.28;
-        const lac = Math.sin(frame / (5 + r('c') * 4) + r('d') * 6) * 6;
-        return <div key={k} style={{position: 'absolute', left: dx - w / 2 + lac, top: -h, width: w, height: h, borderRadius: '50% 50% 45% 45% / 70% 70% 30% 30%',
-          background: `radial-gradient(ellipse at 50% 85%, rgba(${m[0]},0.95), rgba(${m[1]},0.85) 45%, rgba(${m[2]},0) 100%)`, filter: 'blur(3px)', mixBlendMode: 'screen'}} />;
+        const u = k / 8 - 0.5; // -0.5..0.5 ngang qua bệ lửa
+        const giua = 1 - Math.abs(u) * 1.3;
+        const h = cao * (0.45 + 0.55 * Math.sin(frame / (3 + r('a') * 3) + r('b') * 6) ** 2) * giua;
+        const w = rong * (0.16 + 0.1 * giua);
+        const lac = Math.sin(frame / (4 + r('c') * 4) + r('d') * 6) * rong * 0.05;
+        return <div key={k} style={{position: 'absolute', left: u * rong * 0.85 - w / 2 + lac, top: -h, width: w, height: h,
+          clipPath: 'polygon(50% 0%, 78% 35%, 100% 75%, 85% 100%, 15% 100%, 0% 75%, 22% 35%)',
+          background: `radial-gradient(ellipse 55% 75% at 50% 92%, rgba(${m[0]},0.95), rgba(${m[1]},0.85) 50%, rgba(${m[2]},0.2) 85%, rgba(${m[2]},0) 100%)`, filter: `blur(${Math.max(2, rong * 0.025)}px)`, mixBlendMode: 'screen'}} />;
       })}
+      {/* chân lửa: quầng sáng nằm ngang che đáy phẳng của các lưỡi lửa */}
+      <div style={{position: 'absolute', width: rong * 1.25, height: rong * 0.32, translate: '-50% -55%', borderRadius: '50%', filter: `blur(${Math.max(3, rong * 0.05)}px)`, mixBlendMode: 'screen',
+        background: `radial-gradient(closest-side, rgba(${m[0]},0.9), rgba(${m[1]},0.6) 55%, rgba(${m[2]},0))`, opacity: Math.min(1, muc * 1.2)}} />
       {Array.from({length: 10}, (_, k) => {
         const r = (s: string) => random(`${seed}-t${k}-${s}`);
         const p = ((frame / 30) * (0.5 + r('v')) + r('p')) % 1;

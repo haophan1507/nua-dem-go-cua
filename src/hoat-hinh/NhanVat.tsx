@@ -23,10 +23,11 @@ export type NhanVatProps = {
   huongVao?: 1 | -1; // vào từ phải (1) hay trái (-1)
   sang?: number; // độ sáng (đứng trong tối)
   bong?: boolean; // bóng đổ dưới chân, mặc định có
+  ma?: number; // hồn ma (0..1): xám xanh, mờ, chân tan, viền sáng lạnh, chập chờn (edit-yeu-cau.md: hồn ma làm bằng code)
   seed?: string;
 };
 
-export const NhanVat: React.FC<NhanVatProps> = ({vai, tt, x, y, cao, lat, mat = [], chop, giat = [], hien, vao, ra, huongVao = 1, sang = 1, bong = true, seed}) => {
+export const NhanVat: React.FC<NhanVatProps> = ({vai, tt, x, y, cao, lat, mat = [], chop, giat = [], hien, vao, ra, huongVao = 1, sang = 1, bong = true, ma = 0, seed}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (hien && (frame < hien[0] || frame >= hien[1])) return null;
@@ -68,9 +69,11 @@ export const NhanVat: React.FC<NhanVatProps> = ({vai, tt, x, y, cao, lat, mat = 
 
   return (
     <div style={{position: 'absolute', left: xx - 18 * nga * huong + truot, top: y, opacity: vMo * rMo}}>
-      {bong ? <div style={{position: 'absolute', left: 0, top: 0, width: cao * 0.42, height: cao * 0.05, translate: '-50% -50%', borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(0,0,0,0.55), rgba(0,0,0,0))'}} /> : null}
+      {bong && !ma ? <div style={{position: 'absolute', left: 0, top: 0, width: cao * 0.42, height: cao * 0.05, translate: '-50% -50%', borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(0,0,0,0.55), rgba(0,0,0,0))'}} /> : null}
       <div style={{position: 'absolute', left: 0, top: 0, translate: `-50% ${-100 + 0}%`, transformOrigin: '50% 100%',
-        transform: `translateY(${nhun - 6 * Math.min(g, 0)}px) rotate(${dua - 3 * nga * huong}deg) scaleY(${tho - 0.02 * g})`, filter: sang < 1 ? `brightness(${sang})` : undefined}}>
+        transform: `translateY(${nhun - 6 * Math.min(g, 0)}px) rotate(${dua - 3 * nga * huong}deg) scaleY(${tho - 0.02 * g})`, filter: ma > 0 ? 'grayscale(0.75) sepia(0.25) hue-rotate(175deg) brightness(1.35) drop-shadow(0 0 16px rgba(170,210,255,0.85))' : sang < 1 ? `brightness(${sang})` : undefined,
+        opacity: ma > 0 ? ma * (0.42 + 0.08 * Math.sin(t * 2.3) + 0.05 * (random(`${sd}-ma-${Math.floor(frame / 3)}`) - 0.5)) : undefined,
+        WebkitMaskImage: ma > 0 ? 'linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 45%)' : undefined}}>
         <div style={{position: 'relative', transform: lat ? 'scaleX(-1)' : undefined}}>
           {ve.map((l, k) => <Img key={k} src={anh(l.bc)} style={k === 0 ? {display: 'block', height: cao} : {position: 'absolute', inset: 0, height: cao, opacity: l.mo}} />)}
           {chopMat ? <Img src={anh('nham')} style={{position: 'absolute', inset: 0, height: cao}} /> : null}

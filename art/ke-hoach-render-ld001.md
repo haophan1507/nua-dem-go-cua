@@ -1,5 +1,7 @@
 # Kế hoạch dựng hoạt hình ld001 và render nhân vật theo kiểu mới
 
+> **2026-12-08:** đã chuyển sang nét phẳng, nhân vật vẽ bằng code (`art/ke-hoach-doan-phang.md`). Ảnh nhân vật Gemini, bảng tham chiếu và công cụ sửa mặt (`ghep-mat*.mjs`, `mat-ld001.tsv`) đã xóa. Các mục về ảnh nhân vật, sửa mặt, tư thế bên dưới chỉ còn là lịch sử.
+
 Lập 2026-12-07 theo `episodes/linh-di/ld001-nua-chiec-kieu-hoa/script/ch01..ch09.tts.txt`. Chuẩn chuyển động: `references/edit-yeu-cau.md` mục "Chuyển động" (hình liền khối, thở, đung đưa, chớp mắt, ngả người cùng đổi mặt).
 
 **Trạng thái:** ảnh đã tạo xong (xem `art/ban-giao-hoat-hinh.md`). File này chỉ giữ cảnh và gói render từng nhân vật để dựng. Các quyết định mặc định đã chốt: giữ ảnh ông Tần, thầy Thạch, cô Hà; quản gia là vai `dv-quan-gia`; Đồng lúc sáu tuổi dùng `dv-be-gai` hoặc cận cảnh tay cha; Hạnh bộ áo thô là vai `dv-co-gai-lang`.
@@ -24,7 +26,7 @@ Quy tắc kèm theo:
 
 ## 2. Các cảnh (địa điểm liền khung) của ld001
 
-Thời lượng ước tính theo số chữ (khoảng 266 chữ/phút). Cột "Trạng thái": **xong** là bản thử đã duyệt; còn lại chưa làm.
+Thời lượng ước tính theo số chữ (khoảng 266 chữ/phút, ước tính cũ; giọng thật đo được 239). Cột "Trạng thái": **xong** là bản thử đã duyệt; còn lại chưa làm.
 
 | # | Chương | Cảnh | Nền | Nhân vật, tư thế | Ảnh riêng, đạo cụ |
 |---|---|---|---|---|---|
@@ -78,6 +80,17 @@ Thời lượng: khoảng 36 phút, chia cho 37 cảnh thì trung bình hơn 58 
 | 4–7 | Nền `nen-tiem-chay-dem` chỉnh sang ngày bằng code | Bản ngày của nền tiệm cháy |
 | 6 | Ghế gỗ vẽ bằng code (SVG); phong bì `kho/dc/bang-11-1` | `dc-ghe-go` |
 | 7 | Bắt tay `cc-bat-tay` thay cận cảnh nắm ngón út; đơn đặt hàng vẽ bằng code (chữ viết tay Dancing Script); Đồng đọc đơn `2-1` kèm tờ giấy vẽ bằng code | `cc-nam-ngon-ut` (tay ông Tần miết ngón út cong) |
+| 14 | Bộ khung tre người `kho/dc/bang-09-1` thay `dc-khung-co-dau` | `dc-khung-co-dau` (khung tre cô dâu đúng cỡ người) |
+| 15 | Canh thiếp vẽ bằng code (giấy đỏ, chữ đen) | |
+| 16 | Sân nhà cô Hà: `nen-san-nha-que-ngay` | |
+| 17 | Bờ sông: `nen-ben-song-dem` chỉnh sáng, sương bằng code; Đồng nấp bằng tư thế `2-3` | |
+| 18 | Chữ trên cát vẽ bằng code đè lên `cc-chu-tren-cat`; bác Lương đưa chìa bằng tư thế `5-1` | |
+| 20 | Chậu sành và giấy vàng `kho/dc/bang-10-1`; hồi ức đêm cháy dựng từ `nen-tiem-chay-dem`, dân làng mờ, ông Tần đứng cuối | |
+| 21 | Bóng cha: `dv-dan-ong-gay/tu-the-3-2` qua hiệu ứng hồn ma | |
+| 22 | Ông Tần `4-2` cầm hộp bánh có sẵn trong tư thế | |
+| 23 | Hai người hầu: `dv-thieu-nu 1-1`, `dv-dan-lang-nu 1-1` đứng ở hành lang `nen-san-tiec-dem` (cận cảnh ngắn) | Người hầu riêng của phủ Tần, mặc đồng phục |
+| 24 | Chỉ đỏ đo người vẽ bằng code giữa tay thầy Thạch `4-1` và Đồng | |
+| 25–26 | Nền `nen-ho-sen-dem` thay sân sau; lò đốt `kho/dc/bang-10-2`; Đồng cầm cuộn chỉ `2-1` (chỉ là quầng sáng đỏ bằng code); dấu chân ướt vẽ bằng code; cảnh 26 ở bờ ao thay hành lang | `dc-cuon-chi-do` nếu muốn thấy cuộn chỉ |
 
 ## 3. Gói render từng nhân vật
 
@@ -172,7 +185,7 @@ Tên file viết tắt: `5-1` là `public/kho/<mã-vai>/tu-the-5-1.webp`. Dấu 
 | Đồng | đọc đơn | `2-1` (hai tay khum trước ngực), tờ đơn thêm bằng ảnh đạo cụ | 7 |
 | Đồng | nấp | `2-3` đặt khuất sau vật ở nền | 17 |
 
-Sửa tay trong `public/` (chạy lại `cat-hang-loat --lai` sẽ mất): `dv-phu-nu-trung-nien/tu-the-4-4` mắt phải mất tròng đen, đã chép tròng mắt trái sang.
+Sửa tay trong `public/` (chạy lại `cat-hang-loat --lai` sẽ mất): `dv-phu-nu-trung-nien/tu-the-4-4` mắt phải mất tròng đen, đã chép tròng mắt trái sang. Ngày 2026-12-08 sửa thêm 9 ảnh sau đợt soát (vá quần `dv-thay-cung/tu-the-4-4`, xóa vòng mắt cũ `dv-chang-trai-quyen-quy/tu-the-4-1`, xóa 7 dấu sao Gemini): `art/nhat-ky/soat-anh-2026-12-08.md`.
 
 Prompt đợt 4: `art/prompt-dot4.md` (ảnh tham chiếu: bảng xoay thu nhỏ JPEG 1600 px). Mọi tư thế ld001 cần đã có; hình mờ chỉ còn ở dân làng (đám đông đứng xa).
 

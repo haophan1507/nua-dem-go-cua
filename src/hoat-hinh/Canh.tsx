@@ -46,10 +46,11 @@ export const Canh: React.FC<{
   toi?: [number, number][]; // mốc độ tối thêm [khung hình, độ tối 0..1]
   canCanh?: CanCanh[];
   truoc?: React.ReactNode;
+  man?: React.ReactNode; // lớp phủ ngoài máy quay, cố định trên màn hình (chữ tiếng động), phía trên cận cảnh
   sau?: React.ReactNode; // lớp ngay trên nền, dưới nhân vật (quầng sáng, vệt nắng)
   mo?: [boolean, boolean]; // mờ dần vào, ra; false khi cảnh trước hoặc sau cùng chỗ, nối liền
   children?: React.ReactNode;
-}> = ({nen, gio = 'dem', locNen = '', moc, rung = [], toi, canCanh = [], truoc, sau, mo: moVR = [true, true], children}) => {
+}> = ({nen, gio = 'dem', locNen = '', moc, rung = [], toi, canCanh = [], truoc, sau, man, mo: moVR = [true, true], children}) => {
   const frame = useCurrentFrame();
   const {dur} = useCanh();
   const m = may(frame, moc ?? [[0, 1, 960, 540], [dur, 1.06, 900, 520]]);
@@ -72,6 +73,7 @@ export const Canh: React.FC<{
           <AbsoluteFill style={{background: tg.lop, opacity: tg.mo, mixBlendMode: 'multiply'}} />
         </AbsoluteFill>
         {cc ? <ChenCanCanh c={cc} frame={frame} /> : null}
+        {man}
         <Phu />
       </AbsoluteFill>
     </AbsoluteFill>

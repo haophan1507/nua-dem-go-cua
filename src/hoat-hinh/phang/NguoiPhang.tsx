@@ -1,0 +1,320 @@
+// Nhân vật nét phẳng vẽ bằng SVG: đầu to, thân ngắn, viền đậm, bộ phận rời cử động mềm.
+// Một khung người chung cho cả đoàn (vai.ts); mỗi vai chỉ là bản mô tả tóc, mũ, râu, áo, dáng, da.
+// Gốc tọa độ ở giữa hai bàn chân; người lớn chuẩn cao khoảng 430 đơn vị ở s = 1 (vai -222, hông -92, tâm mặt -292).
+// Mọi giá trị là hàm của frame.
+import React from 'react';
+import {interpolate, random, useCurrentFrame} from 'remotion';
+import {clamp, ease, giatMinh, theoMoc, type Moc} from '../dong';
+import {ChanGap, ChanQuy, ChanThang, ChiTietAo, TayAo, doDaiTay, goiVai, thanPath, tinhHinh, toaDoTay, type TuThe} from './ao';
+import {KIEU_MU, KIEU_RAU, KIEU_TOC, Kinh, NepNhan, VIEN} from './toc';
+import {DOAN, type VaiPhang} from './vai';
+
+export type BieuCam = 'thuong' | 'lo' | 'so' | 'dutKhoat' | 'buon' | 'ngui' | 'nham';
+type ThongSo = {may: number; mayY: number; to: number; w: number; c: number; o: number; nham: number};
+const BC: Record<BieuCam, ThongSo> = {
+  thuong: {may: 0, mayY: 0, to: 0, w: 22, c: 3, o: 0, nham: 0},
+  lo: {may: 1, mayY: -4, to: 0.35, w: 18, c: -4, o: 0, nham: 0},
+  so: {may: 1.2, mayY: -10, to: 1, w: 16, c: 0, o: 0.6, nham: 0},
+  dutKhoat: {may: -0.9, mayY: 2, to: 0, w: 26, c: -2, o: 0, nham: 0},
+  buon: {may: 1.4, mayY: -2, to: 0, w: 18, c: -7, o: 0, nham: 0},
+  ngui: {may: -0.5, mayY: 4, to: 0, w: 16, c: -6, o: 0.15, nham: 0.55},
+  nham: {may: 0.6, mayY: 0, to: 0, w: 18, c: -2, o: 0, nham: 1},
+};
+
+// Đổi biểu cảm trong 8 khung: mỗi thông số là một dãy mốc
+const theoBieuCam = (frame: number, ds: [number, BieuCam][], k: keyof ThongSo) => {
+  if (!ds.length) return BC.thuong[k];
+  const moc: Moc = [[0, BC[ds[0][1]][k]]];
+  ds.forEach(([f, b], j) => { if (j) moc.push([f, BC[ds[j - 1][1]][k]], [f + 8, BC[b][k]]); });
+  return theoMoc(frame, moc);
+};
+const so = (v: number | Moc, frame: number) => (typeof v === 'number' ? v : theoMoc(frame, v));
+
+
+// ---- Tư thế nằm: cả thân xoay -90 độ quanh gốc (đầu về bên trái màn hình; `lat` thì về bên phải), rồi nâng lên để lưng tựa mặt phẳng ở y.
+// Đầu xoay bù lại, còn nghiêng NGHIENG_NAM độ so với phương thẳng đứng, mặt hướng về người xem như nằm gối đầu.
+const NGHIENG_NAM = 45;
+const nangNam = (g: ReturnType<typeof tinhHinh>) => Math.max(g.hw, 56 * g.w + 17) * (g.dai ? 1.12 : 1) + 3;
+
+type ToaVai = {vai: string | VaiPhang; tu?: TuThe; x: number; y: number; s?: number; lat?: boolean};
+const layVai = (vai: string | VaiPhang): VaiPhang => {
+  const V = typeof vai === 'string' ? DOAN[vai] : vai;
+  if (!V) throw new Error(`NguoiPhang: không có vai "${String(vai)}" trong DOAN`);
+  return V;
+};
+// (x, y) trong hệ thân (đứng) sang hệ thân đã nằm: xoay -90 rồi nâng lên
+const sangNam = (x: number, y: number, nang: number): [number, number] => [y, -x - nang];
+
+// Tọa độ màn hình (px, khung 1920x1080) của tâm bàn tay, cùng công thức với lúc vẽ.
+// Không tính nhún bước đi, thở và ngả khi chạy (vài px): dùng cho người đứng yên hoặc nằm. ben: 'T' tay trái màn hình, 'P' tay phải.
+export const viTriTay = (o: ToaVai, ben: 'T' | 'P', goc: number): [number, number] => {
+  const g = tinhHinh(layVai(o.vai), o.tu ?? 'dung'), s = o.s ?? 1;
+  let [bx, by] = toaDoTay(g, ben === 'T' ? -1 : 1, goc);
+  if (g.tu === 'nam') [bx, by] = sangNam(bx, by, nangNam(g));
+  return [o.x + (o.lat ? -bx : bx) * s, o.y + by * s];
+};
+
+// Tọa độ màn hình của gốc vai `ben` và độ dài tay (px): để đặt người kia vừa tầm với (hai người nắm tay)
+export const viTriVai = (o: ToaVai, ben: 'T' | 'P'): [number, number] => {
+  const g = tinhHinh(layVai(o.vai), o.tu ?? 'dung'), s = o.s ?? 1;
+  let [bx, by] = goiVai(g, ben === 'T' ? -1 : 1);
+  if (g.tu === 'nam') [bx, by] = sangNam(bx, by, nangNam(g));
+  return [o.x + (o.lat ? -bx : bx) * s, o.y + by * s];
+};
+export const tamVoi = (o: ToaVai): number => doDaiTay(tinhHinh(layVai(o.vai), o.tu ?? 'dung')) * (o.s ?? 1);
+
+// Góc `goc` để tay `ben` chĩa về điểm `dich` (px màn hình). Độ dài tay cố định nên bàn tay chỉ chạm điểm đó nếu người kia đứng trong tầm với.
+export const gocToi = (o: ToaVai, ben: 'T' | 'P', dich: [number, number]): number => {
+  const g = tinhHinh(layVai(o.vai), o.tu ?? 'dung'), s = o.s ?? 1, b = ben === 'T' ? -1 : 1;
+  let dx = (dich[0] - o.x) / s, dy = (dich[1] - o.y) / s;
+  if (o.lat) dx = -dx;
+  if (g.tu === 'nam') [dx, dy] = [-dy - nangNam(g), dx]; // ngược của sangNam
+  const [sx, sy] = goiVai(g, b);
+  const th = (Math.atan2(-(dx - sx), dy - sy) * 180) / Math.PI; // góc xoay của tay
+  let goc = -th / b - 4;
+  while (goc > 200) goc -= 360;
+  while (goc < -160) goc += 360;
+  return goc;
+};
+
+// Hạt tro xám nhạt bay lên từ vùng chân hồn ma: 10 hạt, mỗi hạt một chu kỳ riêng, mờ dần khi lên cao
+const TroMa: React.FC<{k: number; frame: number; seed: string; y0: number}> = ({k, frame, seed, y0}) => (
+  <g>
+    {Array.from({length: 10}, (_, i) => {
+      const r = (n: number) => random(`${seed}-tro-${i}-${n}`);
+      const T = 70 + r(1) * 50, t = ((frame + r(2) * T) % T) / T;
+      const px = (r(3) - 0.5) * 100 + Math.sin(frame / 22 + r(4) * 6) * 7;
+      const py = y0 - 8 - t * (90 + r(5) * 70);
+      return <circle key={i} cx={px} cy={py} r={2.5 + r(6) * 3.5 * (1 - 0.4 * t)} fill="#aeb6bd" opacity={Math.sin(Math.PI * t) * 0.75 * k} />;
+    })}
+  </g>
+);
+
+export type DoCam = {T?: React.ReactNode; P?: React.ReactNode; xoayTheoTay?: boolean};
+
+export const NguoiPhang: React.FC<{
+  x: number | Moc; y: number; s?: number | Moc; lat?: boolean; seed?: string;
+  vai?: string | VaiPhang; // mã vai trong DOAN hoặc một bản mô tả; mặc định Đồng
+  tu?: TuThe; // dáng: đứng, ngồi, quỳ, ngồi xổm, nằm ngửa (đầu về trái màn hình, lat thì về phải; y là mặt phẳng nằm)
+  ma?: number; // 0..1 hồn ma: xám xanh, viền sáng lạnh, mờ, chân tan dần
+  quay?: number | Moc; // -1..1: mặt xoay sang trái, phải (mắt miệng dời theo)
+  bieu?: [number, BieuCam][];
+  nhin?: number | Moc; nhinY?: number | Moc; // con ngươi lệch -1..1
+  tayT?: number | Moc; tayP?: number | Moc; // độ giơ tay trái, phải (0 buông, 90 ngang, 160 giơ cao)
+  noi?: [number, number][]; // khoảng miệng mấp máy
+  run?: [number, number][]; // khoảng run
+  moHoi?: [number, number][];
+  giat?: number[];
+  cam?: DoCam; // đồ cầm: <g> gốc (0,0) ở điểm cầm, cỡ người lớn ở s = 1; T trái, P phải màn hình. Mặc định thẳng đứng, xoayTheoTay thì xoay cùng tay
+  chay?: [number, number][]; // khoảng đang chạy: khi x đổi thì sải gấp đôi, tay vung, ngả 8 độ về hướng chạy
+  cui?: number | Moc; // 0..1 cúi chào: gập thân trên và đầu về phía trước quanh hông, tối đa 35 độ
+  hien?: [number, number];
+  ngui?: [number, number][]; // khoảng hít hít (mũi, đầu nhích lên)
+  vienSang?: string; // màu viền sáng hắt từ nguồn sáng của cảnh
+}> = ({x, y, s = 1, lat, seed = 'nv', vai = 'dv-co-gai-tre', tu = 'dung', ma = 0, quay = 0, bieu = [], nhin = [[0, 0]], nhinY = [[0, 0]], tayT = 8, tayP = 8, noi = [], run = [], moHoi = [], giat = [], hien, ngui = [], cam, chay = [], cui = 0, vienSang = 'rgba(255,170,90,0.45)'}) => {
+  const frame = useCurrentFrame();
+  if (hien && (frame < hien[0] || frame >= hien[1])) return null;
+  const V = layVai(vai);
+  const maVai = typeof vai === 'string' ? vai : V.ten;
+  const X = so(x, frame), S = so(s, frame), Q = so(quay, frame);
+  const g = tinhHinh(V, tu);
+  const dauTo = V.dang?.dauTo ?? 1;
+  // đi: chân bước khi x đang đổi; chạy thì sải gấp đôi, nhịp nhanh hơn, tay vung ngược pha chân, ngả về hướng chạy
+  const dx = so(x, frame + 1) - so(x, frame - 1);
+  const buoc = tu === 'dung' ? Math.min(1, Math.abs(dx) / 4) : 0;
+  const he = tu === 'dung' && chay.some(([a, b]) => frame >= a && frame < b) ? buoc : 0;
+  const pha = frame * (0.42 + 0.18 * he);
+  const chanT = Math.sin(pha) * 16 * (1 + he) * buoc, chanP = -chanT;
+  const vungT = he * (20 - 45 * Math.sin(pha)), vungP = he * (20 + 45 * Math.sin(pha));
+  const nga = he * 8 * (dx >= 0 ? 1 : -1);
+  const matTho = Math.max(0, Math.min(1, ma));
+  const hon = matTho > 0.4; // hồn ma thật sự: tro, phập phồng như trong nước
+  const troi = hon ? Math.sin(frame / 38 + random(seed) * 6) * 3 * matTho : 0;
+  const nhun = -Math.abs(Math.sin(pha)) * (10 + 8 * he) * buoc + troi;
+  // thở, đung đưa
+  const tho = Math.sin((frame / 30) * Math.PI * 0.55 + random(seed) * 6);
+  const gm = giatMinh(frame, giat);
+  const dangRun = run.some(([a, b]) => frame >= a && frame < b);
+  const jit = dangRun ? (random(`${seed}-r-${frame}`) - 0.5) * 6 : 0;
+  // chớp mắt 3–6 giây
+  let chop = 0;
+  for (let t = 20 + Math.floor(random(seed + 'c') * 60); t < frame + 10; t += 95 + Math.floor(random(`${seed}-${t}`) * 80)) {
+    const d = frame - t; if (d >= 0 && d < 6) chop = Math.max(chop, interpolate(d, [0, 2, 5], [0, 1, 0], clamp));
+  }
+  const p = (k: keyof ThongSo) => theoBieuCam(frame, bieu, k);
+  const nham = Math.max(p('nham'), chop);
+  const to = p('to');
+  const dn = so(nhin, frame) * 6, dnY = so(nhinY, frame) * 5 + 5 * Math.max(0, Math.min(1, so(cui, frame)));
+  const runMat = to > 0.6 ? (random(`${seed}-m-${frame}`) - 0.5) * 2.5 * to : 0;
+  const dangNoi = noi.some(([a, b]) => frame >= a && frame < b);
+  const moMieng = Math.max(p('o'), dangNoi ? 0.15 + 0.45 * Math.abs(Math.sin(frame * 0.9)) * (0.6 + 0.4 * Math.sin(frame * 0.37)) : 0);
+  const dangNgui = ngui.some(([a, b]) => frame >= a && frame < b);
+  const hit = dangNgui ? Math.max(0, Math.sin(frame * 0.8)) : 0;
+  const fx = Q * 18; // mặt dời theo hướng xoay
+  const may = p('may'), mayY = p('mayY'), w = p('w'), c = p('c');
+  const dau = -3 * gm + hit * -3 + tho * 1.2;
+  const tT = so(tayT, frame) + vungT + (dangRun ? jit * 2 : 0), tP = so(tayP, frame) + vungP + (dangRun ? -jit * 2 : 0);
+  const phapPhong = hon ? Math.sin(frame / 34 + 1) * matTho : 0; // -1..1, chậm: tóc, tà áo
+  const duoiToc = Math.sin(frame / 18) * 5 + Math.sin(pha) * 6 * buoc - gm * 8 + phapPhong * 6;
+  const mohoi = moHoi.find(([a, b]) => frame >= a && frame < b);
+
+  const toc = KIEU_TOC[V.kieuToc]({fx, toc: V.toc, da: V.da, duoi: duoiToc, mau: V.mauMu ?? V.toc});
+  const mu = V.mu ? KIEU_MU[V.mu]({fx, toc: V.toc, da: V.da, duoi: 0, mau: V.mauMu ?? '#333'}) : null;
+  const mauRau = V.mauRau ?? V.toc;
+  const mat = V.mat ?? 'cham';
+  const maHong = V.maHong ?? false;
+  const faceRx = V.maHop ? 92 : 100;
+  const dayMay = V.nam ? 8 : 6;
+
+  const id = `np-${seed}-${maVai}`.replace(/[^\w-]/g, '-');
+  const neck = g.sY + 2;
+  const nam = tu === 'nam';
+  const nang = nangNam(g);
+  // cúi chào nhìn thẳng: thân trên hạ xuống và co dọc quanh hông (phối cảnh gập về phía người xem), mắt nhìn xuống.
+  // Không xoay trong mặt phẳng ảnh: xoay như vậy là nghiêng sang bên, trông như ngửa ra sau.
+  const cuiC = Math.max(0, Math.min(1, so(cui, frame)));
+  const cuiT = cuiC > 0 ? `translate(0 ${32 * cuiC}) translate(0 ${g.hip}) scale(1 ${1 - 0.22 * cuiC}) translate(0 ${-g.hip})` : undefined;
+  const dauT = `translate(0 ${dau}) rotate(${Q * 3 + (dangRun ? jit * 0.4 : 0)} 0 ${neck})${nam ? ` rotate(${NGHIENG_NAM} 0 ${neck})` : ''}`;
+  const dauO = `translate(0 ${g.face})${dauTo !== 1 ? ` scale(${dauTo})` : ''}`;
+  const thanD = thanPath(g, phapPhong * 7);
+  const quyTruoc = tu === 'quy' && !g.dai;
+  const rimLanh = matTho > 0 ? `rgba(170,210,255,${0.3 + 0.45 * matTho})` : vienSang;
+
+  return (
+    <div style={{position: 'absolute', left: X + jit, top: y, width: 0, height: 0}}>
+      <svg width={600} height={640} viewBox="-300 -560 600 640" style={{position: 'absolute', left: -300 * S, top: -560 * S, width: 600 * S, height: 640 * S, overflow: 'visible', filter: `drop-shadow(0 0 ${5 * S}px ${rimLanh})`}}>
+        <defs>
+          <clipPath id={`${id}-mat`}><ellipse cx={fx * 0.4} cy={0} rx={faceRx} ry={94} /></clipPath>
+          <clipPath id={`${id}-than`}><path d={thanD} /></clipPath>
+          {matTho > 0 ? (
+            <>
+              <filter id={`${id}-ma`} x="-50%" y="-50%" width="200%" height="200%">
+                <feColorMatrix type="saturate" values={String(1 - 0.8 * matTho)} />
+                <feComponentTransfer>
+                  <feFuncR type="linear" slope={1 - 0.2 * matTho} />
+                  <feFuncG type="linear" slope={1 - 0.04 * matTho} />
+                  <feFuncB type="linear" slope={1 + 0.14 * matTho} />
+                </feComponentTransfer>
+              </filter>
+              <linearGradient id={`${id}-tan`} gradientUnits="userSpaceOnUse" x1={0} y1={-220} x2={0} y2={6}>
+                <stop offset={0} stopColor="#fff" />
+                <stop offset={0.45} stopColor="#fff" />
+                <stop offset={1} stopColor="#fff" stopOpacity={1 - 0.95 * matTho} />
+              </linearGradient>
+              <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={-400} y={-640} width={800} height={760}>
+                <rect x={-400} y={-640} width={800} height={760} fill={`url(#${id}-tan)`} />
+              </mask>
+            </>
+          ) : null}
+        </defs>
+        <ellipse cx={nam ? (lat ? 1 : -1) * 130 : 0} cy={4} rx={nam ? 200 : 100} ry={15} fill="rgba(0,0,0,0.35)" opacity={1 - 0.6 * matTho} />
+        <g opacity={1 - 0.38 * matTho} filter={matTho > 0 ? `url(#${id}-ma)` : undefined} mask={matTho > 0 ? `url(#${id}-m)` : undefined}>
+        <g transform={`${nga ? `rotate(${nga}) ` : ''}${lat ? 'scale(-1 1) ' : ''}translate(0 ${nhun + 4 * gm}) scale(1 ${1 + tho * 0.008 - 0.04 * Math.max(gm, 0)})`}>
+        <g transform={nam ? `translate(0 ${-nang}) rotate(-90)` : undefined}>
+          {/* tóc sau lưng (đuôi ngựa, tóc dài) */}
+          {toc.sauThan ? <g transform={cuiT}><g transform={dauT}><g transform={dauO}>{toc.sauThan}</g></g></g> : null}
+          {/* chân */}
+          {tu === 'dung' || nam ? (
+            <>
+              <ChanThang ben={-1} ang={chanT} vai={V} g={g} />
+              <ChanThang ben={1} ang={chanP} vai={V} g={g} />
+            </>
+          ) : tu === 'quy' ? (
+            <ChanQuy vai={V} g={g} />
+          ) : (
+            <>
+              <ChanGap ben={-1} vai={V} g={g} />
+              <ChanGap ben={1} vai={V} g={g} />
+            </>
+          )}
+          <g transform={cuiT}>
+          {/* tay sau */}
+          <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} />
+          {/* thân, chi tiết áo, viền thân */}
+          <path d={thanD} fill={V.ao.mau} />
+          <g clipPath={`url(#${id}-than)`}>
+            <ChiTietAo vai={V} g={g} />
+            {/* bóng nửa thân phía xa nguồn sáng */}
+            <g transform={`translate(0 ${g.sY}) scale(${g.w} ${g.k})`}><ellipse cx={90} cy={72} rx={60} ry={110} fill="#000" opacity={0.14} /></g>
+          </g>
+          <path d={thanD} fill="none" stroke={VIEN} strokeWidth={5} strokeLinejoin="round" />
+          {quyTruoc ? <ChanQuy vai={V} g={g} truoc /> : null}
+          <TayAo ben={1} goc={tP} vai={V} g={g} cam={cam?.P} xoayTheoTay={cam?.xoayTheoTay} lat={lat} />
+          {/* đầu: gốc ở tâm mặt */}
+          <g transform={dauT}>
+            <g transform={dauO}>
+              <g transform={hon ? `skewX(${phapPhong * 2.2})` : undefined}>{toc.sauMat}</g>
+              <rect x={-14} y={80} width={28} height={16} fill={V.da} />
+              <ellipse cx={fx * 0.4} cy={0} rx={faceRx} ry={94} fill={V.da} stroke={VIEN} strokeWidth={5} />
+              <g clipPath={`url(#${id}-mat)`}>
+                <ellipse cx={fx * 0.4 + 92} cy={30} rx={46} ry={96} fill="#7a3b2a" opacity={0.12} />
+                {V.maHop ? (
+                  <>
+                    <ellipse cx={-62 + fx} cy={44} rx={18} ry={32} fill="#7a3b2a" opacity={0.16} />
+                    <ellipse cx={62 + fx} cy={44} rx={18} ry={32} fill="#7a3b2a" opacity={0.16} />
+                  </>
+                ) : null}
+              </g>
+              <NepNhan fx={fx} tuoi={V.tuoi ?? 0} />
+              {/* má */}
+              {maHong ? (
+                <>
+                  <ellipse cx={-62 + fx} cy={34} rx={18} ry={10} fill="#ef8f8f" opacity={0.35} />
+                  <ellipse cx={62 + fx} cy={34} rx={18} ry={10} fill="#ef8f8f" opacity={0.35} />
+                </>
+              ) : null}
+              {/* nét mặt dời xuống khi cúi: đầu gập về phía người xem */}
+              <g transform={cuiC > 0 ? `translate(0 ${16 * cuiC})` : undefined}>
+              {/* mắt */}
+              {[-1, 1].map((b) => (
+                <g key={b} transform={`translate(${b * 38 + fx} 4)`}>
+                  {nham > 0.85 ? (
+                    <path d="M -12 2 Q 0 10 12 2" fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" />
+                  ) : (
+                    <g transform={`scale(1 ${1 - nham})`}>
+                      <ellipse cx={0} cy={0} rx={9 + 9 * to} ry={13 + 7 * to} fill="#fff" opacity={to} stroke={VIEN} strokeWidth={to > 0.05 ? 3 : 0} />
+                      <ellipse cx={dn + runMat} cy={dnY} rx={(mat === 'cong' ? 8 : 9) - 3 * to} ry={(mat === 'cong' ? 10.5 : 13) - 6 * to} fill={VIEN} />
+                      <circle cx={dn - 3 + runMat} cy={dnY - 5 + 2 * to} r={3 - to} fill="#fff" />
+                      {mat === 'him' ? (
+                        <g opacity={Math.max(0, 1 - to * 1.6)}>
+                          <path d="M -18 -20 L 18 -20 L 18 -2 L -18 -2 Z" fill={V.da} />
+                          <path d="M -16 -2 L 16 -2" stroke={VIEN} strokeWidth={5} strokeLinecap="round" />
+                        </g>
+                      ) : null}
+                      {mat === 'cong' ? <path d="M -13 16 Q 0 23 13 16" fill="none" stroke={VIEN} strokeWidth={3} strokeLinecap="round" opacity={0.5} /> : null}
+                    </g>
+                  )}
+                  {/* lông mày: may > 0 đầu trong nhướn (lo), < 0 đầu trong cụp (giận) */}
+                  <g transform={`translate(0 ${-30 + mayY - 4 * to}) rotate(${b * may * 14})`}>
+                    <rect x={-13 - (dayMay - 6) / 2} y={-dayMay / 2} width={26 + (dayMay - 6)} height={dayMay} rx={dayMay / 2} fill={V.toc} />
+                  </g>
+                </g>
+              ))}
+              {/* mũi, miệng */}
+              <path d={`M ${fx - 3} 26 q 3 ${4 - hit * 2} 6 0`} fill="none" stroke="#c78f74" strokeWidth={3} strokeLinecap="round" />
+              {moMieng > 0.05 ? (
+                <ellipse cx={fx} cy={52 + c * 0.2} rx={w * 0.45} ry={3 + 14 * moMieng} fill="#5d1c1f" stroke={VIEN} strokeWidth={4} />
+              ) : (
+                <path d={`M ${fx - w / 2} 52 Q ${fx} ${52 + c * 1.6} ${fx + w / 2} 52`} fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" />
+              )}
+              {/* râu, tóc trước, mũ, kính */}
+              {(V.rau ?? []).map((r) => <g key={r}>{KIEU_RAU[r]({fx, mau: mauRau})}</g>)}
+              </g>
+              <g transform={hon ? `skewX(${phapPhong * 2.2})` : undefined}>{toc.truoc}</g>
+              {mu}
+              {V.kinh ? <Kinh fx={fx} /> : null}
+              {mohoi ? (
+                <path transform={`translate(${-96 + fx} ${-38 + interpolate(frame, [mohoi[0], mohoi[1]], [0, 40], clamp)})`} d="M 0 -16 Q 10 0 6 8 Q 0 14 -6 8 Q -10 0 0 -16 Z" fill="#9fd4f5" stroke={VIEN} strokeWidth={3}
+                  opacity={interpolate(frame, [mohoi[0], mohoi[0] + 6, mohoi[1] - 6, mohoi[1]], [0, 1, 1, 0], {...clamp, easing: ease})} />
+              ) : null}
+            </g>
+          </g>
+          </g>
+        </g>
+        </g>
+        </g>
+        {hon ? <TroMa k={Math.min(1, (matTho - 0.4) / 0.4)} frame={frame} seed={seed} y0={nam ? -nang * 0.6 : 0} /> : null}
+      </svg>
+    </div>
+  );
+};

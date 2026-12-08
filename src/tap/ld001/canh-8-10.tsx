@@ -111,10 +111,10 @@ export const Canh10: React.FC = () => {
       <KheCua tu={ngoai} den={xa} />
       <Kieu xoay={xoay} />
       {frame < lui || frame >= bit ? <Vat src={DEN_DAU} x={frame < lui ? 1090 : 960} y={1000} cao={120} bong={120} /> : null}
-      <Den x={frame < lui ? 1090 : frame < bit ? xDong + 75 + run : 960} y={frame < lui || frame >= bit ? 960 : 560} r={300} mau="rgba(255,170,70,0.9)" muc={0.6} seed="kho-den" />
+      <Den x={frame < lui ? 1090 : frame < bit ? xDong + 100 + run : 960} y={frame < lui || frame >= bit ? 960 : 560} r={300} mau="rgba(255,170,70,0.9)" muc={0.6} seed="kho-den" />
       <NhanVat vai="dv-co-gai-tre" tt="1-3" chop x={1000} y={Y} cao={500} hien={[0, sung]} />
-      <NhanVat vai="dv-co-gai-tre" tt="2-3" lat x={1000} y={Y} cao={700} hien={[sung, lui]} giat={[n('Rung, rung, rung')]} />
-      <NhanVat vai="dv-co-gai-tre" tt="5-2" lat chop x={xDong + run * 0.3} y={Y} cao={710} hien={[lui, bit]} mat={[[n('Cha, tôi thì thầm'), 'nham'], [n('Cha nghe con'), null]]} giat={[n('Rung, rung, rung#2')]} />
+      <NhanVat vai="dv-co-gai-tre" tt="2-3" x={1000} y={Y} cao={700} hien={[sung, lui]} giat={[n('Rung, rung, rung')]} />
+      <NhanVat vai="dv-co-gai-tre" tt="5-2" chop x={xDong + run * 0.3} y={Y} cao={710} hien={[lui, bit]} mat={[[n('Cha, tôi thì thầm'), 'nham'], [n('Cha nghe con'), null]]} giat={[n('Rung, rung, rung#2')]} />
       <NhanVat vai="dv-co-gai-tre" tt="6-1" lat x={900} y={Y} cao={710} hien={[bit, dur]} giat={[ngoai]} />
     </Canh>
   );

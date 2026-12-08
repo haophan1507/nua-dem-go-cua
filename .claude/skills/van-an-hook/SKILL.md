@@ -9,7 +9,7 @@ Quy tắc nền (hai khuôn, nhịp 0–6 phút, hai tầng hook) nằm ở `ref
 
 ## Mục tiêu
 
-30 giây đầu (khoảng 80–150 chữ ở ~266 chữ/phút) làm người nghe muốn nghe tiếp. Người nghe quyết định ở đây, nên đây là phần viết kỹ nhất.
+30 giây đầu (khoảng 80–130 chữ ở ~239 chữ/phút) làm người nghe muốn nghe tiếp. Người nghe quyết định ở đây, nên đây là phần viết kỹ nhất.
 
 ## Cách làm
 

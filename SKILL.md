@@ -7,7 +7,7 @@ Giọng AI kể truyện linh dị trên nền footage dễ xem. Người xem �
 | | YouTube | TikTok |
 |---|---|---|
 | Khung | Ngang 1920×1080 | Dọc 1080×1920 |
-| Độ dài | 30–60 phút ≈ 8.500–16.000 chữ (~266 chữ/phút) | Full truyện, mỗi phần khoảng 15 phút (3–4 chương), tập 35–40 phút thường 3 phần |
+| Độ dài | 30–60 phút ≈ 7.200–14.300 chữ (~239 chữ/phút) | Full truyện, mỗi phần khoảng 15 phút (3–4 chương), tập 35–40 phút thường 3 phần |
 | Cấu trúc | 8–12 chương nối liền như một truyện dài, mỗi chương 900–1.400 chữ | Lời chuyển "Tiếp tục với phần n" / "Mời bạn sang phần n+1" render thêm, cắt ở câu treo cuối chương |
 | Hình | Footage trong ô giữa, viền tối âm dương, logo góc trái trên | Footage toàn khung, logo + nhãn "Phần n/N" |
 | Bìa | 1280×720: tên truyện trắng to bên trái, ảnh nhân vật bên phải | 1080×1920: hook phần ở trên, ảnh ở dưới |
@@ -53,15 +53,13 @@ node scripts/footage-scan.mjs [thư-mục]        # 6: quét video mới tải v
 node scripts/split-footage.mjs <file> <tag>    # 6: cắt video dài thành clip
 node scripts/footage-pick.mjs [ld001 [tag]]    # 6: chọn tag cho tập
 node scripts/footage-preview.mjs <tag>         # 6: chốt tốc độ footage
-node scripts/anh/cat-hang-loat.mjs [tu-the|dc|nen|ld001] [--chay-thu] [--lai]   # hoạt hình: cắt, bỏ sao Gemini, nén WebP cả kho một lượt
+node scripts/anh/cat-hang-loat.mjs [dc|nen|ld001] [--chay-thu] [--lai]   # hoạt hình: cắt, bỏ sao Gemini, nén WebP cả kho một lượt
 node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>   # hoạt hình: tách nền, cắt từng hình (WebP)
 node scripts/anh/bo-sao.mjs <ảnh|thư-mục> <ra>   # hoạt hình: bỏ ngôi sao Gemini khỏi ảnh toàn khung
-node scripts/anh/ghep-mat.mjs <gốc.webp> <ảnh-sửa.png> <ra.webp> <x0,y0,x1,y1> [--elip]   # hoạt hình: ghép biểu cảm vào hình liền khối
-node scripts/anh/ghep-mat-hang-loat.mjs art/mat-ld001.tsv [--lai]   # hoạt hình: ghép cả bảng sửa mặt (cắt viền đen, tách nền, ghép)
 node scripts/build-audio.mjs ld001             # 7: ghép audio, ghi mốc chương
 node scripts/prep-thumb.mjs ld001 raw/anh.jpg  # 7: ảnh nhân vật cho bìa
 node scripts/render-episode.mjs ld001 [--only=youtube|tiktok|cover|thumb]   # 7: render (tập footage)
-node scripts/moc-cau.mjs ld001 [--chuong=1-2] [--giong-tam]   # hoạt hình: mốc từng câu kể, giọng tạm macOS
+node scripts/moc-cau.mjs ld001 [--chuong=1-2] [--giong-tam|--giong-that]   # hoạt hình: mốc từng câu kể; --giong-that khớp giọng gen-voice, ghi giong.wav
 node scripts/render-canh.mjs ld001 [--canh=1-7] [--lai]   # hoạt hình: render từng cảnh, nối, ghép audio
 node scripts/status.mjs [ld001]                # bước hiện tại, kiểm tra audio, tiêu đề, bìa
 npm run studio                                 # xem trước
@@ -78,8 +76,10 @@ Mỗi chủ đề chỉ ghi ở một nơi. Chỉ đọc khi tới bước cần
 | `references/van-phong.md` | Tên, xưng hô, từ huyền môn, giọng kể, prompt viết chương |
 | `references/san-xuat.md` | Lệnh và cách làm bước 4–7, lỗi hay gặp |
 | `references/edit-yeu-cau.md` | Chuẩn hình, footage, giọng, bìa: **thắng mọi file khác** |
-| `art/doan-dien-vien.md`, `art/mau-anh-ai.html` | Hoạt hình 2D: sổ vai, kho bối cảnh, prompt tạo ảnh (đang chuyển) |
+| `art/doan-dien-vien.md`, `art/mau-anh-ai.html` | Hoạt hình 2D: sổ vai, kho bối cảnh; prompt Gemini chỉ còn dùng cho nền và đạo cụ |
+| `src/hoat-hinh/phang/vai.ts`, `art/ke-hoach-doan-phang.md` | Đoàn diễn viên nét phẳng vẽ bằng code (26 vai), cách thêm vai |
 | `art/ban-giao-hoat-hinh.md`, `art/ke-hoach-render-ld001.md` | Đã làm, chưa làm của việc chuyển hoạt hình; 37 cảnh ld001 và gói render nhân vật |
+| `art/ke-hoach-dung-phang-ld001.md` | Kế hoạch dựng lại ld001 nét phẳng: bộ khuôn nhịp, đạo cụ code, các gói Sonnet |
 | `references/dang-bai.md` | Tiêu đề, ảnh bìa, mô tả, TikTok, đo và sửa |
 | `references/kich-ban-hang-loat.md` | Brief cho agent sinh sẵn bước 1–4 |
 | `references/tap-mau.md`, `episode-mau.json` | Mẫu hồ sơ tập |

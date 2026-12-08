@@ -59,20 +59,20 @@ export const Canh12: React.FC = () => {
       <NhanVat vai="dv-co-gai-tre" tt="1-1" chop x={640} y={Y} cao={680} hien={[quay, buoc]} giat={[quay]} mat={[[quay, 'lo'], [n('Tôi gỡ tay bác'), 'dut-khoat'], [n('Bác buông tay'), null]]} />
       <NhanVat vai="dv-co-gai-tre" tt="1-2" lat x={[[buoc, 640], [buoc + 60, 980]]} y={Y} cao={680} hien={[buoc, buoc + 60]} />
       <NhanVat vai="dv-co-gai-tre" tt="1-1" lat chop x={980} y={Y} cao={680} hien={[buoc + 60, dur]} />
-      <NhanVat vai="dv-ong-cu" tt="1-1" lat chop x={420} y={Y} cao={640} vao={luong} huongVao={-1} hien={[luong, dur]}
+      <NhanVat vai="dv-ong-cu" tt="1-1" chop x={420} y={Y} cao={640} vao={luong} huongVao={-1} hien={[luong, dur]}
         mat={[[n('Bác nhắm mắt'), 'nham'], [n('Bác buông tay'), null]]} />
     </Canh>
   );
 };
 
-// Hộp biên lai: cận cảnh tờ biên lai, rồi trở lại gian bếp, cô Hà ngồi bất động
+// Hộp biên lai: cận cảnh tờ biên lai, rồi trở lại gian bếp, cô Hà ngồi bất động; đầu chương 5 cô xin một đêm, Đồng bỏ đi
 export const Canh13: React.FC = () => {
   const {n, dur} = useCanh();
   const ngoi = n('Cô Hà ngồi bất động');
   return (
     <Canh
       nen={NEN_NHA} locNen={LOC_NHA} mo={[false, true]}
-      moc={[MAY_NOI, [ngoi, 1.04, 1000, 620], [n('Tôi nghe tiếng thở'), 1.14, 1250, 560], [dur, 1.16, 1250, 560]]}
+      moc={[MAY_NOI, [ngoi, 1.04, 1000, 620], [n('Tôi nghe tiếng thở'), 1.14, 1250, 560], [n('Cô Hà không trả lời'), 1.08, 1150, 580], [dur, 1.04, 900, 600]]}
       canCanh={[{noi: <GiayViet nen={NEN_NHA} locNen={LOC_NHA} tieuDe="Biên lai" rong={1150} cao={920} xoay={1.5}
         giay="linear-gradient(170deg, #e8d8b0, #d2bd8c)"
         dau={{neo: 'Tôi nhón lấy', chu: 'TẦN THỊ'}}
@@ -84,9 +84,10 @@ export const Canh13: React.FC = () => {
         ]} />, tu: 0, den: ngoi, s: [1.0, 1.06]}]}
     >
       <Den x={1050} y={880} r={380} mau="rgba(255,150,60,0.85)" muc={0.4} seed="bep-lua" />
-      <NhanVat vai="dv-phu-nu-trung-nien" tt="4-1" lat chop x={HA.x} y={Y} cao={HA.cao} mat={[[n('Tôi nghe tiếng thở'), 'nham']]} />
-      <NhanVat vai="dv-co-gai-tre" tt="1-1" lat chop x={980} y={Y} cao={680} mat={[[n('Cô, tôi nói'), 'lo']]} />
-      <NhanVat vai="dv-ong-cu" tt="1-1" lat chop x={420} y={Y} cao={640} />
+      <NhanVat vai="dv-phu-nu-trung-nien" tt="4-1" lat chop x={HA.x} y={Y} cao={HA.cao} mat={[[n('Tôi nghe tiếng thở'), 'nham']]} giat={[n('Cô nói, giọng khô khốc')]} />
+      <NhanVat vai="dv-co-gai-tre" tt="1-1" lat chop x={980} y={Y} cao={680} hien={[0, n('Tôi để cô ở đó', 2)]} mat={[[n('Cô, tôi nói'), 'lo'], [n('Cô Hà không trả lời'), 'nham'], [n('Tôi để cô ở đó'), null]]} />
+      <NhanVat vai="dv-co-gai-tre" tt="1-2" x={[[n('Tôi để cô ở đó', 2), 980], [dur, 120]]} y={Y} cao={680} hien={[n('Tôi để cô ở đó', 2), dur]} ra={dur - 20} huongVao={-1} />
+      <NhanVat vai="dv-ong-cu" tt="1-1" chop x={420} y={Y} cao={640} />
     </Canh>
   );
 };

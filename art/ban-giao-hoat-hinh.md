@@ -1,5 +1,7 @@
 # Bàn giao: chuyển kênh sang hoạt hình, tập ld001
 
+> **2026-12-08:** đã chuyển sang nét phẳng, nhân vật vẽ bằng code (`art/ke-hoach-doan-phang.md`). Ảnh nhân vật Gemini, bảng tham chiếu và công cụ sửa mặt (`ghep-mat*.mjs`, `mat-ld001.tsv`) đã xóa. Các mục về ảnh nhân vật, sửa mặt, tư thế bên dưới chỉ còn là lịch sử.
+
 Lập 2026-12-07 để mở session mới làm tiếp. Đọc file này trước, rồi mở các file nó trỏ tới. Chuẩn hình luôn ở `references/edit-yeu-cau.md` (mục "Hoạt hình 2D" và "Chuyển động").
 
 ## Đã chốt
@@ -41,12 +43,12 @@ Nhật ký từng ảnh (link cuộc trò chuyện Gemini, đánh giá): `art/nh
 2. **Tạo bù tư thế**: xong (đợt 4, 2026-12-07, 13 ảnh). Bảng tra tư thế nào dùng file nào: mục 4 của `art/ke-hoach-render-ld001.md`.
 3. **Ảnh sửa mặt**: xong 23/23 (2026-12-08). Danh sách `art/mat-ld001.tsv`, cách làm ở mục "Sửa mặt" cuối `art/ke-hoach-render-ld001.md`.
    - Việc sau ld001: làm **bảng biểu cảm cho các tư thế cơ bản** của diễn viên chính (đứng, đi, ngồi xổm, quỳ, ngồi ghế; mỗi tư thế một bảng 2×2: nhắm, lo, khóc, sững) để các tập sau dùng lại, không gọi Gemini. Mỗi bảng sửa trên chính hình tư thế đó; không ghép mặt chéo giữa các tư thế khác góc đầu.
-4. **Dựng cảnh ld001**: đang làm. Cảnh 1–7 (chương 1–2) người dùng duyệt 2026-12-08; cảnh 8–13 (chương 3–4) đã dựng, bản thử ngắn `out/ld001/thu-ngan-2.mp4` chờ duyệt. Dựng hết bằng giọng tạm; render cuối chạy sau khi chọn giọng (chốt 2026-12-08).
+4. **Dựng cảnh ld001**: đang làm. Cảnh 1–7 (chương 1–2) người dùng duyệt 2026-12-08; cảnh 8–13 (chương 3–4) duyệt 2026-12-08; cảnh 14–21 (chương 5–6) duyệt 2026-12-08; cảnh 22–26 (chương 7) đã dựng, bản thử ngắn `out/ld001/thu-ngan-4.mp4` chờ duyệt. Dựng hết bằng giọng tạm; render cuối chạy sau khi chọn giọng (chốt 2026-12-08).
    - Khung: `src/hoat-hinh/` (`cau.ts` neo câu, `Canh.tsx` máy quay và thị sai, `NhanVat.tsx`, `hieu-ung.tsx`, `HoatHinh.tsx` composition). Dữ liệu cảnh: `src/tap/ld001/`.
    - Không làm phụ đề (người dùng dặn 2026-12-08).
    - Lệnh: `node scripts/moc-cau.mjs ld001 [--giong-tam]`, `node scripts/render-canh.mjs ld001 [--canh=1-7]`. Cách làm ở `san-xuat.md` mục 5, chuẩn ở `edit-yeu-cau.md` mục "Dựng cảnh".
-   - Còn: cảnh 14–37 (chương 5–9); hiệu ứng hồn ma, tro xếp chữ, lửa trắng, tan thành hơi nước (đã có `Lua`, `GiayViet`).
-   - Khớp giọng thật: lấy mốc câu từ file chương bằng Whisper (`@remotion/openai-whisper`, mốc từng chữ, so với kịch bản), ghi `cau.json`, render lại. Chưa làm.
+   - Còn: cảnh 22–37 (chương 7–9); hiệu ứng tan thành hơi nước. Đã có: `Lua` (cam, xanh, trắng), `GiayViet`, `TroChu` (chữ tro), hồn ma (`NhanVat ma`).
+   - Khớp giọng thật: đã làm 2026-12-08 bằng dò khoảng lặng (`moc-cau --giong-that`), không cần Whisper. Chương 1: 90 câu, 170 khoảng lặng, chỉ câu "Cạch." lệch tốc độ.
    - Bản thử gửi người dùng: chỉ 1–2 phút (người dùng chê bản 10 phút dài).
 5. **Giọng thật**: chưa có `.env`, bản thử dùng giọng macOS tạm. Cần cấu hình GenMax rồi gen giọng cho 9 chương. **Điểm còn bỏ ngỏ**: giọng thật ra mỗi chương một mp3, chưa có mốc từng câu. Cách đề xuất: gen từng câu rồi ghép (giống `moc-cau --giong-tam`), hoặc dò khoảng lặng giữa câu.
 6. **Đổi tên bước 6 từ "Footage" thành "Cảnh hoạt hình"** trong `SKILL.md`, các file hướng dẫn, `scripts/status.mjs` và script liên quan. Mục Footage và Khung YouTube trong `edit-yeu-cau.md` vẫn áp dụng cho tới khi dựng xong tập hoạt hình đầu tiên.

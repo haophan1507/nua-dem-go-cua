@@ -6,17 +6,47 @@
   "voice": {
     "provider": "minimax",
     "model": "speech-2.8-hd",
-    "voiceId": "",
+    "voiceId": "22c9410f-1a4d-4530-9611-d9d427a8f0c7",
     "language": "Vietnamese",
     "speed": 1,
     "tempo": 1.1
   },
   "chapters": [
     {
-      "title": "Tên chương 1"
+      "title": "Tên chương 1",
+      "startSec": 0
     },
     {
-      "title": "Tên chương 2"
+      "title": "Tên chương 2",
+      "startSec": 260.43
+    },
+    {
+      "title": "Chương 3",
+      "startSec": 515.6
+    },
+    {
+      "title": "Chương 4",
+      "startSec": 752.26
+    },
+    {
+      "title": "Chương 5",
+      "startSec": 984.71
+    },
+    {
+      "title": "Chương 6",
+      "startSec": 1254.23
+    },
+    {
+      "title": "Chương 7",
+      "startSec": 1487.3
+    },
+    {
+      "title": "Chương 8",
+      "startSec": 1764.55
+    },
+    {
+      "title": "Chương 9",
+      "startSec": 2098.72
     }
   ],
   "parts": [
@@ -46,6 +76,7 @@
   "thumbText": "Tên truyện in hoa, *cụm nhấn* tô đỏ",
   "thumbTag": "Truyện linh dị",
   "thumbFocus": "50% 30%",
-  "thumbBg": null,
-  "introSec": 0
+  "thumbBg": "ld001/thumb-bg.jpg",
+  "introSec": 0,
+  "audioSrc": "ld001/audio.mp3"
 }

@@ -59,6 +59,7 @@ Kể về kẻ ác dùng "hắn", "cô ta", "bà ta" để người nghe biết 
 **Kỹ thuật khác**:
 - Mở giữa cảnh (chỉ chương 1, sau văn án): kiệu hoa đang đi, dao kề cổ, giọt nước đen sắp rớt xuống mặt.
 - **Cả truyện là một mạch liền**, nghe như truyện dài không chia chương. Chương 2 trở đi mở bằng câu đi tiếp cảnh hoặc thời gian của chương trước ("Khi tôi còn đang ngồi xổm…", "Sáng hôm sau…"). Không mở chương bằng câu tóm tắt hay câu móc kiểu "Ông Tần đến tận tiệm, và việc đầu tiên ông làm là…" (người dùng xóa loại câu này ở 5/8 chương ld001, 2026-12-06). Lời chuyển phần TikTok do render thêm, không viết vào chương (`edit-yeu-cau.md` mục TikTok).
+- **Góc nhìn của người kể** (bản có hình, từ 2026-12-08): "tôi" kể lại khi chuyện đã qua nên được nhận xét. Mỗi chương 1–2 câu: giải thích phong tục bằng hiểu biết của nghề ("Dân làm hàng mã đều biết…"), hoặc nhìn lại ("Sau này nghĩ lại, tôi mới thấy…"). Đặt ngay sau khi một nút vừa gỡ, không đặt giữa cảnh căng hay sát trước câu treo. Vẫn là giọng nhân vật: không xưng "mình", không gọi "các bạn", không bình bằng giọng người ngoài. Không quá 2 câu liền. Bình luận của người dẫn kênh chỉ ở góc bình cuối tập (`edit-yeu-cau.md` mục Đoạn kết).
 - **Luật nhắc lại nguyên văn** mỗi lần xuất hiện (người nghe nhận ra, rợn hơn).
 - Tiếng động một chữ làm nhịp: "Cạch." "Rầm." "Coong." Gõ cửa ba tiếng: "Cộc. Cộc. Cộc."
 - Khi căng: câu ngắn dần, mỗi câu một hành động; dừng đoạn ở chi tiết rợn nhất, không giải thích ngay. Câu cụt chỉ dùng ở đỉnh căng, không rải khắp chương (mục 5).
@@ -157,6 +158,8 @@ Không đưa các dòng "Lưu ý" trong file nguồn vào `chNN.tts.txt`.
 - [ ] `pa`: chương có chứng cứ hoặc suy luận mới; kết luận không dựa riêng vào lời ma.
 - [ ] Mọi câu thoại rõ ai nói.
 - [ ] Kết bằng câu treo.
-- [ ] Chương 1: văn án kết bằng câu chốt, cảnh nguy, rồi bối cảnh; câu tên kênh ở cuối chương; không lý lịch trong ~250 chữ đầu.
+- [ ] Có 1–2 câu góc nhìn của người kể, đặt sau nút vừa gỡ.
+- [ ] Chương cuối: có góc bình 120–200 chữ sau câu kết truyện.
+- [ ] Chương 1: văn án kết bằng câu chốt, cảnh nguy, rồi bối cảnh; không câu mời đăng ký; không lý lịch trong ~250 chữ đầu.
 - [ ] Cảnh nặng đã làm nhẹ.
 - [ ] So với bản gốc, không còn câu chữ trùng.

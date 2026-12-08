@@ -123,3 +123,11 @@ Mẫu: 60 video gần nhất mỗi kênh; 2 video nhiều lượt xem nhất m�
 - Câu tên kênh đặt sau cảnh nguy (khớp luật hiện có ở `truyen.md` mục 4).
 - Tốc độ đọc 260–273 từ/phút cho giọng AI ở các kênh này, sát mức 266 chữ/phút đang dùng; vẫn phải đo lại trên giọng của mình.
 - Thể loại `pa` có thêm hai kênh trinh thám nhỏ (11,8k và 14,6k đăng ký) đạt trung vị 26–36k: số liệu cho `pa` vẫn là mẫu nhỏ.
+
+## Anh Chàng IT: mẫu hình nét phẳng (thêm 2026-12-08)
+
+Kênh @anhchangit, 21,4 nghìn người đăng ký, 56 video (xem 2026-12-08). Tóm tắt truyện văn học, kiếm hiệp, dân gian, video 15–70 phút. Người dùng chọn làm mẫu hình cho kênh. Video xem mẫu: `https://www.youtube.com/watch?v=_5_rdRhJT6E`.
+
+- Nhân vật nét phẳng rất đơn giản: đầu tròn, mắt chấm, thân ngắn, viền đậm. Nền vẽ kỹ hơn nhiều (phố cổ đêm trăng, vườn có hòn non bộ).
+- Cứ vài giây có một thay đổi: nhân vật ló ra sau tảng đá, bóng lén đi ngang, số "10" bật lên, mắt hóa đồng xu, cổ dài ra.
+- Phụ đề cứng ở dưới. Giọng kể vui, cà khịa.

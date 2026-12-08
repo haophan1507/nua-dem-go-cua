@@ -12,7 +12,7 @@ import {epPaths, ID_RE} from './lib/paths.mjs';
 // ---- Cấu hình: chỉnh theo giọng đọc của kênh ----
 const LE = 'lẻ';        // 105 = "một trăm lẻ năm"; giọng Bắc hay dùng "linh"
 const NGHIN = 'nghìn';  // giọng Nam hay dùng "ngàn"
-export const WORDS_PER_MIN = 266; // gen 1,0 + tempo 1,1; ước tính, đo lại sau tập đầu
+export const WORDS_PER_MIN = 239; // gen 1,0 + tempo 1,1; đo trên ld001 ngày 2026-12-08 (9.516 chữ, 39,8 phút)
 const LONG_SENTENCE = 35; // số chữ
 // Từ nhạy cảm cần nói giảm nói tránh (bảng thay ở references/van-phong.md mục 5). Chỉ báo, không tự sửa.
 export const SENSITIVE = ['chết', 'giết', 'sát hại', 'tự tử', 'tự sát', 'xác chết', 'máu'];

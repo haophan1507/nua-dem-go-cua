@@ -86,9 +86,9 @@ export const Canh5: React.FC = () => {
         mat={[[n('Tôi đứng im'), 'lo']]} />
       {/* Bác Lương: xách xô đi vào, đặt xô bước tới, cúi nhặt giày, quay đi */}
       <NhanVat vai="dv-ong-cu" tt="4-1" x={1330} y={Y} cao={600} vao={0} hien={[0, dung]} />
-      <NhanVat vai="dv-ong-cu" tt="1-1" chop x={[[dung, 1330], [dung + 60, 960]]} y={Y} cao={600} hien={[dung, nhat]} giat={[n('Bác gật đầu')]} />
-      <NhanVat vai="dv-ong-cu" tt="4-3" x={1010} y={Y} cao={560} hien={[nhat, di]} giat={[n('Tay bác run'), n('Tay bác run') + 14]} />
-      <NhanVat vai="dv-ong-cu" tt="1-2" lat x={[[di, 1010], [di + 220, 2150]]} y={Y} cao={600} hien={[di, dur]} />
+      <NhanVat vai="dv-ong-cu" tt="1-1" lat chop x={[[dung, 1330], [dung + 60, 960]]} y={Y} cao={600} hien={[dung, nhat]} giat={[n('Bác gật đầu')]} />
+      <NhanVat vai="dv-ong-cu" tt="4-3" lat x={1010} y={Y} cao={560} hien={[nhat, di]} giat={[n('Tay bác run'), n('Tay bác run') + 14]} />
+      <NhanVat vai="dv-ong-cu" tt="1-2" x={[[di, 1010], [di + 220, 2150]]} y={Y} cao={600} hien={[di, dur]} />
     </TiemChay>
   );
 };

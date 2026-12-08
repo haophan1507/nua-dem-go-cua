@@ -14,18 +14,28 @@ Thiết lập đang áp dụng cho mọi tập, **thắng mọi file khác**. Đ
 | Đổi cảnh | Mỗi clip phát liền từ đầu đến hết, mờ chéo 1 giây sang clip sau; hết tag thì quay lại clip đầu | `src/footagePlan.ts` |
 | Chữ trên hình | Không có, ngoài logo và nhãn "Phần n/N" ở TikTok | `src/ui.tsx` |
 | Phụ đề | Tắt (`captionsSrc: ""`) | |
-| Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,1 lúc ghép (~266 chữ/phút, ước tính) | `episode.json` |
+| Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,1 lúc ghép (239 chữ/phút, đo trên ld001) | `episode.json` |
 | Độ to | -14 LUFS, đỉnh -1,5 dBTP; `audio.mp3` 48 kHz mono 160 kbps | `scripts/build-audio.mjs` |
 | Mã hóa YouTube | H.264 High 4.2, 8 Mbps, GOP 2 giây; AAC 192 kbps | `scripts/lib/ffmpeg-render.mjs` |
-| Độ dài tập | Hơn 30 phút sau khi tăng tốc: nhắm ≥ 9.000 chữ (~34 phút); từ 8.500 chữ là đạt | `scripts/status.mjs` |
+| Độ dài tập | Hơn 30 phút sau khi tăng tốc: nhắm ≥ 8.100 chữ (~34 phút); từ 7.700 chữ là đạt (~32 phút); tối đa 14.300 chữ (60 phút) | `scripts/status.mjs` |
 | Thứ tự render | YouTube trước, TikTok sau | |
 
 ## Đoạn mở
 
 - Video vào thẳng footage từ khung đầu, **không chào ở giây 0**. Chỉ chèn `channel/intro.mp3` khi `episode.json` có `"intro": true`.
 - Chương 1: (1) văn án 80–150 chữ, kết bằng câu chốt; (2) cảnh nguy giữa chừng có thoại; (3) mới lùi lại kể bối cảnh. Không đọc lý lịch nhân vật trong phút đầu.
-- Đoạn cuối chương 1, sau câu treo: "Các bạn đang nghe truyện tại <Tên kênh>, đừng quên đăng ký kênh nha."
+- Không chèn câu mời đăng ký giữa truyện (bỏ từ 2026-12-08, bản có hình: câu này ngắt mạch truyện). Lời mời chỉ ở cuối tập.
 - TikTok vào thẳng truyện.
+
+## Đoạn kết: góc bình
+
+Chốt 2026-12-08 (bản có hình). Truyện kể xong thì có một đoạn **góc bình** ngắn rồi mới hết video.
+
+- Dài 120–200 chữ (khoảng 30–50 giây). Viết ở cuối chương cuối, sau câu kết truyện, tách thành đoạn riêng.
+- Câu đầu báo truyện đã hết và đổi vai: người dẫn kênh xưng "mình", gọi "các bạn". Không xưng "tôi" như nhân vật.
+- Nói một ý đáng nghĩ (luật cấm, hình ảnh chính, lựa chọn của nhân vật), không kể tóm tắt cốt truyện. Kết bằng một câu hỏi cho người xem và một câu mời đăng ký.
+- Hình: đổi sang khung riêng của góc bình, người xem nhận ra truyện đã hết. Mốc chương YouTube "Góc bình".
+- TikTok: góc bình nằm cuối phần cuối.
 
 ## TikTok: phạm vi và số phần
 
@@ -69,9 +79,28 @@ Chốt 2026-12-06: **đăng full truyện trên TikTok**, chia nhiều phần n�
 Chốt 2026-12-06: **cả kênh chuyển từ footage sang hoạt hình 2D cắt ghép**. Các mục Footage, Khung YouTube ở trên vẫn áp dụng cho tới khi dựng xong tập thử.
 
 - **Phong cách A (bán chibi)**: đầu khoảng một phần tư thân, mắt to có tròng, đổ bóng hai tông, viền nâu sẫm đều nét, vân giấy; tông đêm, một nguồn sáng ấm. Nhân vật diễn lại từng cảnh như kênh linh dị hoạt hình, độ chỉn chu như kênh motion graphics.
-- **Ghép ba lớp**: nền AI (không người), nhân vật và đạo cụ AI trên nền xám rồi tách nền, hiệu ứng bằng code.
+- **Ghép ba lớp**: nền AI (không người), đạo cụ AI trên nền xám rồi tách nền; nhân vật và hiệu ứng bằng code (xem mục Nét phẳng).
 - **Prompt và bảng màu**: `art/mau-anh-ai.html`. Sổ vai và kho bối cảnh: `art/doan-dien-vien.md`. Tên file theo trang prompt.
 - Chưa chốt: công cụ tạo ảnh, khung TikTok dọc, phụ đề trên hình.
+
+### Nét phẳng (chốt 2026-12-08, thắng các mục Phong cách A và Chuyển động khi trái nhau)
+
+Bản thử 1 phút đầu ld001 (`src/hoat-hinh/phang/ThuPhang.tsx`) được duyệt 2026-12-08. Mẫu tham khảo: kênh tóm tắt truyện hoạt hình nét phẳng, khoảng 21 nghìn người đăng ký (tên ở `research/phan-tich-kenh.md`). Lý do đổi: bản bán chibi dùng ảnh liền khối đứng yên gần một phút mỗi cảnh, người dùng thấy không mượt, xem lâu sẽ chán.
+
+| Mục | Quy tắc |
+|---|---|
+| Nhân vật | Vẽ bằng code (SVG), không tạo ảnh Gemini. Đầu tròn to, thân ngắn khoảng hai đầu, viền đậm đều, màu phẳng, mắt chấm. Bộ phận rời: mắt (con ngươi, lòng trắng khi sợ), lông mày, miệng, má, tóc, thân, hai tay, hai chân. Code: `src/hoat-hinh/phang/NguoiPhang.tsx`. |
+| Nền | Giữ kho nền vẽ sẵn (`public/kho/nen/`), làm mờ nhẹ và giảm màu (`blur(1.4px) saturate(0.78) contrast(0.92)`) để nhân vật nổi lên. |
+| Đạo cụ cầm, mặc | Vật nhân vật cầm trên tay, đội, mặc hoặc đặt sát người (nón, giày, bùa, sổ, đèn, dao, chén, chỉ đỏ) **vẽ bằng code** theo đúng lối nhân vật: màu phẳng, viền đậm cùng màu viền nhân vật, không vân, không đổ bóng. Lý do (2026-12-08): ảnh Gemini có vân và nét mảnh, đặt cạnh nhân vật nét phẳng nhìn lệch rõ. Vẽ một lần, dùng lại mọi truyện. |
+| Đạo cụ lớn | Vật đứng trong cảnh, không ai cầm (kiệu, quan tài, bàn thờ, giếng) giữ ảnh vẽ sẵn (`public/kho/dc/`, `public/<mã-tập>/`), cho làm mờ và giảm màu gần bằng nền để chìm vào khung cảnh. Vật cần cử động (ổ khóa, chìa, tua, giấy bay) vẽ bằng code. |
+| Nhịp | Cứ một đến hai câu kể, khoảng 3–6 giây, phải có một thay đổi: đổi góc máy, nhân vật làm động tác mới, đổi biểu cảm hoặc một chi tiết bật lên. Thay quy tắc "giữ một khung liền" ở mục Chuyển động. |
+| Cử động | Mọi thay đổi trên người chuyển mềm trong khoảng 8 khung: biểu cảm, mắt liếc, tay giơ, mặt xoay. Miệng mấp máy khi nhân vật nói thành lời. Bước chân tự chạy khi nhân vật di chuyển. Run, mồ hôi, giật mình dùng cho cú sợ. |
+| Chi tiết bật lên | Chữ tiếng động (CẠCH, khụ, cộp), bong bóng hồi ức, vệt mùi, than âm ỉ. Giọng điệu rùng rợn, không dùng trò cười cường điệu của kênh mẫu. |
+| Hướng nhìn | Nhân vật vẽ nhìn thẳng; `quay` từ -1 tới 1 dời mắt miệng sang hai bên, `lat` lật cả người. Quy tắc hướng nhìn ở mục Dựng cảnh vẫn áp dụng. |
+| Bàn tay | Bàn tay mọi nhân vật là **hình tròn**, kể cả cảnh cận (`TayTronCan`): đồ cầm nằm trong lòng tay tròn, không vẽ ngón. Chỉ vẽ ngón (`BanTayCan`, `HaiTayNam`) khi chính ngón tay là chi tiết truyện (ngón út cong của Đồng). Lý do (2026-12-08): cận tay có ngón cầm chuỗi hạt bị chê dị, lệch với tay tròn của nhân vật. |
+| Cúi | Nhân vật nhìn thẳng nên cúi chào bằng cách hạ và co dọc thân trên, dời nét mặt xuống (`cui`); không xoay trong mặt phẳng ảnh, vì xoay trông như ngả ra sau (chê 2026-12-08). |
+
+Còn bỏ ngỏ: nhân vật nét phẳng chưa hòa hẳn với nền vẽ kỹ; vai khác ngoài Đồng chưa vẽ; ma, trang phục cưới chưa làm.
 
 ### Kho hình dùng chung (chốt 2026-12-06)
 
@@ -79,7 +108,7 @@ Không vẽ nhân vật riêng cho từng truyện. Mọi tập lấy hình từ
 
 | Loại | Quy tắc | Lưu ở |
 |---|---|---|
-| Đoàn diễn viên | Một nhóm vai cố định (mã `dv-*`), mỗi vai đóng nhiều truyện. Mỗi vai có bảng xoay, bảng biểu cảm, 8–10 tư thế (vai phụ 3–4). Tên nhân vật trong truyện chỉ là nhãn; hình lấy theo vai. Đăng ký vai và phân vai ở `art/doan-dien-vien.md`. | `public/kho/<mã-vai>/`, tham chiếu ở `public/kho/tham-chieu/` |
+| Đoàn diễn viên | Một nhóm vai cố định (mã `dv-*`), mỗi vai đóng nhiều truyện. **Vẽ bằng code** (từ 2026-12-08): mỗi vai là một khai báo trong `vai.ts` trên khung người chung `NguoiPhang.tsx`; không còn ảnh tư thế, bảng xoay, bảng biểu cảm. Tên nhân vật trong truyện chỉ là nhãn; hình lấy theo vai. Phân vai ở `art/doan-dien-vien.md`. | `src/hoat-hinh/phang/vai.ts` |
 | Bối cảnh chung | Một kho nền không người (mã `nen-*`), dùng lại giữa các tập. Mỗi nền vẽ bản đêm trước. Một số nền có thêm bản ngày. | `public/kho/nen/` |
 | Đạo cụ chung | Đồ vật hay gặp (đèn dầu, nhang, bùa, chuông, chỉ đỏ...), vẽ tách riêng để code điều khiển. | `public/kho/dc/` |
 | Ảnh riêng của tập | Mỗi tập thêm **5–10 ảnh**: cận cảnh, đạo cụ đặc thù, ảnh bìa. Không thêm nhân vật hay nền mới vào phần này; cần vai hoặc nền mới thì đăng ký vào kho chung. | `public/<mã>/` |
@@ -118,6 +147,8 @@ Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậ
 | Neo câu | Cảnh và nhịp neo vào câu kể bằng mấy chữ đầu câu, không ghi số giây. Đổi lời kể hay đổi giọng thì mốc tự đi theo. |
 | Mốc câu | `public/<mã>/cau.json`: mỗi câu có chương, thứ tự, chữ, giây bắt đầu, giây kết thúc. Chưa có giọng thật thì dùng giọng tạm (macOS `say -v Linh`) hoặc ước theo 266 chữ/phút. |
 | Đổi tư thế giữa cảnh | Cắt thẳng ở đầu câu kể có hành động mới (đứng lên, ngồi xuống), không hòa tan. Có thể kèm máy quay đổi cỡ nhẹ. **Ước đoán**, chờ người dùng xem bản thử. |
+| Hướng nhìn | Trước khi đặt một tư thế, mở ảnh gốc xem nhân vật nhìn sang trái hay phải, không đoán theo tư thế khác của cùng vai. Hai người nói chuyện thì mặt quay vào nhau; người đi thì mặt nhìn theo hướng đi. Ảnh nhìn ngược thì lật (`lat`). Đã soát 2026-12-08: nhìn phải là `dv-ong-cu` mọi tư thế trừ `4-4`; `dv-co-gai-tre` `1-3`, `3-1`, `5-1`, `5-2`, `5-3`, `6-3`, và `2-3` (lùi sang trái, mắt liếc phải); `dv-dai-gia 2-2`; `dv-dan-ong-gay 3-1`, `3-2`. Nhìn trái là `dv-co-gai-tre` `1-2`, `6-4`; `dv-thay-cung 1-2`; `dv-ong-cu 4-4`. Các tư thế còn lại nhìn gần thẳng. |
+| Đồ trên tay | Đạo cụ nhân vật cầm phải đặt đúng chỗ bàn tay đo trên ảnh gốc (tỉ lệ theo bề ngang và chiều cao ảnh), rồi chụp khung phóng to để kiểm tra. Tư thế đã vẽ sẵn đồ trên tay thì đặt đạo cụ đè đúng lên món đó. |
 | Thiếu ảnh | Dùng ảnh gần nhất trong kho, ghi vào mục "Tạm dùng" của bảng cảnh. Không dừng dựng chỉ vì thiếu một đạo cụ. |
 | Chữ trên hình | Chữ trong đạo cụ (đơn hàng, biên lai) vẽ bằng code đè lên ảnh. Phụ đề chưa làm. |
 | Render | Remotion render từng cảnh thành clip, ffmpeg nối clip và ghép audio. Không render cả tập trong một lần chạy. |
@@ -136,3 +167,9 @@ Cách viết code Remotion: dùng skill `remotion-best-practices` (cài 2026-12-
 - 2026-12-06: thử con rối bộ phận rời cho Mạc Đồng (máy quay đứng yên, đầu và tay hai đoạn cử động): người dùng duyệt đúng hướng. Chớp mắt đúng nhịp 3–6 giây, bản thử chớp dày bị chê.
 - 2026-12-07: bỏ con rối cắt khớp (bản 8 bị chê khớp thô); thử hình liền khối, bản 9 hòa tan sang tư thế co rúm bị chê đột ngột và quay sai hướng; bản 10 ngả người và đổi mặt sợ trên cùng một hình được duyệt, chốt làm chuẩn.
 - 2026-12-08: chốt cách dựng cảnh hoạt hình: neo cảnh vào câu kể, Remotion render từng cảnh, ffmpeg nối; đổi tư thế giữa cảnh bằng cắt thẳng (chờ duyệt bản thử).
+- 2026-12-08: bản thử chương 7 bị chê bác Lương quay lưng với Đồng và đôi giày nằm ở khuỷu tay. Thêm quy tắc hướng nhìn và đồ trên tay; sửa hướng bác Lương ở cảnh 5, 12, 13, 17, 18, 19, 22, 25, 26; soát mọi vai, sửa thêm Đồng ở cảnh 10, 17, 19, 21, 26 và bóng cha ở cảnh 21.
+- 2026-12-08: người dùng chê bản bán chibi không mượt, đưa kênh mẫu nét phẳng; bản thử 1 phút nhân vật vẽ bằng code được duyệt. Chốt chuyển sang nét phẳng (mục Nét phẳng).
+- 2026-12-08: duyệt đoàn diễn viên nét phẳng 26 vai. Xóa ảnh nhân vật Gemini (`public/kho/dv-*`, `public/kho/tham-chieu/`) và công cụ sửa mặt; cảnh ld001 cũ giữ code để tham khảo tới khi dựng lại, nhưng không còn render được.
+- 2026-12-08: đo trên giọng thật ld001 (Huyền Anh, speed 1,0, tempo 1,1): 9.516 chữ đọc 39,8 phút, 239 chữ/phút, chậm hơn ước tính 266 khoảng 10%. Đổi chuẩn sang 239: đạt từ 7.700 chữ, nhắm ≥ 8.100, tối đa 14.300.
+- 2026-12-08: bỏ câu mời đăng ký cuối chương 1 (bản có hình, ngắt mạch truyện); lời mời chỉ ở cuối tập.
+- 2026-12-08: thêm góc nhìn của người kể trong truyện (`van-phong.md` mục 4) và góc bình ngắn cuối tập (mục Đoạn kết). Chưa có số liệu giữ chân; đo sau vài tập.

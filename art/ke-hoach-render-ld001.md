@@ -87,7 +87,7 @@ Thời lượng: khoảng 36 phút, chia cho 37 cảnh thì trung bình hơn 58 
 | Công an (`dv-cong-an`) | ngồi ghi lời khai | 0 | 0 | 0 |
 | Dân làng, người hầu (`dv-dan-lang`) | đứng, đứng nhìn, giật mình (3–5 biến thể) | 0 | 0 | 0 (đã có vai `dv-dan-lang-nam`, `dv-dan-lang-nu`) |
 
-Tổng ảnh sửa mặt: khoảng 50. Lượt làm: mỗi ảnh một lần sửa trên Gemini, một lần chạy `ghep-mat.mjs`, một lần xem bằng mắt.
+Ước tính ban đầu khoảng 50 ảnh sửa mặt; thực tế cần 23 (2026-12-08), vì các tư thế đợt 4 đã vẽ sẵn biểu cảm đúng cảnh (Đồng sợ, khóc ôm gối; cô Hà quát, ngã, nằm rơi lệ; ông Tần gào, đau, trống rỗng; cậu Tần nhắm, mở, cười; Hạnh áo thô cười, rơi lệ). Danh sách và trạng thái: `art/mat-ld001.tsv`.
 
 ## 4. Bảng tra tư thế (đối chiếu 2026-12-07, cập nhật sau đợt 4 cùng ngày)
 
@@ -165,6 +165,18 @@ Sửa tay trong `public/` (chạy lại `cat-hang-loat --lai` sẽ mất): `dv-p
 
 Prompt đợt 4: `art/prompt-dot4.md` (ảnh tham chiếu: bảng xoay thu nhỏ JPEG 1600 px). Mọi tư thế ld001 cần đã có; hình mờ chỉ còn ở dân làng (đám đông đứng xa).
 
-## Prompt sửa mặt (làm sau khi cắt ảnh)
+## Sửa mặt (biểu cảm, mắt nhắm)
 
-Gắn đúng hình đã cắt của một tư thế: "Edit this image: change only the facial expression to <biểu cảm>. Keep the pose, body, clothes, hair, colours, line art, background and image size exactly the same." Rồi ghép bằng `node scripts/anh/ghep-mat.mjs`. Mắt nhắm: "eyes closed, relaxed". Biểu cảm chung: khóc, sợ, sững sờ, cười mếu, cười hiền, hoảng, trống rỗng, gào. Chỉ làm cho tư thế thật sự dùng.
+Danh sách: `art/mat-ld001.tsv` (vai, tư thế, biểu cảm, ô mặt, cách ghép). Ghép cả lượt: `node scripts/anh/ghep-mat-hang-loat.mjs art/mat-ld001.tsv`. File ra: `public/kho/<vai>/tu-the-<n>-<k>-<biểu cảm>.webp`, ví dụ `dv-co-gai-tre/tu-the-1-4-khoc.webp`.
+
+**Đã có (2026-12-08), 22/23:** Đồng 1-1 nhắm, lo, dứt khoát; 1-3 khóc, nhắm; 1-4 khóc, nhắm; 3-1, 5-1, 5-2, 6-4 nhắm; 6-3 cười mếu (cả hình). Cô Hà 2-3 khóc; 2-2, 4-1 nhắm. Bác Lương 1-1, 5-2 nhắm. Ông Tần 2-2 nhắm, hoảng (cả hình). Thầy Thạch 4-2 nhắm. Quản gia 3-2 nhắm. Ông Mạc 3-2 cười, nhắm. **Còn thiếu:** quản gia 3-3 nhắm (Gemini lỗi 4 lần).
+
+Không làm: ông Tần cười (tư thế 2-2 đã cười sẵn), quản gia 3-3 lo âu (đã vẽ sẵn mặt lo).
+
+**Cách làm trên Gemini** (chạy được 2026-12-08): một tab, tài khoản `/u/1`; mở chat, gửi "Hello", chờ trả lời; bấm "+" chọn "Tạo hình ảnh" (nhãn giữ cho các lượt sau); rồi làm nối tiếp trong chat đó, mỗi lượt gắn hình tư thế trên nền trắng (cắt từ kho, thêm lề trắng 60 px). Ảnh về có viền đen dày khoảng 110–150 px: script tự cắt.
+
+Prompt biểu cảm: "Use only the image I attached in this message. Edit this image: change only the facial expression to <biểu cảm>. Keep the pose, body, clothes, hair, colours, line art, plain white background and image size exactly the same. Do not add anything else."
+
+Prompt mắt nhắm (giữ đầu, vì Gemini hay cúi hoặc xoay đầu): "Use only the image I attached in this message. Edit this image: close both eyes (a natural blink) and change nothing else. Do not move, tilt, turn or resize the head; keep the eyebrows, nose, mouth, face shape, hair, body, clothes, colours, line art, plain white background and image size exactly the same."
+
+Khi Gemini xoay hay cúi đầu: ảnh biểu cảm dùng một lần thì để cách `ca-hinh` (dùng cả hình Gemini); ảnh mắt nhắm phải khớp hình gốc nên tạo lại. Mắt phía xa sát lọn tóc bị sót: thêm `--elip` và ô mặt chỉ ôm dải mắt.

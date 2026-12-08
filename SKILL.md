@@ -56,7 +56,8 @@ node scripts/footage-preview.mjs <tag>         # 6: chốt tốc độ footage
 node scripts/anh/cat-hang-loat.mjs [tu-the|dc|nen|ld001] [--chay-thu] [--lai]   # hoạt hình: cắt, bỏ sao Gemini, nén WebP cả kho một lượt
 node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>   # hoạt hình: tách nền, cắt từng hình (WebP)
 node scripts/anh/bo-sao.mjs <ảnh|thư-mục> <ra>   # hoạt hình: bỏ ngôi sao Gemini khỏi ảnh toàn khung
-node scripts/anh/ghep-mat.mjs <gốc.webp> <ảnh-sửa.png> <ra.webp> [--tile=0.74 --dich=4,4]   # hoạt hình: ghép biểu cảm vào hình liền khối
+node scripts/anh/ghep-mat.mjs <gốc.webp> <ảnh-sửa.png> <ra.webp> <x0,y0,x1,y1> [--elip]   # hoạt hình: ghép biểu cảm vào hình liền khối
+node scripts/anh/ghep-mat-hang-loat.mjs art/mat-ld001.tsv [--lai]   # hoạt hình: ghép cả bảng sửa mặt (cắt viền đen, tách nền, ghép)
 node scripts/build-audio.mjs ld001             # 7: ghép audio, ghi mốc chương
 node scripts/prep-thumb.mjs ld001 raw/anh.jpg  # 7: ảnh nhân vật cho bìa
 node scripts/render-episode.mjs ld001 [--only=youtube|tiktok|cover|thumb]   # 7: render

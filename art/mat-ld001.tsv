@@ -1,0 +1,27 @@
+# Ảnh sửa mặt ld001: một dòng một ảnh. Dùng: node scripts/anh/ghep-mat-hang-loat.mjs art/mat-ld001.tsv
+# cột: vai | tư thế | biểu cảm | ô mặt x0,y0,x1,y1 (điểm ảnh hình gốc) | cách: ghep (chỉ thay mặt) hoặc ca-hinh (dùng cả hình Gemini, khi Gemini xoay đầu) | tùy chọn ghep-mat | mô tả biểu cảm trong prompt
+# ảnh Gemini: raw/art/doan-dien-vien/mat/<vai>-<tư thế>-<biểu cảm>.png; ra: public/kho/<vai>/tu-the-<tư thế>-<biểu cảm>.webp
+dv-co-gai-tre	1-1	nham	128,100,322,270	ghep	-	eyes closed, relaxed (a natural blink)
+dv-co-gai-tre	1-1	lo	128,100,322,270	ghep	-	worried
+dv-co-gai-tre	1-4	khoc	175,120,370,265	ghep	-	crying quietly: tears running down both cheeks, eyebrows raised in the middle, lips pressed together and trembling
+dv-co-gai-tre	1-3	khoc	225,130,415,285	ghep	-	crying quietly: tears running down both cheeks, eyebrows raised in the middle, lips pressed together and trembling
+dv-co-gai-tre	6-3	cuoi-meu	380,95,550,255	ca-hinh	-	crying and smiling at the same time: wet shining eyes with tears on the cheeks, a small trembling smile
+dv-co-gai-tre	1-1	dut-khoat	128,100,322,270	ghep	-	determined: a calm, firm gaze straight ahead, eyebrows slightly lowered, lips closed in a straight line
+dv-phu-nu-trung-nien	2-3	khoc	100,165,345,360	ghep	-	crying with remorse: tears on the cheeks, eyebrows knitted upward, mouth slightly open
+dv-dai-gia	2-2	hoang	200,145,345,320	ca-hinh	-	terrified: eyes wide open with small pupils, eyebrows raised, mouth slightly open
+dv-dan-ong-gay	3-2	cuoi	410,190,560,400	ghep	-	a faint, gentle, peaceful smile with soft eyes
+dv-co-gai-tre	1-3	nham	225,130,415,285	ghep	-	eyes closed, relaxed (a natural blink)
+dv-co-gai-tre	1-4	nham	175,120,370,265	ghep	-	eyes closed, relaxed (a natural blink)
+dv-co-gai-tre	3-1	nham	150,130,320,290	ghep	-	eyes closed, relaxed (a natural blink)
+dv-co-gai-tre	5-1	nham	165,135,385,215	ghep	--elip	eyes closed, relaxed (a natural blink)
+dv-co-gai-tre	5-2	nham	130,130,290,265	ghep	--elip	eyes closed, relaxed (a natural blink)
+dv-co-gai-tre	6-4	nham	170,175,380,320	ghep	-	eyes closed, relaxed (a natural blink)
+dv-phu-nu-trung-nien	4-1	nham	130,160,360,335	ghep	-	eyes closed, relaxed (a natural blink)
+dv-phu-nu-trung-nien	2-2	nham	130,170,290,335	ghep	-	eyes closed, relaxed (a natural blink)
+dv-ong-cu	1-1	nham	190,140,375,320	ghep	-	eyes closed, relaxed (a natural blink)
+dv-ong-cu	5-2	nham	225,170,430,345	ghep	-	eyes closed, relaxed (a natural blink)
+dv-dai-gia	2-2	nham	200,145,345,320	ghep	-	eyes closed, relaxed (a natural blink)
+dv-thay-cung	4-2	nham	120,160,310,300	ghep	-	eyes closed, relaxed (a natural blink)
+dv-quan-gia	3-2	nham	95,150,345,315	ghep	-	eyes closed, relaxed (a natural blink)
+dv-quan-gia	3-3	nham	85,140,310,300	ghep	-	eyes closed, relaxed (a natural blink)
+dv-dan-ong-gay	3-2	nham	410,190,560,400	ghep	-	eyes closed, relaxed (a natural blink)

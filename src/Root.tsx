@@ -9,6 +9,9 @@ import {Overlay} from './ui';
 import {bridgeFor, bridgeSpan, partRange, type Bridge, type EpisodeProps, type FootageItem} from './types';
 import {validateEpisode} from './validate';
 import {ThuConRoi, CON_ROI_SECONDS} from './ThuConRoi';
+import {HoatHinh, tinhHoatHinh, type HoatHinhProps} from './hoat-hinh/HoatHinh';
+
+const hoatHinhMacDinh: HoatHinhProps = {ma: 'ld001', canh: [], giong: 'ld001/giong-tam.wav', amThanh: true, cau: []};
 
 export {FPS};
 // YouTube: khung ngang 16:9. TikTok: khung dọc 9:16. Ảnh bìa YouTube 1280×720.
@@ -71,6 +74,8 @@ export const Root = () => (
   <>
     <Composition id="Episode" component={Story} fps={FPS} {...YOUTUBE}
       durationInFrames={FPS * 60} defaultProps={defaults} calculateMetadata={loadEpisode} />
+    <Composition id="HoatHinh" component={HoatHinh} fps={FPS} {...YOUTUBE} durationInFrames={FPS * 60}
+      defaultProps={hoatHinhMacDinh} calculateMetadata={tinhHoatHinh} />
     <Composition id="ThuConRoi" component={ThuConRoi} fps={FPS} {...YOUTUBE} durationInFrames={Math.round(CON_ROI_SECONDS * FPS)} />
     <Composition id="Clip" component={Clip} fps={FPS} {...TIKTOK}
       durationInFrames={FPS * 60} defaultProps={{...defaults, part: 1}} calculateMetadata={loadEpisode} />

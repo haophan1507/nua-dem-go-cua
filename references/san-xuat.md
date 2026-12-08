@@ -123,12 +123,13 @@ Tùy chọn render: `--only=youtube|tiktok|clips|cover|thumb` (`clips` = TikTok 
 
 ## 5. Quy tắc code
 
-- **Đường render**: mặc định ffmpeg. Remotion chỉ vẽ ảnh tĩnh (nền `BackdropYoutube`/`BackdropTiktok`, lớp phủ `OverlayYoutube`/`OverlayTiktok`), `scripts/lib/ffmpeg-render.mjs` ghép footage, nền, lớp phủ, audio. Vị trí clip dùng chung ở `src/footagePlan.ts`. Sửa `Story.tsx`/`FootageTrack.tsx` thì sửa `ffmpeg-render.mjs` cho khớp.
+- **Hoạt hình (ld001 trở đi)**: dữ liệu cảnh ở `src/tap/<mã>/canh.ts` (cảnh, nhịp neo câu, hình, đạo cụ), khung dùng chung ở `src/hoat-hinh/` (`NhanVat`, `Canh`, hiệu ứng). Mốc câu: `node scripts/moc-cau.mjs <mã> [--giong-tam]` ghi `public/<mã>/cau.json`. Render: `node scripts/render-canh.mjs <mã> [--canh=1-7]` render từng cảnh ra `out/<mã>/canh/`, rồi ffmpeg nối và ghép audio. Chuẩn hình ở `edit-yeu-cau.md` mục "Dựng cảnh".
+- **Đường render footage (tập cũ)**: mặc định ffmpeg. Remotion chỉ vẽ ảnh tĩnh (nền `BackdropYoutube`/`BackdropTiktok`, lớp phủ `OverlayYoutube`/`OverlayTiktok`), `scripts/lib/ffmpeg-render.mjs` ghép footage, nền, lớp phủ, audio. Vị trí clip dùng chung ở `src/footagePlan.ts`. Sửa `Story.tsx`/`FootageTrack.tsx` thì sửa `ffmpeg-render.mjs` cho khớp.
 - Mọi thứ là hàm của `frame`. Không CSS transition, CSS animation, `Math.random()`, `Date`; cần ngẫu nhiên thì `random(seed)`.
 - Media dùng `@remotion/media`; font dùng `loadFont` của `@remotion/google-fonts` với subset `vietnamese`.
 - Chữ vào ease-out, ra ease-in, ra nhanh bằng ~nửa lúc vào. Không di chuyển chữ khi người xem đang đọc.
 - Vùng an toàn (`src/ui.tsx`): TikTok trên 180, dưới 520, trái 80, phải 160.
-- Hiệu ứng chạy suốt video (chỉnh màu, vignette, lớp phủ) thêm vào chuỗi lọc của `ffmpeg-render.mjs`, không render cả tập bằng Remotion.
+- Tập footage: hiệu ứng chạy suốt video (chỉnh màu, vignette, lớp phủ) thêm vào chuỗi lọc của `ffmpeg-render.mjs`, không render cả tập bằng Remotion. Tập hoạt hình: chỉnh màu, góc tối, hạt nhiễu nằm trong `Canh`, render từng cảnh.
 
 ## 6. Lỗi hay gặp
 

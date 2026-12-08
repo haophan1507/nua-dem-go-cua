@@ -110,6 +110,18 @@ Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậ
 | Nhịp đổi cảnh | Đổi cảnh theo câu kể, không theo số giây cố định. Không có tiếng vút, tiếng click ở mỗi lần đổi cảnh; chỉ dùng tiếng động nhấn cho cú sợ. |
 | Kiểm tra | Sau mỗi lần dựng thử: xuất vài khung hình bằng `npx remotion still` hoặc ffmpeg, xem bằng mắt, sửa rồi dựng lại. Với tập dài, kiểm tra trên đoạn 30–60 giây trước khi render cả tập. |
 
+### Dựng cảnh (chốt 2026-12-08, thử trên ld001)
+
+| Mục | Quy tắc |
+|---|---|
+| Cảnh | Một cảnh là một địa điểm liền khung (bảng cảnh của tập, ví dụ `art/ke-hoach-render-ld001.md` mục 2). Trong cảnh chia **nhịp**, mỗi nhịp bắt đầu ở một câu kể. |
+| Neo câu | Cảnh và nhịp neo vào câu kể bằng mấy chữ đầu câu, không ghi số giây. Đổi lời kể hay đổi giọng thì mốc tự đi theo. |
+| Mốc câu | `public/<mã>/cau.json`: mỗi câu có chương, thứ tự, chữ, giây bắt đầu, giây kết thúc. Chưa có giọng thật thì dùng giọng tạm (macOS `say -v Linh`) hoặc ước theo 266 chữ/phút. |
+| Đổi tư thế giữa cảnh | Cắt thẳng ở đầu câu kể có hành động mới (đứng lên, ngồi xuống), không hòa tan. Có thể kèm máy quay đổi cỡ nhẹ. **Ước đoán**, chờ người dùng xem bản thử. |
+| Thiếu ảnh | Dùng ảnh gần nhất trong kho, ghi vào mục "Tạm dùng" của bảng cảnh. Không dừng dựng chỉ vì thiếu một đạo cụ. |
+| Chữ trên hình | Chữ trong đạo cụ (đơn hàng, biên lai) vẽ bằng code đè lên ảnh. Phụ đề chưa làm. |
+| Render | Remotion render từng cảnh thành clip, ffmpeg nối clip và ghép audio. Không render cả tập trong một lần chạy. |
+
 Cách viết code Remotion: dùng skill `remotion-best-practices` (cài 2026-12-06 bằng `npx remotion skills add`, nằm ở `.agents/skills/`, liên kết vào `.claude/skills/`). Cập nhật bằng `npx remotion skills add` hoặc skill `remotion-upgrade`.
 
 ## Nhật ký
@@ -123,3 +135,4 @@ Cách viết code Remotion: dùng skill `remotion-best-practices` (cài 2026-12-
 - 2026-12-06: thử bản 2 ld001 (cắt khung 1,5–3 giây, cận mặt đổi biểu cảm, máy quay lia, vòng đỏ): người dùng chê thiếu tự nhiên, zoom cố tình, đổi mặt không mục đích. Bỏ các quy tắc đó; hướng tiếp theo là cho nhân vật tự cử động.
 - 2026-12-06: thử con rối bộ phận rời cho Mạc Đồng (máy quay đứng yên, đầu và tay hai đoạn cử động): người dùng duyệt đúng hướng. Chớp mắt đúng nhịp 3–6 giây, bản thử chớp dày bị chê.
 - 2026-12-07: bỏ con rối cắt khớp (bản 8 bị chê khớp thô); thử hình liền khối, bản 9 hòa tan sang tư thế co rúm bị chê đột ngột và quay sai hướng; bản 10 ngả người và đổi mặt sợ trên cùng một hình được duyệt, chốt làm chuẩn.
+- 2026-12-08: chốt cách dựng cảnh hoạt hình: neo cảnh vào câu kể, Remotion render từng cảnh, ffmpeg nối; đổi tư thế giữa cảnh bằng cắt thẳng (chờ duyệt bản thử).

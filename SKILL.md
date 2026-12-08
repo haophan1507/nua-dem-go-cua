@@ -60,7 +60,9 @@ node scripts/anh/ghep-mat.mjs <gốc.webp> <ảnh-sửa.png> <ra.webp> <x0,y0,x1
 node scripts/anh/ghep-mat-hang-loat.mjs art/mat-ld001.tsv [--lai]   # hoạt hình: ghép cả bảng sửa mặt (cắt viền đen, tách nền, ghép)
 node scripts/build-audio.mjs ld001             # 7: ghép audio, ghi mốc chương
 node scripts/prep-thumb.mjs ld001 raw/anh.jpg  # 7: ảnh nhân vật cho bìa
-node scripts/render-episode.mjs ld001 [--only=youtube|tiktok|cover|thumb]   # 7: render
+node scripts/render-episode.mjs ld001 [--only=youtube|tiktok|cover|thumb]   # 7: render (tập footage)
+node scripts/moc-cau.mjs ld001 [--chuong=1-2] [--giong-tam]   # hoạt hình: mốc từng câu kể, giọng tạm macOS
+node scripts/render-canh.mjs ld001 [--canh=1-7] [--lai]   # hoạt hình: render từng cảnh, nối, ghép audio
 node scripts/status.mjs [ld001]                # bước hiện tại, kiểm tra audio, tiêu đề, bìa
 npm run studio                                 # xem trước
 ```

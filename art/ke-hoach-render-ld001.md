@@ -68,6 +68,17 @@ Thời lượng ước tính theo số chữ (khoảng 266 chữ/phút). Cột "
 
 Thời lượng: khoảng 36 phút, chia cho 37 cảnh thì trung bình hơn 58 giây mỗi cảnh. Mỗi cảnh là một khung liền, nhân vật cử động theo chuẩn mới, không có các cú cắt cận mặt.
 
+### Cảnh 1–7 đã dựng (2026-12-08): ảnh tạm và ảnh còn thiếu
+
+| Cảnh | Tạm dùng | Nên tạo thêm |
+|---|---|---|
+| 1 | Đèn dầu `kho/dc/bang-01-1`; kiệu, giày tách nền từ `dc-kieu-hoa`, `dc-giay-giay` thành `public/ld001/kieu-hoa.webp`, `giay-giay.webp` | |
+| 2 | Nền `nen-tiem-hang-ma-dem` (đêm, đèn bàn) thay tiệm ở thành phố; tư thế `5-3` đã có điện thoại kẹp tai | `nen-tiem-hang-ma-tp` nếu muốn khác tiệm ở trấn |
+| 3 | Xe `kho/dc/bang-09-3` (xe sedan đen nhìn ngang); nhãn "Tần Thị" vẽ bằng code ở kính trước; quản gia `3-1` cúi chào | Xe đen nhìn chéo 3/4 thấy kính chắn gió |
+| 4–7 | Nền `nen-tiem-chay-dem` chỉnh sang ngày bằng code | Bản ngày của nền tiệm cháy |
+| 6 | Ghế gỗ vẽ bằng code (SVG); phong bì `kho/dc/bang-11-1` | `dc-ghe-go` |
+| 7 | Bắt tay `cc-bat-tay` thay cận cảnh nắm ngón út; đơn đặt hàng vẽ bằng code (chữ viết tay Dancing Script); Đồng đọc đơn `2-1` kèm tờ giấy vẽ bằng code | `cc-nam-ngon-ut` (tay ông Tần miết ngón út cong) |
+
 ## 3. Gói render từng nhân vật
 
 Đếm theo số **ảnh mới cần tạo trên Gemini** (sửa mặt hoặc tạo mới), không tính ảnh đã có trong bảng tư thế. "Hình gốc" là tư thế đã cắt trong `public/kho/<mã-vai>/`; file cụ thể cho từng tư thế ở mục 4.

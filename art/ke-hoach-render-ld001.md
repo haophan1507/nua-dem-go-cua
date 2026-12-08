@@ -169,11 +169,11 @@ Prompt đợt 4: `art/prompt-dot4.md` (ảnh tham chiếu: bảng xoay thu nhỏ
 
 Danh sách: `art/mat-ld001.tsv` (vai, tư thế, biểu cảm, ô mặt, cách ghép). Ghép cả lượt: `node scripts/anh/ghep-mat-hang-loat.mjs art/mat-ld001.tsv`. File ra: `public/kho/<vai>/tu-the-<n>-<k>-<biểu cảm>.webp`, ví dụ `dv-co-gai-tre/tu-the-1-4-khoc.webp`.
 
-**Đã có (2026-12-08), 22/23:** Đồng 1-1 nhắm, lo, dứt khoát; 1-3 khóc, nhắm; 1-4 khóc, nhắm; 3-1, 5-1, 5-2, 6-4 nhắm; 6-3 cười mếu (cả hình). Cô Hà 2-3 khóc; 2-2, 4-1 nhắm. Bác Lương 1-1, 5-2 nhắm. Ông Tần 2-2 nhắm, hoảng (cả hình). Thầy Thạch 4-2 nhắm. Quản gia 3-2 nhắm. Ông Mạc 3-2 cười, nhắm. **Còn thiếu:** quản gia 3-3 nhắm (Gemini lỗi 4 lần).
+**Đã có (2026-12-08), đủ 23/23:** Đồng 1-1 nhắm, lo, dứt khoát; 1-3 khóc, nhắm; 1-4 khóc, nhắm; 3-1, 5-1, 5-2, 6-4 nhắm; 6-3 cười mếu (cả hình). Cô Hà 2-3 khóc; 2-2, 4-1 nhắm. Bác Lương 1-1, 5-2 nhắm. Ông Tần 2-2 nhắm, hoảng (cả hình). Thầy Thạch 4-2 nhắm. Quản gia 3-2, 3-3 nhắm. Ông Mạc 3-2 cười, nhắm.
 
 Không làm: ông Tần cười (tư thế 2-2 đã cười sẵn), quản gia 3-3 lo âu (đã vẽ sẵn mặt lo).
 
-**Cách làm trên Gemini** (chạy được 2026-12-08): một tab, tài khoản `/u/1`; mở chat, gửi "Hello", chờ trả lời; bấm "+" chọn "Tạo hình ảnh" (nhãn giữ cho các lượt sau); rồi làm nối tiếp trong chat đó, mỗi lượt gắn hình tư thế trên nền trắng (cắt từ kho, thêm lề trắng 60 px). Ảnh về có viền đen dày khoảng 110–150 px: script tự cắt.
+**Cách làm trên Gemini** (chạy được 2026-12-08): mỗi tab một tài khoản (`/u/1` và `/u/0` đều chạy lại được từ chiều 2026-12-08); mở chat, gửi "Hello", chờ trả lời; bấm "+" chọn "Tạo hình ảnh" (nhãn giữ cho các lượt sau); rồi làm nối tiếp trong chat đó, mỗi lượt gắn hình tư thế trên nền trắng (cắt từ kho, thêm lề trắng 60 px). Ảnh về có viền đen dày khoảng 110–150 px: script tự cắt.
 
 Prompt biểu cảm: "Use only the image I attached in this message. Edit this image: change only the facial expression to <biểu cảm>. Keep the pose, body, clothes, hair, colours, line art, plain white background and image size exactly the same. Do not add anything else."
 

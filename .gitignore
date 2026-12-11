@@ -16,6 +16,9 @@ public/*
 # Kho hình hoạt hình và ảnh riêng từng tập: đã cắt, sửa tay, không sinh lại được (bản gốc Gemini không giữ)
 !public/kho/
 !public/ld001/
+# Âm thanh hiệu ứng: chỉ giữ bản đã chuẩn hóa; bản gốc goc.mp3 tải lại được theo sfx-giay-phep.md
+!public/sfx/
+public/sfx/*/goc.mp3
 public/*/*.wav
 episodes/*/*/audio/
 episodes/*/*/out/*.mp4

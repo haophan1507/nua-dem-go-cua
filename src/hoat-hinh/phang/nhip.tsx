@@ -30,7 +30,7 @@ export type Nguoi = {
   h?: number; // hướng nhìn trên màn hình -1 (trái) .. 1 (phải); khuôn tự đổi sang nhìn người kia khi có hai người
   an?: boolean; // chưa vào khung hoặc đã rời
   phu?: boolean; // người đứng nền (quản gia): không tính khi người khác tự nhìn sang nhau
-  ma?: number; cam?: Cam; bieu?: BieuCam; seed?: string; vienSang?: string; mauTay?: string;
+  ma?: number; tron?: number; cam?: Cam; bieu?: BieuCam; seed?: string; vienSang?: string; mauTay?: string;
 };
 export type VatLon = {
   src?: string; C?: React.FC; // ảnh trong public/ (cũ) hoặc vẽ bằng code (gốc ở giữa đáy)
@@ -62,6 +62,7 @@ export type ChiTiet = {
   toi?: {T?: Toi; P?: Toi}; // tay chĩa tới điểm (tính bằng gocToi); thắng tayT/tayP
   cam?: Cam; di?: Di; hien?: [Tg, Tg];
   liec?: [Tg, number][]; // mắt liếc trái phải theo thời gian (-1..1), thay cho hướng nhìn của mắt, không đổi hướng mặt
+  tron?: number | [Tg, number][]; // mặt trơn 0..1 theo thời gian (thắng `tron` của người trong dàn cảnh)
   // chỉ cho đồ lớn (vật) trong dàn cảnh:
   xoay?: number | [Tg, number][]; // góc nghiêng (độ) theo thời gian
   rung?: [Tg, number?, number?][]; // rung lắc tắt dần: [thời điểm, độ dài (khung), biên (độ)]

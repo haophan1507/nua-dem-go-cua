@@ -40,7 +40,9 @@ const Mach: React.FC<{tu: number; den: number; nhip: number}> = ({tu, den, nhip}
   if (frame < tu || frame >= den) return null;
   const ph = ((frame - tu) % nhip) / nhip;
   const xung = Math.exp(-ph * 9) * 0.9 + Math.exp(-Math.abs(ph - 0.28) * 14) * 0.45;
-  const vao = interpolate(frame, [tu, tu + 10, den - 10, den], [0, 1, 1, 0], clamp);
+  // nhịp ngắn (câu nửa giây) không đủ 20 khung cho hiện vào và mờ đi: thu hai đoạn lại cho mốc vẫn tăng dần
+  const m = Math.min(10, (den - tu - 1) / 2);
+  const vao = m > 0 ? interpolate(frame, [tu, tu + m, den - m, den], [0, 1, 1, 0], clamp) : 0;
   return <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, rgba(150,10,10,${0.3 * xung * vao}) 100%)`}} />;
 };
 
@@ -175,7 +177,7 @@ export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may, locThem = '', a
     const bieu: [number, import('./NguoiPhang').BieuCam][] = typeof ct.bieu === 'string' ? [[0, ct.bieu]]
       : [[0, st.bieu ?? 'thuong'], ...((ct.bieu ?? []).map(([t, b]) => [at(t), b]) as [number, import('./NguoiPhang').BieuCam][])];
     return (
-      <NguoiPhang key={k} x={x} y={y} s={s} lat={lat} seed={st.seed ?? k} vai={st.vai} tu={st.tu} ma={st.ma}
+      <NguoiPhang key={k} x={x} y={y} s={s} lat={lat} seed={st.seed ?? k} vai={st.vai} tu={st.tu} ma={st.ma} tron={ct.tron === undefined ? st.tron ?? 0 : moc(ct.tron, st.tron ?? 0)}
         quay={dau * h * 0.75} nhin={ct.liec ? moc(ct.liec.map(([t, g]) => [t, g * dau] as [Tg, number]), 0) : dau * h} nhinY={moc(ct.nhinY, 0)}
         tayT={tayMan[mapTay(lat, 'T')]} tayP={tayMan[mapTay(lat, 'P')]}
         cui={moc(ct.cui, 0)} noi={(ct.noi ?? []).map(noi)} run={khoang(ct.run)} moHoi={khoang(ct.moHoi)} ngui={khoang(ct.ngui)} giat={(ct.giat ?? []).map(at)}

@@ -26,7 +26,9 @@ export const VetMui: React.FC<{tu: number; den: number; x0: number; y0: number; 
   const frame = useCurrentFrame();
   if (frame < tu || frame >= den) return null;
   const p = interpolate(frame, [tu, tu + 24], [0, 1], {...clamp, easing: ease});
-  const o = interpolate(frame, [tu, tu + 6, den - 8, den], [0, mo, mo, 0], clamp);
+  // đoạn ngắn hơn 14 khung: thu hiện vào và mờ đi theo tỉ lệ cho mốc vẫn tăng dần
+  const k = Math.min(1, (den - tu - 1) / 14);
+  const o = k > 0 ? interpolate(frame, [tu, tu + 6 * k, den - 8 * k, den], [0, mo, mo, 0], clamp) : 0;
   return (
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: o}}>
       {Array.from({length: n}, (_, k) => {

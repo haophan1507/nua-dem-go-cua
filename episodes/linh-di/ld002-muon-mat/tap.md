@@ -4,7 +4,7 @@
      Ô trống = chưa quyết. Ghi "gợi ý: ..." khi đã đề xuất nhưng chưa chốt. -->
 
 - **Truyện nguồn**: ld002, stories/linh-di/ld002-muon-mat.md
-- **Bước hiện tại**: 3 (chờ người dùng duyệt kịch bản bản hoạt hình), rồi 5 (giọng)
+- **Bước hiện tại**: 6 (dựng chương 1, chờ người dùng xem)
 - **Cập nhật**: 2026-12-12
 
 ## Quyết định
@@ -20,9 +20,9 @@
 | Tiêu đề YouTube (một câu) | MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Truyện linh dị |
 | Nhân vật: tên → cách gọi cố định | Lâm Nha (tôi, 17 tuổi), bà Trương (mẹ), bà dì Lục, bà Bạch, Lâm Bảo; các em gọi em Hai, Ba, Tư, Út |
 | Bối cảnh | Làng Thủy Khê bên hồ sen, miền quê Việt Nam |
-| Độ dài: số chương, phút; cách đủ độ dài | 10 chương, 12.333 chữ, ~46 phút ở 268 chữ/phút (đếm lại 2026-12-12) |
+| Độ dài: số chương, phút; cách đủ độ dài | 10 chương, 12.247 chữ, ~46 phút ở 268 chữ/phút (đếm lại 2026-12-12) |
 | Chia phần TikTok | P1 chương 1–3 / P2 chương 4–7 / P3 chương 8–10 (khoảng 14, 17, 15 phút) |
-| Giọng: dịch vụ, model, giọng, tốc độ (nguồn chính: `voice` trong `episode.json`) | |
+| Giọng: dịch vụ, model, giọng, tốc độ (nguồn chính: `voice` trong `episode.json`) | GenMax MiniMax speech-2.8-hd, giọng Cộng đồng Huyền Anh (22c9410f-1a4d-4530-9611-d9d427a8f0c7, cùng ld001, giọng nữ hợp người kể Nha), gen tốc độ 1.0, tempo 1.2 khi dựng |
 | Footage: chủ đề, nguồn, tag | Bỏ: tập hoạt hình nét phẳng (`kieu: hoat-hinh`), danh sách cảnh ở `bang-canh.md` |
 | Ảnh bìa: ảnh nhân vật (nguồn); chữ = tên truyện trong tiêu đề | |
 | Teaser TikTok 60–90 giây | |
@@ -33,7 +33,7 @@
 - [x] 2. Dàn ý: `outline.md`, có mục "Khác biệt"
 - [x] 3. Viết chương: `script/chNN.tts.txt`
 - [x] 4. Soát TTS (script sạch; chưa đọc lướt bắt lỗi): báo cáo `normalize-vi.mjs` sạch; đã đọc lướt bắt lỗi theo mục 4B (`san-xuat.md` 1), ghi nhật ký
-- [ ] 5. Giọng: `audio/chNN.mp3`
+- [x] 5. Giọng: `audio/chNN.mp3` (người dùng nghe chương 1, duyệt 2026-12-12)
 - [ ] 6. Footage: `public/footage/<tag>/`
 - [ ] 7. Render: `out/`
 
@@ -55,3 +55,5 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 - 2026-12-02: đổi bảng "Khác bản gốc" thành mục "Khác biệt" (dấu vân tay, so với tập trước, so với kênh khác); dò kênh khác, ghi ở ô Kênh khác đã kể.
 - 2026-12-12: chuyển ld002 sang bản hoạt hình theo chuẩn ld001 (`viet-cho-hoat-hinh.md`). Chương 1 mở bằng câu móc và lời chào, bỏ văn án đọc đầu và câu mời đăng ký; chương 9 viết lại thành góc bình 176 chữ; "Cạch. Cạch." đổi thành mốc `[muong-go-bat 1.0]` (tiếng chưa có trong kho); lời gián tiếp thành trực tiếp, thêm nhãn người nói, 1–2 câu góc nhìn người kể mỗi chương. Ba subagent soát (logic, văn phong, dòng thời gian), Claude kiểm từng phát hiện rồi sửa: mẹ nói "tối nay" để bốn lễ liền bốn đêm; Bảo đầy tháng (không phải ba tháng) ở ch4; mặt thật nằm trên kệ, Bảo mặc bóng; mẹ mang mặt tạm; em Hai dặn cách trả mặt (ch6); bà Lục giao gương vì đứa mặt nguyên phải cầm; bà Lục thuê đò bà Bạch; hồn các em về nhà; giấu em Hai trong chum gạo; mẹ xưng "cháu" với dì; luật gọi tên trong gương; nhiều câu dài, lặp từ. Không nhận: luật "tiếng gọi đầu tiên thuộc về ai" (Bảo đã gọi chị ở ch7, nhận thì cao trào ch8 mất căng). Lập `bang-canh.md` (49 cảnh, lịch truyện, cơ chế mặt, đồ cần mới). `episode.json` thêm `kieu: hoat-hinh` và tên 9 chương. Chờ: người dùng duyệt kịch bản; chọn giọng.
 - 2026-12-12: nhận góp ý người dùng (file "muon mat 1.txt"): nhập các chỗ sửa câu chữ; viết lại câu "rất lạnh, rất rõ: không" (ch1) và "Chị còn sống" (ch3); thêm cảm giác rợn khi Nha thấy mặt em Ba trong mảnh gương (ch2). Phần xuống hồ viết lại thành cao trào và tách đôi: ch6 "Xuống hồ" (luật hồ cho mượn hơi, nén nhang, hốc trống mang chữ Nha), ch7 "Nén nhang" (Nha ở quá giờ để nghe hết, suýt mất mặt, bà Bạch kéo lên, vết trắng ở thái dương). Chương 7–9 cũ đổi thành 8–10; nối vết trắng vào ch8, ch9, ch10. Cả tập 10 chương, 12.333 chữ. Chờ người dùng duyệt ch6, ch7.
+- 2026-12-12: duyệt lại cả 10 chương theo yêu cầu người dùng (Claude tự đọc, không dùng subagent). Dòng thời gian, luật, xưng hô khớp. Sửa: tiếng giày thành tiếng guốc (ch2); hứa với em Hai "đêm tới" thay "đêm nay" vì lúc ấy đã quá nửa đêm (ch3); mẹ là đứa "của đợt trước", bỏ "năm ấy mẹ con tên Quế" vì mẹ vẫn tên Quế (ch5); lỗi "mẹ gọi là tôi dạ" thành "mẹ gọi thì tôi dạ" (ch7); rút ch9 từ 1.495 xuống 1.399 chữ, bỏ chỗ lặp "Bảo nhìn mẹ, môi chụm lại", tách câu dài; bà dì Lục "chẳng ai rõ từ đâu đến" mâu thuẫn với người họ Trương, đổi thành sáng nay không ai thấy, cũng không ai đi tìm (ch10). Dựng lại `kich-ban-duyet.txt` từ các chương. Ghi voiceId vào `episode.json`, chạy gen-voice cả tập và 5 lời chuyển phần TikTok.
+- 2026-12-12: gen-voice xong 15 file, 53.935 credit. Giọng thô dài 55 phút 27 giây (tốc độ 1,0), sau tempo 1,2 còn khoảng 46 phút 13 giây; đo được 265 chữ/phút, lệch 1% so với 268 nên giữ nguyên số chữ chuẩn.

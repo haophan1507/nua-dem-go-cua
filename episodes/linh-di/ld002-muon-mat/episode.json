@@ -4,41 +4,51 @@
   "voice": {
     "provider": "minimax",
     "model": "speech-2.8-hd",
-    "voiceId": "",
+    "voiceId": "22c9410f-1a4d-4530-9611-d9d427a8f0c7",
     "language": "Vietnamese",
     "speed": 1,
     "tempo": 1.2
   },
   "chapters": [
     {
-      "title": "Bữa sáng không có mặt"
+      "title": "Bữa sáng không có mặt",
+      "startSec": 0
     },
     {
-      "title": "Kế hoạch thứ nhất"
+      "title": "Kế hoạch thứ nhất",
+      "startSec": 295.12
     },
     {
-      "title": "Giữ gương"
+      "title": "Giữ gương",
+      "startSec": 536.26
     },
     {
-      "title": "Cậu con trai"
+      "title": "Cậu con trai",
+      "startSec": 828.73
     },
     {
-      "title": "Người mượn nhiều mặt nhất"
+      "title": "Người mượn nhiều mặt nhất",
+      "startSec": 1070.35
     },
     {
-      "title": "Xuống hồ"
+      "title": "Xuống hồ",
+      "startSec": 1360.03
     },
     {
-      "title": "Nén nhang"
+      "title": "Nén nhang",
+      "startSec": 1647.81
     },
     {
-      "title": "Dạy em gọi chị"
+      "title": "Dạy em gọi chị",
+      "startSec": 1887.4
     },
     {
-      "title": "Trả mặt"
+      "title": "Trả mặt",
+      "startSec": 2172.84
     },
     {
-      "title": "Mặt mẹ"
+      "title": "Mặt mẹ",
+      "startSec": 2494.64
     }
   ],
   "parts": [
@@ -68,6 +78,6 @@
   "thumbText": "Tên truyện in hoa, *cụm nhấn* tô đỏ",
   "thumbTag": "Truyện linh dị",
   "thumbFocus": "50% 30%",
-  "thumbBg": null,
+  "thumbBg": "ld002/thumb-bg.jpg",
   "introSec": 0
 }

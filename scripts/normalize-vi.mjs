@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {epPaths, ID_RE} from './lib/paths.mjs';
+import {MOC_RE, boMoc} from './lib/moc-am.mjs';
 
 // ---- Cấu hình: chỉnh theo giọng đọc của kênh ----
 const LE = 'lẻ';        // 105 = "một trăm lẻ năm"; giọng Bắc hay dùng "linh"
@@ -109,7 +110,9 @@ const keepCase = (orig, rep) => (/^\p{Lu}\p{Ll}/u.test(orig) ? rep[0].toUpperCas
 const month = (m) => (m === 4 ? 'tư' : readInt(m));
 
 export const normalize = (text) => {
-  let s = text.replace(/\r\n?/g, '\n');
+  // Mốc hiệu ứng [tên giây] giữ nguyên: thay bằng ký tự riêng (không chữ số) rồi trả lại ở cuối
+  const moc = [];
+  let s = text.replace(/\r\n?/g, '\n').replace(MOC_RE, (m) => `\uE000${String.fromCharCode(0xE100 + moc.push(m) - 1)}`);
 
   // Markdown, emoji, ký hiệu
   s = s.replace(/^\s*#{1,6}\s*/gm, '')
@@ -164,7 +167,8 @@ export const normalize = (text) => {
     .replace(/ +([,.!?;:…])/g, '$1')
     .replace(/^ +| +$/gm, '')
     .replace(/\n{3,}/g, '\n\n')
-    .trim();
+    .trim()
+    .replace(/\uE000([\uE100-\uEFFF])/g, (m, c) => moc[c.charCodeAt(0) - 0xE100]);
   return s + '\n';
 };
 
@@ -175,7 +179,8 @@ const top = (arr, n = 30) => {
   return [...c].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => (v > 1 ? `${k} (${v})` : k));
 };
 
-export const report = (out) => {
+export const report = (raw) => {
+  const out = boMoc(raw); // mốc hiệu ứng không đọc, không tính
   const words = out.match(/[\p{L}\p{N}]+/gu) ?? [];
   const foreign = words.filter((w) => /[fjwzFJWZ]/.test(w) || /^[A-Z]{2,}$/.test(w));
   const sentences = out.split(/(?<=[.!?…])\s+|\n+/).filter((x) => x.trim());

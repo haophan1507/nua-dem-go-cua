@@ -14,6 +14,7 @@ import {readdir, readFile, writeFile, mkdir, access, rename} from "node:fs/promi
 import path from "node:path";
 import {epPaths, ROOT, CHANNEL, introText, bridgeLines} from "./lib/paths.mjs";
 import {voiceHash, readVoiceMeta, writeVoiceMeta} from "./lib/voice.mjs";
+import {boMoc} from "./lib/moc-am.mjs";
 
 const API = "https://api.genmax.io";
 const POLL_EVERY_MS = 4000;
@@ -120,7 +121,8 @@ const jobs = [];
 for (const f of files) {
   const n = Number(f.match(/\d+/)?.[0]);
   if (only && !only.includes(n)) continue;
-  jobs.push({name: f.replace(".tts.txt", ".mp3"), text: (await readFile(path.join(dir, f), "utf8")).trim()});
+  // mốc hiệu ứng [tên giây] không đọc (scripts/lib/moc-am.mjs)
+  jobs.push({name: f.replace(".tts.txt", ".mp3"), text: boMoc(await readFile(path.join(dir, f), "utf8"))});
 }
 // Lời chuyển phần: vài giây mỗi câu, cùng giọng và tốc độ với tập. --only chỉ lọc chương, lời chuyển vẫn theo hash.
 if (!isChannel) for (const b of bridgeLines(savedJson.parts?.length ?? 0)) jobs.push({name: `${b.name}.mp3`, text: b.text});

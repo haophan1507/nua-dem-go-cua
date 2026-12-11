@@ -16,6 +16,7 @@ Thiết lập đang áp dụng cho mọi tập, **thắng mọi file khác**. Đ
 | Phụ đề | Tắt (`captionsSrc: ""`) | |
 | Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,1 lúc ghép (239 chữ/phút, đo trên ld001) | `episode.json` |
 | Độ to | -14 LUFS, đỉnh -1,5 dBTP; `audio.mp3` 48 kHz mono 160 kbps | `scripts/build-audio.mjs` |
+| Hiệu ứng (tập hoạt hình) | Nền thấp hơn giọng 7–10 dB, tự nén xuống khi có tiếng nhấn; tiếng nhấn thấp hơn giọng 2–4 dB; tối đa 1–2 lớp nền cùng lúc, `giat-minh` tối đa một lần mỗi chương. Tiếng động trong truyện là mốc `[tên giây]` trong kịch bản, không viết chữ tượng thanh cho giọng đọc. Bản trộn `tron.wav` đưa về -14 LUFS, đỉnh -1,5 dBTP | `scripts/tron-am.mjs`, `sfx-moc.json` của tập |
 | Mã hóa YouTube | H.264 High 4.2, 8 Mbps, GOP 2 giây; AAC 192 kbps | `scripts/lib/ffmpeg-render.mjs` |
 | Độ dài tập | Hơn 30 phút sau khi tăng tốc: nhắm ≥ 8.100 chữ (~34 phút); từ 7.700 chữ là đạt (~32 phút); tối đa 14.300 chữ (60 phút) | `scripts/status.mjs` |
 | Thứ tự render | YouTube trước, TikTok sau | |
@@ -99,9 +100,9 @@ Bản thử 1 phút đầu ld001 (`src/hoat-hinh/phang/ThuPhang.tsx`) được d
 | Mục | Quy tắc |
 |---|---|
 | Nhân vật | Vẽ bằng code (SVG), không tạo ảnh Gemini. Đầu tròn to, thân ngắn khoảng hai đầu, viền đậm đều, màu phẳng, mắt chấm. Bộ phận rời: mắt (con ngươi, lòng trắng khi sợ), lông mày, miệng, má, tóc, thân, hai tay, hai chân. Code: `src/hoat-hinh/phang/NguoiPhang.tsx`. |
-| Nền | Giữ kho nền vẽ sẵn (`public/kho/nen/`), làm mờ nhẹ và giảm màu (`blur(1.4px) saturate(0.78) contrast(0.92)`) để nhân vật nổi lên. |
+| Nền | **Vẽ bằng code** (chốt 2026-12-11): mỗi bối cảnh ghép từ khối dùng chung (`src/hoat-hinh/phang/canh/`), chia lớp sau và lớp trước người. Ngày, chiều, đêm, mưa, sương chỉ đổi bảng màu. Nét viền mảnh hơn nhân vật (3 so với 5), màu nhạt và ít tương phản hơn để nhân vật nổi lên. Kho ảnh `public/kho/nen/` chỉ còn dùng tới khi ld001 chuyển xong, rồi xóa. |
 | Đạo cụ cầm, mặc | Vật nhân vật cầm trên tay, đội, mặc hoặc đặt sát người (nón, giày, bùa, sổ, đèn, dao, chén, chỉ đỏ) **vẽ bằng code** theo đúng lối nhân vật: màu phẳng, viền đậm cùng màu viền nhân vật, không vân, không đổ bóng. Lý do (2026-12-08): ảnh Gemini có vân và nét mảnh, đặt cạnh nhân vật nét phẳng nhìn lệch rõ. Vẽ một lần, dùng lại mọi truyện. |
-| Đạo cụ lớn | Vật đứng trong cảnh, không ai cầm (kiệu, quan tài, bàn thờ, giếng) giữ ảnh vẽ sẵn (`public/kho/dc/`, `public/<mã-tập>/`), cho làm mờ và giảm màu gần bằng nền để chìm vào khung cảnh. Vật cần cử động (ổ khóa, chìa, tua, giấy bay) vẽ bằng code. |
+| Đạo cụ lớn | Vật đứng trong cảnh, không ai cầm (kiệu, quan tài, bàn thờ, giếng) cũng **vẽ bằng code** (chốt 2026-12-11), dùng nét và bảng màu của bối cảnh. Không còn ảnh Gemini cho nhân vật, nền hay đạo cụ; kế hoạch chuyển ở `art/ke-hoach-kho-code.md`. |
 | Nhịp | Cứ một đến hai câu kể, khoảng 3–6 giây, phải có một thay đổi: đổi góc máy, nhân vật làm động tác mới, đổi biểu cảm hoặc một chi tiết bật lên. Thay quy tắc "giữ một khung liền" ở mục Chuyển động. |
 | Cử động | Mọi thay đổi trên người chuyển mềm trong khoảng 8 khung: biểu cảm, mắt liếc, tay giơ, mặt xoay. Miệng mấp máy khi nhân vật nói thành lời. Bước chân tự chạy khi nhân vật di chuyển. Run, mồ hôi, giật mình dùng cho cú sợ. |
 | Chi tiết bật lên | Chữ tiếng động (CẠCH, khụ, cộp), bong bóng hồi ức, vệt mùi, than âm ỉ. Giọng điệu rùng rợn, không dùng trò cười cường điệu của kênh mẫu. |
@@ -195,4 +196,5 @@ Cách viết code Remotion: dùng skill `remotion-best-practices` (cài 2026-12-
 - 2026-12-08: đồng bộ tên truyện giữa tiêu đề YouTube, hai bìa và caption TikTok; bìa TikTok thêm tên truyện to; `status.mjs` kiểm tra chỗ lệch.
 - 2026-12-08: bỏ câu móc phần khỏi bìa TikTok vì khung chọn bìa cắt nhiều; bìa chỉ còn logo, tên truyện, nhãn phần.
 - 2026-12-09: ld001 xem xong; ghi ba điểm sửa cho tập sau (tay lỗi, nước mắt chưa ra từ hai mắt, lạm dụng biểu cảm ngạc nhiên) ở mục Nét phẳng.
+- 2026-12-11: chuyển cả nền, đạo cụ lớn và ảnh bìa sang vẽ bằng code, mở rộng kho (đích 110 vai, 80 bối cảnh, 300 đạo cụ); kế hoạch ở `art/ke-hoach-kho-code.md`.
 - 2026-12-09: tập hoạt hình bỏ bước footage; TikTok hoạt hình giữ khung ngang giữa khung dọc, viền nền cánh cửa trên dưới (`tiktok-hoat-hinh.mjs`, đã duyệt bản tạm, chưa render đủ).

@@ -26,7 +26,7 @@ Xung hỷ lấy ngày sinh cô dâu làm thuốc cho cậu cả. Người ký t�
 
 Tôi ngồi xuống sàn. Sáng nay tôi mới nghe chữ dại dột. Hóa ra đó là chữ của kẻ đã đẩy một cô gái mười tám tuổi tới chỗ phải chọn. Cô ấy không dại dột. Cô ấy đã chọn cách cuối cùng để không ai lấy được mình.
 
-Cạch.
+[chia-khoa-xoay 1.8]
 
 Tiếng ai mở khóa lớp cửa sắt ngoài cùng. Rồi ánh đèn pin quét qua khe cửa, lạnh, trắng, và một giọng đàn ông khô khốc, rất gần:
 
@@ -36,7 +36,7 @@ Là thầy Thạch.
 
 Tôi hất tay áo vào chậu lửa, tro tung lên, bóng tối đổ xuống. Tôi lăn ra sau chiếc kiệu, nín thở, tim đập đến đau. Mùi thuốc lào thoảng lên, nồng hẳn. Tấm màn kiệu phồng lên che khuất tôi như một cái ôm.
 
-Cộc. Cộc. Cộc.
+[go-cua-ba-tieng 1.5]
 
 Có tiếng gõ vào cánh cửa sắt. Rồi từ xa vọng đến một tiếng rầm, như chiếc xô gỗ bị đá văng. Thầy Thạch chửi khẽ: lão câm này. Tiếng giày đuổi theo, xa dần.
 

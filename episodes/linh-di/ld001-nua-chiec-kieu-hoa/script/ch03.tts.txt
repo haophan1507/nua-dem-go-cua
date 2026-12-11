@@ -12,9 +12,9 @@ Trong kho chỉ còn một ngọn đèn dầu, đặt trên đống giấy bạc
 
 Giữa kho là chiếc kiệu hoa cháy dở, nửa đen nửa đỏ. Nó tự rung lên.
 
-Khụ.
+[ho-khan 1.3]
 
-Rồi thêm một tiếng nữa. Khụ. Tiếng ho thứ hai khô hơn tiếng thứ nhất, như người vừa nuốt phải khói. Tấm màn kiệu động đậy. Không phải một cái hất lên, mà là một cái lõm xuống, như có ai đó vừa ngồi xuống bên trong và dựa lưng vào thành kiệu.
+Rồi thêm một tiếng nữa. [ho-khan 1.3] Tiếng ho thứ hai khô hơn tiếng thứ nhất, như người vừa nuốt phải khói. Tấm màn kiệu động đậy. Không phải một cái hất lên, mà là một cái lõm xuống, như có ai đó vừa ngồi xuống bên trong và dựa lưng vào thành kiệu.
 
 Tôi ngửi thấy mùi thuốc lào.
 
@@ -24,7 +24,7 @@ Tôi bước thêm một bước. Gạch dưới chân lạnh như đá mộ. Nh
 
 Tôi áp tay lên tấm màn cháy xém và nói với người ngồi trong kiệu: Cha, con về rồi. Lần này, con sẽ đốt cho hết.
 
-Cạch.
+[cach-go 0.8]
 
 Chiếc kiệu nghiêng về phía tôi như một người đang cúi xuống nghe, rồi trở về chỗ cũ. Mấy sợi tua đỏ cháy dở đung đưa trong bóng tối, không có gió. Không còn tiếng ho nữa. Nhưng tấm màn dưới tay tôi hơi nhấp nhô, nhịp nhàng, như một lồng ngực đang thở.
 

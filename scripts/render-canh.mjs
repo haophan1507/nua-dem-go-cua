@@ -1,7 +1,7 @@
 // node scripts/render-canh.mjs <mã> [--canh=1-7] [--giong=<file trong public/>] [--lai] [--chi-noi] [--gl=angle|swangle] [--concurrency=N]
 // Tập hoạt hình: Remotion render từng cảnh (không tiếng) ra out/<mã>/canh/canh-NN.mp4, rồi ffmpeg nối các cảnh
 // và ghép audio cắt đúng đoạn, ra out/<mã>/hoat-hinh[-<từ>-<đến>].mp4. Cảnh đã có clip thì bỏ qua (--lai: render lại).
-// Mốc cảnh lấy từ public/<mã>/cau.json (scripts/moc-cau.mjs). Giọng mặc định: public/<mã>/giong.wav (moc-cau --giong-that), không có thì giong-tam.wav.
+// Mốc cảnh lấy từ public/<mã>/cau.json (scripts/moc-cau.mjs). Audio mặc định: public/<mã>/tron.wav (tron-am), rồi giong.wav (moc-cau --giong-that), rồi giong-tam.wav.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,7 +13,8 @@ const args = process.argv.slice(2);
 const ma = args.find((a) => !a.startsWith('--'));
 const opt = Object.fromEntries(args.filter((a) => a.startsWith('--')).map((a) => a.slice(2).split('=')));
 if (!ma) { console.error('Cách dùng: node scripts/render-canh.mjs <mã> [--canh=1-7] [--giong=ld001/giong-tam.wav] [--lai]'); process.exit(1); }
-const giong = opt.giong ?? (fs.existsSync(path.join('public', ma, 'giong.wav')) ? `${ma}/giong.wav` : `${ma}/giong-tam.wav`);
+// audio: bản đã trộn hiệu ứng (tron-am) > giọng thật (moc-cau --giong-that) > giọng tạm
+const giong = opt.giong ?? [`${ma}/tron.wav`, `${ma}/giong.wav`, `${ma}/giong-tam.wav`].find((f) => fs.existsSync(path.join('public', f)));
 const ra = path.join('out', ma, 'canh');
 fs.mkdirSync(ra, {recursive: true});
 

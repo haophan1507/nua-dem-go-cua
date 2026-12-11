@@ -1,0 +1,72 @@
+{
+  "giongDb": 0,
+  "moc": {
+    "ho-khan": {"db": -2},
+    "cach-go": {"db": -1},
+    "chia-khoa-xoay": {"dai": 2.5, "db": -2},
+    "go-cua-ba-tieng": {"db": 0}
+  },
+  "cues": [
+    {"am": "drone-toi", "ch": 1, "tu": "Đêm thứ ba ở trấn Lạc Hà", "den": "Chào các bạn", "db": -3, "vao": 1, "ra": 2, "ghi": "nền ngắn dưới câu mở, tắt trước lời chào"},
+    {"am": "ho-khan", "ch": 1, "tu": "Đêm thứ ba ở trấn Lạc Hà", "cuoi": true, "lech": 0.2, "db": -3, "ghi": "câu mở nhắc tiếng ho của cha"},
+    {"am": "xe-cua-mo-dong", "ch": 1, "tu": "Ông bước xuống mở cửa xe", "lech": 0.6, "db": -3, "ghi": "quản gia mở cửa xe"},
+    {"am": "gio-rit-cua-so", "ch": 1, "tu": "Tiệm hàng mã nhà tôi nằm", "den": "Tiếng phanh xe", "db": -4, "vao": 3, "ra": 3, "ghi": "gió qua mái sập của tiệm cháy, chạy sang đầu chương 2"},
+    {"am": "giat-minh", "ch": 1, "tu": "Trên bậc cửa cháy xém", "lech": -0.6, "dai": 2.2, "db": -5, "ghi": "lộ đôi giày giấy"},
+
+    {"am": "xe-cua-mo-dong", "ch": 2, "tu": "Người quản gia mở cửa sau", "lech": -0.2, "db": -3, "ghi": "xe ông Tần dừng, mở cửa"},
+    {"am": "drone-toi", "ch": 2, "tu": "Và ông không buông", "den": "Tôi rút tay ra", "db": -3, "vao": 2, "ra": 3, "ghi": "ông Tần miết ngón út"},
+    {"am": "nhip-tim", "ch": 2, "tu": "Lâu đến mức tôi đếm được", "lech": 0.3, "dai": 4.5, "db": -4, "ghi": "đếm nhịp mạch"},
+    {"am": "giat-minh", "ch": 2, "tu": "Tôi cao đúng một mét sáu hai", "lech": -0.6, "dai": 2.3, "db": -3, "ghi": "câu treo cuối chương"},
+
+    {"am": "cua-sat-ket", "ch": 3, "tu": "Cửa khép", "lech": -0.2, "db": -2, "ghi": "cửa kho đóng"},
+    {"am": "chia-khoa-xoay", "ch": 3, "tu": "Chìa xoay hai vòng", "lech": -0.1, "dai": 2, "db": -2, "ghi": "quản gia khóa kho"},
+    {"am": "chan-giay-da-gach", "ch": 3, "tu": "Tôi nghe tiếng giày da của ông ta", "lech": 0.3, "dai": 4.5, "db": -4, "ghi": "giày da xa dần"},
+    {"am": "drone-toi", "ch": 3, "tu": "Trong kho chỉ còn một ngọn đèn dầu", "den": "Mà vì tôi nhớ cái buổi chiều", "db": -2, "vao": 3, "ra": 3, "ghi": "trong kho, tới lúc hồi ức cha dạy luật thì nhả"},
+    {"am": "kieu-cot-ket", "ch": 3, "tu": "Nó tự rung lên", "lech": -0.2, "db": -2, "ghi": "kiệu rung lần đầu"},
+    {"am": "drone-toi", "ch": 3, "tu": "Dưới câu luật, có thêm một dòng", "den": "Với nhà làm hàng mã", "db": -2, "vao": 2, "ra": 3, "ghi": "dòng chữ thứ hai tới hết chương"},
+    {"am": "kieu-cot-ket", "ch": 3, "tu": "Rung, rung, rung", "lech": -0.1, "db": -2, "ghi": "kiệu trả lời lần đầu"},
+    {"am": "giat-minh", "ch": 3, "tu": "Mí mắt tôi vừa sụp xuống", "lech": 0.8, "dai": 2.3, "db": -4, "ghi": "kiệu rung gắt đánh thức"},
+
+    {"am": "khoc-nu", "ch": 4, "tu": "Cô quỳ xuống nền nhà", "lech": -0.5, "dai": 5, "db": -7, "ghi": "cô Hà khóc nén, thật nhỏ"},
+    {"am": "drone-toi", "ch": 4, "tu": "Tôi rạch lớp giấy lót", "den": "Bác Lương đến lúc trời tối", "db": -3, "vao": 2, "ra": 3, "ghi": "tìm canh thiếp trong bụng khung"},
+    {"am": "dem-lang-de-ech", "ch": 4, "tu": "Bác Lương đến lúc trời tối", "den": "Tôi bước vào một mình", "db": -3, "vao": 3, "ra": 3, "ghi": "đêm ở tiệm cũ tới lúc vào kho"},
+    {"am": "giat-minh", "ch": 4, "tu": "Cha con tự đốt", "lech": -0.6, "dai": 2.3, "db": -3, "ghi": "câu treo cuối chương"},
+
+    {"am": "cho-sua-don", "ch": 5, "tu": "Đêm đó, đúng canh ba", "cuoi": true, "lech": 0.2, "db": -5, "ghi": "chó sủa xa khi lẻn vào"},
+    {"am": "drone-toi", "ch": 5, "tu": "Tôi bước vào một mình", "den": "Chậu lửa đã nguội", "db": -2, "vao": 3, "ra": 3, "ghi": "trong kho, qua đoạn thầy Thạch"},
+    {"am": "giay-chay", "ch": 5, "tu": "Tôi châm lửa, thả tờ giấy vàng", "den": "Tôi ngồi xuống sàn", "db": -4, "vao": 1.5, "ra": 3, "ghi": "đốt giấy vàng, chữ tro"},
+    {"am": "giat-minh", "ch": 5, "tu": "Là thầy Thạch", "lech": -0.6, "dai": 2.3, "db": -3, "ghi": "thầy Thạch tới"},
+    {"am": "nhip-tim", "ch": 5, "tu": "Tôi lăn ra sau chiếc kiệu", "lech": 1, "dai": 5, "db": -3, "ghi": "nấp, tim đập"},
+    {"am": "chan-giay-da-gach", "ch": 5, "tu": "Tiếng giày đuổi theo", "lech": -0.2, "dai": 4.5, "db": -3, "ghi": "giày thầy Thạch xa dần"},
+    {"am": "giay-chay", "ch": 5, "tu": "Tôi châm lửa#2", "den": "Tôi biết đêm ấy", "db": -5, "vao": 1.5, "ra": 3, "ghi": "tờ giấy vàng cuối"},
+
+    {"am": "drone-toi", "ch": 6, "tu": "Ngọn lửa trong chậu không tắt", "den": "Ngọn lửa trong chậu tí tách", "db": -3, "vao": 3, "ra": 3, "ghi": "ảo ảnh cuộc đổi mạng"},
+    {"am": "dem-lang-de-ech", "ch": 6, "tu": "Đêm hàn y", "den": "Rồi khói bốc lên", "db": -3, "vao": 2, "ra": 2, "ghi": "đêm hàn y trước tiệm"},
+    {"am": "lua-lon", "ch": 6, "tu": "Rồi khói bốc lên", "den": "Chậu lửa tắt phụt", "db": -2, "vao": 3, "ra": 0.8, "ghi": "cháy tiệm, tắt gọn khi chậu lửa tắt"},
+    {"am": "ho-khan", "ch": 6, "tu": "Tiếng ho khản đặc của bác Lương", "lech": 2, "db": -5, "ghi": "bác Lương ho sau tiệm, xa"},
+    {"am": "giat-minh", "ch": 6, "tu": "Chậu lửa tắt phụt", "lech": -0.6, "dai": 2.3, "db": -4, "ghi": "dứt ảo ảnh"},
+    {"am": "kieu-cot-ket", "ch": 6, "tu": "Nửa chiếc kiệu rung lên khẽ", "lech": 0.3, "db": -4, "ghi": "kiệu thở ra"},
+    {"am": "drone-toi", "ch": 6, "tu": "Rồi một dòng nữa, nét chữ nghiêng", "den": "Bác Lương đưa tôi ra lối sau", "db": -2, "vao": 2, "ra": 3, "ghi": "lời cảnh báo cuối chương"},
+
+    {"am": "drone-toi", "ch": 7, "tu": "Xin lỗi cô Mạc", "den": "Tôi ngồi xuống giường", "db": -4, "vao": 2, "ra": 3, "ghi": "thầy Thạch đo người"},
+    {"am": "dem-lang-de-ech", "ch": 7, "tu": "Giữa đêm, tôi lẻn khỏi phòng", "den": "Tôi trở về khách phòng", "db": -2, "vao": 3, "ra": 3, "ghi": "bờ hồ, lò đốt"},
+    {"am": "cho-sua-don", "ch": 7, "tu": "Hai người hầu ngủ gục", "cuoi": true, "lech": 0.2, "db": -6, "ghi": "chó sủa xa"},
+    {"am": "giat-minh", "ch": 7, "tu": "Tôi nghe tiếng chân sau lưng", "lech": 0.2, "dai": 2.3, "db": -4, "ghi": "quay phắt lại"},
+    {"am": "drone-toi", "ch": 7, "tu": "Trên nền gỗ có dấu chân", "den": "Đêm hạ nguyên", "db": -2, "vao": 2, "ra": 3, "ghi": "dấu chân ướt tới hết chương"},
+    {"am": "chan-tran-uot", "ch": 7, "tu": "Dấu chân trần, nhỏ, ướt", "lech": 0, "dai": 5, "db": -6, "ghi": "chân trần ướt, nhỏ như vọng lại"},
+    {"am": "nhip-tim", "ch": 7, "tu": "Tôi đi theo dấu chân", "lech": 0.5, "dai": 4.5, "db": -4, "ghi": "tim đập thình thịch"},
+
+    {"am": "dam-dong-tiec", "ch": 8, "tu": "Đêm hạ nguyên, phủ Tần", "den": "Cả sân lặng đi", "db": -2, "vao": 3, "ra": 1.2, "ghi": "tiệc cưới, tắt nhanh khi cả sân lặng"},
+    {"am": "drone-toi", "ch": 8, "tu": "Thầy Thạch cất giọng", "den": "Ngọn lửa trắng tắt", "db": -3, "vao": 3, "ra": 3, "ghi": "nghi lễ tới khi lửa trắng tắt"},
+    {"am": "lua-trang-bung", "ch": 8, "tu": "Nửa chiếc kiệu cháy bùng lên", "lech": -0.5, "dai": 5, "db": -2, "ghi": "lửa trắng bùng"},
+    {"am": "chan-tran-uot", "ch": 8, "tu": "Cô đi chân trần", "lech": 0, "dai": 6, "db": -4, "ghi": "Hạnh bước tới giường tre"},
+    {"am": "may-tho-bip-tat", "ch": 8, "tu": "Máy thở cạnh giường", "bo": 26, "lech": -5.5, "dai": 10, "db": -4, "ghi": "bỏ 26 giây đầu: chỉ giữ đoạn bíp nhanh dần rồi bíp dài (khoảng giây 32 của file) rơi đúng câu máy thở tắt"},
+    {"am": "giat-minh", "ch": 8, "tu": "Ông Tần đứng bật dậy", "lech": -0.6, "dai": 2.3, "db": -3, "ghi": "ghế đổ rầm, thay cho tiếng ghế đổ chưa có"},
+    {"am": "chuong-diem", "ch": 8, "tu": "Đồng hồ điểm mười hai tiếng", "lech": -0.3, "dai": 7, "db": -3, "ghi": "chuông điểm giờ Tý"},
+
+    {"am": "dem-lang-de-ech", "ch": 9, "tu": "Chuyện cuối cùng xảy ra vào đêm thứ tư", "den": "Lửa bốc lên từ nan kiệu", "db": -3, "vao": 3, "ra": 3, "ghi": "đêm trước tiệm cũ"},
+    {"am": "chan-tran-uot", "ch": 9, "tu": "Rồi có tiếng bước chân nhẹ", "lech": 0.3, "dai": 5, "db": -4, "ghi": "Hạnh trở về từ biệt"},
+    {"am": "lua-lon", "ch": 9, "tu": "Lửa bốc lên từ nan kiệu", "den": "Sáng hôm sau, gió thổi", "db": -6, "vao": 3, "ra": 4, "ghi": "đốt kiệu, lửa ấm, để nhỏ"},
+    {"am": "gio-rit-cua-so", "ch": 9, "tu": "Sáng hôm sau, gió thổi", "den": "Truyện Nửa chiếc kiệu hoa", "db": -4, "vao": 2, "ra": 3, "ghi": "gió thổi tro, tắt trước lời kết của người kể"}
+  ]
+}

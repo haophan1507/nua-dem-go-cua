@@ -61,6 +61,7 @@ node scripts/tiktok-hoat-hinh.mjs ld001 [--parts=1,3]   # 7: TikTok bản hoạt
 node scripts/prep-thumb.mjs ld001 raw/anh.jpg  # 7: ảnh nhân vật cho bìa
 node scripts/render-episode.mjs ld001 [--only=youtube|tiktok|cover|thumb]   # 7: render (tập footage)
 node scripts/moc-cau.mjs ld001 [--chuong=1-2] [--giong-tam|--giong-that]   # hoạt hình: mốc từng câu kể; --giong-that khớp giọng gen-voice, ghi giong.wav
+node scripts/tron-am.mjs ld001 [--liet-ke] [--do]   # hoạt hình: trộn hiệu ứng (sfx-moc.json, mốc [tên] trong kịch bản) vào giọng, ghi tron.wav
 node scripts/render-canh.mjs ld001 [--canh=1-7] [--lai]   # hoạt hình: render từng cảnh, nối, ghép audio
 node scripts/status.mjs [ld001]                # bước hiện tại, kiểm tra audio, tiêu đề, bìa
 npm run studio                                 # xem trước

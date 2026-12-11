@@ -5,12 +5,14 @@
 //   --giong-tam  đọc từng câu bằng giọng macOS "Linh" (say), ghép thành public/<mã>/giong-tam.wav, lấy mốc thật của giọng tạm
 //   --giong-that chương có audio/chNN.mp3 (gen-voice) thì dùng giọng thật, tăng tempo theo episode.json, dò khoảng lặng
 //                (ffmpeg silencedetect) rồi khớp với ranh giới câu; chương chưa có thì đọc bằng giọng tạm. Ghi public/<mã>/giong.wav.
+// Mốc hiệu ứng [tên giây] trong kịch bản (scripts/lib/moc-am.mjs) thành một câu "[tên]" dài chừng ấy giây, giọng im lặng ở đó.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {WORDS_PER_MIN} from './normalize-vi.mjs';
+import {tachMoc} from './lib/moc-am.mjs';
 
 const run = promisify(execFile);
 const args = process.argv.slice(2);
@@ -31,8 +33,9 @@ for (const ch of chuong) {
   const doan = fs.readFileSync(path.join(dir, `ch${String(ch).padStart(2, '0')}.tts.txt`), 'utf8').split(/\n\s*\n/).map((d) => d.replace(/\s+/g, ' ').trim()).filter(Boolean);
   let i = 0;
   doan.forEach((d, k) => {
-    const cs = d.match(/[^.!?…]+[.!?…]+["”']?|[^.!?…]+$/g).map((c) => c.trim()).filter(Boolean);
-    cs.forEach((text, j) => cau.push({ch, i: i++, text, nghi: j < cs.length - 1 ? NGHI.cau : k < doan.length - 1 ? NGHI.doan : NGHI.chuong}));
+    const cs = tachMoc(d).flatMap((x) => x.am ? [{text: `[${x.am}]`, moc: x.giay}]
+      : x.chu.match(/[^.!?…]+[.!?…]+["”']?|[^.!?…]+$/g).map((c) => ({text: c.trim()})).filter((c) => c.text));
+    cs.forEach((c, j) => cau.push({ch, i: i++, ...c, nghi: j < cs.length - 1 ? NGHI.cau : k < doan.length - 1 ? NGHI.doan : NGHI.chuong}));
   });
 }
 
@@ -51,6 +54,7 @@ if ('giong-that' in opt) {
     if (!fs.existsSync(mp3)) {
       console.log(`chương ${ch}: chưa có giọng thật, đọc giọng tạm`);
       await Promise.all(cs.map(async (c, k) => {
+        if (c.moc) { c.pcm = im(c.moc); return; }
         const f = path.join(tmp, `t${ch}-${k}.wav`);
         await run('say', ['-v', 'Linh', '-r', opt.toc ?? '260', '-o', f, `--data-format=LEI16@${RATE}`, c.text]);
         c.pcm = docWav(f);
@@ -66,16 +70,35 @@ if ('giong-that' in opt) {
     for (const m of stderr.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)) lang.push({a: +m[1], b: +m[2]});
     const dau = lang.length && lang[0].a < 0.05 ? lang.shift().b : 0;
     const cuoi = lang.length && lang.at(-1).b > dai - 0.05 ? lang.pop().a : dai;
-    const ranh = khopCau(cs, lang, dau, cuoi);
-    cs.forEach((c, k) => {
-      c.start = +(t + (k === 0 ? dau : ranh[k - 1].b)).toFixed(3);
-      c.end = +(t + (k === cs.length - 1 ? cuoi : ranh[k].a)).toFixed(3);
+    const doc = cs.filter((c) => !c.moc); // câu giọng đọc thật; mốc hiệu ứng chèn sau
+    const ranh = khopCau(doc, lang, dau, cuoi);
+    doc.forEach((c, k) => {
+      c.start = k === 0 ? dau : ranh[k - 1].b;
+      c.end = k === doc.length - 1 ? cuoi : ranh[k].a;
     });
-    const lech = cs.map((c) => (c.end - c.start) / c.text.length);
+    // mỗi mốc: cắt giọng ở giữa khoảng lặng trước nó, chèn chừng ấy giây im lặng, dời mọi thứ phía sau
+    const chen = [];
+    cs.forEach((c, k) => {
+      if (!c.moc) return;
+      const truoc = cs.slice(0, k).findLast((x) => !x.moc), sau = cs.slice(k + 1).find((x) => !x.moc);
+      const a = truoc ? truoc.end : 0, b = sau ? sau.start : dai;
+      chen.push({c, p: Math.min(a + 0.25, (a + b) / 2)});
+    });
+    const doi = (x) => chen.filter((n) => n.p <= x).reduce((s, n) => s + n.c.moc, 0);
+    doc.forEach((c) => { c.start = +(t + c.start + doi(c.start)).toFixed(3); c.end = +(t + c.end + doi(c.start)).toFixed(3); });
+    let cat = 0, cong = 0;
+    for (const n of chen) {
+      n.c.start = +(t + n.p + cong).toFixed(3); n.c.end = +(n.c.start + n.c.moc).toFixed(3); cong += n.c.moc;
+      const vt = Math.round(n.p * RATE) * 2;
+      phan.push(pcm.subarray(cat, vt), im(n.c.moc)); cat = vt;
+    }
+    phan.push(pcm.subarray(cat));
+    const them = chen.reduce((s, n) => s + n.c.moc, 0);
+    const lech = doc.map((c) => (c.end - c.start) / c.text.length);
     const tb = lech.reduce((x, y) => x + y, 0) / lech.length;
-    const nghi = cs.filter((c, k) => lech[k] > tb * 1.8 || lech[k] < tb * 0.5).length;
-    console.log(`chương ${ch}: giọng thật ${(dai / 60).toFixed(2)} phút sau tempo ${tempo}, ${cs.length} câu, ${lang.length} khoảng lặng, ${nghi} câu tốc độ bất thường`);
-    phan.push(pcm, im(NGHI.chuong)); t += dai + NGHI.chuong;
+    const nghi = doc.filter((c, k) => lech[k] > tb * 1.8 || lech[k] < tb * 0.5).length;
+    console.log(`chương ${ch}: giọng thật ${(dai / 60).toFixed(2)} phút sau tempo ${tempo}, ${doc.length} câu, ${chen.length} mốc hiệu ứng (${them.toFixed(1)} giây), ${lang.length} khoảng lặng, ${nghi} câu tốc độ bất thường`);
+    phan.push(im(NGHI.chuong)); t += dai + them + NGHI.chuong;
   }
   ghiWav(path.join(out, 'giong.wav'), Buffer.concat(phan));
   fs.rmSync(tmp, {recursive: true, force: true});
@@ -85,6 +108,7 @@ if ('giong-that' in opt) {
   const toc = opt.toc ?? '260';
   let xong = 0;
   const lam = async (c, k) => {
+    if (c.moc) { c.pcm = im(c.moc); return; }
     const f = path.join(tmp, `${k}.wav`);
     await run('say', ['-v', 'Linh', '-r', toc, '-o', f, `--data-format=LEI16@${RATE}`, c.text]);
     const buf = fs.readFileSync(f);
@@ -108,7 +132,7 @@ if ('giong-that' in opt) {
   console.log(`đã ghi ${out}/giong-tam.wav (${(t / 60).toFixed(1)} phút)`);
 } else {
   let t = 0;
-  for (const c of cau) { c.start = +t.toFixed(3); t += (c.text.split(/\s+/).length / WORDS_PER_MIN) * 60; c.end = +t.toFixed(3); t += c.nghi; }
+  for (const c of cau) { c.start = +t.toFixed(3); t += c.moc ?? (c.text.split(/\s+/).length / WORDS_PER_MIN) * 60; c.end = +t.toFixed(3); t += c.nghi; }
   console.log(`ước theo ${WORDS_PER_MIN} chữ/phút: ${(t / 60).toFixed(1)} phút`);
 }
 function docWav(f) { const buf = fs.readFileSync(f); const d = buf.indexOf('data'); return buf.subarray(d + 8, d + 8 + buf.readUInt32LE(d + 4)); }

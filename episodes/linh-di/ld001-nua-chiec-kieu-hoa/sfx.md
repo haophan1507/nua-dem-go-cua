@@ -177,3 +177,56 @@ Bản tải về chênh nhau rất xa: từ −55 LUFS (chó sủa xa) đến �
 Thêm hai file chó sủa CC0 vì file cũ là tiếng dế có chó sủa rất xa, nâng cả file thì dế cũng to theo: `cho-sua-don` (một tiếng sủa xa, [qubodup](https://freesound.org/people/qubodup/sounds/813116/)) và `cho-sua-nhieu` (vài con chó sủa xa 16 giây, [IENBA](https://freesound.org/people/IENBA/sounds/820267/)), cùng chuẩn −19 LUFS.
 
 Khi trộn: giọng kể khoảng −16 LUFS; tiếng nền đặt thấp hơn giọng 8–10 dB, tiếng nhấn thấp hơn 2–4 dB, hạ giọng nền khi có tiếng nhấn lớn.
+
+## Ứng viên các loại còn thiếu (Freesound CC0, chọn 2026-12-11)
+
+**Chưa tải, chưa nghe.** Giấy phép đã xem trên trang từng file (đều ghi Creative Commons 0). Dung lượng là bản gốc WAV trên trang; bản nghe thử mp3 nhẹ hơn nhiều. Mỗi loại hai ứng viên, ứng viên đầu là gợi ý.
+
+| # | Nhu cầu | Ứng viên | Dài | Ghi chú |
+|---|---|---|---|---|
+| 10 | Nước vỗ bờ hồ đêm | [Water_Lapping_River](https://freesound.org/people/ceich93/sounds/318064/) · ceich93 | 0:59 | bờ sông ghi ban đêm, sóng nhỏ trên sỏi |
+|  |  | [Small Waves Lapping on Lake Ontario](https://freesound.org/people/robotjay/sounds/518467/) · robotjay | 1:02 | hồ thật, gần, sạch |
+| 41 | Thì thầm ma | [Ghostly Whispering](https://freesound.org/people/qubodup/sounds/194628/) · qubodup | 1:30 | nhiều lớp, dài, làm nền được |
+|  |  | [Ghost Whispers](https://freesound.org/people/IENBA/sounds/656439/) · IENBA | 0:32 | có thể nghe ra chữ, phải nghe trước |
+| 42 | Thở gấp vì sợ | [Breathing_scared](https://freesound.org/people/deleted_user_2104797/sounds/166125/) | 0:39 | thở nén sợ, trung tính |
+|  |  | [Woman breathing heavily, scared](https://freesound.org/people/khenshom/sounds/534473/) · khenshom | 0:17 | nữ, hoảng; tiêu đề có nhắc ngữ cảnh khác, nghe kỹ |
+| 4 | Gà gáy xa | [forrest a rooster afar](https://freesound.org/people/barkenov/sounds/406817/) · barkenov | 1:20 | gà xa, có chim |
+|  |  | [Morning, Rooster, Cricket, Distant Dogs](https://freesound.org/people/soundandmelodies/sounds/818471/) · soundandmelodies | 2:46 | làng châu Á trước bình minh |
+| 7 | Phòng kín lạnh, ù nhẹ | [Room Tone Low Hum](https://freesound.org/people/gchase/sounds/144046/) · gchase | 2:14 | ù trầm, lạnh |
+|  |  | [Soft Room Tone](https://freesound.org/people/callmethefoo/sounds/744447/) · callmethefoo | 1:37 | rất nhỏ, trung tính |
+| 9 | Chợ, phố trấn ban ngày | [market street alley morning, Beijing](https://freesound.org/people/kyles/sounds/452403/) · kyles | 4:08 | chợ châu Á, tiếng Quan Thoại, hạ nhỏ |
+|  |  | [Flea market ambience](https://freesound.org/people/Frigus_XIII/sounds/494375/) · Frigus_XIII | 6:51 | đám đông châu Âu, nghe kỹ có chữ rõ không |
+| 11 | Sông đêm, đò máy xa | [River Boat Engine](https://freesound.org/people/coalcon/sounds/636078/) · coalcon | 4:01 | máy gần, chất lượng thấp; phải lọc cho xa |
+|  |  | [Ship Engine River](https://freesound.org/people/szegvari/sounds/530702/) · szegvari | 0:16 | ngắn, phải lặp |
+| 18 | Cửa gỗ cũ kẽo kẹt | [Old Creaky Door](https://freesound.org/people/Robo9418/sounds/726860/) · Robo9418 | 0:19 | nhiều tiếng kẹt |
+|  |  | [door_creak_5_long](https://freesound.org/people/Brighella/sounds/196152/) · Brighella | 0:27 | kẹt dài, chậm |
+| 20 | Dép lê trên gạch | [slippers shuffle on paving](https://freesound.org/people/sturmankin/sounds/273084/) · sturmankin | 0:43 | gần gạch vỡ nhất |
+|  |  | [slippers shuffle on concrete](https://freesound.org/people/sturmankin/sounds/272268/) · sturmankin | 0:38 | cùng bộ, nền xi măng |
+| 22 | Đèn dầu, nến lách tách | [Crackling Flames (loop)](https://freesound.org/people/NickTayloe/sounds/813328/) · NickTayloe | 0:35 | lặp liền, nhẹ |
+|  |  | [Candle Wick crackle](https://freesound.org/people/InMotionAudio/sounds/662891/) · InMotionAudio | 4:23 | đúng tiếng bấc nến; bản gốc 144 MB |
+| 26 | Giấy rạch, sột soạt | [Paper tearing & crumpling](https://freesound.org/people/Caitlin_100/sounds/365510/) · Caitlin_100 | 0:19 | xé và vò |
+|  |  | [paper_rustling_03](https://freesound.org/people/Spaghetto87/sounds/731484/) · Spaghetto87 | 0:10 | sạch, làm cho kịch truyền thanh |
+| 27 | Vải lụa, tấm màn | [Curtains Textile Texture](https://freesound.org/people/RutgerMuller/sounds/51140/) · RutgerMuller | 0:04 | chỉ tiếng vải |
+|  |  | [Opening and Closing of Curtains](https://freesound.org/people/Kate_is_yellow/sounds/708206/) · Kate_is_yellow | 0:12 | có tiếng ray nhựa |
+| 30 | Điện thoại rung trên bàn | [iPhone Vibrate on Wood Table](https://freesound.org/people/steeltowngaming/sounds/537738/) · steeltowngaming | 0:10 | thu chuyên nghiệp |
+|  |  | [Cell phone vibrate on table](https://freesound.org/people/SpliceSound/sounds/369839/) · SpliceSound | 0:10 | sạch |
+| 33 | Xô gỗ bị đá văng | [plastic bucket drop](https://freesound.org/people/N.A.N.I./sounds/128618/) · N.A.N.I. | 0:16 | xô nhựa; chồng với tiếng gỗ dưới |
+|  |  | [wooden pieces from bucket](https://freesound.org/people/Matislav/sounds/521470/) · Matislav | 0:03 | gỗ lách cách |
+| 36 | Ghế đổ | [Wooden chair falls on the ground](https://freesound.org/people/Janijs/sounds/686712/) · Janijs | 0:07 | đúng nhu cầu |
+|  |  | [Single Chair hits floor](https://freesound.org/people/issalcake/sounds/115923/) · issalcake | 0:06 | ghế nảy |
+| 37 | Hất nước | [Small Bucket of Water](https://freesound.org/people/jbregler/sounds/693570/) · jbregler | 0:15 | đúng động tác, chất lượng thấp |
+|  |  | [Splash_throw_2](https://freesound.org/people/cribbler/sounds/440431/) · cribbler | 0:01.5 | một tiếng hất |
+| 38 | Bật đèn pin | [Flashlight Clicking On](https://freesound.org/people/baidonovan/sounds/187335/) · baidonovan | 0:00.6 | nút cao su |
+|  |  | [Small Flashlight Click](https://freesound.org/people/Rudmer_Rotteveel/sounds/502506/) · Rudmer_Rotteveel | 0:00.1 | rất ngắn |
+| 45 | Đàn ông thét đau | [Man screaming](https://freesound.org/people/Archeos/sounds/325548/) · Archeos | 0:30 | nhiều lượt để chọn |
+|  |  | [Male increasing scream](https://freesound.org/people/gtrempe/sounds/542128/) · gtrempe | 0:23 | bốn lượt thét tăng dần |
+| 48 | Riser, cymbal ngược | [Reverse Cymbal Shiny](https://freesound.org/people/loganzsound/sounds/774635/) · loganzsound | 0:03 | cymbal ngược cổ điển |
+|  |  | [Reverse Swell 2.5s](https://freesound.org/people/Qvantor/sounds/877966/) · Qvantor | 0:03 | tổng hợp, dừng ở đỉnh |
+| 49 | Whoosh chuyển cảnh nhẹ | [Whoosh Stutter Muted](https://freesound.org/people/Alex_hears_things/sounds/521052/) · Alex_hears_things | 0:04.5 | nghe xem đủ nhẹ không |
+|  |  | [digital_whoosh_soft](https://freesound.org/people/ludvique/sounds/71852/) · ludvique | 0:01 | hơi điện tử |
+| 50 | Ting khi chữ hiện | [Soft Notification](https://freesound.org/people/Qvantor/sounds/879787/) · Qvantor | 0:02.4 | hai nốt ấm |
+|  |  | [UI Hover Glass Ping](https://freesound.org/people/Qvantor/sounds/878247/) · Qvantor | 0:00.4 | ting thủy tinh nhỏ |
+| 51 | Chuyển hồi ức, ù dưới nước | [Underwater Ambience](https://freesound.org/people/Tim_Verberne/sounds/482167/) · Tim_Verberne | 2:00 | cắt vài giây, fade |
+|  |  | [Underwater Ambience](https://freesound.org/people/Kinoton/sounds/393819/) · Kinoton | 5:11 | ù trầm, bọt nước |
+
+Không có bản CC0 đúng nghĩa: xô gỗ (chồng hai file), đò máy xa (phải lọc), dép trên sỏi (dùng bản gạch), whoosh dưới nước (cắt từ nền).

@@ -19,6 +19,8 @@ export type EpisodeProps = {
   coverFocus?: string; // khung ảnh ở bìa TikTok dọc (mặc định theo thumbFocus)
   // Neo mặt (thắng thumbFocus/coverFocus): vị trí mặt trong ảnh "x% y%"; zoom = bề rộng ảnh / đường kính khung tròn
   thumbFace?: string; thumbZoom?: number; coverFace?: string; coverZoom?: number;
+  // Màu bìa (edit-yeu-cau.md mục Ảnh bìa): theLoai do script điền từ mã tập; thumbMau = màu nhấn của truyện; thumbVat = đồ trong kho code
+  theLoai?: string; thumbMau?: string; thumbVat?: string;
   series?: Series | null; // có thì bìa hiện nhãn "<TÊN SERIES> <số>"
   intro?: boolean; // chèn channel/intro.mp3 trước chương 1 (build-audio); mặc định không chào ở giây 0
   part: number;

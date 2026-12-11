@@ -1,8 +1,8 @@
 // Ảnh bìa và nền khung: nền gần đen, ánh đỏ (dương) và xanh (âm); logo là avatar cô gái (src/AvatarKenh.tsx).
 // Quy tắc nội dung và cách chọn ảnh: references/dang-bai.md mục 2 (YouTube) và mục 4 (TikTok).
-//   Thumbnail   1280×720: ảnh nhân vật dưới cùng, phủ ảnh mẫu kênh (brand/bia-nen.webp: nền trái, khói mực, bên phải
-//               trong suốt), logo + tên kênh, tên truyện in hoa trắng to (cụm *nhấn* đỏ), nút SUBSCRIBE ở đáy cột trái.
-//   TikTokCover 1080×1920: nền cánh cửa; logo, tên truyện (như bìa YouTube), nhãn "PHẦN n/N" ở nửa trên, không câu móc;
+//   Thumbnail   1280×720: ảnh nhân vật dưới cùng, phủ nền trái tối ánh xanh đỏ theo khuôn mép mực của
+//               brand/bia-nen.webp (bên phải trong suốt), logo + tên kênh, tên truyện in hoa trắng to (cụm *nhấn* đỏ), nút SUBSCRIBE ở đáy cột trái.
+//   TikTokCover 1080×1920: nền tối ánh xanh, ánh đỏ; logo, tên truyện (như bìa YouTube), nhãn "PHẦN n/N" ở nửa trên, không câu móc;
 //               ảnh tràn nửa dưới, mờ dần lên trên.
 //   Logo        avatar cô gái cắt tròn, nền trong. Ảnh đại diện kênh dùng Avatar (vuông, đủ nền), xem README.
 import {AbsoluteFill, Img, staticFile} from 'remotion';
@@ -12,6 +12,7 @@ import {brand} from './brand';
 import {AvatarKenh} from './AvatarKenh';
 import type {EpisodeProps} from './types';
 import {BIA_CODE} from './tap/bia-code';
+import {AnhNen, VatBia, boMau, type BoMau} from './bia-mau';
 
 // Font chữ bìa: Freeman (không chân, khổ hẹp, nét đậm sẵn, đủ dấu tiếng Việt). Chỉ có một nét 400: không đặt fontWeight cao hơn,
 // trình duyệt sẽ tự làm đậm giả.
@@ -73,7 +74,7 @@ const fitLines = (text: string, box: Box, maxFont: number): Seg[][] => {
 };
 
 // Khối tên truyện: trắng, bóng đen đậm; cụm *nhấn* đỏ có quầng sáng đỏ.
-const Title = ({text, box, maxFont}: {text: string; box: Box; maxFont: number}) => {
+const Title = ({text, box, maxFont, mau}: {text: string; box: Box; maxFont: number; mau?: BoMau}) => {
   const lines = fitLines(text, box, maxFont);
   const fontSize = fontFor(lines, box, maxFont);
   // Chữ tô chuyển màu (sáng ở trên, đậm ở dưới) cho cảm giác nổi khối. Viền và bóng làm bằng drop-shadow
@@ -89,7 +90,7 @@ const Title = ({text, box, maxFont}: {text: string; box: Box; maxFont: number}) 
       alignItems: 'center', textAlign: 'center', ...FONT, fontSize, lineHeight: LINE_H}}>
       {lines.map((l, i) => (
         <div key={i} style={{whiteSpace: 'pre'}}>
-          {l.map((s, k) => <span key={k} style={s.hi ? fill(HI_TOP, HI) : fill('#FFFFFF', '#DCDCE6')}>{s.t}</span>)}
+          {l.map((s, k) => <span key={k} style={s.hi ? fill(mau?.nhanTren ?? HI_TOP, mau?.nhan ?? HI) : fill('#FFFFFF', '#DCDCE6')}>{s.t}</span>)}
         </div>
       ))}
     </div>
@@ -219,6 +220,7 @@ const seriesLabel = (p: EpisodeProps) => (p.series ? {label: p.series.name, no: 
 // ---------- Bố cục ----------
 
 export const Thumbnail = (p: EpisodeProps) => {
+  const mau = boMau(p.theLoai, p.thumbMau);
   const photo = {left: 520, top: 0, width: 760, height: 720};
   return (
     <AbsoluteFill style={{background: INK}}>
@@ -227,14 +229,23 @@ export const Thumbnail = (p: EpisodeProps) => {
         ? <FadeCode code={p.thumbCode} box={photo} fade="none" />
         : <FadePhoto src={p.thumbBg ?? ""} focus={p.thumbFocus || '50% 30%'} box={photo} fade="none" face={p.thumbFace} zoom={p.thumbZoom ?? 1}
           at={[1000 - photo.left, 300 - photo.top]} />}
-      {/* ảnh mẫu của kênh: nửa trái cánh cửa tối, logo + tên kênh, mép khói mực; vùng bên phải trong suốt để lộ ảnh nhân vật */}
-      <Img src={staticFile(brand.thumbFrame)} style={{position: 'absolute', inset: 0, width: 1280, height: 720, filter: 'brightness(1.4)'}} />
+      {/* nửa trái: ảnh mẫu bia-nen.webp chỉ làm khuôn mép mực rách (lấy độ trong suốt), bên trong tô nền tối ánh xanh, ánh đỏ;
+          không hiện ảnh cánh cửa. Vùng bên phải trong suốt để lộ ảnh nhân vật. */}
+      {/* Img ẩn cùng file: Remotion đợi ảnh tải xong rồi mới chụp; ảnh trong mask-image CSS thì không được đợi */}
+      <Img src={staticFile(brand.thumbFrame)} style={{position: 'absolute', width: 1, height: 1, opacity: 0}} />
+      <div style={{position: 'absolute', inset: 0, background: INK,
+        WebkitMaskImage: `url(${staticFile(brand.thumbFrame)})`, maskImage: `url(${staticFile(brand.thumbFrame)})`,
+        WebkitMaskSize: '100% 100%', maskSize: '100% 100%'}}>
+        <AnhNen mau={mau} tren={[18, 30, 45, 45]} duoi={[40, 85, 45, 45]} />
+        {/* vật trung tâm của truyện: bóng tối viền sáng màu nhấn, sau tên truyện */}
+        <VatBia ten={p.thumbVat} x={330} y={370} cao={420} rong={300} mau={mau} mo={0.7} />
+      </div>
       {/* vùng tối mềm sau tên truyện: tăng tương phản, chữ nổi khỏi ảnh cửa */}
       <div style={{position: 'absolute', left: 0, top: 130, width: 680, height: 440,
         background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(5,5,9,0.3) 0%, rgba(5,5,9,0.12) 60%, transparent 100%)'}} />
       {/* logo avatar tròn viền đỏ + tên kênh chữ trắng đậm; ảnh mẫu đã xóa bản logo nhỏ in sẵn */}
       <Brand cx={330} top={40} h={68} />
-      <Title text={p.thumbText} box={{left: 20, width: 620, top: 160, height: 380}} maxFont={170} />
+      <Title text={p.thumbText} box={{left: 20, width: 620, top: 160, height: 380}} maxFont={170} mau={mau} />
       <Subscribe cx={330} top={590} h={62} />
     </AbsoluteFill>
   );
@@ -243,17 +254,15 @@ export const Thumbnail = (p: EpisodeProps) => {
 // Bìa phần TikTok. Lưới hồ sơ TikTok cắt bìa còn khoảng 3:4 giữa khung (y ~240–1680), nên chữ và ảnh nằm trong dải đó.
 export const TikTokCover = (p: EpisodeProps) => {
   const W = 1080;
+  const mau = boMau(p.theLoai, p.thumbMau);
   const photo = {left: 0, top: 960, width: 1080, height: 960};
   const s = seriesLabel(p);
-  const doorFade = 'linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 92%)';
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: INK}} />
-      {/* nền cánh cửa (ảnh cửa logo-cua.webp làm tối) ở nửa trên, như nửa trái bìa YouTube; mờ dần xuống dưới để nối ảnh nhân vật */}
-      <div style={{position: 'absolute', left: -60, top: 90, width: W + 120, height: W + 120, opacity: 0.5,
-        WebkitMaskImage: doorFade, maskImage: doorFade}}>
-        <Img src={staticFile(brand.logo)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(1.5px)'}} />
-      </div>
+      {/* nửa trên: hai ánh nền theo thể loại, vật trung tâm của truyện sau tên truyện; tối dần xuống để nối ảnh nhân vật */}
+      <AnhNen mau={mau} tren={[20, 25, 75, 25]} duoi={[82, 42, 75, 25]} />
+      <VatBia ten={p.thumbVat} x={540} y={640} cao={580} rong={420} mau={mau} mo={0.7} />
       {/* vùng tối mềm sau chữ */}
       <div style={{position: 'absolute', left: 0, top: 500, width: W, height: 700,
         background: 'radial-gradient(ellipse 55% 50% at 50% 50%, rgba(5,5,9,0.35) 0%, rgba(5,5,9,0.12) 65%, transparent 100%)'}} />
@@ -265,26 +274,27 @@ export const TikTokCover = (p: EpisodeProps) => {
       {/* đồng bộ với bìa YouTube: tên truyện (thumbText) và nhãn phần. Không đặt câu móc phần: khung chọn bìa TikTok cắt
           mất nhiều, câu móc nằm ở caption. Cả khối nằm trong dải giữa y ~420–900 để lưới hồ sơ 3:4 không cắt. */}
       <Brand cx={W / 2} top={300} h={100} />
-      <Title text={p.thumbText} box={{left: 60, width: W - 120, top: 430, height: 380}} maxFont={200} />
+      <Title text={p.thumbText} box={{left: 60, width: W - 120, top: 430, height: 380}} maxFont={200} mau={mau} />
       <Pill label={brand.partLabel(Math.max(1, p.part), p.parts.length)} cx={W / 2} top={830} h={84} />
       {s ? <Kicker text={`${s.label} ${s.no}`} cx={W / 2} top={930} size={38} /> : null}
     </AbsoluteFill>
   );
 };
 
-// Khung TikTok cho tập hoạt hình (khung ngang 1080×608 nằm giữa, y 656–1264): nền cánh cửa, logo + tên kênh và tên truyện ở
+// Khung TikTok cho tập hoạt hình (khung ngang 1080×608 nằm giữa, y 656–1264): nền tối hai ánh theo thể loại, vật trung tâm, logo + tên kênh và tên truyện ở
 // dải trên, nhãn phần ở dải dưới. Render thành một ảnh nền, ffmpeg đặt hoạt hình lên giữa (scripts/tiktok-hoat-hinh.mjs).
-export const TikTokKhung = ({text, part, total}: {text: string; part: number; total: number}) => {
-  const W = 1080, H = 1920;
+export const TikTokKhung = ({text, part, total, theLoai, thumbMau, thumbVat}:
+  {text: string; part: number; total: number; theLoai?: string; thumbMau?: string; thumbVat?: string}) => {
+  const W = 1080;
+  const mau = boMau(theLoai, thumbMau);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: INK}} />
-      <div style={{position: 'absolute', left: -420, top: 0, width: H, height: H, opacity: 0.55}}>
-        <Img src={staticFile(brand.logo)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(2px)'}} />
-      </div>
+      <AnhNen mau={mau} tren={[15, 22, 80, 35]} duoi={[85, 78, 80, 35]} />
       <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(5,5,9,0.55) 0%, rgba(5,5,9,0.15) 40%, rgba(5,5,9,0.15) 60%, rgba(5,5,9,0.6) 100%)'}} />
+      <VatBia ten={thumbVat} x={540} y={420} cao={440} rong={340} mau={mau} mo={0.6} />
       <Brand cx={W / 2} top={150} h={92} />
-      <Title text={text} box={{left: 60, width: W - 120, top: 270, height: 330}} maxFont={150} />
+      <Title text={text} box={{left: 60, width: W - 120, top: 270, height: 330}} maxFont={150} mau={mau} />
       <Pill label={brand.partLabel(part, total)} cx={W / 2} top={1340} h={84} />
     </AbsoluteFill>
   );

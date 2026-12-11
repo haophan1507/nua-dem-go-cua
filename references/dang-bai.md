@@ -34,10 +34,10 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 
 | Vùng | Nội dung |
 |---|---|
-| Nền | Gần đen `#07070B`, ánh đỏ góc dưới trái, ánh xanh góc trên phải, khói mờ, vòng bát quái rất mờ sau cột chữ |
+| Nền | Gần đen `#07070B`, hai ánh nền theo thể loại, vật trung tâm của truyện (`thumbVat`) thành bóng tối viền sáng màu nhấn sau cột chữ (`edit-yeu-cau.md` mục Ảnh bìa) |
 | Phải ~60% | Ảnh nhân vật (vẽ bằng code qua `thumbCode`) tràn mép phải, trên, dưới, nằm quanh (1.000, 300) |
 | Trái: nhãn | `thumbTag` (mặc định "Truyện linh dị" cho `ld`, "Huyền môn" cho `hm`, "Phá án" cho `pa`), chữ nhỏ giãn, chấm đỏ và xanh hai bên |
-| Trái: tên truyện | `thumbText`: in hoa, Oswald đậm, trắng, bóng đen; `*cụm*` đỏ có quầng sáng (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 4 dòng) |
+| Trái: tên truyện | `thumbText`: in hoa, Oswald đậm, trắng, bóng đen; `*cụm*` tô màu nhấn của truyện (`thumbMau`, mặc định theo thể loại) (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 4 dòng) |
 | Trái: đáy | Logo + tên kênh |
 | Góc dưới phải | Thuộc ảnh; YouTube đặt nhãn thời lượng ở đây, không đặt chi tiết quan trọng |
 
@@ -86,7 +86,7 @@ Ghi vào `dang-bai.md` trong thư mục tập, hai mục "Mô tả YouTube" và 
 
 **Đồng bộ tên truyện và câu móc (chốt 2026-12-08)**: tên truyện giống hệt nhau ở tiêu đề YouTube, bìa YouTube (`thumbText`), bìa TikTok và caption TikTok; câu móc phần 1 trùng câu móc tiêu đề YouTube (viết hoa chữ đầu); câu móc mỗi phần trùng `parts[].hook`. `node scripts/status.mjs <mã>` báo chỗ lệch.
 
-**Bìa từng phần** (`tiktok-NN-cover.png`, 1080×1920, composition `TikTokCover`): nền tối, nửa trên là cánh cửa làm tối; từ trên xuống: logo + tên kênh, **tên truyện to như bìa YouTube** (`thumbText`, cùng chỗ ngắt `|` và cụm tô đỏ), nhãn đỏ "PHẦN n/N", nhãn series (nếu có), cả khối trong dải y ~300–1.000. **Không đặt câu móc phần trên bìa** (khung chọn bìa cắt nhiều); câu móc (`parts[].hook`) chỉ nằm ở caption; ảnh nhân vật tràn nửa dưới, mờ dần lên trên. Chữ nằm trong dải y ~240–1.680 (lưới hồ sơ cắt còn 3:4, ước đoán).
+**Bìa từng phần** (`tiktok-NN-cover.png`, 1080×1920, composition `TikTokCover`): nền tối có ánh xanh, ánh đỏ; từ trên xuống: logo + tên kênh, **tên truyện to như bìa YouTube** (`thumbText`, cùng chỗ ngắt `|` và cụm tô đỏ), nhãn đỏ "PHẦN n/N", nhãn series (nếu có), cả khối trong dải y ~300–1.000. **Không đặt câu móc phần trên bìa** (khung chọn bìa cắt nhiều); câu móc (`parts[].hook`) chỉ nằm ở caption; ảnh nhân vật tràn nửa dưới, mờ dần lên trên. Chữ nằm trong dải y ~240–1.680 (lưới hồ sơ cắt còn 3:4, ước đoán).
 
 Caption ghi vào `dang-bai.md` của tập, mục "Caption TikTok", mỗi phần một khối ```:
 

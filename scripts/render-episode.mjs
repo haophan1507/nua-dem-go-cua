@@ -23,7 +23,8 @@ const fail = (msg) => { console.error(msg); process.exit(1); };
 if (only && !['cover', 'thumb'].includes(only)) fail(`--only phải là cover hoặc thumb (nhận: ${only}). Video: render-canh.mjs, tiktok-hoat-hinh.mjs`);
 if (parts?.some((n) => !Number.isInteger(n))) fail(`--parts phải là danh sách số, ví dụ --parts=1,3 (nhận: ${flag('parts')})`);
 
-const base = JSON.parse(fs.readFileSync(E.json, 'utf8'));
+// theLoai (2 chữ đầu mã tập) chọn bảng màu bìa trong stories/genres.json
+const base = {...JSON.parse(fs.readFileSync(E.json, 'utf8')), theLoai: argv[0].slice(0, 2).toLowerCase()};
 // Bìa không cần audio hay mốc chương
 const errors = validateEpisode(base, {needThumb: true}).filter((e) => !/startSec|audioSrc/.test(e));
 if (errors.length) fail(`${E.json} chưa hợp lệ:\n- ${errors.join('\n- ')}`);

@@ -9,7 +9,7 @@ Giọng AI kể truyện linh dị kèm hoạt hình 2D nét phẳng vẽ bằng
 | Khung | Ngang 1920×1080 | Dọc 1080×1920 |
 | Độ dài | 30–60 phút ≈ 8.000–16.000 chữ (~268 chữ/phút) | Full truyện, mỗi phần khoảng 15 phút (3–4 chương), tập 35–40 phút thường 3 phần |
 | Cấu trúc | 8–12 chương nối liền như một truyện dài, mỗi chương 900–1.400 chữ | Lời chuyển "Tiếp tục với phần n" / "Mời bạn sang phần n+1" render thêm, cắt ở câu treo cuối chương |
-| Hình | Hoạt hình nét phẳng tràn khung, không logo nhỏ | Hoạt hình ngang ở giữa khung dọc, nền cánh cửa, tên truyện và nhãn "Phần n/N" |
+| Hình | Hoạt hình nét phẳng tràn khung, không logo nhỏ | Hoạt hình ngang ở giữa khung dọc, nền tối ánh đỏ xanh, tên truyện và nhãn "Phần n/N" |
 | Bìa | 1280×720: tên truyện trắng to bên trái, nhân vật vẽ bằng code bên phải | 1080×1920: tên truyện và nhãn phần ở trên, nhân vật ở dưới |
 
 Chuẩn hình và giọng chi tiết: `references/edit-yeu-cau.md`.

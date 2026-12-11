@@ -3,6 +3,7 @@ import {Logo, Thumbnail, TikTokCover, TikTokKhung} from './Thumbnail';
 import {FPS, type EpisodeProps} from './types';
 import {HoatHinh, tinhHoatHinh, type HoatHinhProps} from './hoat-hinh/HoatHinh';
 import {MienTru, DAI_MIEN_TRU} from './MienTru';
+import {BannerKenh, BANNER} from './BannerKenh';
 import {BangDoanPhang, BangTuThePhang, BangAo, BangBieuCam, tinhBangDoan} from './hoat-hinh/phang/BangDoan';
 import {BangToc} from './hoat-hinh/phang/BangToc';
 import {BangDaoCu, tinhBangDaoCu} from './hoat-hinh/phang/BangDaoCu';
@@ -44,5 +45,6 @@ export const Root = () => (
     <Still id="TikTokCover" component={TikTokCover} {...TIKTOK} defaultProps={{...defaults, part: 1}} />
     <Still id="Logo" component={Logo} width={800} height={800} defaultProps={{bg: false}} />
     <Still id="Avatar" component={Logo} width={800} height={800} defaultProps={{bg: true}} />
+    <Still id="BannerKenh" component={BannerKenh} {...BANNER} defaultProps={{khungAnToan: false}} />
   </>
 );

@@ -55,7 +55,7 @@ Mọi chữ và màu cố định nằm ở `channel/channel.json`: tên kênh, 
 
 Tên kênh đã chốt là **Nửa Đêm Gõ Cửa** (2026-12-02). Logo chốt 2026-12-12 là avatar cô gái "Một mắt sau tóc":
 - **Đổi tên kênh về sau:** sửa `name` trong `channel/channel.json`, rồi tìm và thay tên cũ trong `references/`, `README.md`, `SKILL.md`, `CLAUDE.md`.
-- **Logo:** vẽ bằng code ở `src/AvatarKenh.tsx`, dùng chung cho ảnh đại diện, bìa YouTube, bìa và khung TikTok. Ảnh đại diện kênh render bằng `npx remotion still src/index.ts Avatar channel/brand/avatar.png`. Ảnh cửa `public/brand/logo-cua.webp` chỉ làm nền bìa và khung TikTok.
+- **Logo:** vẽ bằng code ở `src/AvatarKenh.tsx`, dùng chung cho ảnh đại diện, bìa YouTube, bìa và khung TikTok. Ảnh đại diện kênh render bằng `npx remotion still src/index.ts Avatar channel/brand/avatar.png`. Ảnh bìa kênh render bằng `npx remotion still src/index.ts BannerKenh channel/brand/banner.png`.
 
 ## Thư mục
 

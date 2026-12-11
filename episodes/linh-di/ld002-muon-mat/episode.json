@@ -75,9 +75,11 @@
     }
   ],
   "series": null,
-  "thumbText": "Tên truyện in hoa, *cụm nhấn* tô đỏ",
+  "thumbText": "Mượn *mặt*",
   "thumbTag": "Truyện linh dị",
   "thumbFocus": "50% 30%",
-  "thumbBg": "ld002/thumb-bg.jpg",
-  "introSec": 0
+  "introSec": 0,
+  "thumbCode": "ld002",
+  "thumbMau": "#7FE0BE",
+  "thumbVat": "guongDong"
 }

@@ -7,6 +7,7 @@ import {NguoiPhang} from '../hoat-hinh/phang/NguoiPhang';
 import {DoCode} from '../hoat-hinh/phang/do-code';
 import {NenCode} from '../hoat-hinh/phang/canh/NenCode';
 import {BangMau} from '../hoat-hinh/phang/canh/mau';
+import './ld002/phang/vai-ld002'; // khai vai ld002-* vào DOAN
 
 type Bo = {k: number; nenX: number; nenY: number; dong: [number, number, number]; cha: [number, number, number];
   kieu: [number, number, number]; lua: [number, number, number][]};
@@ -44,4 +45,27 @@ const BiaLd001: React.FC<{doc?: boolean}> = ({doc}) => {
   );
 };
 
-export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001};
+
+// ld002 Mượn mặt: em Ba mất mặt (mặt trơn) đứng trước, ánh trăng xanh ngọc hắt lên khoảng da trắng; Nha phía sau, sợ, ôm gương đồng.
+const BO2_YT = {k: 0.62, nenX: -300, nenY: 20, ba: [400, 760, 1.15], nha: [640, 740, 1.05]} as const;
+const BO2_DOC = {k: 0.85, nenX: -420, nenY: 20, ba: [430, 955, 1.45], nha: [760, 935, 1.3]} as const;
+const BiaLd002: React.FC<{doc?: boolean}> = ({doc}) => {
+  const b = doc ? BO2_DOC : BO2_YT;
+  const [bx, by, bs] = b.ba, [nx, ny, ns] = b.nha;
+  return (
+    <AbsoluteFill style={{overflow: "hidden", background: "#05080c"}}>
+      <div style={{position: "absolute", left: b.nenX, top: b.nenY, width: 1920, height: 1080, transformOrigin: "0 0", transform: `scale(${b.k})`}}>
+        <NenCode ma="nha-que" gio="dem" />
+      </div>
+      <AbsoluteFill style={{background: "linear-gradient(to bottom, rgba(4,10,14,0.6) 0%, rgba(4,10,14,0.15) 45%, rgba(4,10,14,0.4) 100%)"}} />
+      <AbsoluteFill style={{background: "rgba(8,30,32,0.45)", mixBlendMode: "multiply"}} />
+      {/* ánh trăng xanh ngọc rọi vào khoảng mặt trắng của em Ba */}
+      <Den x={bx} y={by - bs * 300} r={bs * 360} mau="rgba(150,235,205,0.6)" muc={0.5} seed="bia2-trang" />
+      <NguoiPhang x={nx} y={ny} s={ns} vai="ld002-nha" seed="bia2-nha" quay={-0.6} nhin={-1} nhinY={0.1} bieu={[[0, "so"]]}
+        vienSang="rgba(150,235,205,0.45)" />
+      <NguoiPhang x={bx} y={by} s={bs} vai="ld002-em-ba" tron={1} seed="bia2-ba" quay={0.05} vienSang="rgba(190,255,230,0.8)" />
+    </AbsoluteFill>
+  );
+};
+
+export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001, ld002: BiaLd002};

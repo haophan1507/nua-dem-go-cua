@@ -7,7 +7,7 @@ Thiết lập đang áp dụng cho mọi tập hoạt hình, **thắng mọi fil
 | Mục | Giá trị | Ở đâu |
 |---|---|---|
 | Khung YouTube | Ngang 1920×1080, 30 fps, hoạt hình tràn khung, không viền, không logo nhỏ | `src/Root.tsx` (`HoatHinh`) |
-| Khung TikTok | Dọc 1080×1920, 30 fps. Ô hoạt hình ngang 1080×608 nằm giữa (y 656–1264), nền cánh cửa làm mờ và tối dần ở mép trên dưới, dải trên có icon cửa, tên kênh, tên truyện; dải dưới có nhãn đỏ "PHẦN n/N" | `TikTokKhung` trong `src/Thumbnail.tsx`, `scripts/tiktok-hoat-hinh.mjs` |
+| Khung TikTok | Dọc 1080×1920, 30 fps. Ô hoạt hình ngang 1080×608 nằm giữa (y 656–1264), nền gần đen có ánh xanh, ánh đỏ (như ảnh bìa kênh), tối dần ở mép trên dưới, dải trên có logo avatar, tên kênh, tên truyện; dải dưới có nhãn đỏ "PHẦN n/N" | `TikTokKhung` trong `src/Thumbnail.tsx`, `scripts/tiktok-hoat-hinh.mjs` |
 | Hình | Nhân vật, nền, đạo cụ, bìa đều vẽ bằng code; mục "Nét phẳng" bên dưới | `src/hoat-hinh/`, `art/kho-code.md` |
 | Chữ trên hình | Chữ tiếng động, tờ giấy, thẻ ngày giờ vẽ bằng code trong cảnh. Không phụ đề | |
 | Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,2 lúc ghép (268 chữ/phút, đo trên ld001) | `episode.json` |
@@ -110,16 +110,23 @@ Cách viết code Remotion: dùng skill `remotion-best-practices`. Cập nhật 
 - Màu ở `channel/channel.json`: `accent` đỏ `#D62839` (dương: chữ nhấn bìa, nhãn phần), `accent2` xanh `#2F7BFF` (âm: ánh nền).
 - **Logo là avatar cô gái "Một mắt sau tóc"** (chốt 2026-12-12): nền vàng `#f7c531`, áo dài xanh ngọc `#1fb3a3`, da tái, tóc đen trùm nửa trái mặt, một mắt trắng tròng đỏ phát sáng, không có miệng. Nét phẳng, viền đậm như nhân vật. Code: `src/AvatarKenh.tsx`.
 - Logo xuất hiện ở: ảnh đại diện kênh (composition `Avatar`, vuông 800×800, YouTube tự cắt tròn), ô tròn viền đỏ cạnh tên kênh trên bìa YouTube, bìa phần TikTok và khung TikTok (`Brand` trong `src/Thumbnail.tsx`). Composition `Logo` là bản cắt tròn nền trong.
-- Ảnh cánh cửa `logo-cua.webp` chỉ còn làm **nền** bìa và khung TikTok, không còn là logo.
+- **Không dùng ảnh cánh cửa `logo-cua.webp` ở bất kỳ đâu** (chốt 2026-12-12): ảnh bìa kênh, bìa YouTube từng tập, bìa phần TikTok, khung TikTok đều dùng nền gần đen có ánh xanh, ánh đỏ.
+- **Ảnh bìa kênh (banner)** (chốt 2026-12-12): composition `BannerKenh` 2048×1152 (`src/BannerKenh.tsx`), xuất ra `channel/brand/banner.png`. Nền gần đen, ánh xanh trái, ánh đỏ phải, **không dùng ảnh cánh cửa**. Avatar tròn viền đỏ, tên kênh (chữ "GÕ CỬA" đỏ), dòng thể loại, một dòng phụ; tất cả nằm trong vùng an toàn 1235×338 ở giữa (xem bằng prop `khungAnToan`).
 - **Video hoạt hình không có logo nhỏ** (chốt 2026-12-08).
 
 ## Ảnh bìa
 
 - `thumbText` = **tên truyện** in hoa, trùng phần tên ở đầu tiêu đề. Một bìa mỗi tập, không A/B test.
+- **Màu bìa theo hai lớp** (chốt 2026-12-12, duyệt trên ld001, ld002; vật trung tâm giữ dạng bóng tối, không vẽ màu): khung cố định cho mọi tập (bố cục, font, avatar, mép mực, nút SUBSCRIBE); phần thay đổi là nền và vật.
+  - **Thể loại chọn hai ánh nền** (`bia` trong `stories/genres.json`): `ld` xanh lạnh và đỏ máu; `hm` tím đạo quán và vàng giấy bùa; `pa` xanh đèn hiện trường và hổ phách.
+  - **Truyện chọn màu nhấn và vật trung tâm** (`episode.json`): `thumbMau` (một mã màu, lấy từ vật hoặc cảnh chính của truyện) tô cụm `*nhấn*` của tên truyện và quầng sau vật; `thumbVat` (tên đồ trong kho code: đồ lớn hoặc đạo cụ) vẽ thành bóng tối lớn, viền sáng màu nhấn, nằm sau tên truyện. Bỏ trống thì dùng màu nhấn của thể loại và không có vật.
+  - Màu nhấn phải đọc rõ trên nền tối; không rõ thì quay về đỏ của thể loại.
+  - Cả tập dùng chung: bìa YouTube, bìa phần TikTok, khung TikTok. Ảnh bìa kênh giữ đỏ xanh.
+  - Chọn `thumbMau`, `thumbVat` ở bước 2 cùng lúc với tiêu đề.
 - Font chữ bìa: **Freeman** (không chân, khổ hẹp, nét đậm sẵn, đủ dấu tiếng Việt), một nét 400. Dùng cho cả YouTube và TikTok; chữ nút SUBSCRIBE dùng Oswald.
 - **Ảnh nhân vật trên bìa vẽ bằng code**: `"thumbCode": "<mã>"` trong `episode.json`, một component trong `src/tap/bia-code.tsx`. Tiêu chí: `dang-bai.md` mục 2.
-- Mẫu YouTube (chốt 2026-12-08): ảnh mẫu của kênh `public/brand/bia-nen.webp` (1280×720, do người dùng vẽ) phủ lên trên bìa vẽ bằng code: nửa trái cánh cửa tối, mép mực rách; vùng bên phải trong suốt để lộ nhân vật. Logo và tên kênh in sẵn trong mẫu đã xóa; code vẽ lại ở góc trái trên: **logo rõ nét** (phóng vào cánh cửa, viền đỏ, quầng đỏ) và **tên kênh chữ trắng đậm có viền tối, quầng tối**. Tên truyện trắng to căn giữa cột trái, tối đa 2 dòng (ngắt bằng `|`), **tô đỏ cụm từ khóa** bằng `*...*` (ví dụ `Nửa chiếc | *kiệu hoa*`). Chữ phải sáng và nổi: tô chuyển màu từ trên xuống (trắng sang trắng xám, đỏ `#FF6B6B` sang `#E3242F`), viền đen, bóng đổ, vùng tối mềm rất nhẹ phía sau. Không dùng quầng đỏ quanh chữ (bị chói), không dùng đỏ thẫm (chữ chìm), không dùng vân khói xám đè lên nhân vật (trông lem). **Nút "SUBSCRIBE" kiểu nút YouTube ở đáy cột trái** (khối đỏ bo góc, ô trắng có chuông đỏ rung, chữ Oswald trắng). Ba khối tên kênh, tên truyện, nút cách nhau rõ. Không có nhãn thể loại, nhãn series. Đổi mẫu: người dùng vẽ bản 1280×720 chừa trống vùng nhân vật, lưu thành `bia-nen.webp`.
-- Mẫu TikTok: nền gần đen, nửa trên là ảnh cánh cửa (`logo-cua.webp`) làm tối, mờ dần xuống nối nhân vật; logo + tên kênh, **tên truyện to giống bìa YouTube** (`thumbText`), nhãn "PHẦN n/N", nhãn series, dồn trong dải y ~300–1.000; **không đặt câu móc phần trên bìa** (khung chọn bìa TikTok cắt nhiều, câu móc nằm ở caption); nhân vật tràn nửa dưới, mờ dần lên. Tên truyện, câu móc đồng bộ với tiêu đề YouTube và caption TikTok (`dang-bai.md` mục 4).
+- Mẫu YouTube (chốt 2026-12-08): ảnh mẫu của kênh `public/brand/bia-nen.webp` (1280×720, do người dùng vẽ) chỉ dùng làm **khuôn mép mực rách** (lấy độ trong suốt của ảnh): nửa trái tô nền gần đen có ánh xanh, ánh đỏ, **không hiện ảnh cánh cửa**; vùng bên phải trong suốt để lộ nhân vật. Logo và tên kênh in sẵn trong mẫu đã xóa; code vẽ lại ở góc trái trên: **logo rõ nét** (phóng vào cánh cửa, viền đỏ, quầng đỏ) và **tên kênh chữ trắng đậm có viền tối, quầng tối**. Tên truyện trắng to căn giữa cột trái, tối đa 2 dòng (ngắt bằng `|`), **tô đỏ cụm từ khóa** bằng `*...*` (ví dụ `Nửa chiếc | *kiệu hoa*`). Chữ phải sáng và nổi: tô chuyển màu từ trên xuống (trắng sang trắng xám, đỏ `#FF6B6B` sang `#E3242F`), viền đen, bóng đổ, vùng tối mềm rất nhẹ phía sau. Không dùng quầng đỏ quanh chữ (bị chói), không dùng đỏ thẫm (chữ chìm), không dùng vân khói xám đè lên nhân vật (trông lem). **Nút "SUBSCRIBE" kiểu nút YouTube ở đáy cột trái** (khối đỏ bo góc, ô trắng có chuông đỏ rung, chữ Oswald trắng). Ba khối tên kênh, tên truyện, nút cách nhau rõ. Không có nhãn thể loại, nhãn series. Đổi mẫu: người dùng vẽ bản 1280×720 chừa trống vùng nhân vật, lưu thành `bia-nen.webp`.
+- Mẫu TikTok: nền gần đen, nửa trên có ánh xanh, ánh đỏ, tối dần xuống nối nhân vật; logo + tên kênh, **tên truyện to giống bìa YouTube** (`thumbText`), nhãn "PHẦN n/N", nhãn series, dồn trong dải y ~300–1.000; **không đặt câu móc phần trên bìa** (khung chọn bìa TikTok cắt nhiều, câu móc nằm ở caption); nhân vật tràn nửa dưới, mờ dần lên. Tên truyện, câu móc đồng bộ với tiêu đề YouTube và caption TikTok (`dang-bai.md` mục 4).
 
 ## Nhật ký
 
@@ -131,8 +138,9 @@ Mỗi dòng một quyết định đang áp dụng.
 - 2026-12-08: chuyển sang nét phẳng, nhân vật vẽ bằng code; bàn tay tròn; dựng cảnh neo vào câu kể, Remotion render từng cảnh, ffmpeg nối; đổi tư thế giữa cảnh bằng cắt thẳng.
 - 2026-12-08: bìa dùng font Freeman và ảnh mẫu của kênh `bia-nen.webp`; video hoạt hình không đặt logo nhỏ; tên truyện đồng bộ giữa tiêu đề, hai bìa và caption TikTok; bìa TikTok không đặt câu móc phần.
 - 2026-12-08: bỏ câu mời đăng ký giữa truyện (lời mời chỉ ở cuối tập); thêm góc nhìn của người kể (`van-phong.md` mục 4) và góc bình cuối tập. Chưa có số liệu giữ chân, đo sau vài tập.
-- 2026-12-09: TikTok giữ khung ngang giữa khung dọc, viền nền cánh cửa; ghi ba điểm sửa sau khi xem ld001 (tay, nước mắt, biểu cảm).
+- 2026-12-09: TikTok giữ khung ngang giữa khung dọc; ghi ba điểm sửa sau khi xem ld001 (tay, nước mắt, biểu cảm).
 - 2026-12-11: nền, đạo cụ lớn và ảnh bìa cũng vẽ bằng code; mở rộng kho (116 vai, 82 bối cảnh, 289 đạo cụ).
 - 2026-12-12: kênh chuyển hẳn sang hoạt hình, bỏ đường dựng footage và mọi ảnh (kể cả Gemini); không còn bước Footage.
 - 2026-12-12: `tempo` 1,1 sang 1,2 (gen vẫn 1,0); đo ld001 kịch bản mới: 10.822 chữ đọc 40,4 phút, 268 chữ/phút; ngưỡng độ dài tính lại.
 - 2026-12-12: chỉ dùng âm thanh khi cần, bỏ nền không khí chạy dưới lời kể.
+- 2026-12-12: bỏ ảnh cánh cửa khỏi bìa YouTube (`bia-nen.webp` chỉ còn là khuôn mép mực), bìa phần và khung TikTok, thay bằng nền ánh xanh, ánh đỏ; thêm ảnh bìa kênh `BannerKenh`.

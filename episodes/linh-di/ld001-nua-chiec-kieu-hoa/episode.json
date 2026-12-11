@@ -75,5 +75,7 @@
   "thumbTag": "Truyện linh dị",
   "thumbFocus": "100% 30%",
   "thumbCode": "ld001",
-  "introSec": 0
+  "introSec": 0,
+  "thumbMau": "#FF7A2E",
+  "thumbVat": "hinhNhanGiay"
 }

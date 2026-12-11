@@ -17,6 +17,8 @@
 //       "ch": số chương để tìm neo từ đầu chương đó; "cuoi": true thì tính từ lúc câu "tu" kết thúc.
 //     db: cộng vào mức đã chuẩn hóa. lech: giây cộng thêm. dai: cắt tiếng nhấn sau chừng ấy giây (có fade).
 //     bo: bỏ chừng ấy giây đầu file tiếng nhấn (lấy đoạn giữa file). vao, ra: giây fade của tiếng nền (mặc định 1,5 và 2). file: đường dẫn trong public/ nếu khác mặc định.
+//     tram, cao: nền lọc bỏ dưới/trên chừng ấy Hz (mặc định 150 và 9000). toiDa: nền chạy tối đa chừng ấy giây rồi nhỏ dần tắt (mặc định 100).
+//     Cấp tập: nenDb (mặc định -6) hạ mọi tiếng nền, nenTram đổi mức lọc trầm, nenToiDa đổi mức tối đa.
 // Tiếng nền bị nén xuống khi có tiếng nhấn (sidechain); cả bài nâng hạ đều rồi qua limiter, đưa về -14 LUFS, đỉnh -1,5 dBTP (edit-yeu-cau.md).
 // --do: đo độ lớn (LUFS) bản trộn. --liet-ke: chỉ in danh sách hiệu ứng và thời điểm, không trộn.
 import fs from 'node:fs';
@@ -83,9 +85,13 @@ ds.forEach((q, i) => {
   const n = i + 1, t = Math.max(0, q.t), ms = Math.round(t * 1000);
   const chuoi = ['aresample=48000', 'aformat=channel_layouts=stereo'];
   if (q.het != null) {
-    const dai = Math.max(0.5, q.het - t), fi = q.vao ?? 1.5, fo = Math.min(q.ra ?? 2, dai / 2);
+    // nền dựng không khí rồi lui: quá toiDa giây (mặc định 100) thì nhỏ dần và tắt, khỏi mệt tai
+    const toiDa = q.toiDa ?? khai.nenToiDa ?? 100, dai = Math.max(0.5, Math.min(q.het - t, toiDa));
+    const fi = q.vao ?? 1.5, fo = q.het - t > toiDa ? Math.max(q.ra ?? 2, 6) : Math.min(q.ra ?? 2, dai / 2);
     vao.push('-stream_loop', '-1', '-i', fileAm(q));
     chuoi.push(`atrim=0:${dai.toFixed(3)}`, 'asetpts=PTS-STARTPTS', `afade=t=in:d=${Math.min(fi, dai / 2)}`, `afade=t=out:st=${(dai - fo).toFixed(3)}:d=${fo}`);
+    // nền: bỏ dải trầm (ù, đục, đè giọng) và dải chói, hạ chung theo nenDb
+    chuoi.push(`highpass=f=${q.tram ?? khai.nenTram ?? 150}:poles=2`, `lowpass=f=${q.cao ?? 9000}`, `volume=${khai.nenDb ?? -6}dB`);
     nen.push(`[a${n}]`);
   } else {
     vao.push('-i', fileAm(q));
@@ -102,7 +108,7 @@ const tron = ['[giong]'];
 if (nhan.length) { bus('nhan', nhan); }
 if (nen.length) {
   bus('nen0', nen);
-  if (nhan.length) { loc.push('[nhan]asplit=2[nhan1][nhanK]', '[nen0][nhanK]sidechaincompress=threshold=0.05:ratio=4:attack=15:release=500[nen]'); tron.push('[nhan1]', '[nen]'); }
+  if (nhan.length) { loc.push('[nhan]asplit=2[nhan1][nhanK]', '[nen0][nhanK]sidechaincompress=threshold=0.1:ratio=2:attack=60:release=1500:knee=6[nen]'); tron.push('[nhan1]', '[nen]'); }
   else { loc.push('[nen0]anull[nen]'); tron.push('[nen]'); }
 } else if (nhan.length) tron.push('[nhan]');
 loc.push(`${tron.join('')}amix=inputs=${tron.length}:normalize=0:duration=first[ra]`);

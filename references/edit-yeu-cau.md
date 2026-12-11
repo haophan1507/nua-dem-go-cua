@@ -16,7 +16,7 @@ Thiết lập đang áp dụng cho mọi tập, **thắng mọi file khác**. Đ
 | Phụ đề | Tắt (`captionsSrc: ""`) | |
 | Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,1 lúc ghép (239 chữ/phút, đo trên ld001) | `episode.json` |
 | Độ to | -14 LUFS, đỉnh -1,5 dBTP; `audio.mp3` 48 kHz mono 160 kbps | `scripts/build-audio.mjs` |
-| Hiệu ứng (tập hoạt hình) | Nền thấp hơn giọng 7–10 dB, tự nén xuống khi có tiếng nhấn; tiếng nhấn thấp hơn giọng 2–4 dB; tối đa 1–2 lớp nền cùng lúc, `giat-minh` tối đa một lần mỗi chương. Tiếng động trong truyện là mốc `[tên giây]` trong kịch bản, không viết chữ tượng thanh cho giọng đọc. Bản trộn `tron.wav` đưa về -14 LUFS, đỉnh -1,5 dBTP | `scripts/tron-am.mjs`, `sfx-moc.json` của tập |
+| Hiệu ứng (tập hoạt hình) | Nền là tiếng không khí thật của cảnh (phòng kín, gió, đêm, nước), không dùng drone điện ảnh dưới lời kể; thấp hơn giọng khoảng 14 dB (`nenDb` -6), lọc bỏ dưới 150 Hz, mỗi đoạn nền dưới 2 phút, hạ nhẹ và trả lại chậm khi có tiếng nhấn (2026-12-11: người dùng nghe demo thấy drone ù, đục, sai chất, chạy liên tục mệt tai); tiếng nhấn thấp hơn giọng 2–4 dB; tối đa 1–2 lớp nền cùng lúc, `giat-minh` tối đa một lần mỗi chương. Tiếng động trong truyện là mốc `[tên giây]` trong kịch bản, không viết chữ tượng thanh cho giọng đọc. Bản trộn `tron.wav` đưa về -14 LUFS, đỉnh -1,5 dBTP | `scripts/tron-am.mjs`, `sfx-moc.json` của tập |
 | Mã hóa YouTube | H.264 High 4.2, 8 Mbps, GOP 2 giây; AAC 192 kbps | `scripts/lib/ffmpeg-render.mjs` |
 | Độ dài tập | Hơn 30 phút sau khi tăng tốc: nhắm ≥ 8.100 chữ (~34 phút); từ 7.700 chữ là đạt (~32 phút); tối đa 14.300 chữ (60 phút) | `scripts/status.mjs` |
 | Thứ tự render | YouTube trước, TikTok sau | |

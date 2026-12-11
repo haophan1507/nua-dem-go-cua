@@ -7,6 +7,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
+import {GL_MAC_DINH} from './lib/may.mjs';
 
 export const FILE_MIEN_TRU = path.join('public', 'brand', 'mien-tru.mp4');
 
@@ -15,5 +16,5 @@ const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), symlink
 process.on('exit', () => { try { fs.rmSync(serveUrl, {recursive: true, force: true}); } catch {} });
 const comp = await selectComposition({serveUrl, id: 'MienTru', inputProps: {amThanh: true}});
 await renderMedia({serveUrl, composition: comp, codec: 'h264', crf: 18, audioCodec: 'aac', audioBitrate: '192k',
-  outputLocation: FILE_MIEN_TRU, inputProps: comp.props, chromiumOptions: {gl: opt.gl ?? 'angle'}});
+  outputLocation: FILE_MIEN_TRU, inputProps: comp.props, chromiumOptions: {gl: opt.gl ?? GL_MAC_DINH}});
 console.log(`đã ghi ${FILE_MIEN_TRU} (${(comp.durationInFrames / comp.fps).toFixed(1)} giây)`);

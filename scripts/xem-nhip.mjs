@@ -8,6 +8,7 @@ import path from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
 import sharp from 'sharp';
+import {GL_MAC_DINH} from './lib/may.mjs';
 
 const args = process.argv.slice(2);
 const [ma, dsCanh] = args.filter((a) => !a.startsWith('--'));
@@ -67,7 +68,7 @@ if ('thong-ke' in opt) {
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), symlinkPublicDir: true});
 process.on('exit', () => { try { fs.rmSync(serveUrl, {recursive: true, force: true}); } catch {} });
 const giong = fs.existsSync(path.join('public', ma, 'giong.wav')) ? `${ma}/giong.wav` : `${ma}/giong-tam.wav`;
-const chromiumOptions = {gl: 'angle'};
+const chromiumOptions = {gl: GL_MAC_DINH};
 const browser = await openBrowser('chrome', {chromiumOptions});
 let loi = 0;
 for (const {c, k} of viec) {

@@ -76,7 +76,16 @@ Kho hình, khuôn nhịp và cách viết cảnh: `art/kho-code.md`. Chuẩn hì
 6. TikTok: `node scripts/tiktok-hoat-hinh.mjs <mã> [--parts=1,3]` ra `out/tiktok-NN.mp4` từ các đoạn cảnh theo ranh giới chương.
 7. Bìa: tập mới vẽ bìa trong `src/tap/bia-code.tsx` (một component, khung 760×720 cho YouTube, 1080×960 cho TikTok), đăng ký vào `BIA_CODE` và đặt `thumbCode` trong `episode.json`; chưa có `thumbCode` thì chưa render được bìa. Render: `node scripts/render-episode.mjs <mã> --only=thumb` ra `out/thumb.png`; `--only=cover` ra `out/tiktok-NN-cover.png`. Xem trước: `npm run studio`.
 
-Render lâu thì chạy nền. `--concurrency=N` giảm khi tràn RAM; `--gl=angle` (mặc định) bật GPU, khoảng 30 khung/giây với nét phẳng.
+Render lâu thì chạy nền. Cách vẽ (`--gl`) và số luồng (`--concurrency`) mặc định theo máy, khai ở `scripts/lib/may.mjs`:
+
+| Máy | Mặc định | Tốc độ đo được |
+|---|---|---|
+| Mac | `--gl=angle`, số luồng bằng số nhân | trung bình 21 khung/giây với bản dựng hiện tại (người dùng đo, 2026-12-12) |
+| Windows có card NVIDIA | `--gl=vulkan`, 6 luồng | 22 khung/giây khi render trọn cảnh 1 ld001 (2026-12-12, RTX A1000). `angle` trên Windows rơi vào card Intel, chỉ được 7–10 |
+
+- Thêm luồng không nhanh hơn khi card đồ họa đã chạy hết sức. Trên Windows, chạy 4–10 luồng cho tốc độ như nhau, 20 luồng còn chậm đi một nửa.
+- Nén hình mặc định là x264 crf 18. `--encoder=hw` dùng bộ nén của card (NVENC hoặc VideoToolbox), chỉ nhanh hơn khoảng 8% nhưng file nặng gấp đôi ở `--bitrate=10M`.
+- TikTok (`tiktok-hoat-hinh.mjs`) nén bằng phần cứng: VideoToolbox trên Mac, NVENC trên Windows. `--encoder=sw` dùng x264.
 
 **Kiểm trước khi báo xong**:
 - `node scripts/status.mjs <mã>` sạch (audio khớp tổng chương, tiêu đề ≤ 100 ký tự, bìa 1280×720, tên trên bìa trùng tiêu đề).

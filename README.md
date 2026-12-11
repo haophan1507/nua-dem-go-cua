@@ -14,7 +14,8 @@ Làm việc cùng Claude Code: bạn nói truyện nào, Claude đọc hướng 
 Cần: Node.js ≥ 22.18, ffmpeg (kèm ffprobe), Git, tài khoản [GenMax](https://genmax.io).
 
 ```bash
-brew install node ffmpeg git
+brew install node ffmpeg git                                      # Mac
+winget install OpenJS.NodeJS Gyan.FFmpeg Git.Git                  # Windows: cài xong mở lại terminal
 npm install
 cp .env.example .env      # điền GENMAX_API_KEY và VOICE_ID
 npm run typecheck         # không báo lỗi là ổn

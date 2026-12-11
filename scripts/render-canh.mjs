@@ -1,4 +1,5 @@
-// node scripts/render-canh.mjs <mã> [--canh=1-7] [--giong=<file trong public/>] [--lai] [--chi-noi] [--gl=angle|swangle] [--concurrency=N]
+// node scripts/render-canh.mjs <mã> [--canh=1-7] [--giong=<file trong public/>] [--lai] [--chi-noi] [--gl=vulkan|angle|swangle] [--concurrency=N] [--encoder=sw|hw] [--bitrate=10M]
+// gl và số luồng mặc định theo máy: scripts/lib/may.mjs
 // Tập hoạt hình: Remotion render từng cảnh (không tiếng) ra out/<mã>/canh/canh-NN.mp4, rồi ffmpeg nối các cảnh
 // và ghép audio cắt đúng đoạn, ra out/<mã>/hoat-hinh[-<từ>-<đến>].mp4. Cảnh đã có clip thì bỏ qua (--lai: render lại).
 // Render cả tập (không --canh) thì chèn màn hình miễn trừ ở đầu: file cố định public/brand/mien-tru.mp4 (scripts/mien-tru.mjs, thiếu thì tự xuất)
@@ -12,6 +13,7 @@ import {spawnSync} from 'node:child_process';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
 import {epPaths, CHANNEL} from './lib/paths.mjs';
+import {GL_MAC_DINH, LUONG_MAC_DINH} from './lib/may.mjs';
 
 const args = process.argv.slice(2);
 const ma = args.find((a) => !a.startsWith('--'));
@@ -44,14 +46,17 @@ if (!ds.length) { console.error('Không có cảnh nào để render'); process.
 let batDau = 0;
 for (let id = 1; id < ds[0].id; id++) batDau += (await selectComposition({serveUrl, id: 'HoatHinh', inputProps: {ma, canh: [id], giong, amThanh: false}})).durationInFrames;
 
+// nén hình: mặc định x264 crf 18. --encoder=hw: NVENC (Windows) hoặc VideoToolbox (Mac), không nhận crf nên đặt bitrate.
+// Đo 2026-12-12 (Windows, vulkan, 6 luồng): NVENC 26 khung/giây so với x264 24, nhưng file nặng gấp đôi ở 10M, nên không để mặc định.
+const nen = opt.encoder === 'hw' ? {hardwareAcceleration: 'if-possible', videoBitrate: opt.bitrate ?? '10M'} : {crf: 18};
 for (const {id, comp} of ds) {
   const file = path.join(ra, `canh-${String(id).padStart(2, '0')}.mp4`);
   if (!('lai' in opt) && !('chi-noi' in opt) && fs.existsSync(file)) { console.log(`cảnh ${id}: đã có, bỏ qua`); continue; }
   if ('chi-noi' in opt) continue;
   const t0 = Date.now();
   // GPU (angle) nhanh gấp 2,5–4 lần với nét phẳng; đo 2026-12-08: 1000 khung ThuKhuon 155 giây xuống 24 giây, hình khác không thấy được (PSNR 45 dB)
-  await renderMedia({serveUrl, composition: comp, codec: 'h264', crf: 18, muted: true, outputLocation: file, inputProps: comp.props,
-    chromiumOptions: {gl: opt.gl ?? 'angle'}, concurrency: Number(opt.concurrency) || os.cpus().length,
+  await renderMedia({serveUrl, composition: comp, codec: 'h264', muted: true, outputLocation: file, inputProps: comp.props, ...nen,
+    chromiumOptions: {gl: opt.gl ?? GL_MAC_DINH}, concurrency: Number(opt.concurrency) || LUONG_MAC_DINH,
     onProgress: ({progress}) => process.stdout.write(`\rcảnh ${id}: ${Math.round(progress * 100)}%  `)});
   const s = (Date.now() - t0) / 1000;
   console.log(`\rcảnh ${id}: ${(comp.durationInFrames / fps).toFixed(0)} giây phim, render ${s.toFixed(0)} giây (${(comp.durationInFrames / s).toFixed(1)} khung/giây)`);

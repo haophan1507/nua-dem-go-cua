@@ -39,7 +39,7 @@ node scripts/gen-voice.mjs ld001              # gen phần còn lại (chỉ ch�
 ```
 - Dịch vụ GenMax, khóa `GENMAX_API_KEY` trong `.env`. Cài đặt giọng ghi ở `voice` trong `episode.json` (`provider`, `model`, `voiceId`, `speed`, `tempo`). Ưu tiên: tham số dòng lệnh > `episode.json` > `VOICE_ID` trong `.env`.
 - **Lời chuyển phần TikTok**: `gen-voice` gen thêm `audio/part-in-NN.mp3` ("Tiếp tục với phần NN."), `part-out-NN.mp3` ("Mời bạn sang phần NN để nghe tiếp."), `part-end.mp3` theo số `parts` trong `episode.json`; chữ ở `channel.json` (`partIntro`, `partOutro`, `partEnd`). Đổi số phần thì chạy lại `gen-voice` rồi `build-audio`.
-- Tốc độ: gen ở `speed` 1,0, `build-audio` tăng lên `tempo` 1,1. Đổi `tempo` không tốn credit. Nghe đúng tốc độ phát: `ffplay -af atempo=1.1 audio/ch01.mp3`. Gen xong chương 1 thì đo chữ/phút thật, lệch hơn 5% so với 266 thì sửa số chữ ở `edit-yeu-cau.md` và `normalize-vi.mjs`.
+- Tốc độ: gen ở `speed` 1,0, `build-audio` và `moc-cau --giong-that` tăng lên `tempo` 1,2. Đổi `tempo` không tốn credit. Nghe đúng tốc độ phát: `ffplay -af atempo=1.1 audio/ch01.mp3`. Gen xong chương 1 thì đo chữ/phút thật, lệch hơn 5% so với 266 thì sửa số chữ ở `edit-yeu-cau.md` và `normalize-vi.mjs`.
 - `--force` gen lại hết. Một chương quá 15 phút chưa xong thì dừng, kiểm lịch sử trên GenMax trước khi gen lại.
 
 **Chọn giọng mới**: gen cùng một đoạn 60 giây (có thoại, cảnh căng, vài từ Hán Việt như Tạ Miên, quỷ sai, sinh thần bát tự, Phong Đô) trên 2–3 giọng, nghe ở tốc độ thật. Chọn theo: tự nhiên → đọc đúng thanh điệu và tên → giá. Giọng hợp thể loại: trầm, rõ, hạ giọng được ở cảnh căng. Nam hay nữ theo ngôi "tôi" của truyện; giữ một giọng cho cả series. Truyện `ld` nặng không khí nghe vội thì thử `tempo` 1,0.

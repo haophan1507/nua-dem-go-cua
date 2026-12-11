@@ -26,7 +26,7 @@ Mỗi mục 1–5, **dưới 15/25 thì bỏ**:
 |---|---|
 | Hook | 30 giây đầu có điềm lạ, luật cấm hoặc nghịch lý đủ mạnh, kết bằng một câu chốt |
 | Twist | Có ít nhất một cú đảo (con ma không phải ma, người thuê mới là kẻ ác, người chết là người thân) |
-| Độ dài | Đủ cho 30–60 phút ở ~239 chữ/phút (≥ 5 điểm ngoặt). Base dưới 15 phút thì không nhận vào kho |
+| Độ dài | Đủ cho 30–60 phút ở ~268 chữ/phút (≥ 5 điểm ngoặt). Base dưới 15 phút thì không nhận vào kho |
 | Dễ nghe | ≤ 5 nhân vật có tên, tên phân biệt rõ khi nghe, nghi lễ và luật giải thích được bằng một câu |
 | Luật và không khí | Có luật cấm, nghi lễ hoặc điềm báo cụ thể (giờ Tý, một vị thần tài thì cát, hai vị thì mạng vong); có chi tiết giác quan (mùi nhang, tiếng chiêng, lạnh buốt) |
 
@@ -43,7 +43,7 @@ Mỗi mục 1–5, **dưới 15/25 thì bỏ**:
 1. Rút **khung**: tôi là ai (nghề, năng lực, điểm yếu), vụ là gì (ai nhờ, chuyện lạ gì), luật cấm hoặc nghi lễ trung tâm, 3–5 điểm ngoặt, kẻ đứng sau, kết.
 2. Đặt **tên Hán Việt mới** (`van-phong.md` mục 2).
 3. Chia khung thành **vòng ca tà**, mỗi vòng một chương (`van-phong.md` mục 4).
-4. **Độ dài hơn 30 phút** (nhắm ≥ 8.100 chữ, từ 7.700 là đạt, tới 14.300): thêm cảnh điều tra, điềm lạ, một lần phạm luật, tuyến kẻ ác người; không kéo bằng tả dài.
+4. **Độ dài hơn 30 phút** (nhắm ≥ 9.100 chữ, từ 8.600 là đạt, tới 16.000): thêm cảnh điều tra, điềm lạ, một lần phạm luật, tuyến kẻ ác người; không kéo bằng tả dài.
 5. **Làm truyện khác các tập trước và khác bản kênh khác**: ghi dấu vân tay, so với 5 tập gần nhất; truyện đã có kênh kể thì đổi ít nhất 3 trong 5 chỗ (cốt truyện, twist, kết, luật, cách phá). Mọi truyện có nguồn, kể cả chưa ai kể, phải khác gốc ít nhất 3 trong 5 chỗ đó và có ít nhất 2 cảnh mới, sao cho người đã đọc gốc vẫn thấy là truyện khác. Điền mục "Khác biệt" (skill `nguyen-ban`). Dùng LLM thì đưa **khung và bảng tên**, không đưa văn bản gốc.
 
 **Giới hạn nội dung**: rợn bằng gợi, không bằng tả máu me. Cảnh xác chết, tra tấn, trẻ nhỏ bị hại, tự hại: kể một câu ngắn, chuyển cảnh, không tả chi tiết. Không hướng dẫn nghi lễ có thể làm theo ngoài đời (tả kết quả và không khí, không tả cách làm từng bước).

@@ -14,11 +14,11 @@ Thiết lập đang áp dụng cho mọi tập, **thắng mọi file khác**. Đ
 | Đổi cảnh | Mỗi clip phát liền từ đầu đến hết, mờ chéo 1 giây sang clip sau; hết tag thì quay lại clip đầu | `src/footagePlan.ts` |
 | Chữ trên hình | Không có, ngoài logo và nhãn "Phần n/N" ở TikTok | `src/ui.tsx` |
 | Phụ đề | Tắt (`captionsSrc: ""`) | |
-| Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,1 lúc ghép (239 chữ/phút, đo trên ld001) | `episode.json` |
+| Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,2 lúc ghép (268 chữ/phút, đo trên ld001) | `episode.json` |
 | Độ to | -14 LUFS, đỉnh -1,5 dBTP; `audio.mp3` 48 kHz mono 160 kbps | `scripts/build-audio.mjs` |
 | Hiệu ứng (tập hoạt hình) | Nền là tiếng không khí thật của cảnh (phòng kín, gió, đêm, nước), không dùng drone điện ảnh dưới lời kể; thấp hơn giọng khoảng 14 dB (`nenDb` -6), lọc bỏ dưới 150 Hz, mỗi đoạn nền dưới 2 phút, hạ nhẹ và trả lại chậm khi có tiếng nhấn (2026-12-11: người dùng nghe demo thấy drone ù, đục, sai chất, chạy liên tục mệt tai); tiếng nhấn thấp hơn giọng 2–4 dB; tối đa 1–2 lớp nền cùng lúc, `giat-minh` tối đa một lần mỗi chương. Tiếng động trong truyện là mốc `[tên giây]` trong kịch bản, không viết chữ tượng thanh cho giọng đọc. Bản trộn `tron.wav` đưa về -14 LUFS, đỉnh -1,5 dBTP | `scripts/tron-am.mjs`, `sfx-moc.json` của tập |
 | Mã hóa YouTube | H.264 High 4.2, 8 Mbps, GOP 2 giây; AAC 192 kbps | `scripts/lib/ffmpeg-render.mjs` |
-| Độ dài tập | Hơn 30 phút sau khi tăng tốc: nhắm ≥ 8.100 chữ (~34 phút); từ 7.700 chữ là đạt (~32 phút); tối đa 14.300 chữ (60 phút) | `scripts/status.mjs` |
+| Độ dài tập | Hơn 30 phút sau khi tăng tốc: nhắm ≥ 9.100 chữ (~34 phút); từ 8.600 chữ là đạt (~32 phút); tối đa 16.000 chữ (60 phút) | `scripts/status.mjs` |
 | Thứ tự render | YouTube trước, TikTok sau | |
 
 ## Đoạn mở
@@ -187,6 +187,7 @@ Cách viết code Remotion: dùng skill `remotion-best-practices` (cài 2026-12-
 - 2026-12-08: người dùng chê bản bán chibi không mượt, đưa kênh mẫu nét phẳng; bản thử 1 phút nhân vật vẽ bằng code được duyệt. Chốt chuyển sang nét phẳng (mục Nét phẳng).
 - 2026-12-08: duyệt đoàn diễn viên nét phẳng 26 vai. Xóa ảnh nhân vật Gemini (`public/kho/dv-*`, `public/kho/tham-chieu/`) và công cụ sửa mặt; cảnh ld001 cũ giữ code để tham khảo tới khi dựng lại, nhưng không còn render được.
 - 2026-12-08: đo trên giọng thật ld001 (Huyền Anh, speed 1,0, tempo 1,1): 9.516 chữ đọc 39,8 phút, 239 chữ/phút, chậm hơn ước tính 266 khoảng 10%. Đổi chuẩn sang 239: đạt từ 7.700 chữ, nhắm ≥ 8.100, tối đa 14.300.
+- 2026-12-12: người dùng đổi `tempo` 1,1 sang 1,2 (gen vẫn 1,0, không gen lại). Đo trên ld001 kịch bản mới: 10.822 chữ đọc 40,4 phút, 268 chữ/phút (cùng kịch bản ở tempo 1,1 là 44,0 phút, 246 chữ/phút). Ngưỡng độ dài tính lại theo 268.
 - 2026-12-08: bỏ câu mời đăng ký cuối chương 1 (bản có hình, ngắt mạch truyện); lời mời chỉ ở cuối tập.
 - 2026-12-08: thêm góc nhìn của người kể trong truyện (`van-phong.md` mục 4) và góc bình ngắn cuối tập (mục Đoạn kết). Chưa có số liệu giữ chân; đo sau vài tập.
 - 2026-12-08: đổi mẫu bìa theo bản người dùng gửi: font Noto Serif Display hẹp đậm thay Oswald, logo cánh cửa đỏ, ảnh nền tối bên trái, vệt khói mực nối ảnh nhân vật, nút đăng ký ở đáy; bỏ nhãn thể loại và series trên bìa YouTube. Video hoạt hình không đặt logo nhỏ.

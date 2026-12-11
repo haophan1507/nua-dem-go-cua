@@ -24,7 +24,7 @@ Chỉ ghi trong thư mục tập `episodes/<thể-loại>/<mã>-*/`. Không comm
 - `## Chia phần TikTok`: đăng full truyện, mỗi phần khoảng 15 phút (3–4 chương), dừng ở câu treo cuối chương; mỗi phần một hook cho caption và bìa.
 - `## Tiêu đề YouTube`: một câu theo `dang-bai.md` mục 1.
 - `## Khác biệt`: theo skill `nguyen-ban` (dấu vân tay 9 mục, so với tập trước, so với kênh khác). Làm hàng loạt thì so cả với các truyện khác trong cùng lô: hai truyện trong lô không trùng kiểu mở hoặc kiểu twist, không trùng từ 4 mục trở lên.
-- Tổng nhắm ≥ 8.100 chữ, 8–12 chương, 900–1.400 chữ mỗi chương. Truyện mỏng thì thêm cảnh điều tra, điềm lạ, một lần phạm luật; không lặp ý.
+- Tổng nhắm ≥ 9.100 chữ, 8–12 chương, 900–1.400 chữ mỗi chương. Truyện mỏng thì thêm cảnh điều tra, điềm lạ, một lần phạm luật; không lặp ý.
 
 **Bước 3. Viết chương** `script/chNN.tts.txt` lần lượt theo prompt `van-phong.md` mục 6:
 - Mở đúng hook, kết đúng câu treo của chương.

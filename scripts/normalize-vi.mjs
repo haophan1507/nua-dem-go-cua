@@ -13,7 +13,7 @@ import {MOC_RE, boMoc} from './lib/moc-am.mjs';
 // ---- Cấu hình: chỉnh theo giọng đọc của kênh ----
 const LE = 'lẻ';        // 105 = "một trăm lẻ năm"; giọng Bắc hay dùng "linh"
 const NGHIN = 'nghìn';  // giọng Nam hay dùng "ngàn"
-export const WORDS_PER_MIN = 239; // gen 1,0 + tempo 1,1; đo trên ld001 ngày 2026-12-08 (9.516 chữ, 39,8 phút)
+export const WORDS_PER_MIN = 268; // gen 1,0 + tempo 1,2; đo trên ld001 ngày 2026-12-12 (10.822 chữ, 40,4 phút)
 const LONG_SENTENCE = 35; // số chữ
 // Từ nhạy cảm cần nói giảm nói tránh (bảng thay ở references/van-phong.md mục 5). Chỉ báo, không tự sửa.
 export const SENSITIVE = ['chết', 'giết', 'sát hại', 'tự tử', 'tự sát', 'xác chết', 'máu'];

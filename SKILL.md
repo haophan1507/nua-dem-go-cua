@@ -7,7 +7,7 @@ Giọng AI kể truyện linh dị trên nền footage dễ xem. Người xem �
 | | YouTube | TikTok |
 |---|---|---|
 | Khung | Ngang 1920×1080 | Dọc 1080×1920 |
-| Độ dài | 30–60 phút ≈ 7.200–14.300 chữ (~239 chữ/phút) | Full truyện, mỗi phần khoảng 15 phút (3–4 chương), tập 35–40 phút thường 3 phần |
+| Độ dài | 30–60 phút ≈ 8.000–16.000 chữ (~268 chữ/phút) | Full truyện, mỗi phần khoảng 15 phút (3–4 chương), tập 35–40 phút thường 3 phần |
 | Cấu trúc | 8–12 chương nối liền như một truyện dài, mỗi chương 900–1.400 chữ | Lời chuyển "Tiếp tục với phần n" / "Mời bạn sang phần n+1" render thêm, cắt ở câu treo cuối chương |
 | Hình | Footage trong ô giữa, viền tối âm dương, logo góc trái trên | Footage toàn khung, logo + nhãn "Phần n/N" |
 | Bìa | 1280×720: tên truyện trắng to bên trái, ảnh nhân vật bên phải | 1080×1920: hook phần ở trên, ảnh ở dưới |

@@ -33,18 +33,14 @@ const ep = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'))
 const tenTruyen = ep.thumbText || ep.title;
 const BOX_W = 1080, BOX_H = 608, BOX_Y = (1920 - BOX_H) / 2;
 const PAUSE = 0.5;
-// tiếng gõ cửa chuyển phần (edit-yeu-cau.md): sau lời "Tiếp tục với phần n", trước lời "Mời bạn sang phần n+1"
-const GO = path.join(ROOT, 'public', 'sfx', 'go-cua-mot', 'go-cua-mot.mp3');
-const GO_CACH = 0.25; // giây giữa tiếng gõ và lời chuyển
 for (const n of want) {
   const video = src[n - 1];
   const bd = path.join(tmp, `khung-${n}.png`);
   sh('npx', ['remotion', 'still', 'TikTokKhung', bd, `--props=${JSON.stringify({text: tenTruyen, part: n, total: N})}`]);
   const inF = n >= 2 ? path.join(ROOT, 'public', code, 'bridge', `part-in-${String(n).padStart(2, '0')}.mp3`) : null;
   const outF = path.join(ROOT, 'public', code, 'bridge', n < N ? `part-out-${String(n + 1).padStart(2, '0')}.mp3` : 'part-end.mp3');
-  const go = fs.existsSync(GO) ? dur(GO) : 0;
-  const lead = inF ? dur(inF) + (go ? GO_CACH + go : 0) + PAUSE : 0;
-  const tail = PAUSE + (go ? go + GO_CACH : 0) + dur(outF);
+  const lead = inF ? dur(inF) + PAUSE : 0;
+  const tail = PAUSE + dur(outF);
   const main = limit ? Math.min(limit, dur(video)) : dur(video);
   const total = lead + main + (limit ? 0 : tail);
   const args = ['-y', '-v', 'error', '-stats', '-loop', '1', '-framerate', '30', '-i', bd];
@@ -54,24 +50,11 @@ for (const n of want) {
   const inIdx = inF ? ai++ : -1;
   if (!limit) args.push('-i', outF);
   const outIdx = limit ? -1 : ai++;
-  if (go && (inF || !limit)) args.push('-i', GO);
-  const goIdx = go && (inF || !limit) ? ai++ : -1;
-  const goVao = goIdx >= 0 && inF && !limit ? 2 : goIdx >= 0 ? 1 : 0; // số lần dùng tiếng gõ
   const fa = [];
   const seg = [];
-  const goNhan = goIdx >= 0 ? (goVao === 2 ? ['[g1]', '[g2]'] : ['[g1]']) : [];
-  if (goNhan.length) fa.push(`[${goIdx}:a]aresample=48000,aformat=channel_layouts=stereo${goNhan.length === 2 ? ',asplit=2[g1][g2]' : '[g1]'}`);
-  let goDung = 0;
-  const layGo = () => goNhan[goDung++];
-  if (inF) {
-    fa.push(`[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo${go ? `,apad=pad_dur=${GO_CACH}` : `,apad=pad_dur=${PAUSE}`}[ai]`); seg.push('[ai]');
-    if (go) { fa.push(`${layGo()}apad=pad_dur=${PAUSE}[gi]`); seg.push('[gi]'); }
-  }
+  if (inF) { fa.push(`[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo,apad=pad_dur=${PAUSE}[ai]`); seg.push('[ai]'); }
   fa.push('[1:a]aresample=48000,aformat=channel_layouts=stereo[am]'); seg.push('[am]');
-  if (!limit) {
-    if (go) { fa.push(`${layGo()}adelay=${Math.round(PAUSE * 1000)}:all=1,apad=pad_dur=${GO_CACH}[go]`); seg.push('[go]'); }
-    fa.push(`[${outIdx}:a]aresample=48000,aformat=channel_layouts=stereo${go ? '' : `,adelay=${Math.round(PAUSE * 1000)}:all=1`}[ao]`); seg.push('[ao]');
-  }
+  if (!limit) { fa.push(`[${outIdx}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(PAUSE * 1000)}:all=1[ao]`); seg.push('[ao]'); }
   fa.push(`${seg.join('')}concat=n=${seg.length}:v=0:a=1[a]`);
   const fv = `[1:v]scale=${BOX_W}:${BOX_H},setsar=1,tpad=start_mode=clone:start_duration=${lead}:stop_mode=clone:stop_duration=${limit ? 0 : tail}[v0];` +
     `[0:v]scale=1080:1920[bg];[bg][v0]overlay=0:${BOX_Y}:shortest=0,format=yuv420p[v]`;

@@ -29,7 +29,6 @@ Chỉ ghi trong thư mục tập `episodes/<thể-loại>/<mã>-*/`. Không comm
 **Bước 3. Viết chương** `script/chNN.tts.txt` lần lượt theo prompt `van-phong.md` mục 6:
 - Mở đúng hook, kết đúng câu treo của chương.
 - Chương 1 theo `edit-yeu-cau.md` mục Đoạn mở; không chèn câu mời đăng ký giữa truyện, lời mời chỉ ở cuối chương cuối.
-- Mốc âm thanh theo `van-phong.md` (mục Mốc âm thanh trong kịch bản): `[am-hieu 2.4]` đầu chương 1 và trước câu mời đăng ký cuối tập; tiếng động viết thành mốc `[tên giây]`, không viết chữ tượng thanh.
 - Chương cuối kết bằng câu treo cuối, câu hỏi cho người nghe, nhắc đăng ký.
 - Chỉ văn bản thuần: không tiêu đề, markdown, ngoặc. Viết từ khung, không dịch câu bản gốc.
 - Sau mỗi chương đếm chữ và soát theo `van-phong.md` mục 7.

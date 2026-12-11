@@ -50,5 +50,3 @@
 | `public/sfx/whoosh-nhe/whoosh-nhe.mp3` (bản nghe thử) | https://freesound.org/people/Alex_hears_things/sounds/521052/ | Alex_hears_things | CC0 (trang ghi; chưa chụp màn hình) | 2026-12-11 | chưa nghe |
 | `public/sfx/ting-chu/ting-chu.mp3` (bản nghe thử) | https://freesound.org/people/Qvantor/sounds/879787/ | Qvantor | CC0 (trang ghi; chưa chụp màn hình) | 2026-12-11 | chưa nghe |
 | `public/sfx/hoi-uc-duoi-nuoc/hoi-uc-duoi-nuoc.mp3` (bản nghe thử) | https://freesound.org/people/Tim_Verberne/sounds/482167/ | Tim_Verberne | CC0 (trang ghi; chưa chụp màn hình) | 2026-12-11 | chưa nghe |
-| `public/sfx/am-hieu/am-hieu.mp3` (âm hiệu kênh, dựng 2026-12-12) | dựng từ `go-cua-ba-tieng`: https://freesound.org/people/jankooiker/sounds/237937/ | jankooiker | CC0 | 2026-12-12 | đầu và cuối tập |
-| `public/sfx/go-cua-mot/go-cua-mot.mp3` (dựng 2026-12-12) | dựng từ `go-cua-ba-tieng`: https://freesound.org/people/jankooiker/sounds/237937/ | jankooiker | CC0 | 2026-12-12 | chuyển phần TikTok |

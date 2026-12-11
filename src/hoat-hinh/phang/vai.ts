@@ -79,8 +79,8 @@ export const DOAN: Record<string, VaiPhang> = {
   },
   'dv-ong-cu': {
     ten: 'Ông cụ hói, chỏm tóc bạc, ria bạc', da: DA_SAM, toc: BAC, kieuToc: 'hoi', nam: true, rau: ['ria'], mauRau: BAC, tuoi: 2,
-    ao: {kieu: 'baBa', mau: '#8d8d94'}, quan: {mau: QUAN_TOI}, giay: 'chanTran',
-    dang: {gu: 1},
+    ao: {kieu: 'baBa', mau: '#8d8d94'}, quan: {mau: QUAN_TOI}, giay: 'dep', mauGiay: '#3a2f28',
+    dang: {gu: 1.7},
   },
   'dv-ba-cu': {
     ten: 'Bà cụ búi cao, lưng còng', da: DA_SAM, toc: BAC, kieuToc: 'buiCao', maHong: true, tuoi: 2,
@@ -166,5 +166,8 @@ export const DOAN: Record<string, VaiPhang> = {
     ao: {kieu: 'baBa', mau: '#bdb8aa'}, quan: {mau: '#6a5440'}, giay: 'chanTran',
   },
 };
+
+// Biến thể già đi của phụ nữ trung niên (ld001: cô Hà sau mười năm): tóc bạc, má hóp, nếp sâu hơn.
+DOAN['dv-phu-nu-trung-nien-gia'] = {...DOAN['dv-phu-nu-trung-nien'], ten: 'Phụ nữ trung niên già đi, tóc bạc xoăn, má hóp', toc: '#bdbdc3', maHop: true, tuoi: 2};
 
 export const MA_VAI = Object.keys(DOAN);

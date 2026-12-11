@@ -49,6 +49,13 @@ Chốt 2026-12-06: **đăng full truyện trên TikTok**, chia nhiều phần n�
   - Phần cuối kết bằng câu treo cuối truyện và lời mời theo dõi kênh.
   - Cùng giọng, cùng tốc độ, cùng độ to với tập; nghỉ 0,5 giây giữa lời chuyển và truyện; footage chạy liền qua lời chuyển. Chữ ở `channel.json` (`partIntro`, `partOutro`, `partEnd`); code: `gen-voice`, `build-audio`, `render-episode` (đường ffmpeg) và composition `Clip` (Studio, đường Remotion), cùng độ dài.
 
+### TikTok và footage của tập hoạt hình (chốt 2026-12-09)
+
+- **Bỏ bước footage** với tập hoạt hình: đặt `"kieu": "hoat-hinh"` trong `episode.json`; `status.mjs` ghi bước 6 là bỏ qua.
+- **TikTok giữ khung ngang** (người dùng duyệt bản tạm 2026-12-09): ô hoạt hình 1080×608 đặt giữa khung dọc 1080×1920 (y 656–1264). Viền trên dưới theo style kênh: nền cánh cửa (`brand.logo`, làm mờ và tối dần ở mép). Dải trên có icon cửa, tên kênh và tên truyện (`thumbText`) như bìa TikTok; dải dưới có nhãn đỏ "PHẦN n/N". Không cắt, không phóng to khung ngang. Khung vẽ bằng composition `TikTokKhung` (`src/Thumbnail.tsx`), `tiktok-hoat-hinh.mjs` đặt hoạt hình lên giữa.
+- Ba phần ghép từ ba file `out/<mã>/hoat-hinh-*.mp4` cắt đúng ranh giới chương (1–3, 4–6, 7–9). Lời chuyển phần bằng giọng (`part-in-NN`, `part-out-NN`, `part-end`): hình đứng yên ở khung đầu hoặc cuối của phần trong lúc đọc, nghỉ 0,5 giây.
+- Lệnh: `node scripts/tiktok-hoat-hinh.mjs ld001 [--parts=1,3] [--limit=giây]`, ra `episodes/.../out/tiktok-NN.mp4`. Bìa phần vẫn do `render-episode.mjs --only=cover`.
+
 ## Footage
 
 - **Kiểu hình**: cận cảnh tay làm việc, màu bão hòa, chuyển động rõ, thấy tiến triển: tô màu, vẽ, sticker, sổ tay, nấu ăn, pha đồ uống. Gần như không thấy mặt; lộ mặt thì là người châu Á.
@@ -66,12 +73,14 @@ Chốt 2026-12-06: **đăng full truyện trên TikTok**, chia nhiều phần n�
 - Màu ở `channel/channel.json`: `accent` đỏ `#D62839` (dương: chữ nhấn bìa, nhãn series, nhãn phần), `accent2` xanh `#2F7BFF` (âm: ánh nền, ô số tập). Vàng `#E9C46A` chỉ cho nét quẻ trên logo.
 - Logo (`public/brand/watermark.png`): YouTube cao 104 px ở góc trái trên, nằm trên viền tối, không đè footage; TikTok cao 180 px, kèm nhãn "Phần n/N".
 - **Logo hiện là bản tạm** vẽ bằng code (composition `Logo`, `Avatar`). Lệnh render lại ở `README.md`.
+- **Video hoạt hình không có logo nhỏ** (chốt 2026-12-08). `watermark.png` chỉ còn dùng ở đường dựng footage cũ (`Story`, `Overlay`); logo kênh nằm trên ảnh bìa (`logo-cua.webp`).
 
 ## Ảnh bìa
 
 - `thumbText` = **tên truyện** in hoa, trùng phần tên ở đầu tiêu đề. Một bìa mỗi tập, không A/B test.
-- Mẫu YouTube: nền tối âm dương; cột trái gồm nhãn thể loại, nhãn series đỏ + ô số xanh (nếu có), tên truyện Oswald đậm trắng rất to (cụm `*...*` đỏ có quầng), logo và tên kênh ở đáy; ảnh nhân vật tràn nửa phải, mờ dần sang trái.
-- Mẫu TikTok: logo + tên kênh, nhãn "PHẦN n/N", nhãn series, hook phần ở nửa trên; ảnh tràn nửa dưới, mờ dần lên.
+- Font chữ bìa: **Freeman** (Google Fonts, không chân, khổ hẹp, nét đậm sẵn, đủ dấu tiếng Việt), một nét 400. Dùng cho cả YouTube và TikTok; chữ nút SUBSCRIBE dùng Oswald.
+- Mẫu YouTube (chốt 2026-12-08): nền là **ảnh mẫu của kênh** `public/brand/bia-nen.webp` (tách từ bản người dùng vẽ, 1280×720): nửa trái cánh cửa tối, mép mực rách theo bản vẽ tay; **vùng ảnh nhân vật tô phông xanh lá** trong bản vẽ, code tách phông xanh thành trong suốt để lộ ảnh nhân vật (`thumbBg`) đặt phía dưới. Không dùng vân khói xám đè lên ảnh (trông lem). Nhân vật chính đặt giữa phần ảnh bên phải (`thumbFace`, `thumbZoom`). Logo và tên kênh in sẵn trong mẫu đã xóa; code vẽ lại ở góc trái trên: **logo rõ nét** (phóng vào cánh cửa, viền đỏ, quầng đỏ) và **tên kênh chữ trắng đậm có viền tối, quầng tối** để nổi bật. Tên truyện trắng to căn giữa cột trái, tối đa 2 dòng (ngắt bằng `|`), **tô đỏ cụm từ khóa** bằng `*...*` (ví dụ `Nửa chiếc | *kiệu hoa*`). Chữ phải sáng và nổi: tô chuyển màu từ trên xuống (trắng sang trắng xám, đỏ `#FF6B6B` sang `#E3242F`), viền đen, bóng đổ, vùng tối mềm rất nhẹ phía sau; nền dưới chữ không dìm quá tối (ảnh mẫu tăng sáng 1,4, cánh cửa TikTok độ hiện 0,5). Không dùng quầng đỏ quanh chữ (bị chói), không dùng đỏ thẫm (chữ chìm). **Nút "SUBSCRIBE" kiểu nút YouTube ở đáy cột trái** (khối đỏ bo góc, ô trắng có chuông đỏ rung, chữ Oswald trắng, bàn tay bấm ở góc phải dưới). Ba khối tên kênh, tên truyện, nút cách nhau rõ. Không có nhãn thể loại, nhãn series. Đổi mẫu: người dùng vẽ bản 1280×720 với vùng ảnh nhân vật tô xanh lá; tách phông xanh, xóa logo và tên kênh nếu có in sẵn, lưu thành `bia-nen.webp`.
+- Mẫu TikTok: nền gần đen, nửa trên là ảnh cánh cửa (`logo-cua.webp`) làm tối, mờ dần xuống nối ảnh nhân vật; logo + tên kênh, **tên truyện to giống bìa YouTube** (`thumbText`), nhãn "PHẦN n/N", nhãn series, dồn trong dải y ~300–1.000; **không đặt câu móc phần trên bìa** (khung chọn bìa TikTok cắt nhiều, câu móc nằm ở caption); ảnh tràn nửa dưới, mờ dần lên. Tên truyện, câu móc đồng bộ với tiêu đề YouTube và caption TikTok (`dang-bai.md` mục 4).
 - Ảnh là nhân vật minh họa (người dùng tự tìm hoặc tạo); không dùng khung cắt từ footage. Tiêu chí ảnh: `dang-bai.md` mục 2.
 
 ## Hoạt hình 2D (đang chuyển, chưa áp dụng)
@@ -99,6 +108,12 @@ Bản thử 1 phút đầu ld001 (`src/hoat-hinh/phang/ThuPhang.tsx`) được d
 | Hướng nhìn | Nhân vật vẽ nhìn thẳng; `quay` từ -1 tới 1 dời mắt miệng sang hai bên, `lat` lật cả người. Quy tắc hướng nhìn ở mục Dựng cảnh vẫn áp dụng. |
 | Bàn tay | Bàn tay mọi nhân vật là **hình tròn**, kể cả cảnh cận (`TayTronCan`): đồ cầm nằm trong lòng tay tròn, không vẽ ngón. Chỉ vẽ ngón (`BanTayCan`, `HaiTayNam`) khi chính ngón tay là chi tiết truyện (ngón út cong của Đồng). Lý do (2026-12-08): cận tay có ngón cầm chuỗi hạt bị chê dị, lệch với tay tròn của nhân vật. |
 | Cúi | Nhân vật nhìn thẳng nên cúi chào bằng cách hạ và co dọc thân trên, dời nét mặt xuống (`cui`); không xoay trong mặt phẳng ảnh, vì xoay trông như ngả ra sau (chê 2026-12-08). |
+
+Điểm cần sửa cho các tập sau (người dùng xem hết ld001, 2026-12-09):
+
+- **Tay:** thỉnh thoảng lỗi (tay tròn lệch chỗ, tay không khớp đồ cầm). Mỗi cảnh có tay phải xem lại ở bảng `xem-nhip`, không chỉ xem lướt.
+- **Nước mắt:** phải rơi ra từ hai mắt (mỗi mắt một dòng, đúng vị trí mắt theo hướng `quay`), không chảy từ giữa mặt hay một bên.
+- **Biểu cảm:** đang lạm dụng `so` (mắt to, há mồm). Chỉ dùng `so` cho cú giật mình thật, tối đa một lần trong một chương. Cảnh thường xen `thuong`, `lo`, `buon`, `ngui`, `dutKhoat`; nên thêm biểu cảm mới (nghi ngờ, nhẹ nhõm, giận, cố nén, cười gượng, mệt) vào `BieuCam` trước khi dựng tập mới.
 
 Còn bỏ ngỏ: nhân vật nét phẳng chưa hòa hẳn với nền vẽ kỹ; vai khác ngoài Đồng chưa vẽ; ma, trang phục cưới chưa làm.
 
@@ -173,3 +188,11 @@ Cách viết code Remotion: dùng skill `remotion-best-practices` (cài 2026-12-
 - 2026-12-08: đo trên giọng thật ld001 (Huyền Anh, speed 1,0, tempo 1,1): 9.516 chữ đọc 39,8 phút, 239 chữ/phút, chậm hơn ước tính 266 khoảng 10%. Đổi chuẩn sang 239: đạt từ 7.700 chữ, nhắm ≥ 8.100, tối đa 14.300.
 - 2026-12-08: bỏ câu mời đăng ký cuối chương 1 (bản có hình, ngắt mạch truyện); lời mời chỉ ở cuối tập.
 - 2026-12-08: thêm góc nhìn của người kể trong truyện (`van-phong.md` mục 4) và góc bình ngắn cuối tập (mục Đoạn kết). Chưa có số liệu giữ chân; đo sau vài tập.
+- 2026-12-08: đổi mẫu bìa theo bản người dùng gửi: font Noto Serif Display hẹp đậm thay Oswald, logo cánh cửa đỏ, ảnh nền tối bên trái, vệt khói mực nối ảnh nhân vật, nút đăng ký ở đáy; bỏ nhãn thể loại và series trên bìa YouTube. Video hoạt hình không đặt logo nhỏ.
+- 2026-12-08: đổi font bìa sang Freeman; bìa YouTube dùng thẳng ảnh mẫu người dùng vẽ (`bia-nen.webp`) làm nền thay cho nền, khói mực, logo vẽ bằng code.
+- 2026-12-08: bỏ vân khói xám ở mép mẫu bìa YouTube, mép mực mờ dần; bìa TikTok thay nền bát quái bằng cánh cửa làm tối. Ảnh cánh cửa là logo 627 px phóng to, chưa nét bằng bản vẽ tay.
+- 2026-12-08: mẫu bìa YouTube bản 3 dùng phông xanh lá cho vùng ảnh nhân vật; ảnh bìa ld001 bản 3 có người cha đứng sau lưng cô gái, khung YouTube hiện đủ cả hai.
+- 2026-12-08: đồng bộ tên truyện giữa tiêu đề YouTube, hai bìa và caption TikTok; bìa TikTok thêm tên truyện to; `status.mjs` kiểm tra chỗ lệch.
+- 2026-12-08: bỏ câu móc phần khỏi bìa TikTok vì khung chọn bìa cắt nhiều; bìa chỉ còn logo, tên truyện, nhãn phần.
+- 2026-12-09: ld001 xem xong; ghi ba điểm sửa cho tập sau (tay lỗi, nước mắt chưa ra từ hai mắt, lạm dụng biểu cảm ngạc nhiên) ở mục Nét phẳng.
+- 2026-12-09: tập hoạt hình bỏ bước footage; TikTok hoạt hình giữ khung ngang giữa khung dọc, viền nền cánh cửa trên dưới (`tiktok-hoat-hinh.mjs`, đã duyệt bản tạm, chưa render đủ).

@@ -101,7 +101,7 @@ Tổng 10.503 chữ, ~39,5 phút, 100% truyện.
 ## Tiêu đề YouTube
 
 ```
-MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Nửa Đêm Gõ Cửa XXXX
+MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Truyện linh dị
 ```
 
 ## Khác biệt

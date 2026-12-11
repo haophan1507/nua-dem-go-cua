@@ -1,5 +1,6 @@
 {
   "title": "Nửa chiếc kiệu hoa",
+  "kieu": "hoat-hinh",
   "footageTag": "",
   "dim": 0.15,
   "captionsSrc": "",
@@ -13,40 +14,40 @@
   },
   "chapters": [
     {
-      "title": "Tên chương 1",
+      "title": "Tiếng ho trong kiệu",
       "startSec": 0
     },
     {
-      "title": "Tên chương 2",
-      "startSec": 260.43
+      "title": "Đơn đặt hàng",
+      "startSec": 262.78
     },
     {
-      "title": "Chương 3",
-      "startSec": 515.6
+      "title": "Nửa chiếc kiệu",
+      "startSec": 527.36
     },
     {
-      "title": "Chương 4",
-      "startSec": 752.26
+      "title": "Biên lai ngày hai mươi tám",
+      "startSec": 771.78
     },
     {
-      "title": "Chương 5",
-      "startSec": 984.71
+      "title": "Cha nói bằng giấy",
+      "startSec": 1013.97
     },
     {
-      "title": "Chương 6",
-      "startSec": 1254.23
+      "title": "Đêm hàn y",
+      "startSec": 1294.31
     },
     {
-      "title": "Chương 7",
-      "startSec": 1487.3
+      "title": "Khách trong nhà",
+      "startSec": 1537
     },
     {
-      "title": "Chương 8",
-      "startSec": 1764.55
+      "title": "Đêm hạ nguyên",
+      "startSec": 1814.4
     },
     {
-      "title": "Chương 9",
-      "startSec": 2098.72
+      "title": "Đốt cho hết",
+      "startSec": 2158.48
     }
   ],
   "parts": [
@@ -55,7 +56,7 @@
         1,
         3
       ],
-      "hook": "Nhà giàu đặt một *cô dâu giấy*, số đo y hệt tôi"
+      "hook": "Đơn đặt *cô dâu giấy* ghi đúng ngón út cong của tôi"
     },
     {
       "chapters": [
@@ -73,10 +74,14 @@
     }
   ],
   "series": null,
-  "thumbText": "Tên truyện in hoa, *cụm nhấn* tô đỏ",
+  "thumbText": "Nửa chiếc | *kiệu hoa*",
   "thumbTag": "Truyện linh dị",
-  "thumbFocus": "50% 30%",
-  "thumbBg": "ld001/thumb-bg.jpg",
+  "thumbFocus": "100% 30%",
+  "thumbFace": "65% 41.7%",
+  "thumbZoom": 1.684,
+  "coverFace": "64% 45.8%",
+  "coverZoom": 1.58,
+  "thumbBg": "ld001/bia-ld001.webp",
   "introSec": 0,
   "audioSrc": "ld001/audio.mp3"
 }

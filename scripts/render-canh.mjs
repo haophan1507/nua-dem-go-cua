@@ -17,7 +17,9 @@ const giong = opt.giong ?? (fs.existsSync(path.join('public', ma, 'giong.wav')) 
 const ra = path.join('out', ma, 'canh');
 fs.mkdirSync(ra, {recursive: true});
 
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
+// public/ chỉ trỏ tới (không chép, mỗi lần chép tốn khoảng 300 MB), bundle xoá khi script thoát
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), symlinkPublicDir: true});
+process.on('exit', () => { try { fs.rmSync(serveUrl, {recursive: true, force: true}); } catch {} });
 // lấy danh sách cảnh và mốc từ chính composition (calculateMetadata đọc cau.json)
 const tatCa = await selectComposition({serveUrl, id: 'HoatHinh', inputProps: {ma, canh: [], giong, amThanh: false}});
 const {cau} = tatCa.props;

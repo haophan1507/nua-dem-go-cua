@@ -434,7 +434,7 @@ const Nang: React.FC = () => (
     <Den x={1450} y={650} r={300} mau="rgba(255,250,235,0.7)" muc={0.25} seed="n3" />
   </>
 );
-const Giay: React.FC = () => <g transform="translate(0 -36) scale(1.8)"><DAO_CU.giayGiayDoi /></g>;
+const Giay: React.FC = () => <g transform="translate(0 -20) scale(1.0)"><DAO_CU.giayGiayDoi /></g>;
 const BuiNang: Them = {loai: 'tro', so: 25, mau: 'rgba(255,250,230,0.8)', seed: 'bui-nang', vung: [500, 300, 1600, 1000]};
 
 // Ký ức: hai người khiêng chiếu cuộn đen thui

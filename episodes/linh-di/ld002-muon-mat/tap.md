@@ -17,7 +17,7 @@
 | Kênh khác đã kể (ngày dò, nơi dò, bản tìm được) | Chưa thấy (dò 2026-12-02, web và YouTube; còn bỏ ngỏ: TikTok, tên tiếng Trung, từ khóa bị chặn xác nhận tuổi) |
 | Luật cấm hoặc nghi lễ trung tâm (một câu, nguyên văn) | "Mặt mượn của ai, phải trả cho người ấy trước khi đứa trẻ biết gọi mẹ." |
 | Văn án (câu chốt) | "Nha, mai đến lượt em Tư. Con giữ gương cho mẹ." |
-| Tiêu đề YouTube (một câu) | MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Nửa Đêm Gõ Cửa XXXX |
+| Tiêu đề YouTube (một câu) | MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Truyện linh dị |
 | Nhân vật: tên → cách gọi cố định | Lâm Nha (tôi, 17 tuổi), bà Trương (mẹ), bà dì Lục, bà Bạch, Lâm Bảo; các em gọi em Hai, Ba, Tư, Út |
 | Bối cảnh | Làng Thủy Khê bên hồ sen, miền quê Việt Nam |
 | Độ dài: số chương, phút; cách đủ độ dài | 9 chương, ~9.900 chữ, ~37 phút; thêm cảnh nhà gương, dạy em gọi chị, lễ trả mặt dài |

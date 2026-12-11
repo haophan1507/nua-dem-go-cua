@@ -1,9 +1,9 @@
-00:00 Tên chương 1
-04:20 Tên chương 2
-08:35 Chương 3
-12:32 Chương 4
-16:24 Chương 5
-20:54 Chương 6
-24:47 Chương 7
-29:24 Chương 8
-34:58 Chương 9
+00:00 Chương 1
+04:24 Chương 2
+08:49 Chương 3
+12:54 Chương 4
+16:57 Chương 5
+21:38 Chương 6
+25:42 Chương 7
+30:20 Chương 8
+36:05 Chương 9

@@ -28,8 +28,8 @@ Khi người dùng nói "làm truyện ld001", "tiếp tục tập ld001", "tậ
 | # | Bước | Đầu ra | Xong khi | Hỏi người dùng | Đọc |
 |---|---|---|---|---|---|
 | 1 | Chọn truyện | Bảng Quyết định trong `tap.md` | Điểm ≥ 15/25, đã ghi thể loại, series, **đã dò kênh khác** | Truyện nào | `truyen.md` 1–2, skill `nguyen-ban` |
-| 2 | Dàn ý | `outline.md` | 8–12 chương nối liền, có câu treo; bảng tên; luật cấm; chia phần TikTok (full truyện); tiêu đề; **mục "Khác biệt" đủ** (dấu vân tay, so với tập trước, so với kênh khác) | Duyệt dàn ý, tên, tiêu đề | `truyen.md` 3–5, `dang-bai.md` 1, skill `nguyen-ban`, `van-an-hook`, `twist-luat-cam` |
-| 3 | Viết chương | `script/chNN.tts.txt` | Đủ chương, mỗi chương 900–1.400 chữ, qua bảng soát | Duyệt chương 1 trước khi viết tiếp | `van-phong.md` |
+| 2 | Dàn ý | `outline.md` | 8–12 chương nối liền, có câu treo; bảng tên; luật cấm; chia phần TikTok (full truyện); tiêu đề; **mục "Khác biệt" đủ** (dấu vân tay, so với tập trước, so với kênh khác) | Duyệt dàn ý, tên, tiêu đề | `truyen.md` 3–5, `dang-bai.md` 1, `viet-cho-hoat-hinh.md`, skill `nguyen-ban`, `van-an-hook`, `twist-luat-cam` |
+| 3 | Viết chương | `script/chNN.tts.txt` | Đủ chương, mỗi chương 900–1.400 chữ, qua bảng soát | Duyệt chương 1 trước khi viết tiếp | `van-phong.md`, `viet-cho-hoat-hinh.md` |
 | 4 | Soát chữ | Báo cáo `normalize-vi` sạch, đã đọc lướt | Hết chữ số, ngoặc, câu dài; không lẫn tên, không mâu thuẫn | | `san-xuat.md` 1 |
 | 5 | Giọng | `audio/chNN.mp3` | Mọi chương cùng giọng, cùng tốc độ; đã nghe chương 1 | Giọng, tốc độ | `san-xuat.md` 2 |
 | 6 | Footage | `public/footage/<tag>/` | Tag đủ dài cho tập, đã chuẩn hóa | Duyệt danh sách clip trước khi tải | skill `footage-intake`, `san-xuat.md` 3 |
@@ -57,6 +57,7 @@ node scripts/anh/cat-hang-loat.mjs [dc|nen|ld001] [--chay-thu] [--lai]   # hoạ
 node scripts/anh/cat-nen.mjs <bảng.png> <thư-mục-ra> <tiền-tố>   # hoạt hình: tách nền, cắt từng hình (WebP)
 node scripts/anh/bo-sao.mjs <ảnh|thư-mục> <ra>   # hoạt hình: bỏ ngôi sao Gemini khỏi ảnh toàn khung
 node scripts/build-audio.mjs ld001             # 7: ghép audio, ghi mốc chương
+node scripts/tiktok-hoat-hinh.mjs ld001 [--parts=1,3]   # 7: TikTok bản hoạt hình, khung ngang giữa khung dọc
 node scripts/prep-thumb.mjs ld001 raw/anh.jpg  # 7: ảnh nhân vật cho bìa
 node scripts/render-episode.mjs ld001 [--only=youtube|tiktok|cover|thumb]   # 7: render (tập footage)
 node scripts/moc-cau.mjs ld001 [--chuong=1-2] [--giong-tam|--giong-that]   # hoạt hình: mốc từng câu kể; --giong-that khớp giọng gen-voice, ghi giong.wav
@@ -74,6 +75,7 @@ Mỗi chủ đề chỉ ghi ở một nơi. Chỉ đọc khi tới bước cần
 | `stories/README.md` | Quy ước mã, thể loại, series, kho truyện, các tập |
 | `references/truyen.md` | Chọn truyện, chấm điểm, văn án, nhịp, dàn ý, series |
 | `references/van-phong.md` | Tên, xưng hô, từ huyền môn, giọng kể, prompt viết chương |
+| `references/viet-cho-hoat-hinh.md` | Viết kịch bản cho bản hoạt hình: thứ tự làm, quy tắc từng chương, bảng kiểm. Đọc trước bước 2 và 3 |
 | `references/san-xuat.md` | Lệnh và cách làm bước 4–7, lỗi hay gặp |
 | `references/edit-yeu-cau.md` | Chuẩn hình, footage, giọng, bìa: **thắng mọi file khác** |
 | `art/doan-dien-vien.md`, `art/mau-anh-ai.html` | Hoạt hình 2D: sổ vai, kho bối cảnh; prompt Gemini chỉ còn dùng cho nền và đạo cụ |

@@ -4,16 +4,23 @@ Việc đăng do người làm tay. File giữ chuẩn tiêu đề và ảnh bì
 
 ## 1. Tiêu đề YouTube
 
-Công thức: `<TÊN TRUYỆN>: <câu móc> | Nửa Đêm Gõ Cửa <số>`
+Công thức (chốt 2026-12-09):
+- Truyện lẻ: `<TÊN TRUYỆN>: <câu móc> | <từ khóa thể loại>`
+- Series: `<TÊN TRUYỆN>: <câu móc> | <Tên Series> <n> | <từ khóa thể loại>`
+
+Ví dụ: `NỬA CHIẾC KIỆU HOA: đơn đặt cô dâu giấy ghi đúng ngón út cong của tôi | Truyện linh dị` (86 ký tự).
+
 - `<TÊN TRUYỆN>` in hoa, 2–6 từ, trùng chữ bìa. Ưu tiên **nghịch lý hoặc đảo vai**: `ĐẠO SĨ GIẢ, ĐẠI SƯ THẬT`, `QUỶ GIẢ DẠNG THẦN TÀI`, `MA CÓ BẰNG TIẾN SĨ`. Quan sát 2026-12-01 trên cùng một kênh: tên nghịch lý 63–73k lượt, tên danh từ trơn 2 chữ (`GHÉP XÁC`, `TRẠI QUỶ`) 2–5k.
 - `<câu móc>` viết thường kiểu câu, ngôi "tôi", nêu luật cấm hoặc điềm lạ, không nêu kết: `hai vị thần tài cùng gõ cửa, ông nội dặn thế là mạng vong`.
-- `<số>` 4 chữ số điền lúc đăng (`0001`). Series thì thêm tên series trước đuôi: `… | Mệnh Thiên Sát 2 | Nửa Đêm Gõ Cửa 0007`.
+- `<từ khóa thể loại>` lấy từ `titleTag` trong `stories/genres.json`: `ld` "Truyện linh dị", `hm` "Truyện huyền môn", `pa` "Truyện phá án tâm linh". Đây là cụm người xem gõ khi tìm; các kênh cùng thể loại đều đặt cụm thể loại trong tiêu đề (`research/phan-tich-kenh.md`). Lượng tìm kiếm thật chưa đo (ước đoán).
+- **Không ghi tên kênh và số tập trong tiêu đề**: YouTube đã hiện tên kênh dưới mỗi video, thứ tự tập nằm ở danh sách phát. Tên kênh có mặt qua hashtag `#nuademgocua` (mục 3).
+- **Series**: tên series 2–4 chữ tiếng Việt dễ nhớ (series tên Hán Việt khó nhớ 25–39k lượt, quan sát 2026-12-01). Tập 1 không ghi series; từ tập 2 ghi `<Tên Series> <n>`. Mỗi tập vẫn có tên truyện riêng đứng đầu: tập series đánh số trung vị 29k, truyện lẻ 62k (cùng nguồn), nên mỗi tập phải tự đứng như một truyện lẻ.
 - Cả tiêu đề ≤ 100 ký tự (NFC). Phần trước `|` đầu tiên (tên + câu móc) ≤ 78 ký tự. Xung đột nằm trong ~45 ký tự đầu (điện thoại cắt tiêu đề).
-- Từ khóa thể loại trong câu móc khi tự nhiên (âm hôn, quỷ, đạo sĩ, thiên sư, xem bói, bát tự).
+- Từ khóa motif trong câu móc khi tự nhiên (âm hôn, quỷ, đạo sĩ, thiên sư, xem bói, bát tự).
 - **Đúng với truyện**: chữ trong tiêu đề phải có thật ở chương 1–2.
 - Không viết né từ khóa bằng dấu chấm (`Kinh D.ị`) trừ khi đăng bị hạn chế thật; chưa kiểm chứng tác dụng.
 
-**Mỗi tập một tiêu đề**, không A/B test. Ghi vào `dang-bai.md` của tập, mục "Tiêu đề YouTube" (đầu file, trong khối ```), số để `XXXX`.
+**Mỗi tập một tiêu đề**, không A/B test. Ghi vào `dang-bai.md` của tập, mục "Tiêu đề YouTube" (đầu file, trong khối ```).
 
 Khuôn tên truyện:
 - `<Vai giả>, <vai thật>`: Đạo sĩ giả, đại sư thật.
@@ -30,7 +37,6 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 | Nền | Gần đen `#07070B`, ánh đỏ góc dưới trái, ánh xanh góc trên phải, khói mờ, vòng bát quái rất mờ sau cột chữ |
 | Phải ~60% | Ảnh nhân vật (`thumbBg`) tràn mép phải, trên, dưới, mờ dần sang trái; mặt đặt bằng `thumbFace` (mục Neo mặt), nằm quanh (1.000, 300) |
 | Trái: nhãn | `thumbTag` (mặc định "Truyện linh dị" cho `ld`, "Huyền môn" cho `hm`, "Phá án" cho `pa`), chữ nhỏ giãn, chấm đỏ và xanh hai bên |
-| Trái: series | Có `series` thì nhãn đỏ "TÊN SERIES" + ô xanh số tập |
 | Trái: tên truyện | `thumbText`: in hoa, Oswald đậm, trắng, bóng đen; `*cụm*` đỏ có quầng sáng (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 4 dòng) |
 | Trái: đáy | Logo + tên kênh |
 | Góc dưới phải | Thuộc ảnh; YouTube đặt nhãn thời lượng ở đây, không đặt chi tiết quan trọng |
@@ -85,20 +91,23 @@ Ghi vào `dang-bai.md` trong thư mục tập, hai mục "Mô tả YouTube" và 
 ```
 
 - Mô tả riêng cho từng video. 150 ký tự đầu phải tự đứng một mình.
-- Hashtag: 3 bắt buộc `#truyenaudio #truyenlinhdi #nuademgocua`, thêm 1 theo thể loại (`#truyenhuyenmon`, `#truyenkinhdi`) hoặc motif (`#amhon`, `#thiensu`). Đổi tên kênh thì đổi hashtag kênh.
+- Hashtag: 3 bắt buộc `#truyenaudio #truyenlinhdi #nuademgocua` (3 hashtag đầu hiện trên tiêu đề), thêm 1 theo thể loại (`#truyenhuyenmon`, `#truyenkinhdi`) hoặc motif (`#amhon`, `#thiensu`). Đổi tên kênh thì đổi hashtag kênh.
 - Câu hỏi ghim: bám đúng lựa chọn trong truyện ("Nếu là bạn, bạn có mở cửa cho vị thần tài thứ hai không?"); không lộ kết.
 
 ## 4. TikTok
 
-**Bìa từng phần** (`tiktok-NN-cover.png`, 1080×1920, composition `TikTokCover`): cùng tông tối; từ trên xuống: logo + tên kênh, nhãn đỏ "PHẦN n/N", nhãn series (nếu có), hook phần (`parts[].hook`, dùng được `|` và `*cụm*`) ở y 580–1.140; ảnh nhân vật tràn nửa dưới, mờ dần lên trên. Chữ nằm trong dải y ~240–1.680 (lưới hồ sơ cắt còn 3:4, ước đoán).
+**Đồng bộ tên truyện và câu móc (chốt 2026-12-08)**: tên truyện giống hệt nhau ở tiêu đề YouTube, bìa YouTube (`thumbText`), bìa TikTok và caption TikTok; câu móc phần 1 trùng câu móc tiêu đề YouTube (viết hoa chữ đầu); câu móc mỗi phần trùng `parts[].hook`. `node scripts/status.mjs <mã>` báo chỗ lệch.
+
+**Bìa từng phần** (`tiktok-NN-cover.png`, 1080×1920, composition `TikTokCover`): nền tối, nửa trên là cánh cửa làm tối; từ trên xuống: logo + tên kênh, **tên truyện to như bìa YouTube** (`thumbText`, cùng chỗ ngắt `|` và cụm tô đỏ), nhãn đỏ "PHẦN n/N", nhãn series (nếu có), cả khối trong dải y ~300–1.000. **Không đặt câu móc phần trên bìa** (khung chọn bìa cắt nhiều); câu móc (`parts[].hook`) chỉ nằm ở caption; ảnh nhân vật tràn nửa dưới, mờ dần lên trên. Chữ nằm trong dải y ~240–1.680 (lưới hồ sơ cắt còn 3:4, ước đoán).
+
+Caption ghi vào `dang-bai.md` của tập, mục "Caption TikTok", mỗi phần một khối ```:
 
 ```
-<hook của phần> (Phần n/N)
-#truyenaudio #truyenlinhdi #<motif>
-Trọn truyện trong danh sách phát trên kênh, bản YouTube: Nửa Đêm Gõ Cửa
+<TÊN TRUYỆN> (Phần n/N): <câu móc phần> | [<Tên Series> <n> | ]<từ khóa thể loại>
+#truyenaudio #truyenlinhdi #nuademgocua #<motif>
 ```
 
-- Câu đầu caption là hook; 3–5 hashtag cụ thể. Một lời kêu gọi mỗi phần; link YouTube ở bio.
+- Câu đầu caption là tên truyện + câu móc phần, đuôi giống tiêu đề YouTube (series nếu có, rồi từ khóa thể loại); không ghi tên kênh vì tài khoản đã hiện. 3–5 hashtag cụ thể, có `#nuademgocua`. Một lời kêu gọi mỗi phần; link YouTube ở bio.
 - Đăng full truyện, nhiều phần nối liền (`edit-yeu-cau.md` mục TikTok). Gom các phần một truyện vào một danh sách phát TikTok; caption phần n ghi rõ "(Phần n/N)".
 
 ## 5. Lịch
@@ -112,8 +121,9 @@ Chưa chốt. Gợi ý ban đầu: mỗi ngày 1 tập YouTube cùng giờ (kên
 
 ## 7. Trước khi bấm đăng
 
-- [ ] Tiêu đề dạng `<TÊN TRUYỆN>: <câu móc> | Nửa Đêm Gõ Cửa <số>`, khớp chương 1–2.
+- [ ] Tiêu đề dạng `<TÊN TRUYỆN>: <câu móc> | [<Tên Series> <n> | ]<từ khóa thể loại>`, ≤ 100 ký tự, khớp chương 1–2.
 - [ ] Bìa qua checklist mục 2, tên truyện trùng tiêu đề.
+- [ ] `status.mjs` không báo lệch tên truyện, câu móc giữa YouTube, bìa và TikTok.
 - [ ] Mô tả riêng cho tập, hashtag cuối.
 - [ ] Mục "AI use" trong Studio đúng với nội dung.
 - [ ] Lịch đăng TikTok các phần và ghim bình luận dẫn về YouTube.

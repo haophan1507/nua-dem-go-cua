@@ -4,7 +4,7 @@ import {Input, ALL_FORMATS, UrlSource} from 'mediabunny';
 import {FPS} from './footagePlan';
 import {Story} from './Story';
 import {Clip} from './Clip';
-import {Backdrop, Logo, Thumbnail, TikTokCover} from './Thumbnail';
+import {Backdrop, Logo, Thumbnail, TikTokCover, TikTokKhung} from './Thumbnail';
 import {Overlay} from './ui';
 import {bridgeFor, bridgeSpan, partRange, type Bridge, type EpisodeProps, type FootageItem} from './types';
 import {validateEpisode} from './validate';
@@ -89,6 +89,7 @@ export const Root = () => (
     <Still id="BangTuThePhang" component={BangTuThePhang} width={2400} height={2560} />
     <Still id="BangDaoCu" component={BangDaoCu} width={2400} height={4840} />
     <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={defaults} />
+    <Still id="TikTokKhung" component={TikTokKhung} {...TIKTOK} defaultProps={{text: 'Tên truyện', part: 1, total: 3}} />
     <Still id="TikTokCover" component={TikTokCover} {...TIKTOK} defaultProps={{...defaults, part: 1}} />
     <Still id="BackdropYoutube" component={Backdrop} {...YOUTUBE} defaultProps={{portrait: false}} />
     <Still id="BackdropTiktok" component={Backdrop} {...TIKTOK} defaultProps={{portrait: true}} />

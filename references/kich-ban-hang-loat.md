@@ -37,7 +37,7 @@ Chỉ ghi trong thư mục tập `episodes/<thể-loại>/<mã>-*/`. Không comm
 
 **Ghi kết quả**:
 - `episode.json`: `title`, `chapters[].title`, `parts[]` (khớp bảng TikTok), `thumbText` (tên truyện in hoa, thêm `*cụm*`), `series` nếu có. Giữ nguyên các khóa khác.
-- `dang-bai.md`: mục "Tiêu đề YouTube" gồm một dòng trong khối ```, số để `XXXX`.
+- `dang-bai.md`: mục "Tiêu đề YouTube" gồm một dòng trong khối ```, theo khuôn `dang-bai.md` mục 1 (đuôi là từ khóa thể loại, không tên kênh, không số).
 - `tap.md`: điền bảng Quyết định (trừ giọng, footage, ảnh bìa); tick bước 1–4; bước hiện tại 5; nhật ký: "<ngày>: sinh sẵn bước 1–4; N chương, ~X chữ, ~Y phút; chưa duyệt."
 
 **Báo lại** (dưới 150 chữ): điểm, số chương, tổng chữ và phút, văn án, chỗ lệch khỏi khung hoặc còn băn khoăn.

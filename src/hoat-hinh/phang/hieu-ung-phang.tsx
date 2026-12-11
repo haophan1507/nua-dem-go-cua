@@ -30,12 +30,15 @@ export const VetMui: React.FC<{tu: number; den: number; x0: number; y0: number; 
   return (
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, opacity: o}}>
       {Array.from({length: n}, (_, k) => {
-        const dx = (k - (n - 1) / 2) * giua;
+        // sóng và khoảng cách giữa các vệt dời theo pháp tuyến của hướng bay (mùi bay ngang thì lượn lên xuống)
+        const L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L, ny = (x1 - x0) / L;
+        const dk = (k - (n - 1) / 2) * giua;
         const pha = frame / 6 + k * 2;
-        const d = Array.from({length: 9}, (_, t) => {
-          const u = t / 8;
-          const xx = x0 + dx + (x1 - x0) * u + Math.sin(pha + u * 7) * bien * (1 - u * 0.5);
-          const yy = y0 + (y1 - y0) * u;
+        const d = Array.from({length: 17}, (_, t) => {
+          const u = t / 16;
+          const w = dk + Math.sin(pha + u * 7) * bien * (1 - u * 0.5);
+          const xx = x0 + (x1 - x0) * u + nx * w;
+          const yy = y0 + (y1 - y0) * u + ny * w;
           return `${t ? 'L' : 'M'} ${xx.toFixed(1)} ${yy.toFixed(1)}`;
         }).join(' ');
         return <path key={k} d={d} fill="none" stroke={mau} strokeWidth={day} strokeLinecap="round" strokeDasharray="1400" strokeDashoffset={1400 * (1 - p)} />;

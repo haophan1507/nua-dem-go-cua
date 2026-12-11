@@ -11,5 +11,7 @@
   "voice": {
     "speed": 1.1
   },
-  "watermark": "brand/watermark.png"
+  "watermark": "brand/watermark.png",
+  "logo": "brand/logo-cua.webp",
+  "thumbFrame": "brand/bia-nen.webp"
 }

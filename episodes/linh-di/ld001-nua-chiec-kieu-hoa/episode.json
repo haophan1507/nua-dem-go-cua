@@ -16,35 +16,35 @@
     },
     {
       "title": "Đơn đặt hàng",
-      "startSec": 262.78
+      "startSec": 197.26
     },
     {
       "title": "Nửa chiếc kiệu",
-      "startSec": 527.36
+      "startSec": 447.36
     },
     {
       "title": "Biên lai ngày hai mươi tám",
-      "startSec": 771.78
+      "startSec": 761.04
     },
     {
       "title": "Cha nói bằng giấy",
-      "startSec": 1013.97
+      "startSec": 1064.33
     },
     {
       "title": "Đêm hàn y",
-      "startSec": 1294.31
+      "startSec": 1270.4
     },
     {
       "title": "Khách trong nhà",
-      "startSec": 1537
+      "startSec": 1513.83
     },
     {
       "title": "Đêm hạ nguyên",
-      "startSec": 1814.4
+      "startSec": 1812.49
     },
     {
       "title": "Đốt cho hết",
-      "startSec": 2158.48
+      "startSec": 2137.55
     }
   ],
   "parts": [
@@ -75,6 +75,5 @@
   "thumbTag": "Truyện linh dị",
   "thumbFocus": "100% 30%",
   "thumbCode": "ld001",
-  "introSec": 0,
-  "audioSrc": "ld001/audio.mp3"
+  "introSec": 0
 }

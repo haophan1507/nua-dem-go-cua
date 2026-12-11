@@ -80,5 +80,5 @@ art/                  sổ vai, hướng dẫn kho hình
 | `Thiếu GENMAX_API_KEY` | Chưa tạo hoặc chưa điền `.env` |
 | `Cần mã tập dạng ld001` | Truyền mã: 2 chữ thể loại + số |
 | `loadEnvFile is not a function` | Node quá cũ, cài Node ≥ 22.18 |
-| `episode.json chưa hợp lệ` | Làm theo từng dòng báo lỗi (thường là chưa chạy `build-audio`) |
+| `episode.json chưa hợp lệ` | Làm theo từng dòng báo lỗi (thường là chưa chạy `build-audio` hoặc chưa có `thumbCode`) |
 | Lỗi phiên bản `@remotion/*` | `npx remotion versions`, cài lại cùng phiên bản |

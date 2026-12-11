@@ -39,7 +39,7 @@ node scripts/gen-voice.mjs ld001              # gen phần còn lại (chỉ ch�
 ```
 - Dịch vụ GenMax, khóa `GENMAX_API_KEY` trong `.env`. Cài đặt giọng ghi ở `voice` trong `episode.json` (`provider`, `model`, `voiceId`, `speed`, `tempo`). Ưu tiên: tham số dòng lệnh > `episode.json` > `VOICE_ID` trong `.env`.
 - **Lời chuyển phần TikTok**: `gen-voice` gen thêm `audio/part-in-NN.mp3` ("Tiếp tục với phần NN."), `part-out-NN.mp3` ("Mời bạn sang phần NN để nghe tiếp."), `part-end.mp3` theo số `parts` trong `episode.json`; chữ ở `channel.json` (`partIntro`, `partOutro`, `partEnd`). Đổi số phần thì chạy lại `gen-voice` rồi `build-audio`.
-- Tốc độ: gen ở `speed` 1,0, `build-audio` và `moc-cau --giong-that` tăng lên `tempo` 1,2. Đổi `tempo` không tốn credit. Nghe đúng tốc độ phát: `ffplay -af atempo=1.1 audio/ch01.mp3`. Gen xong chương 1 thì đo chữ/phút thật, lệch hơn 5% so với 268 thì sửa số chữ ở `edit-yeu-cau.md` và `normalize-vi.mjs`.
+- Tốc độ: gen ở `speed` 1,0, `moc-cau --giong-that` (và `build-audio` cho lời chuyển phần) tăng lên `tempo` 1,2. Đổi `tempo` không tốn credit. Nghe đúng tốc độ phát: `ffplay -af atempo=1.1 audio/ch01.mp3`. Gen xong chương 1 thì đo chữ/phút thật, lệch hơn 5% so với 268 thì sửa số chữ ở `edit-yeu-cau.md` và `normalize-vi.mjs`.
 - `--force` gen lại hết. Một chương quá 15 phút chưa xong thì dừng, kiểm lịch sử trên GenMax trước khi gen lại.
 
 **Chọn giọng mới**: gen cùng một đoạn 60 giây (có thoại, cảnh căng, vài từ Hán Việt như Tạ Miên, quỷ sai, sinh thần bát tự, Phong Đô) trên 2–3 giọng, nghe ở tốc độ thật. Chọn theo: tự nhiên → đọc đúng thanh điệu và tên → giá. Giọng hợp thể loại: trầm, rõ, hạ giọng được ở cảnh căng. Nam hay nữ theo ngôi "tôi" của truyện; giữ một giọng cho cả series. Truyện `ld` nặng không khí nghe vội thì thử `tempo` 1,0.
@@ -68,11 +68,11 @@ Kho hình, khuôn nhịp và cách viết cảnh: `art/kho-code.md`. Chuẩn hì
 | `intro`, `introSec` | Câu chào kênh (mặc định không), độ dài câu chào (script điền) |
 
 **Thứ tự làm**:
-1. `node scripts/build-audio.mjs <mã>` ghép chương, chuẩn độ to, điền `startSec`, ghi `out/chapters.txt`; lời chuyển phần vào `public/<mã>/bridge/`.
+1. `node scripts/build-audio.mjs <mã>` điền `startSec` từng chương trong `episode.json` và làm lời chuyển phần TikTok vào `public/<mã>/bridge/` (cùng tempo, cùng độ to với giọng). Không còn ghép `audio.mp3`: tiếng của video lấy từ `tron.wav`.
 2. Mốc câu: `node scripts/moc-cau.mjs <mã> [--giong-tam|--giong-that]` ghi `public/<mã>/cau.json`. Có `audio/chNN.mp3` thì dùng `--giong-that`: tăng tempo theo `episode.json`, dò khoảng lặng rồi khớp với ranh giới câu, chương chưa gen thì đọc giọng tạm; ghi `public/<mã>/giong.wav`. Dòng in ra báo số câu tốc độ bất thường; câu một hai chữ lệch là bình thường, nhiều câu dài lệch thì khớp sai.
 3. Hiệu ứng: tiếng động trong truyện viết thành mốc `[tên giây]` đứng riêng như một câu trong `chNN.tts.txt` (ví dụ `[ho-khan 1.3]`, tên là thư mục trong `public/sfx/`): `gen-voice` không đọc mốc, `moc-cau` chèn chừng ấy giây im lặng và ghi câu `[tên]` vào `cau.json`, cảnh neo bằng `'[ho-khan]'`, `'[ho-khan]#2'`. Tiếng nền và tiếng nhấn khác khai trong `episodes/<…>/sfx-moc.json` (định dạng ở đầu `scripts/tron-am.mjs`). Trộn: `node scripts/tron-am.mjs <mã> [--liet-ke] [--do]` ghi `public/<mã>/tron.wav` (-14 LUFS). Chạy lại `tron-am` mỗi lần chạy lại `moc-cau` hoặc sửa `sfx-moc.json`.
 4. Dựng cảnh ở `src/tap/<mã>/phang/` bằng khuôn nhịp (`art/kho-code.md` mục 5), nạp vào `src/tap/index.ts`. Soát từng cảnh: `node scripts/xem-nhip.mjs <mã> 1-4`. Gửi người dùng xem chương 1 dựng xong rồi mới dựng tiếp.
-5. Render: `node scripts/render-canh.mjs <mã> [--canh=1-7]` render từng cảnh ra `out/<mã>/canh/`, ffmpeg nối và ghép audio (`tron.wav` trước `giong.wav` trước `giong-tam.wav`). Cảnh đã có clip thì bỏ qua, `--lai` render lại. Render cả tập (không `--canh`) thì tự chèn màn hình miễn trừ 5 giây ở đầu, lấy từ file cố định `public/brand/mien-tru.mp4` (xuất bằng `node scripts/mien-tru.mjs`, thiếu thì tự xuất; chữ ở `channel.json` mục `mienTru`; có thể thay bằng bản dựng tay 16:9 có tiếng) và ghi lại `out/chapters.txt` theo mốc câu cộng độ dài màn hình đó. Chạy lại `build-audio` sẽ ghi đè file này bằng mốc audio cũ, nên render cả tập sau cùng. Tắt: `"mienTru": false` trong `episode.json` hoặc `--khong-mien-tru`.
+5. Render: `node scripts/render-canh.mjs <mã> [--canh=1-7]` render từng cảnh ra `out/<mã>/canh/`, ffmpeg nối và ghép audio (`tron.wav` trước `giong.wav` trước `giong-tam.wav`). Cảnh đã có clip thì bỏ qua, `--lai` render lại. Render cả tập (không `--canh`) thì tự chèn màn hình miễn trừ 5 giây ở đầu, lấy từ file cố định `public/brand/mien-tru.mp4` (xuất bằng `node scripts/mien-tru.mjs`, thiếu thì tự xuất; chữ ở `channel.json` mục `mienTru`; có thể thay bằng bản dựng tay 16:9 có tiếng) và ghi lại `out/chapters.txt` theo mốc câu cộng độ dài màn hình đó. Tắt: `"mienTru": false` trong `episode.json` hoặc `--khong-mien-tru`.
 6. TikTok: `node scripts/tiktok-hoat-hinh.mjs <mã> [--parts=1,3]` ra `out/tiktok-NN.mp4` từ các đoạn cảnh theo ranh giới chương.
 7. Bìa: tập mới vẽ bìa trong `src/tap/bia-code.tsx` (một component, khung 760×720 cho YouTube, 1080×960 cho TikTok), đăng ký vào `BIA_CODE` và đặt `thumbCode` trong `episode.json`; chưa có `thumbCode` thì chưa render được bìa. Render: `node scripts/render-episode.mjs <mã> --only=thumb` ra `out/thumb.png`; `--only=cover` ra `out/tiktok-NN-cover.png`. Xem trước: `npm run studio`.
 
@@ -107,7 +107,6 @@ Render lâu thì chạy nền. `--concurrency=N` giảm khi tràn RAM; `--gl=ang
 |---|---|
 | Phần TikTok lệch chương | Chạy lại `build-audio.mjs` |
 | "Thiếu lời chuyển part-…" khi render | Chạy `gen-voice` rồi `build-audio` (file ở `public/<tập>/bridge/`) |
-| `audio.mp3` ngắn hơn tổng chương | `build-audio` bị dừng giữa chừng; chạy lại |
 | "Không tìm thấy câu bắt đầu bằng …" | Neo trong `src/tap/` không còn khớp lời kể; sửa neo hoặc chạy lại `moc-cau.mjs` |
 | Mất dấu tiếng Việt | Font thiếu subset `vietnamese` |
 | Tràn RAM | Giảm `--concurrency` |

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {ROOT, GENRES, ID_RE, epPaths, channelName, CHAPTER_GAP, bridgeLines} from './lib/paths.mjs';
+import {ROOT, GENRES, ID_RE, epPaths, channelName, bridgeLines} from './lib/paths.mjs';
 import {report, WORDS_PER_MIN} from './normalize-vi.mjs';
 
 const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
@@ -154,22 +154,18 @@ export function status(arg) {
   step('Giọng đọc', !ttsFiles.length ? 'todo' : voiceDone ? 'done' : pct(mp3Ok.length, ttsFiles.length + (bridgeMiss ? 1 : 0)),
     ttsFiles.length ? `${mp3Ok.length}/${ttsFiles.length} chương có mp3 mới nhất${mp3Ok.length && !hasMeta ? ' (chưa có voice-meta.json)' : ''}${bridgeMiss ? `; thiếu ${bridgeMiss} lời chuyển phần TikTok (gen-voice)` : ''}; nghe thử chương 1 do bạn xác nhận` : 'chưa có .tts.txt');
 
-  const audioDur = ep?.audioSrc ? sec(path.join(ROOT, 'public', ep.audioSrc)) : 0;
 
   // 6. Dựng, render
   const nParts = ep?.parts?.length ?? 0;
   const tiktoks = ls(E.out, /^tiktok-\d+\.mp4$/).length;
-  const audioBuilt = !!ep?.audioSrc && fs.existsSync(path.join(ROOT, 'public', ep.audioSrc)) && (ep.chapters ?? []).length > 0;
+  const tronWav = path.join(E.pub, 'tron.wav');
+  const audioDur = fs.existsSync(tronWav) ? sec(tronWav) : 0;
   const missing7 = [];
   if (!ep) missing7.push('episode.json');
-  else if (!audioBuilt) missing7.push('audio.mp3 (build-audio)');
-  // Đối chiếu audio đã ghép với tổng audio từng chương: file cụt (build bị dừng) vẫn mở được nhưng thiếu truyện.
-  const chMp3 = ls(E.audio, /^ch\d+\.mp3$/);
-  if (audioBuilt && chMp3.length) {
-    const expect = chMp3.reduce((n, f, i) => n + sec(path.join(E.audio, f)) / (ep.voice?.tempo ?? 1) + (i < chMp3.length - 1 ? CHAPTER_GAP : 0), 0)
-      + (ep.introSec > 0 ? ep.introSec : 0); // introSec = câu chào + nghỉ, nằm trước chương 1
-    if (expect > 0 && Math.abs(audioDur - expect) > 2) missing7.push(`audio.mp3 ${mmss(audioDur)} lệch tổng chương ${mmss(expect)} (chạy lại build-audio)`);
-  }
+  else if (!(ep.chapters ?? []).length || ((ep.chapters.length > 1) && ep.chapters.every((c) => !c.startSec))) missing7.push('mốc chương startSec (build-audio)');
+  const bridgeOut = bridgeLines(nParts).filter((b) => !fs.existsSync(path.join(E.pub, 'bridge', `${b.name}.mp3`))).length;
+  if (bridgeOut) missing7.push(`${bridgeOut} lời chuyển phần TikTok trong public/${E.id}/bridge (build-audio)`);
+  if (!audioDur) missing7.push(`public/${E.id}/tron.wav (moc-cau --giong-that, tron-am)`);
   const posted = /đã đăng YouTube/.test(tap ?? ''); // đăng rồi thì bản video được dọn
   if (!posted && !fs.existsSync(path.join(ROOT, 'out', E.id, 'hoat-hinh.mp4'))) missing7.push(`out/${E.id}/hoat-hinh.mp4 (render-canh.mjs, cả tập)`);
   if (!nParts || tiktoks < nParts) missing7.push(`tiktok ${tiktoks}/${nParts}`);

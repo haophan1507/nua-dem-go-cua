@@ -11,7 +11,6 @@ export type VoiceSettings = {provider?: string; model?: string; voiceId?: string
 export type EpisodeProps = {
   voice?: VoiceSettings;
   title: string; // tiêu đề tập, dùng cho đăng bài (không hiện trên hình)
-  audioSrc: string;
   chapters: Chapter[]; parts: Part[];
   // Ảnh bìa: thumbText dùng "|" ngắt dòng, *chữ* tô màu nhấn; thumbFocus = object-position của ảnh ("50% 30%");
   // thumbTag = nhãn thể loại nhỏ trên tên truyện ("Truyện linh dị"), bỏ trống thì ẩn

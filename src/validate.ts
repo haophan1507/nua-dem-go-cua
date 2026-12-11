@@ -5,7 +5,7 @@ const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinit
 
 export const validateEpisode = (p: Record<string, any>, opts: {needThumb?: boolean} = {}): string[] => {
   const e: string[] = [];
-  for (const k of ['title', 'audioSrc']) if (!filled(p[k])) e.push(`"${k}" đang trống${k === 'audioSrc' ? ' (chạy node scripts/build-audio.mjs để điền)' : ''}`);
+  if (!filled(p.title)) e.push('"title" đang trống');
   if (opts.needThumb) for (const k of ['thumbText', 'thumbBg']) if (!filled(p[k]) && !(k === 'thumbBg' && filled(p.thumbCode))) e.push(`"${k === 'thumbBg' ? 'thumbCode' : k}" đang trống (bìa cần chữ và thumbCode vẽ trong src/tap/bia-code.tsx)`);
   if (filled(p.thumbText) && p.thumbText.split('|').length > 4) e.push('"thumbText" tối đa 4 dòng (ngắt bằng "|")');
   if (p.series != null && !(typeof p.series === 'object' && filled(p.series.name) && Number.isInteger(p.series.no) && p.series.no >= 1))

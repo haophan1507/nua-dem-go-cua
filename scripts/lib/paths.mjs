@@ -4,7 +4,7 @@ import path from 'node:path';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 export const CHANNEL = path.join(ROOT, 'channel'); // tài sản dùng chung cả kênh (intro.tts.txt, intro.mp3)
-export const CHAPTER_GAP = 0.8; // nghỉ giữa hai chương (scripts/build-audio.mjs, scripts/status.mjs)
+export const CHAPTER_GAP = 0.8; // nghỉ giữa hai chương khi tính startSec (scripts/build-audio.mjs)
 
 // Thương hiệu và chữ cố định của kênh: nguồn duy nhất là channel/channel.json (src/brand.ts đọc cùng file này).
 // Chuỗi mẫu dùng {name}, {n}, {total}.
@@ -56,7 +56,7 @@ export function epPaths(arg) {
     audio: path.join(dir, 'audio'),   // chNN.mp3 từ TTS
     out: path.join(dir, 'out'),       // tiktok-NN.mp4, tiktok-NN-cover.png, thumb.png, chapters.txt
     json: path.join(dir, 'episode.json'),
-    pub: path.join(ROOT, 'public', id), // file sinh ra cho Remotion (audio.mp3, bridge/)
+    pub: path.join(ROOT, 'public', id), // file sinh ra cho Remotion (cau.json, giong.wav, tron.wav, bridge/)
     pubRel: id,                         // đường dẫn tương đối trong public/ cho staticFile
     tmp: path.join(ROOT, '.tmp', id),
   };

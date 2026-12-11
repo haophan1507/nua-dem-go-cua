@@ -18,7 +18,6 @@ export const TIKTOK = {width: 1080, height: 1920};
 
 const defaults: EpisodeProps = {
   title: 'Tiêu đề tập',
-  audioSrc: 'xx000/audio.mp3',
   chapters: [{title: 'Chương 1', startSec: 0}], parts: [{chapters: [1], hook: 'Hook phần 1'}],
   thumbText: 'Quỷ giả dạng *thần tài*', thumbBg: 'xx000/thumb-bg.jpg', thumbTag: 'Truyện linh dị',
   series: {name: 'Mệnh Thiên Sát', no: 2},

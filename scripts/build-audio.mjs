@@ -1,4 +1,5 @@
-// node scripts/build-audio.mjs ld001 — ghép audio chương, điền startSec, in timestamp YouTube
+// node scripts/build-audio.mjs ld001 — điền startSec chương trong episode.json và làm lời chuyển phần TikTok (public/<mã>/bridge/).
+// Bản hoạt hình lấy tiếng từ tron.wav (moc-cau, tron-am); file ghép chương chỉ nằm trong thư mục tạm để đo độ to cho lời chuyển phần.
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
@@ -7,8 +8,8 @@ import {readVoiceMeta} from './lib/voice.mjs';
 
 const E = epPaths(process.argv[2]);
 const GAP = CHAPTER_GAP;
-const src = E.audio, tmp = E.tmp, out = E.out;
-for (const d of [tmp, out, E.pub]) fs.mkdirSync(d, {recursive: true});
+const src = E.audio, tmp = E.tmp;
+for (const d of [tmp, E.pub]) fs.mkdirSync(d, {recursive: true});
 
 const ff = (...a) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...a]);
 const dur = (f) => Number(execFileSync('ffprobe',
@@ -39,7 +40,7 @@ if (data.intro === true && fs.existsSync(INTRO)) {
 }
 data.introSec = Math.round(t * 100) / 100;
 delete data.episodeLabel; delete data.hookSec; // trường cũ, không còn dùng
-data.audioSrc = `${E.pubRel}/audio.mp3`;
+delete data.audioSrc; // audio.mp3 của đường footage cũ, không còn dùng
 if (!data.thumbCode) data.thumbBg ??= `${E.pubRel}/thumb-bg.jpg`; // có thumbCode thì vẽ bìa bằng code, không cần ảnh
 // voice.tempo: tăng tốc audio chương sau khi gen (giữ cao độ). Mốc chương đo trên file đã tăng tốc nên tự khớp.
 const tempo = data.voice?.tempo ?? 1;
@@ -76,26 +77,8 @@ const measureLoudness = (file) => {
   return {i: j.input_i, tp: j.input_tp, lra: j.input_lra, thresh: j.input_thresh, offset: j.target_offset};
 };
 const m = measureLoudness(raw);
-// Ghi ra file tạm rồi đổi tên: dừng giữa chừng (Ctrl-C, hết pin, lỗi ffmpeg) không để lại audio.mp3 cụt
-// mà render vẫn dùng được. Sau khi ghi, đối chiếu độ dài với bản raw trước khi nhận.
-const outAudio = `${E.pub}/audio.mp3`;
-const partAudio = `${E.pub}/audio.part.mp3`;
-try {
-  ff('-i', raw, '-af', `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.i}:measured_TP=${m.tp}:measured_LRA=${m.lra}`
-    + `:measured_thresh=${m.thresh}:offset=${m.offset}:linear=true`,
-    '-ar', '48000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '160k', partAudio);
-  const rawDur = dur(raw), outDur = dur(partAudio);
-  if (Math.abs(outDur - rawDur) > 0.5) {
-    throw new Error(`audio.mp3 dài ${outDur.toFixed(2)}s, lệch bản raw ${rawDur.toFixed(2)}s: file ghi chưa xong`);
-  }
-  fs.renameSync(partAudio, outAudio);
-} catch (e) {
-  fs.rmSync(partAudio, {force: true});
-  throw e;
-}
-
 // Lời chuyển phần TikTok: cùng tempo với chương, tăng giảm đúng bằng mức đã áp cho cả tập (cùng giọng nên độ to khớp),
-// chặn đỉnh -1,5 dBTP. Ghi vào public/<tập>/bridge/ cho render-episode.
+// chặn đỉnh -1,5 dBTP. Ghi vào public/<tập>/bridge/ cho tiktok-hoat-hinh.
 const bridgeDir = `${E.pub}/bridge`;
 fs.rmSync(bridgeDir, {recursive: true, force: true});
 const bridges = bridgeLines(data.parts?.length ?? 0);
@@ -112,5 +95,5 @@ if (missingBridges.length) console.warn(`Thiếu lời chuyển phần ${missing
 
 data.chapters = starts.map((s, i) => ({title: data.chapters?.[i]?.title ?? chapterLabel(i + 1), startSec: s}));
 fs.writeFileSync(epFile, JSON.stringify(data, null, 2) + '\n');
-fs.writeFileSync(`${out}/chapters.txt`, data.chapters.map((c, i) => `${ts(i === 0 ? 0 : c.startSec)} ${c.title}`).join('\n') + '\n');
-console.log(`${files.length} chương, ${ts(t)}; độ to ${m.i} → -14 LUFS; timestamp: ${out}/chapters.txt`);
+fs.rmSync(`${E.pub}/audio.mp3`, {force: true}); // bản ghép cũ nếu còn
+console.log(`${files.length} chương, ${ts(t)}; giọng ${m.i} LUFS, lời chuyển phần ${bridges.length - missingBridges.length}/${bridges.length}. Mốc chương YouTube do render-canh ghi (đã cộng màn hình miễn trừ).`);

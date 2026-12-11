@@ -29,6 +29,9 @@
       "title": "Xuống hồ"
     },
     {
+      "title": "Nén nhang"
+    },
+    {
       "title": "Dạy em gọi chị"
     },
     {
@@ -49,14 +52,14 @@
     {
       "chapters": [
         4,
-        6
+        7
       ],
       "hook": "Mẹ sinh con trai, đôi mắt nó là *mắt em gái tôi*"
     },
     {
       "chapters": [
-        7,
-        9
+        8,
+        10
       ],
       "hook": "Tôi phải dạy một đứa bé không có mặt *gọi tôi bằng chị*"
     }

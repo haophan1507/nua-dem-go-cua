@@ -4,7 +4,7 @@
 //               trong suốt), logo + tên kênh, tên truyện in hoa trắng to (cụm *nhấn* đỏ), nút SUBSCRIBE ở đáy cột trái.
 //   TikTokCover 1080×1920: nền cánh cửa; logo, tên truyện (như bìa YouTube), nhãn "PHẦN n/N" ở nửa trên, không câu móc;
 //               ảnh tràn nửa dưới, mờ dần lên trên.
-//   Logo        logo tạm: thái cực đỏ xanh trong vòng bát quái (render ra public/brand/watermark.png, xem README).
+//   Logo        logo tạm: thái cực đỏ xanh trong vòng bát quái (xem thử trong Studio; ảnh đại diện kênh dùng Avatar, xem README).
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {loadFont as loadFreeman} from '@remotion/google-fonts/Freeman';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';

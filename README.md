@@ -54,7 +54,7 @@ Mọi chữ và màu cố định nằm ở `channel/channel.json`: tên kênh, 
 
 Tên kênh đã chốt là **Nửa Đêm Gõ Cửa** (2026-12-02). Logo hiện là **bản tạm**:
 - **Đổi tên kênh về sau:** sửa `name` trong `channel/channel.json`, rồi tìm và thay tên cũ trong `references/`, `README.md`, `SKILL.md`, `CLAUDE.md`.
-- **Logo:** vẽ bằng code (thái cực đỏ xanh trong vòng bát quái). Render lại bằng `npx remotion still src/index.ts Logo public/brand/watermark.png` và `npx remotion still src/index.ts Avatar channel/brand/avatar.png`. Có logo thật thì thay thẳng hai file đó.
+- **Logo:** vẽ bằng code (thái cực đỏ xanh trong vòng bát quái). Ảnh đại diện kênh render bằng `npx remotion still src/index.ts Avatar channel/brand/avatar.png`. Logo trên bìa và khung TikTok là `public/brand/logo-cua.webp`. Có logo thật thì thay thẳng hai file đó.
 
 ## Thư mục
 

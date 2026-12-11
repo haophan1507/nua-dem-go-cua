@@ -1,12 +1,12 @@
 # ld002. Mượn mặt: dàn ý
 
-**Tổng**: 9 chương, 11.161 chữ, khoảng 46,7 phút (239 chữ/phút), bản hoạt hình nét phẳng. Thể loại `ld`, truyện lẻ. Bối cảnh: làng Thủy Khê bên hồ sen, miền quê Việt Nam, thời hiện đại; tiền là đồng.
+**Tổng**: 10 chương, 12.333 chữ, khoảng 46 phút (268 chữ/phút), bản hoạt hình nét phẳng. Thể loại `ld`, truyện lẻ. Bối cảnh: làng Thủy Khê bên hồ sen, miền quê Việt Nam, thời hiện đại; tiền là đồng.
 
 ## Luật trung tâm (nguyên văn)
 
 **"Mặt mượn của ai, phải trả cho người ấy trước khi đứa trẻ biết gọi mẹ."**
 
-Xuất hiện năm lần: bà Lục nói ở chương 2, bà Bạch nhắc ở chương 5, em Hai nhắc trong gương ở chương 6, tôi đọc to ở chương 8, câu kết (9).
+Xuất hiện năm lần: bà Lục nói ở chương 2, bà Bạch nhắc ở chương 5, em Hai nhắc dưới hồ ở chương 7, tôi đọc to ở chương 9, câu kết (10).
 
 ## Bảng tên
 
@@ -37,11 +37,13 @@ Bốn em gái gọi theo thứ tự: em Hai, em Ba, em Tư, em Út (không đọ
 
 Kịch bản đã sửa cho bản có hình; **kịch bản là bản chuẩn**, phần tóm tắt các chương bên dưới là dàn ý gốc. Lịch truyện, cơ chế mặt, danh sách cảnh và đồ cần làm mới ở `bang-canh.md`. Điểm đổi so với dàn ý gốc:
 
-- Chương 1 mở bằng một câu móc rồi lời chào "Chào các bạn, tôi là Lâm Nha…", không đọc văn án; bỏ câu mời đăng ký cuối chương 1. Chương 9 kết bằng góc bình 176 chữ.
+- Chương 1 mở bằng một câu móc rồi lời chào "Chào các bạn, tôi là Lâm Nha…", không đọc văn án; bỏ câu mời đăng ký cuối chương 1. Chương 10 kết bằng góc bình 176 chữ.
 - Mẹ nói "tối nay đến lượt em Tư": bốn lễ rơi vào bốn đêm liền (mùng 9 đến 12), Bảo ra đời ngày 13.
 - Mặt thật nằm trên kệ gương dưới hồ; Bảo chỉ mặc bóng mặt. Mẹ mang mặt tạm từ năm mười tuổi, luật đọc xong thì mặt tạm cũng trả, nên mặt mẹ trống.
-- Em Hai dặn cách trả mặt ở chương 6 (đứng giữa đò, giơ gương đồng cho trăng rọi, đọc nguyên văn luật trước khi Bảo gọi). Bà Lục vẫn giao gương cho Nha vì gương phải do đứa còn nguyên mặt cầm.
-- Bà Lục thuê đò bà Bạch ở chương 8 ("chèo đò thì chở cả hai bên"). Hồn các em mờ đi về nhà, thân xác tỉnh dậy trên giường.
+- **Phần xuống hồ là cao trào giữa truyện, tách thành chương 6 "Xuống hồ" và chương 7 "Nén nhang"** (góp ý người dùng 2026-12-12). Hồ cho người đuối hơi mà còn muốn sống mượn hơi thở để giữ họ lại rồi lấy mặt; kệ càng đầy, bà Lục càng trẻ. Khoảng hở giữa lúc cho và lúc đòi dài một nén nhang, bà Bạch lợi dụng nó đưa Nha xuống. Chương 6 kết ở hốc trống mang chữ Nha trên kệ (bà Lục để dành Nha). Chương 7: em Hai nói cách trả mặt, Nha đổi từ hy vọng sang quyết tâm; nhang tàn, bà Bạch giật dây, Nha ở lại nghe sự thật về Bảo; quá giờ, mặt bắt đầu phai, tiếng gọi giả giọng mẹ, đám đông kéo Nha về hốc; các em gỡ tay, bà Bạch kéo lên. Nha mang vết trắng từ thái dương trái vào đuôi lông mày tới hết truyện.
+- Dàn ý gốc bên dưới dùng số chương cũ: chương 7, 8, 9 gốc nay là 8, 9, 10.
+- Em Hai dặn cách trả mặt ở chương 7 (đứng giữa đò, giơ gương đồng cho trăng rọi, đọc nguyên văn luật trước khi Bảo gọi). Bà Lục vẫn giao gương cho Nha vì gương phải do đứa còn nguyên mặt cầm.
+- Bà Lục thuê đò bà Bạch ở chương 9 ("chèo đò thì chở cả hai bên"). Hồn các em mờ đi về nhà, thân xác tỉnh dậy trên giường.
 - Mỗi chương 1–2 câu góc nhìn người kể; mọi lời nói viết trực tiếp, có nhãn người nói.
 
 ## Các chương (dàn ý gốc)
@@ -103,11 +105,11 @@ Kịch bản đã sửa cho bản có hình; **kịch bản là bản chuẩn**,
 
 | Phần | Chương | Chữ | Phút | Dừng ở | Hook |
 |---|---|---|---|---|---|
-| 1/3 | 1–3 | 3.586 | ~15,0 | Không phải đêm nay, chị còn sống | Em gái tôi ngồi ăn sáng mà không còn mặt |
-| 2/3 | 4–6 | 3.785 | ~15,8 | Chị đừng để nó gọi mẹ | Mẹ sinh con trai, đôi mắt nó là mắt em gái tôi |
-| 3/3 | 7–9 | 3.790 | ~15,9 | Kết truyện, bông sen không có tâm | Tôi phải dạy một đứa bé không có mặt gọi tôi bằng chị |
+| 1/3 | 1–3 | 3.695 | ~13,8 | Chừng nào chị còn sống thì không | Em gái tôi ngồi ăn sáng mà không còn mặt |
+| 2/3 | 4–7 | 4.632 | ~17,3 | Rồi mọi thứ tắt (Nha bị kéo lên khỏi nhà gương) | Mẹ sinh con trai, đôi mắt nó là mắt em gái tôi |
+| 3/3 | 8–10 | 3.992 | ~14,9 | Kết truyện, bông sen không có tâm | Tôi phải dạy một đứa bé không có mặt gọi tôi bằng chị |
 
-Tổng 11.161 chữ, ~46,7 phút, 100% truyện (đếm lại 2026-12-12).
+Tổng khoảng 12.300 chữ, ~46 phút ở 268 chữ/phút, 100% truyện (đếm lại 2026-12-12, sau khi tách chương 6). Phần 2 dài hơn vì cắt ở chương 6 thì phần 3 lên khoảng 19 phút.
 
 ## Tiêu đề YouTube
 

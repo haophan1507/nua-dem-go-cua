@@ -2,10 +2,25 @@
 // Mã vai giữ nguyên theo art/doan-dien-vien.md. Hai cảnh gọi cùng mã thì ra cùng một nhân vật.
 
 export type KieuToc = 'duoiNgua' | 'ngan' | 'huiCua' | 'vuotNguoc' | 'chaiDau' | 'hoi' | 'cao' | 'buiThap' | 'buiCao'
-  | 'xoanNgan' | 'bimDoi' | 'bimMot' | 'maiBang' | 'bob' | 'daiUot' | 'toiNgan';
-export type KieuMu = 'khanXep' | 'nonLa' | 'khanMoQua' | 'muCongAn';
-export type KieuRau = 'ria' | 'riaMong' | 'de' | 'lunPhun';
-export type KieuAo = 'aoYem' | 'baBa' | 'soMi' | 'vest' | 'aoDai' | 'caSa' | 'thun' | 'dongPhuc';
+  | 'xoanNgan' | 'bimDoi' | 'bimMot' | 'maiBang' | 'bob' | 'daiUot' | 'toiNgan'
+  // 24 kiểu thêm (toc-them.tsx)
+  | 'daiThang' | 'daiBuocThap' | 'phuMat' | 'roiBu' | 'xoanDai' | 'tetVong' | 'buiCuToi' | 'vanDau' | 'ngoiLech'
+  | 'maiDaiChe' | 'dauDinh' | 'troc' | 'daiNam' | 'bacThua' | 'dungMuc' | 'haiBuiTre' | 'cupVao' | 'duoiGaCao'
+  | 'uonSong' | 'xuTron' | 'uotHaiBen' | 'chiaGiuaNam' | 'mohican' | 'hocSinhKep';
+export type KieuMu = 'khanXep' | 'nonLa' | 'khanMoQua' | 'muCongAn'
+  // 16 kiểu thêm (mu.tsx)
+  | 'muCoi' | 'luoiTrai' | 'muLen' | 'baoHiem' | 'khanTang' | 'muRom' | 'nonQuaiThao' | 'khanVan' | 'muPhot' | 'muYTa'
+  | 'muPhauThuat' | 'voanDo' | 'muBoDoi' | 'khanRan' | 'muNiSu' | 'man';
+export type KieuRau = 'ria' | 'riaMong' | 'de' | 'lunPhun'
+  // 4 kiểu thêm (rau-them.tsx)
+  | 'quaiNon' | 'daiBac' | 'chuBat' | 'nganhTre';
+// Phụ kiện ở đầu và mặt (phu-dau.tsx); kính `kinh: true` cũ giữ nguyên
+export type KieuPhuDau = 'kinhTron' | 'kinhVuong' | 'kinhRam' | 'khauTrang' | 'hoaTai' | 'kepToc' | 'bangDo'
+  | 'hoaCai' | 'seo' | 'notRuoi' | 'bangGac' | 'mauTran';
+export type KieuAo = 'aoYem' | 'baBa' | 'soMi' | 'vest' | 'aoDai' | 'caSa' | 'thun' | 'dongPhuc'
+  | 'aoNauSong' | 'aoTuThan' | 'aoDaiNam' | 'aoKhoacGio' | 'aoLen' | 'aoPhao' | 'aoBlouse' | 'aoBenhNhan' | 'aoBoDoi' | 'aoHocSinh'
+  | 'vayLien' | 'aoCuoiTrang' | 'aoDaiCuoiDo' | 'aoTang' | 'aoMua' | 'aoHoodie' | 'aoThunBaLo' | 'aoNgu' | 'daoBao' | 'aoDa' | 'tapDe' | 'yemDao';
+export type KieuPhuThan = 'tuiCheo' | 'balo' | 'dongHo' | 'vongTay' | 'khanQuang' | 'thatLung' | 'dayChuyen' | 'theDeo' | 'bangTang' | 'huyHieu';
 
 export type VaiPhang = {
   ten: string; // mô tả ngắn, hiện dưới hình trên bảng duyệt
@@ -14,19 +29,21 @@ export type VaiPhang = {
   mu?: KieuMu; mauMu?: string;
   rau?: KieuRau[]; mauRau?: string;
   kinh?: boolean;
+  phuDau?: KieuPhuDau[]; // phụ kiện đầu, mặt: kính, khẩu trang, hoa tai, sẹo, máu... (vẽ ở PhuDau trong phu-dau.tsx)
   mat?: 'cham' | 'him' | 'cong'; // chấm (mặc định), híp mi (lạnh lùng), cong (hiền)
   tuoi?: 0 | 1 | 2; // 1: nếp mũi má; 2: thêm nếp trán, bọng mắt
   maHop?: boolean; // má hóp
   ma?: boolean; // da xám, không má hồng (chỉ dv-ma-nu-ao-do vẽ sẵn kiểu này)
   maHong?: boolean; // má hồng: nữ và trẻ con
   nam?: boolean; // nam: mày dày hơn (thêm ngoài kế hoạch gốc, để phân biệt mày)
+  phuThan?: KieuPhuThan[]; mauPhu?: string; // phụ kiện thân: túi, ba lô, đồng hồ, khăn... (vẽ ở phu-than.tsx); mauPhu: màu dây, túi, băng
   ao: {
     kieu: KieuAo; mau: string; phu?: string; // phu: yếm, sơ mi trong vest, viền, tràng hạt
     tayNgan?: boolean; tayRong?: boolean; // tayRong: áo thụng, cà sa tự rộng
     caVat?: string; tranhHat?: boolean;
     cuoi?: boolean; // áo dài cưới cũ: viền vàng, gấu rách, rêu bùn (Kiều Hạnh khi là ma)
   };
-  quan: {mau: string; kieu?: 'dai' | 'sooc' | 'xanGau'};
+  quan: {mau: string; kieu?: 'dai' | 'sooc' | 'xanGau' | 'vayDai' | 'vayNgan' | 'loe'};
   giay: 'giay' | 'dep' | 'chanTran'; mauGiay?: string;
   dang?: {cao?: number; rong?: number; gu?: number; dauTo?: number}; // cao: 1 người lớn, 0.62 trẻ 7 tuổi, 0.75 trẻ 12 tuổi
 };
@@ -169,5 +186,17 @@ export const DOAN: Record<string, VaiPhang> = {
 
 // Biến thể già đi của phụ nữ trung niên (ld001: cô Hà sau mười năm): tóc bạc, má hóp, nếp sâu hơn.
 DOAN['dv-phu-nu-trung-nien-gia'] = {...DOAN['dv-phu-nu-trung-nien'], ten: 'Phụ nữ trung niên già đi, tóc bạc xoăn, má hóp', toc: '#bdbdc3', maHop: true, tuoi: 2};
+
+// Vai thêm lô 2, mỗi nhóm một file (vai-them/). NHOM_VAI để lọc bảng duyệt.
+import {VAI_TRE} from './vai-them/tre';
+import {VAI_LON} from './vai-them/lon';
+import {VAI_NGHE_MA} from './vai-them/nghe-ma';
+export const NHOM_VAI: Record<string, string> = Object.fromEntries(Object.keys(DOAN).map((k) => [k, 'cu']));
+for (const [nhom, bo] of [['tre', VAI_TRE], ['lon', VAI_LON], ['nghe-ma', VAI_NGHE_MA]] as const) {
+  for (const [k, v] of Object.entries(bo)) {
+    if (DOAN[k]) throw new Error(`vai.ts: mã vai "${k}" trùng`);
+    DOAN[k] = v; NHOM_VAI[k] = nhom;
+  }
+}
 
 export const MA_VAI = Object.keys(DOAN);

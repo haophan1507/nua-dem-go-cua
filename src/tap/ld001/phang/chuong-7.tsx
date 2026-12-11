@@ -3,41 +3,42 @@
 // Mỗi cảnh là một dàn cảnh (DAN*) và một mảng nhịp (NHIP*). Thời điểm chỉ neo vào câu kể.
 // Quy ước cho script xem ảnh tĩnh: mỗi nhịp viết dạng `neo: '...', [lech: n,] ten: '...'`, mỗi cảnh mở bằng `// @@canh N`.
 import React from 'react';
-import {AbsoluteFill, interpolate, random, useCurrentFrame} from 'remotion';
-import {clamp, ease, theoMoc} from '../../../hoat-hinh/dong';
+import {interpolate, useCurrentFrame} from 'remotion';
+import {clamp, ease} from '../../../hoat-hinh/dong';
 import {Den, Lua, Tro} from '../../../hoat-hinh/hieu-ung';
 import {chuTay} from '../../../hoat-hinh/GiayViet';
 import {NguoiPhang} from '../../../hoat-hinh/phang/NguoiPhang';
-import {BanTayCan, TayTronCan} from '../../../hoat-hinh/phang/ban-tay';
-import {CuonChiDo, GheGo, GiayGiayTheu, HopBanhTra} from '../../../hoat-hinh/phang/dao-cu';
+import {BanTayCan} from '../../../hoat-hinh/phang/ban-tay';
+import {CuonChiDo, GayKheu, GheGo, GiayGiayTheu} from '../../../hoat-hinh/phang/dao-cu';
+import {DoCode} from '../../../hoat-hinh/phang/do-code';
 import {CanhNhip, ketThuc, useNhip, type DanCanh, type Nhip, type Them} from '../../../hoat-hinh/phang/nhip';
 import {canMat, canVat, diQua, dungNoi, hoiUc} from '../../../hoat-hinh/phang/khuon';
+
+// Tay cận cảnh có ngón (thay bàn tay tròn): cùng tham số với TayTronCan để đổi chỗ dùng; có đồ cầm thì tay nắm, không thì xòe khép nhẹ.
+const TayCan: React.FC<{x: number; y: number; s?: number; xoay?: number; da?: string; mauTay?: string; run?: boolean; seed?: string; tuDuoi?: boolean; dang?: 'xoe' | 'cham' | 'nam' | 'cam' | 'chi' | 'ut'; children?: React.ReactNode}> = ({s = 1, xoay = 0, tuDuoi, dang, children, ...r}) => (
+  <BanTayCan {...r} s={s * 0.8} xoay={tuDuoi ? xoay : xoay + 180} dang={dang ?? (children ? 'cam' : 'cham')}>{children}</BanTayCan>
+);
 
 const DONG = 'dong';
 const LUONG = 'luong';
 const TAN = 'tan';
 const HA = 'ha';
 const THACH = 'thach';
-const HAU1 = 'hau1';
-const HAU2 = 'hau2';
 const LO = 'lo';
 
 const Y = 1030;
 const VIEN = '#1b1414';
-const LOC = 'blur(1.4px) saturate(0.78) contrast(0.92)';
+const NEN_TIEM = 'tiem-chay';
+const NEN_TIEM_KY = 'tiem-hang-ma';
+const NEN_PHONG = 'phong-ngu';
+const NEN_HANH_LANG = 'hien-phu-tan';
+const NEN_AO = 'ho-sen';
 
-const NEN_TIEM = 'kho/nen/nen-tiem-chay-dem.webp';
-const NEN_TIEM_KY = 'kho/nen/nen-tiem-hang-ma-dem.webp';
-const NEN_PHONG = 'kho/nen/nen-phong-ngu-dem.webp';
-const NEN_HANH_LANG = 'kho/nen/nen-san-tiec-dem.webp';
-const NEN_AO = 'kho/nen/nen-ho-sen-dem.webp';
-const LO_SRC = 'kho/dc/bang-10-2.webp';
-
-const TIEM_NGAY = {nen: NEN_TIEM, gio: 'ngay' as const, loc: 'blur(1.4px) brightness(1.75) saturate(0.55) sepia(0.25) contrast(0.92)'};
-const PHONG_CHIEU = {nen: NEN_PHONG, gio: 'chieu' as const, loc: 'blur(1.4px) brightness(1.22) saturate(0.84) contrast(0.94)'};
-const PHONG_DEM = {nen: NEN_PHONG, gio: 'dem' as const, loc: LOC};
-const HANH_LANG = {nen: NEN_HANH_LANG, gio: 'dem' as const, loc: 'blur(1.4px) brightness(0.76) saturate(0.8) contrast(0.94)'};
-const SAN_SAU = {nen: NEN_AO, gio: 'dem' as const, loc: 'blur(1.4px) brightness(1.06) saturate(0.82) contrast(0.92)'};
+const TIEM_NGAY = {nen: NEN_TIEM, gio: 'ngay' as const};
+const PHONG_CHIEU = {nen: NEN_PHONG, gio: 'chieu' as const};
+const PHONG_DEM = {nen: NEN_PHONG, gio: 'dem' as const};
+const HANH_LANG = {nen: NEN_HANH_LANG, gio: 'dem' as const, loc: 'brightness(0.76)'};
+const SAN_SAU = {nen: NEN_AO, gio: 'dem' as const};
 
 const BUI_NANG: Them = {loai: 'tro', so: 22, mau: 'rgba(255,250,230,0.75)', seed: 'bui-nang-c7', vung: [400, 300, 1600, 1000]};
 const DEN_PHONG: Them = {loai: 'den', x: 430, y: 470, r: 280, mau: 'rgba(255,190,110,0.85)', muc: 0.42, seed: 'den-phong-c7'};
@@ -79,8 +80,8 @@ const THEM_NUOC_MAT_LUONG: Them = {loai: 'C', C: NuocMatLuong, lop: 'man'};
 // Hai người hầu đứng xa ở hành lang, tay chắp trước bụng, miệng cười, mắt không rời Đồng.
 const HaiNguoiHau: React.FC = () => (
   <>
-    <NguoiPhang x={840} y={760} s={0.72} vai="dv-thieu-nu" seed="hau-1-c7" quay={-0.35} nhin={-1} bieu={[[0, 'thuong']]} tayT={46} tayP={46} />
-    <NguoiPhang x={1120} y={760} s={0.72} vai="dv-dan-lang-nu" seed="hau-2-c7" quay={-0.35} nhin={-1} bieu={[[0, 'thuong']]} tayT={46} tayP={46} />
+    <NguoiPhang x={840} y={880} s={0.8} vai="dv-thieu-nu" seed="hau-1-c7" quay={-0.35} nhin={-1} bieu={[[0, 'thuong']]} tayT={46} tayP={46} />
+    <NguoiPhang x={1120} y={880} s={0.8} vai="dv-dan-lang-nu" seed="hau-2-c7" quay={-0.35} nhin={-1} bieu={[[0, 'thuong']]} tayT={46} tayP={46} />
   </>
 );
 
@@ -105,7 +106,6 @@ const SoiChiDoNguoi: React.FC = () => {
 // Cận cảnh đo ngón út cong của Đồng: chỉ nét này vẽ ngón tay vì ngón út cong là chi tiết truyện.
 const DoNgonUtCan: React.FC = () => {
   const f = useCurrentFrame();
-  const {at} = useNhip();
   const xiet = interpolate(f, [20, 46], [0, 1], {...clamp, easing: ease});
   const siet = 1 - 0.14 * xiet;
   return (
@@ -120,9 +120,9 @@ const DoNgonUtCan: React.FC = () => {
         <path d={`M ${874} 712 Q 1120 ${740 + xiet * 14} 1420 790`} fill="none" stroke={VIEN} strokeWidth={11} strokeLinecap="round" />
         <path d={`M ${874} 712 Q 1120 ${740 + xiet * 14} 1420 790`} fill="none" stroke="#c51f1f" strokeWidth={6} strokeLinecap="round" />
       </svg>
-      <TayTronCan x={1480} y={820} s={0.58} xoay={-24} tuDuoi da="#d9a77f" mauTay="#625f67" seed="thach-keo-chi-c7">
+      <TayCan x={1480} y={820} s={0.58} xoay={-24} tuDuoi da="#d9a77f" mauTay="#625f67" seed="thach-keo-chi-c7">
         <g transform="scale(0.85)"><CuonChiDo /></g>
-      </TayTronCan>
+      </TayCan>
     </>
   );
 };
@@ -130,7 +130,7 @@ const DoNgonUtCan: React.FC = () => {
 // Cận cảnh cổ tay Đồng hằn vết chỉ đỏ khi ngồi trên giường.
 const CoTayHanChi: React.FC = () => (
   <>
-    <TayTronCan x={940} y={810} s={0.72} xoay={-10} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="co-tay-han-c7" />
+    <TayCan x={940} y={810} s={0.72} xoay={-10} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="co-tay-han-c7" />
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
       <path d="M 862 872 Q 940 888 1018 872" fill="none" stroke="#b3262b" strokeWidth={10} strokeLinecap="round" opacity={0.85} />
       <path d="M 866 882 Q 940 896 1014 882" fill="none" stroke="#7d1519" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
@@ -189,7 +189,7 @@ const TroLopTrongLo: React.FC = () => {
           <circle key={k} cx={960 + dx} cy={y} r={8} fill="#ff7828" opacity={0.45 + 0.35 * Math.sin(f / 6 + k)} />
         ))}
       </svg>
-      <TayTronCan x={x} y={840} s={0.56} xoay={-25} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="boi-tro-c7" />
+      <TayCan x={x} y={840} s={0.56} xoay={-25} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="boi-tro-c7" />
     </>
   );
 };
@@ -217,7 +217,7 @@ const DeGiayTheuChu: React.FC<{hienChu?: boolean}> = ({hienChu = false}) => {
           ) : null}
         </g>
       </svg>
-      <TayTronCan x={630} y={840} s={0.58} xoay={22} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="nhom-de-giay-c7" />
+      <TayCan x={630} y={840} s={0.58} xoay={22} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="nhom-de-giay-c7" />
     </>
   );
 };
@@ -255,7 +255,7 @@ const DoCoGaiTrongTro: React.FC = () => (
         <circle cx={0} cy={-155} r={14} fill="#8b2228" stroke={VIEN} strokeWidth={5} />
       </g>
     </svg>
-    <TayTronCan x={1020} y={910} s={0.5} xoay={-20} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="boi-do-han-y-c7" />
+    <TayCan x={1020} y={910} s={0.5} xoay={-20} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="boi-do-han-y-c7" />
   </>
 );
 
@@ -276,9 +276,9 @@ const DotDoHanhKyUc: React.FC = () => (
 
 // Cận cảnh bác Lương nâng đôi giày giấy đỏ tươi bằng bàn tay tròn.
 const NangGiayGiayCan: React.FC = () => (
-  <TayTronCan x={960} y={830} s={0.78} xoay={-8} run da="#d9a77f" mauTay="#8d8d94" tuDuoi seed="nang-giay-c7">
+  <TayCan x={960} y={830} s={0.78} xoay={-8} run da="#d9a77f" mauTay="#8d8d94" tuDuoi seed="nang-giay-c7">
     <g transform="translate(0 -24) scale(0.9)"><GiayGiayTheu doi /></g>
-  </TayTronCan>
+  </TayCan>
 );
 
 // Chi tiết bác Lương chỉ vào ngực mình (kịch bản: "Rồi bác chỉ vào ngực mình... chỉ vào ngực mình lần nữa").
@@ -347,53 +347,186 @@ const TraoCuonChiCan: React.FC = () => {
   const p = interpolate(f, [0, Math.max(1, dur * 0.75)], [0, 1], {...clamp, easing: ease});
   return (
     <>
-      <TayTronCan x={880} y={840} s={0.62} xoay={-16} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="dong-nhan-chi-c7" />
-      <TayTronCan x={1180 - p * 280} y={310 + p * 390} s={0.56} xoay={22} da="#d9a77f" mauTay="#8d8d94" seed="luong-trao-chi-c7">
+      <TayCan x={880} y={840} s={0.62} xoay={-16} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="dong-nhan-chi-c7" />
+      <TayCan x={1180 - p * 280} y={310 + p * 390} s={0.56} xoay={22} da="#d9a77f" mauTay="#8d8d94" seed="luong-trao-chi-c7">
         <g transform="scale(0.85)"><CuonChiToc /></g>
-      </TayTronCan>
+      </TayCan>
     </>
   );
 };
 
 // Cận cảnh Đồng siết cuộn chỉ đỏ và nó nóng rực như viên than vừa thổi.
-const CuonChiNongCan: React.FC = () => {
+const CuonChiNongCan: React.FC<{muc?: number}> = ({muc = 1}) => {
   const f = useCurrentFrame();
   const {dur} = useNhip();
-  const nong = interpolate(f, [0, dur], [0.25, 1], {...clamp, easing: ease});
+  const nong = interpolate(f, [0, dur], [0.25 * muc, muc], {...clamp, easing: ease});
   const co = 1 + Math.sin(f / 5) * 0.04;
   return (
     <>
       <Den x={960} y={760} r={240 + 180 * nong} mau="rgba(255,75,30,0.95)" muc={0.35 + 0.55 * nong} seed="cuon-chi-nong-c7" />
-      <TayTronCan x={960} y={800} s={0.72} xoay={-8} run={nong > 0.45} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="siet-cuon-chi-c7">
+      <TayCan x={960} y={800} s={0.72} xoay={-8} run={nong > 0.45} tuDuoi da="#f5d5b8" mauTay="#2e3452" seed="siet-cuon-chi-c7">
         <g transform={`scale(${0.9 * co})`}><CuonChiToc /></g>
-      </TayTronCan>
+      </TayCan>
     </>
   );
 };
 
-// Dấu chân trần ướt in trên sàn gỗ hành lang tiến dần lại gần.
-const DauChanUot: React.FC = () => {
+// ---------------------------------------------------------------- hình riêng thêm cho kịch bản mới (2026-12-12)
+// Mặt tro nơi bác Lương khều que viết chữ; chữ hiện đúng câu, các dòng viết trước vẫn nằm lại.
+type DongKheu = {neo: string; lech?: number; chu: string};
+const KheuTro: React.FC<{dong: DongKheu[]; y?: number}> = ({dong, y = 380}) => {
+  const f = useCurrentFrame();
+  const {atCanh} = useNhip();
+  let but = 960;
+  return (
+    <>
+      <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
+        <rect x={0} y={0} width={1920} height={1080} fill="#2a2522" />
+        <ellipse cx={960} cy={640} rx={900} ry={470} fill="#4e4a46" stroke={VIEN} strokeWidth={10} />
+        <ellipse cx={960} cy={680} rx={780} ry={390} fill="#6a665f" />
+        {[[430, 880], [700, 960], [1180, 930], [1500, 860], [1000, 360]].map(([x, yy], k) => <ellipse key={k} cx={x} cy={yy - 200} rx={60 + k * 8} ry={14} fill="#5a564f" opacity={0.7} />)}
+        {dong.map((d, k) => {
+          const a = atCanh([d.neo, d.lech ?? 0]);
+          const p = interpolate(f, [a, a + 24], [0, 1], {...clamp, easing: ease});
+          if (p > 0 && p < 1) but = 330 + p * 560;
+          return (
+            <text key={k} textAnchor="start" x={330} y={y + k * 92} fontFamily={chuTay} fontSize={66} fontWeight={600} fill="#2e2924" stroke="#14100d" strokeWidth={1.2} opacity={p > 0 ? 0.92 : 0}
+              style={{clipPath: `inset(-30% ${100 - p * 100}% -30% 0)`}}>{d.chu}</text>
+          );
+        })}
+      </svg>
+      <TayCan x={but + 160} y={900} s={0.5} xoay={-38} tuDuoi da="#d9a77f" mauTay="#8d8d94" seed="kheu-tro-c7">
+        <g transform="translate(0 -10) scale(0.34) rotate(40)"><GayKheu /></g>
+      </TayCan>
+    </>
+  );
+};
+const BOUT_1: DongKheu[] = [
+  {neo: 'Bác Lương lấy que khều tro', lech: 1.1, chu: 'Phủ có người canh.'},
+  {neo: 'Tiệm ông Mạc họ kiêng', chu: 'Tiệm ông Mạc họ kiêng,'},
+  {neo: 'Tiệm ông Mạc họ kiêng', lech: 1.1, chu: 'lửa ông ấy còn ở đó.'},
+  {neo: 'Cô ấy tìm được', chu: 'Cô ấy tìm được.'},
+  {neo: 'Rồi viết thêm', lech: 0.7, chu: 'Năm nay, để cháu thấy.'},
+];
+const BOUT_2: DongKheu[] = [
+  {neo: 'Bác viết lên lớp tro mới', lech: 1.0, chu: 'Đốt kiệu là hủy hôn ước.'},
+  {neo: 'Họ cần nó', chu: 'Họ cần nó.'},
+  {neo: 'Kiệu còn, hôn ước còn', chu: 'Kiệu còn, hôn ước còn.'},
+  {neo: 'Tên ghi bằng chỉ của chính', chu: 'Tên ghi bằng chỉ của chính'},
+  {neo: 'Tên ghi bằng chỉ của chính', lech: 1.2, chu: 'người ấy, không ai gỡ được.'},
+];
+
+// Nắm tóc đen bó chỉ đỏ (trong túi thầy Thạch), đơn vị nhỏ như cuộn chỉ để đặt trong tay.
+const NamToc: React.FC = () => (
+  <g>
+    {/* một lọn tóc đen buộc chỉ đỏ: các sợi thon dần ở hai đầu, chỉ đỏ quấn ba vòng ở giữa */}
+    <path d="M -16 -44 Q -30 0 -14 46 Q -8 0 -16 -44 Z M -2 -48 Q -14 0 0 50 Q 10 0 -2 -48 Z M 12 -44 Q 2 0 18 46 Q 24 0 12 -44 Z" fill="#0e0e14" stroke="#0e0e14" strokeWidth={3} strokeLinejoin="round" />
+    <path d="M -20 -14 Q 0 -8 22 -14 M -20 -6 Q 0 0 22 -6 M -20 2 Q 0 8 22 2" fill="none" stroke={VIEN} strokeWidth={9} strokeLinecap="round" />
+    <path d="M -20 -14 Q 0 -8 22 -14 M -20 -6 Q 0 0 22 -6 M -20 2 Q 0 8 22 2" fill="none" stroke="#c51f1f" strokeWidth={5} strokeLinecap="round" />
+    <path d="M 22 2 Q 32 14 26 26 M 22 -2 Q 36 6 34 20" fill="none" stroke="#c51f1f" strokeWidth={3.5} strokeLinecap="round" />
+  </g>
+);
+// Cận hai bàn tay: cuộn chỉ bó tóc của bác Lương và nắm tóc bó chỉ của thầy Thạch, cùng màu.
+const NamTocSoSanh: React.FC = () => (
+  <>
+    <TayCan x={720} y={830} s={0.6} xoay={14} tuDuoi da="#d9a77f" mauTay="#8d8d94" seed="chi-luong-c7"><g transform="scale(0.9)"><CuonChiToc /></g></TayCan>
+    <TayCan x={1210} y={830} s={0.6} xoay={-14} tuDuoi da="#d9a77f" mauTay="#625f67" seed="toc-thach-c7"><g transform="scale(0.9)"><NamToc /></g></TayCan>
+    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
+      <path d="M 840 360 Q 960 300 1080 360" fill="none" stroke="#d8cfba" strokeWidth={6} strokeDasharray="4 14" strokeLinecap="round" opacity={0.7} />
+    </svg>
+  </>
+);
+// Bong bóng: đôi giày thêu cùng cuộn chỉ, cô Hạnh thêu lúc còn sống.
+const TheuBong: React.FC = () => (
+  <svg width={460} height={460} style={{position: 'absolute', left: 0, top: 0}}>
+    <g transform="translate(230 330) scale(2.3)"><GiayGiayTheu doi /></g>
+    <g transform="translate(112 168) scale(2.2)"><CuonChiDo /></g>
+    <path d="M 148 178 Q 190 120 260 190 T 340 250" fill="none" stroke="#c51f1f" strokeWidth={5} strokeLinecap="round" strokeDasharray="2 12" />
+  </svg>
+);
+// Bong bóng: nửa chiếc kiệu chưa đốt, có hoặc không có nắm tóc buộc ở cột.
+const NuaKieuBong: React.FC<{toc?: boolean}> = ({toc = false}) => (
+  <>
+    <DoCode ten="kieuHoa" x={230} y={410} cao={290} />
+    {toc ? <svg width={460} height={460} style={{position: 'absolute', left: 0, top: 0}}><g transform="translate(340 250) scale(2.2)"><NamToc /></g></svg> : null}
+  </>
+);
+
+// Dấu chân trần ướt in rõ từng ngón (cận).
+const DauChanCan: React.FC = () => {
   const f = useCurrentFrame();
   const {dur} = useNhip();
+  const dau = (x: number, y: number, lat: boolean, k: number) => {
+    const o = interpolate(f, [k * 12, k * 12 + 14], [0, 0.92], {...clamp, easing: ease});
+    return (
+      <g key={k} transform={`translate(${x} ${y}) rotate(${lat ? 8 : -8}) scale(${lat ? -1 : 1} 1)`} opacity={o}>
+        <ellipse cx={0} cy={60} rx={74} ry={118} fill="#101a28" />
+        <ellipse cx={-6} cy={-22} rx={54} ry={42} fill="#101a28" />
+        {[[-56, -64, 15], [-28, -92, 17], [4, -100, 17], [36, -92, 16], [64, -66, 14]].map(([tx, ty, r], j) => <circle key={j} cx={tx} cy={ty} r={r} fill="#101a28" />)}
+        <ellipse cx={-30} cy={20} rx={20} ry={50} fill="#a8c9e8" opacity={0.22} />
+      </g>
+    );
+  };
+  return (
+    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
+      <rect x={0} y={0} width={1920} height={1080} fill="#3a2d22" />
+      {Array.from({length: 18}, (_, k) => <path key={k} d={`M ${k * 110 - 20} 0 L ${k * 110 + 10} 1080`} stroke="#2a1f17" strokeWidth={6} opacity={0.7} />)}
+      {dau(760, 560, false, 0)}
+      {dau(1150, 400, true, 1)}
+      <ellipse cx={1000} cy={760} rx={Math.min(260, dur * 4)} ry={34} fill="#6f8aa6" opacity={0.18} />
+    </svg>
+  );
+};
+// Hàng dấu chân ướt chạy ngang sàn phòng từ cửa sổ tới bàn lễ; hiện dần theo nhịp nếu `tien`.
+const DauChanSan: React.FC<{x0: number; x1: number; tien?: boolean}> = ({x0, x1, tien = false}) => {
+  const f = useCurrentFrame();
+  const {dur} = useNhip();
+  const n = Math.max(2, Math.round(Math.abs(x1 - x0) / 120));
   return (
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
-      {Array.from({length: 7}, (_, k) => {
-        const bd = Math.round((k / 7) * dur * 0.8);
-        const o = interpolate(f, [bd, bd + 8], [0, 0.85], {...clamp, easing: ease});
-        const p = k / 6;
-        const x = 960 - 180 * p + (k % 2 ? 38 : -38);
-        const y = 690 + p * 310;
-        const sc = 0.45 + p * 0.75;
+      {Array.from({length: n}, (_, k) => {
+        const p = k / (n - 1);
+        const x = x0 + (x1 - x0) * p, y = 1000 + (k % 2 ? 14 : -14) - p * 20;
+        const o = tien ? interpolate(f, [p * dur * 0.8, p * dur * 0.8 + 10], [0, 0.85], clamp) : 0.85;
         return (
-          <g key={k} transform={`translate(${x} ${y}) rotate(-8) scale(${sc})`} opacity={o}>
-            <ellipse cx={0} cy={0} rx={24} ry={46} fill="#101a28" />
-            <ellipse cx={-6} cy={-16} rx={11} ry={16} fill="#a8c9e8" opacity={0.38} />
-            {[-14, -7, 0, 7, 14].map((tx, j) => (
-              <circle key={j} cx={tx} cy={-54 + Math.abs(j - 2) * 3} r={5} fill="#101a28" />
-            ))}
+          <g key={k} transform={`translate(${x} ${y}) scale(${0.55 + p * 0.25})`} opacity={o}>
+            <ellipse cx={0} cy={0} rx={22} ry={40} fill="#101a28" transform="rotate(86)" />
+            {[-12, -4, 4, 12].map((ty, j) => <circle key={j} cx={44 + Math.abs(j - 1.5) * -1} cy={ty * 0.8} r={4.5} fill="#101a28" />)}
+            <ellipse cx={-4} cy={-12} rx={8} ry={14} fill="#a8c9e8" opacity={0.34} />
           </g>
         );
       })}
+    </svg>
+  );
+};
+// Bàn lễ gỗ có tấm lụa đỏ trống thầy Thạch đặt sẵn.
+const BanLeLua: React.FC = () => (
+  <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
+    <ellipse cx={1500} cy={1010} rx={260} ry={22} fill="rgba(0,0,0,0.38)" />
+    <rect x={1260} y={760} width={480} height={34} rx={6} fill="#5a3b24" stroke={VIEN} strokeWidth={7} />
+    <rect x={1290} y={794} width={30} height={216} fill="#44291a" stroke={VIEN} strokeWidth={7} />
+    <rect x={1680} y={794} width={30} height={216} fill="#44291a" stroke={VIEN} strokeWidth={7} />
+    <path d="M 1310 756 L 1700 756 L 1730 700 L 1340 700 Z" fill="#c4262e" stroke={VIEN} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M 1340 700 L 1730 700" stroke="#e1b042" strokeWidth={5} />
+  </svg>
+);
+// Cận tấm lụa đỏ trống và vũng nước hình bàn chân đọng đúng chỗ dấu chân dừng.
+const LuaVungNuoc: React.FC = () => {
+  const f = useCurrentFrame();
+  const {dur} = useNhip();
+  const p = interpolate(f, [dur * 0.25, dur * 0.7], [0, 1], {...clamp, easing: ease});
+  return (
+    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
+      <rect x={0} y={0} width={1920} height={1080} fill="#3a2a1f" />
+      <path d="M 300 150 L 1620 150 L 1740 940 L 180 940 Z" fill="#b9222a" stroke={VIEN} strokeWidth={14} strokeLinejoin="round" />
+      <path d="M 380 230 L 1540 230 L 1640 860 L 280 860 Z" fill="none" stroke="#e1b042" strokeWidth={6} strokeDasharray="22 14" opacity={0.7} />
+      <g transform="translate(960 640)" opacity={p}>
+        <ellipse cx={0} cy={44} rx={76 * (0.6 + 0.4 * p)} ry={116 * (0.6 + 0.4 * p)} fill="#162231" opacity={0.85} />
+        <ellipse cx={-6} cy={-24} rx={56} ry={42} fill="#162231" opacity={0.85} />
+        {[[-52, -66], [-26, -92], [4, -98], [34, -90], [58, -64]].map(([tx, ty], j) => <circle key={j} cx={tx} cy={ty} r={14} fill="#162231" opacity={0.85} />)}
+        <ellipse cx={-28} cy={10} rx={18} ry={46} fill="#a8c9e8" opacity={0.3} />
+        <ellipse cx={0} cy={44} rx={120} ry={160} fill="none" stroke="#a8c9e8" strokeWidth={3} opacity={0.25 * (1 - p * 0.3)} />
+      </g>
     </svg>
   );
 };
@@ -411,33 +544,37 @@ const DAN22: DanCanh = {
 
 // @@canh 22
 export const NHIP22: Nhip[] = [
-  diQua({neo: 'Sáng hôm sau, ông Tần đích thân', ten: 'ông Tần bước tới tiệm cầm hộp bánh', tam: [DONG, TAN], phong: [1.0, 1.06],
+  diQua({neo: 'Bác Lương đưa tôi ra lối sau', ten: 'bác dắt Đồng ra lối sau lúc hửng sáng', gio: 'chieu', tam: [450, 700], tam1: [600, 700], phong: [1.0, 1.06],
+    doi: {luong: {x: 60}, dong: {x: 400}},
+    nguoi: {luong: {di: {x: 350, tu: 0.1, den: 3.8}, nhin: 1, bieu: 'buon'}, dong: {di: {x: 700, tu: 0.1, den: 3.8}, nhin: 1, bieu: 'lo'}}}),
+  diQua({neo: 'Gần trưa, ông Tần đích thân', ten: 'ông Tần bước tới tiệm cầm hộp bánh', tam: [DONG, TAN], phong: [1.0, 1.06],
     nguoi: {tan: {di: {x: 1140, tu: 0.1, den: 2.9, vao: true}, nhin: -1}, dong: {nhin: 1, bieu: 'lo'}, luong: {nhin: 1, bieu: 'buon'}}, them: [BUI_NANG]}),
-  canMat({neo: 'Sáng hôm sau, ông Tần đích thân', lech: 3.2, ten: 'áo dài than cài kín cổ nụ cười lụa', ai: TAN, phong: [1.95, 2.1],
+  canMat({neo: 'Gần trưa, ông Tần đích thân', lech: 3.2, ten: 'áo dài đen cài kín cổ nụ cười quen', ai: TAN, phong: [1.95, 2.1],
     nguoi: {tan: {bieu: 'thuong', nhin: -0.6}}, them: [BUI_NANG]}),
   dungNoi({neo: 'Tiệm này mái dột', ten: 'ông Tần chê tiệm mái dột tường thủng', tam: [DONG, TAN], phong: [1.14, 1.22],
     nguoi: {tan: {noi: ['Tiệm này mái dột'], nhin: -1, nhinY: -0.45, tayT: 42}, dong: {nhin: 1, bieu: 'thuong'}}, them: [BUI_NANG]}),
-  dungNoi({neo: 'Trong phủ có sẵn xưởng', ten: 'mời sang xưởng hậu viện gỗ tốt', tam: [DONG, TAN], phong: [1.22, 1.3],
+  dungNoi({neo: 'Trong phủ có sẵn xưởng', ten: 'mời sang xưởng hậu viện', tam: [DONG, TAN], phong: [1.22, 1.3],
     nguoi: {tan: {noi: ['Trong phủ có sẵn xưởng'], nhin: -1}, dong: {nhin: 1, bieu: 'lo'}}, them: [BUI_NANG]}),
   dungNoi({neo: 'Cô dọn hẳn đồ nghề', ten: 'bảo dọn đồ ở luôn khách phòng', tam: [DONG, TAN], phong: [1.16, 1.24],
     nguoi: {tan: {noi: ['Cô dọn hẳn đồ nghề'], nhin: -1}, dong: {nhin: 1, bieu: 'lo'}}, them: [BUI_NANG]}),
-  canMat({neo: 'Tôi hiểu.', ten: 'Đồng đoán ông biết chuyện vào kho', ai: DONG, phong: [2.0, 2.15], cang: true,
-    nguoi: {dong: {bieu: [[0, 'nham'], [0.5, 'dutKhoat']], nhin: 1}}, them: [BUI_NANG]}),
-  dungNoi({neo: 'Đây là lúc ông kéo', ten: 'Đồng mỉm cười vâng lời ông', tam: [DONG, TAN], phong: [1.18, 1.26],
-    nguoi: {dong: {noi: ['Tôi mỉm cười, nói'], bieu: 'thuong', cui: [[1.6, 0], [2.2, 0.35], [3.0, 0]], nhin: 1}, tan: {nhin: -1}}, them: [BUI_NANG]}),
+  canMat({neo: 'Ông biết tôi vào kho', ten: 'Đồng đoán ông biết chuyện vào kho', ai: DONG, phong: [2.0, 2.15],
+    nguoi: {dong: {bieu: 'lo', nhin: 1}}, them: [BUI_NANG]}),
+  dungNoi({neo: 'Đây là lúc ông kéo', ten: 'ông kéo Đồng vào tầm tay', tam: [DONG, TAN], phong: [1.1, 1.18], cang: true,
+    nguoi: {tan: {nhin: -1, bieu: 'thuong', tayT: 30}, dong: {nhin: 1, bieu: 'dutKhoat'}}, them: [BUI_NANG, {loai: 'mach', nhip: 38}]}),
+  dungNoi({neo: 'Tôi mỉm cười, nói', ten: 'Đồng mỉm cười vâng lời ông', tam: [DONG, TAN], phong: [1.18, 1.26],
+    nguoi: {dong: {noi: ['Tôi mỉm cười, nói'], bieu: 'thuong', cui: [[1.2, 0], [1.8, 0.35], [2.4, 0]], nhin: 1}, tan: {nhin: -1}}, them: [BUI_NANG]}),
   dungNoi({neo: 'Tôi thu dọn túi đồ nghề', ten: 'xách túi siết tay từ biệt bác Lương', tam: [LUONG, DONG], phong: [1.12, 1.2],
     doi: {dong: {lat: false, cam: {P: <TuiVai />, T: <g />}}},
     nguoi: {dong: {nhin: -1, bieu: 'buon', toi: {T: {giua: [LUONG, DONG], dy: 18}}}, luong: {nhin: 1, bieu: 'buon', toi: {P: {giua: [LUONG, DONG], dy: 18}}}}, them: [BUI_NANG]}),
-  canMat({neo: 'Bác không nhìn tôi.', ten: 'bác Lương cúi mặt nhìn đất vì sợ', ai: LUONG, phong: [2.0, 2.14],
+  canMat({neo: 'Bác nhìn xuống đất', ten: 'bác Lương cúi mặt nhìn đất vì sợ', ai: LUONG, phong: [2.0, 2.14],
     nguoi: {luong: {bieu: 'buon', nhinY: 0.9, cui: 0.25, run: true}}, them: [BUI_NANG]}),
   dungNoi({neo: 'Cô Hà cũng được ông Tần', ten: 'cô Hà được mời sang trông nom cơm nước', tam: [TAN, HA], phong: [1.05, 1.12],
     doi: {ha: {an: false}},
-    nguoi: {ha: {bieu: 'lo', nhin: -1, nhinY: 0.5, cui: [[3.0, 0], [3.8, 0.3], [4.5, 0.2]]}, tan: {noi: ['Cô Hà cũng được ông Tần'], nhin: 1, tayT: 46}, dong: {nhin: 1}}, them: [BUI_NANG]}),
-  dungNoi({neo: 'Người ta bảo', ten: 'nuôi con hổ trong nhà', tam: [DONG, TAN], phong: [1.06, 1.14],
-    doi: {dong: {lat: true}},
-    nguoi: {dong: {nhin: 1, bieu: 'dutKhoat'}, tan: {nhin: -1, bieu: 'thuong'}}, them: [BUI_NANG]}),
-  canMat({neo: 'Nhưng nuôi con thỏ', ten: 'như thỏ trong chuồng vàng chờ ngày', ai: DONG, phong: [2.05, 2.2], cang: true, chuyen: {ra: 'den', dai: 0.75},
-    nguoi: {dong: {bieu: 'so', nhin: 1}}, them: [BUI_NANG, {loai: 'mach', nhip: 34}]}),
+    nguoi: {ha: {bieu: 'lo', nhin: -1, nhinY: 0.5, cui: [[3.0, 0], [3.6, 0.3]]}, tan: {noi: ['Cô Hà cũng được ông Tần'], nhin: 1, tayT: 46}, dong: {nhin: 1}}, them: [BUI_NANG]}),
+  canMat({neo: 'Cô Hà không dám từ chối', ten: 'cô Hà cúi đầu không dám từ chối', ai: HA, phong: [2.0, 2.14],
+    nguoi: {ha: {bieu: 'buon', nhin: -1, nhinY: 0.5, cui: 0.3}}, them: [BUI_NANG]}),
+  canMat({neo: 'Tôi hiểu đó cũng là sợi dây', ten: 'sợi dây buộc Đồng: đi thì cô ở lại chịu', ai: DONG, phong: [2.0, 2.15], cang: true, chuyen: {ra: 'den', dai: 0.75},
+    doi: {dong: {lat: true}}, nguoi: {dong: {bieu: 'dutKhoat', nhin: 1}}, them: [BUI_NANG, {loai: 'mach', nhip: 34}]}),
 ];
 export const Canh22: React.FC = () => <CanhNhip dan={DAN22} nhip={NHIP22} mo={[true, false]} />;
 
@@ -451,11 +588,11 @@ const DAN23: DanCanh = {
 
 // @@canh 23
 export const NHIP23: Nhip[] = [
-  dungNoi({neo: 'Khách phòng nằm ở hậu viện', ten: 'khách phòng nhìn ra ao rêu cửa không khóa', tam: [960, 480], tam1: [640, 620], phong: [1.0, 1.08],
+  dungNoi({neo: 'Khách phòng nằm ở hậu viện', ten: 'khách phòng nhìn ra hồ rêu xanh sẫm', tam: [960, 480], tam1: [640, 620], phong: [1.0, 1.08],
     nguoi: {dong: {nhin: 1, bieu: 'lo'}}, them: [DEN_PHONG]}),
-  dungNoi({neo: 'Nhưng mỗi lần tôi bước ra', ten: 'ra hành lang thấy hai người hầu đứng xa', ...HANH_LANG, an: [DONG], tam: [960, 620], phong: [1.0, 1.08],
+  dungNoi({neo: 'Cửa không khóa', ten: 'ra hành lang thấy hai người hầu đứng xa', ...HANH_LANG, an: [DONG], tam: [960, 620], phong: [1.0, 1.08],
     giua: <><NguoiPhang x={380} y={Y} s={1.2} vai="dv-co-gai-tre" lat seed="dong-hl-c23" quay={0.5} nhin={1} bieu={[[0, 'lo']]} /><HaiNguoiHau /></>}),
-  dungNoi({neo: 'Nhưng mỗi lần tôi bước ra', lech: 3.1, ten: 'miệng cười tay chắp mắt không rời', ...HANH_LANG, an: [DONG], tam: [980, 560], phong: [1.4, 1.5], cang: true, chuyen: {ra: 'den', dai: 0.65},
+  dungNoi({neo: 'Cửa không khóa', lech: 3.1, ten: 'miệng cười tay chắp mắt không rời', ...HANH_LANG, an: [DONG], tam: [980, 560], phong: [1.4, 1.5], cang: true, chuyen: {ra: 'den', dai: 0.65},
     giua: <HaiNguoiHau />, them: [{loai: 'mach', nhip: 38}]}),
 ];
 export const Canh23: React.FC = () => <CanhNhip dan={DAN23} nhip={NHIP23} mo={[true, false]} />;
@@ -476,43 +613,52 @@ const DAN24: DanCanh = {
 export const NHIP24: Nhip[] = [
   diQua({neo: 'Thầy Thạch đến vào chiều', ten: 'thầy Thạch bước vào phòng chiều ngày hai', tam: [DONG, THACH], phong: [1.0, 1.06],
     nguoi: {thach: {di: {x: 1320, tu: 0.1, den: 1.6, vao: true}, nhin: -1}, dong: {nhin: 1, bieu: 'lo'}}, them: [DEN_PHONG]}),
-  canMat({neo: 'Ông ta cao, gầy', ten: 'mặt dài mũi khoằm mắt sáng như chim', ai: THACH, phong: [1.95, 2.1],
+  canMat({neo: 'Mặt ông ta dài', ten: 'mặt dài như quả bầu mắt sáng như chim', ai: THACH, phong: [1.95, 2.1],
     nguoi: {thach: {bieu: 'thuong', nhin: -0.6}}, them: [DEN_PHONG]}),
-  dungNoi({neo: 'Ông mặc đạo bào xám tro', ten: 'đạo bào xám tro mùi hương lẫn đồng cũ', tam: [DONG, THACH], phong: [1.1, 1.18],
-    nguoi: {thach: {nhin: -1}, dong: {nhin: 1, bieu: 'ngui', ngui: [[1.4, 4.8]]}},
-    them: [DEN_PHONG, {loai: 'mui', tu: 0.5, x0: 1260, y0: 660, x1: 820, y1: 680, mau: 'rgba(185,175,145,0.52)', day: 5, so: 3, bien: 18, mo: 0.55, giua: 28}]}),
-  dungNoi({neo: 'Ông không chào.', ten: 'đặt túi đen lên bàn rút cuộn chỉ đỏ', tam: [DONG, THACH], phong: [1.04, 1.12],
+  dungNoi({neo: 'Mặt ông ta dài', lech: 2.6, ten: 'mùi hương trầm lẫn mùi tanh đồng cũ', tam: [DONG, THACH], phong: [1.1, 1.18],
+    nguoi: {thach: {nhin: -1}, dong: {nhin: 1, bieu: 'ngui', ngui: [[0.2, 2.2]]}},
+    them: [DEN_PHONG, {loai: 'mui', tu: 0.1, x0: 1260, y0: 660, x1: 820, y1: 680, mau: 'rgba(185,175,145,0.52)', day: 5, so: 3, bien: 18, mo: 0.55, giua: 28}]}),
+  dungNoi({neo: 'Ông không chào', ten: 'đặt túi đen lên bàn rút cuộn chỉ đỏ', tam: [DONG, THACH], phong: [1.04, 1.12],
     doi: {tuiDen: {an: false}, thach: {cam: {P: <g />, T: 'cuonChiDo'}}},
     nguoi: {thach: {tayP: [[0.4, 52], [1.6, 15]], tayT: [[1.6, 15], [2.8, 52]], nhin: -1}, dong: {nhin: 1, bieu: 'lo'}}, them: [DEN_PHONG]}),
   canMat({neo: 'Xin lỗi cô Mạc', ten: 'xin lỗi cô Mạc cho phép tôi đo', ai: THACH, phong: [1.98, 2.12],
     nguoi: {thach: {noi: ['Xin lỗi cô Mạc', 'Cho phép tôi đo.'], bieu: 'thuong', nhin: -0.6}}, them: [DEN_PHONG]}),
-  dungNoi({neo: 'Ông không chờ tôi đồng ý', ten: 'bước lại quấn chỉ đỏ quanh cổ tay eo cổ', tam: [DONG, THACH], phong: [1.14, 1.24],
+  dungNoi({neo: 'Ông không chờ tôi đồng ý', ten: 'bước sát lại không chờ gật đầu', tam: [DONG, THACH], phong: [1.14, 1.22],
     doi: {thach: {cam: {T: 'cuonChiDoKeo'}}},
-    nguoi: {thach: {di: {x: 1120, tu: 0.1, den: 1.2}, tayT: [[1.0, 48], [2.4, 80], [4.0, 95]], nhin: -1}, dong: {giat: [1.2], bieu: 'so', nhin: 1}},
+    nguoi: {thach: {di: {x: 1120, tu: 0.1, den: 1.1}, nhin: -1}, dong: {giat: [0.9], bieu: 'lo', nhin: 1}}, them: [DEN_PHONG]}),
+  dungNoi({neo: 'Ông quấn sợi chỉ đỏ quanh cổ tay tôi', ten: 'quấn chỉ đỏ quanh cổ tay ngực eo cổ', tam: [DONG, THACH], phong: [1.14, 1.24],
+    nguoi: {thach: {tayT: [[0.3, 48], [1.8, 80], [3.4, 95]], nhin: -1}, dong: {nhin: 1, bieu: 'lo'}},
     giua: <SoiChiDoNguoi />, them: [DEN_PHONG]}),
-  canMat({neo: 'Mỗi lần ông kéo chỉ', ten: 'ngón tay lạnh toát da nổi gai', ai: DONG, phong: [2.0, 2.15], cang: true,
-    nguoi: {dong: {bieu: 'so', run: true, moHoi: true, nhin: 1}}, them: [DEN_PHONG]}),
-  canMat({neo: 'Ông lẩm bẩm gì đó', ten: 'môi mấp máy từng con số', ai: THACH, phong: [2.0, 2.15],
-    nguoi: {thach: {noi: ['Ông lẩm bẩm gì đó'], bieu: 'thuong', nhin: -0.6}}, them: [DEN_PHONG]}),
+  canMat({neo: 'Ông quấn sợi chỉ đỏ quanh cổ tay tôi', lech: 3.6, ten: 'ngón tay lạnh toát da nổi gai', ai: DONG, phong: [2.0, 2.15], cang: true,
+    nguoi: {dong: {bieu: 'lo', giat: [0.1], run: true, moHoi: true, nhin: 1}}, them: [DEN_PHONG]}),
   canVat({neo: 'Ông đo cả ngón út tay trái', ten: 'quấn chỉ xiết quanh ngón út cong', nen: NEN_PHONG, phong: [1.0, 1.06], cang: true,
     vat: [{loai: 'node', node: <DoNgonUtCan />}], them: [{loai: 'mach', nhip: 34}]}),
-  dungNoi({neo: 'Cong thật, ông ta thì thầm.', ten: 'cong thật đúng như sổ rồi cất chỉ đi', tam: [DONG, THACH], phong: [1.12, 1.2],
+  dungNoi({neo: 'Cong thật, ông ta thì thầm', ten: 'cong thật đúng như cô Hà khai', tam: [DONG, THACH], phong: [1.12, 1.2],
     doi: {thach: {cam: {T: <g />}}},
-    nguoi: {thach: {noi: ['Cong thật, ông ta thì thầm.', 'Đúng như sổ.'], di: {x: 1850, tu: 1.6, den: 2.9, ra: true}, nhin: -1}, dong: {nhin: 1, bieu: 'so'}}, them: [DEN_PHONG]}),
+    nguoi: {thach: {noi: ['Cong thật, ông ta thì thầm.', 'Đúng như cô Hà khai.'], nhin: -1}, dong: {nhin: 1, bieu: 'lo'}}, them: [DEN_PHONG]}),
+  dungNoi({neo: 'Ông ghé sát hít một hơi', ten: 'ghé sát hít hơi nói kiệu quen hơi cô', tam: [DONG, THACH], phong: [1.16, 1.24],
+    nguoi: {thach: {noi: ['Ông ghé sát hít một hơi'], cui: [[0.2, 0], [1.0, 0.3], [3.2, 0.1]], nhin: -1}, dong: {nhin: 1, bieu: 'lo'}},
+    them: [DEN_PHONG, {loai: 'mui', tu: 0.4, x0: 1260, y0: 660, x1: 820, y1: 680, mau: 'rgba(185,175,145,0.52)', day: 5, so: 3, bien: 18, mo: 0.55, giua: 28}]}),
+  canMat({neo: 'Ông ta không biết đêm ấy', ten: 'ông không biết đêm ấy tôi chưa chợp mắt', ai: DONG, phong: [2.0, 2.14],
+    nguoi: {dong: {bieu: 'dutKhoat', nhin: 1}}, them: [DEN_PHONG]}),
+  dungNoi({neo: 'Ông cất chỉ, và đi', ten: 'cất chỉ rồi bước ra', tam: [DONG, THACH], phong: [1.1, 1.16],
+    nguoi: {thach: {di: {x: 1850, tu: 0.2, den: 1.4, ra: true}, nhin: -1}, dong: {nhin: 1, bieu: 'lo'}}, them: [DEN_PHONG]}),
   dungNoi({neo: 'Tôi ngồi xuống giường', ten: 'ngồi giường nhìn cổ tay hằn vết chỉ', tam: [DONG], phong: [1.18, 1.28],
     doi: {dong: {tu: 'ngoi', x: 560, y: 840, s: 1.1}, thach: {an: true}, tuiDen: {an: true}},
-    nguoi: {dong: {nhin: 1, nhinY: 0.7, tayT: 58, bieu: 'so'}}, them: [DEN_PHONG, {loai: 'mach', nhip: 32}]}),
-  canVat({neo: 'Tôi ngồi xuống giường', lech: 2.5, ten: 'vết hằn chỉ đỏ trên cổ tay', nen: NEN_PHONG, phong: [1.0, 1.06],
+    nguoi: {dong: {nhin: 1, nhinY: 0.7, tayT: 58, bieu: 'buon'}}, them: [DEN_PHONG]}),
+  canVat({neo: 'Tôi ngồi xuống giường', lech: 1.2, ten: 'vết hằn chỉ đỏ trên cổ tay', nen: NEN_PHONG, phong: [1.0, 1.06],
     vat: [{loai: 'node', node: <CoTayHanChi />}]}),
-  hoiUc({kieu: 'bong', neo: 'Hóa ra mọi thứ đều đã ghi sẵn', ten: 'ngón út giờ sinh dáng đều ghi sẵn trong sổ', quanh: DONG, dx: 300, dy: -220, r: 195, tam: [DONG], phong: [1.15, 1.24],
-    noi: <SoGhiSanBong />, nguoi: {dong: {bieu: 'so', nhin: 1}}, them: [DEN_PHONG]}),
-  canMat({neo: 'Họ chờ tôi mười năm', ten: 'chờ như chờ món hàng đặt từ lâu', ai: DONG, phong: [2.02, 2.18], cang: true,
-    nguoi: {dong: {bieu: 'so', run: true, nhin: 1}}, them: [DEN_PHONG, {loai: 'mach', nhip: 32}]}),
-  dungNoi({neo: 'Đêm ấy, tôi không ngủ.', ten: 'đêm không ngủ tính còn tám ngày', ...PHONG_DEM, tam: [DONG], phong: [1.2, 1.3],
+  hoiUc({kieu: 'bong', neo: 'Ngón út tôi, giờ sinh tôi', ten: 'ngón út giờ sinh dáng đều ghi sẵn trong sổ', quanh: DONG, dx: 300, dy: -220, r: 195, tam: [DONG], phong: [1.15, 1.24],
+    noi: <SoGhiSanBong />, nguoi: {dong: {bieu: 'lo', nhin: 1}}, them: [DEN_PHONG]}),
+  canMat({neo: 'Họ chờ tôi mười năm', ten: 'chờ mười năm không phải để thuê làm thợ', ai: DONG, phong: [2.02, 2.18], cang: true,
+    nguoi: {dong: {bieu: 'lo', run: true, nhin: 1}}, them: [DEN_PHONG, {loai: 'mach', nhip: 32}]}),
+  dungNoi({neo: 'Họ chờ tôi như chờ', ten: 'chờ như chờ món hàng đặt từ lâu', tam: [DONG], phong: [1.14, 1.24], cang: true,
+    nguoi: {dong: {bieu: 'buon', run: true, nhin: 1}}, them: [DEN_PHONG, {loai: 'mach', nhip: 34}]}),
+  dungNoi({neo: 'Đêm ấy, tôi không ngủ', ten: 'đêm không ngủ còn chín ngày', ...PHONG_DEM, tam: [DONG], phong: [1.2, 1.3],
     nguoi: {dong: {bieu: 'dutKhoat', nhin: 1}}, them: [DEN_PHONG]}),
-  hoiUc({kieu: 'bong', neo: 'Tôi có một con đường', ten: 'giả ngoan làm cô dâu giấy đúng số đo', ...PHONG_DEM, quanh: DONG, dx: 300, dy: -220, r: 185, tam: [DONG], phong: [1.16, 1.24],
+  hoiUc({kieu: 'bong', neo: 'Tôi sẽ giả vờ ngoan', ten: 'giả ngoan làm cô dâu giấy đúng số đo', ...PHONG_DEM, quanh: DONG, dx: 300, dy: -220, r: 185, tam: [DONG], phong: [1.16, 1.24],
     noi: <KhungCoDauBong />, nguoi: {dong: {bieu: 'dutKhoat', nhin: 1}}, them: [DEN_PHONG]}),
-  canMat({neo: 'Tôi cần biết một điều', ten: 'cần biết Kiều Hạnh là ai', ...PHONG_DEM, ai: DONG, phong: [2.0, 2.15], chuyen: {ra: 'den', dai: 0.7},
+  canMat({neo: 'Điều tôi cần biết trước hết', ten: 'cần biết Kiều Hạnh còn lại gì trong phủ', ...PHONG_DEM, ai: DONG, phong: [2.0, 2.15], chuyen: {ra: 'den', dai: 0.7},
     nguoi: {dong: {bieu: 'dutKhoat', nhin: 1}}, them: [DEN_PHONG]}),
 ];
 export const Canh24: React.FC = () => <CanhNhip dan={DAN24} nhip={NHIP24} mo={[false, false]} />;
@@ -526,7 +672,7 @@ const DAN25: DanCanh = {
     hau2: {vai: 'dv-dan-lang-nu', x: 1160, y: Y - 67, s: 1.2, tu: 'ngoi', an: true, phu: true},
   },
   vat: {
-    lo: {src: LO_SRC, x: 1420, y: Y, cao: 300, bong: 340, loc: 'brightness(0.86) saturate(0.84)'},
+    lo: {do: 'loHoaVang', x: 1420, y: Y, cao: 300, bong: 340},
     ghe1: {C: () => <GheGo lung="T" s={1.2} />, x: 760, y: Y, an: true},
     ghe2: {C: () => <GheGo lung="P" s={1.2} />, x: 1160, y: Y, an: true},
   },
@@ -534,40 +680,49 @@ const DAN25: DanCanh = {
 
 // @@canh 25
 export const NHIP25: Nhip[] = [
-  diQua({neo: 'Giữa đêm, tôi lẻn khỏi phòng', ten: 'giữa đêm lẻn qua cửa sổ xuống bờ ao', tam: [600, 700], tam1: [800, 700], phong: [1.0, 1.06],
-    nguoi: {dong: {di: {x: 620, tu: 0.1, den: 3.0}, nhin: 1, bieu: 'lo'}}, them: [TRANG_AO]}),
-  dungNoi({neo: 'Hai người hầu đã ngủ gục', ten: 'hai người hầu ngủ gục trên ghế', ...HANH_LANG, an: [DONG, LO], tam: [960, 650], phong: [1.08, 1.16],
+  diQua({neo: 'Giữa đêm, tôi lẻn khỏi phòng', ten: 'giữa đêm lẻn qua cửa sổ xuống bờ hồ', tam: [600, 700], tam1: [800, 700], phong: [1.0, 1.06],
+    nguoi: {dong: {di: {x: 620, tu: 0.1, den: 2.8}, nhin: 1, bieu: 'lo'}}, them: [TRANG_AO]}),
+  dungNoi({neo: 'Hai người hầu ngủ gục', ten: 'hai người hầu ngủ gục trên ghế', ...HANH_LANG, an: [DONG, LO], tam: [960, 650], phong: [1.08, 1.16],
     doi: {hau1: {an: false}, hau2: {an: false}, ghe1: {an: false}, ghe2: {an: false}, lo: {an: true}},
     nguoi: {hau1: {bieu: 'nham', cui: 0.45, nhin: -0.3}, hau2: {bieu: 'nham', cui: 0.45, nhin: 0.3}}}),
-  diQua({neo: 'Tôi men theo bức tường hậu viện', ten: 'men tường vòng ra sân sau bờ ao', tam: [900, 680], tam1: [1100, 680], phong: [1.0, 1.06],
+  diQua({neo: 'Tôi men theo bức tường hậu viện', ten: 'men tường vòng ra sân sau bờ hồ', tam: [900, 680], tam1: [1100, 680], phong: [1.0, 1.06],
     doi: {hau1: {an: true}, hau2: {an: true}, ghe1: {an: true}, ghe2: {an: true}, lo: {an: false}},
     nguoi: {dong: {di: {x: 1080, tu: 0.1, den: 3.4}, nhin: 1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  dungNoi({neo: 'Tôi men theo bức tường hậu viện', lech: 3.5, ten: 'lò đốt gạch đỏ đặt gần bờ ao', an: [DONG], tam: [LO], phong: [1.22, 1.35],
+  dungNoi({neo: 'Tôi men theo bức tường hậu viện', lech: 3.5, ten: 'lò đốt gạch đỏ đặt gần bờ hồ', an: [DONG], tam: [LO], phong: [1.22, 1.35],
     giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  dungNoi({neo: 'Lò đốt, nhưng không phải đốt rác.', ten: 'nhận ra lò đốt đồ cúng của thợ', tam: [DONG, LO], phong: [1.1, 1.18],
+  dungNoi({neo: 'Đó là lò đốt đồ cúng', ten: 'nhận ra lò đốt đồ cúng của thợ hàng mã', tam: [DONG, LO], phong: [1.1, 1.18],
     nguoi: {dong: {nhin: 1, nhinY: 0.45, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  dungNoi({neo: 'Thợ hàng mã nào cũng có một cái.', ten: 'cúi xuống bới nhẹ lớp tro', tam: [DONG, LO], phong: [1.14, 1.24],
+  dungNoi({neo: 'Tôi bới nhẹ lớp tro', ten: 'cúi xuống bới nhẹ lớp tro', tam: [DONG, LO], phong: [1.14, 1.24],
     doi: {dong: {tu: 'xom', x: 1120}},
-    nguoi: {dong: {nhin: 1, nhinY: 0.7, tayP: [[0.8, 15], [1.8, 65], [2.8, 45]], bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  canVat({neo: 'Tro cũ, tro mới', ten: 'tro cũ tro mới xếp như đất phù sa', nen: NEN_AO, phong: [1.0, 1.06],
+    nguoi: {dong: {nhin: 1, nhinY: 0.7, tayP: [[0.4, 15], [1.2, 65], [2.0, 45]], bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canVat({neo: 'Tôi bới nhẹ lớp tro', lech: 2.2, ten: 'tro cũ tro mới xếp như đất phù sa', nen: NEN_AO, phong: [1.0, 1.06],
     vat: [{loai: 'node', node: <TroLopTrongLo />}]}),
-  canVat({neo: 'Và trong lớp tro', ten: 'nhặt mẩu đế giày bồi dày chưa cháy hết', nen: NEN_AO, phong: [1.0, 1.06],
+  canVat({neo: 'Nó nhỏ xíu', ten: 'mẩu đế giày nhỏ bồi giấy dày', nen: NEN_AO, phong: [1.0, 1.06],
     vat: [{loai: 'node', node: <DeGiayTheuChu />}]}),
-  canVat({neo: 'Và trong lớp tro', lech: 3.6, ten: 'chữ Hạnh thêu bằng chỉ vàng', nen: NEN_AO, phong: [1.06, 1.16], cang: true,
+  canVat({neo: 'Nó nhỏ xíu', lech: 2.4, ten: 'chữ Hạnh thêu bằng chỉ vàng', nen: NEN_AO, phong: [1.06, 1.16], cang: true,
     vat: [{loai: 'node', node: <DeGiayTheuChu hienChu />}], them: [{loai: 'mach', tu: 'Hạnh.', nhip: 34}]}),
-  dungNoi({neo: 'Tôi bới thêm.', ten: 'nín thở bới thêm trong lớp tro', tam: [DONG, LO], phong: [1.18, 1.26],
+  dungNoi({neo: 'Tôi nín thở, bới thêm', ten: 'nín thở bới thêm trong lớp tro', tam: [DONG, LO], phong: [1.18, 1.26],
     doi: {dong: {cam: {T: <DeGiayChayNho />}}},
-    nguoi: {dong: {bieu: 'so', nhin: 1, nhinY: 0.7, tayP: [[0.2, 45], [1.2, 68], [2.2, 42]]}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  canVat({neo: 'Từng mảnh đều là đồ của một cô gái', ten: 'mẩu khăn tay chiếc lược chiếc trâm bạc', nen: NEN_AO, phong: [1.02, 1.1],
+    nguoi: {dong: {bieu: 'lo', nhin: 1, nhinY: 0.7, tayP: [[0.2, 45], [1.0, 68]]}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canVat({neo: 'Từng mảnh đều là đồ của một cô gái', ten: 'mẩu khăn tay giấy chiếc lược nhỏ', nen: NEN_AO, phong: [1.02, 1.1], tam: [700, 600],
     vat: [{loai: 'node', node: <DoCoGaiTrongTro />}]}),
-  hoiUc({kieu: 'khung', neo: 'Tất cả đều được đốt', ten: 'mỗi năm hàn y đốt sạch đồ Hạnh', nenKy: NEN_AO, canh: <DotDoHanhKyUc />, tam: [960, 640], phong: [1.0, 1.08]}),
-  canMat({neo: 'Họ đốt cho hết, tôi nghĩ.', ten: 'sợ cô ấy tìm đường về', ai: DONG, phong: [2.0, 2.15], cang: true,
-    nguoi: {dong: {bieu: 'so', nhin: 1, nhinY: 0.45}}, them: [TRANG_AO, {loai: 'mach', nhip: 32}]}),
+  canVat({neo: 'Từng mảnh đều là đồ của một cô gái', lech: 2.6, ten: 'chiếc trâm bạc giả', nen: NEN_AO, phong: [1.1, 1.18], tam: [1300, 560],
+    vat: [{loai: 'node', node: <DoCoGaiTrongTro />}]}),
+  hoiUc({kieu: 'khung', neo: 'Tất cả được đốt mỗi năm', ten: 'mỗi năm hàn y đốt sạch đồ Hạnh', nenKy: NEN_AO, canh: <DotDoHanhKyUc />, tam: [960, 640], phong: [1.0, 1.08]}),
+  dungNoi({neo: 'Tôi ngồi xổm bên lò', ten: 'ngồi xổm bên lò nghe nước hồ vỗ bờ', tam: [DONG, LO], phong: [1.1, 1.18],
+    doi: {dong: {cam: {T: <g />}}},
+    nguoi: {dong: {nhin: 1, nhinY: 0.5, bieu: 'buon'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canMat({neo: 'Họ đốt cho hết đồ của cô Hạnh', ten: 'đốt hết vì sợ cô ấy tìm đường về', ai: DONG, phong: [2.0, 2.15],
+    nguoi: {dong: {bieu: 'lo', nhin: 1, nhinY: 0.45}}, them: [TRANG_AO]}),
+  hoiUc({kieu: 'bong', neo: 'Nhưng họ lại giữ nửa chiếc kiệu', ten: 'giữ nửa chiếc kiệu trong kho mười năm không dám đốt', quanh: DONG, dx: 300, dy: -250, r: 190, tam: [DONG, LO], phong: [1.1, 1.18],
+    noi: <NuaKieuBong />, nguoi: {dong: {bieu: 'lo', nhin: 1}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canMat({neo: 'Họ không cho cô ấy về', ten: 'không cho về cũng không cho đi', ai: DONG, phong: [2.0, 2.15], cang: true,
+    nguoi: {dong: {bieu: 'buon', nhin: 1, nhinY: 0.45}}, them: [TRANG_AO, {loai: 'mach', nhip: 32}]}),
 ];
 export const Canh25: React.FC = () => <CanhNhip dan={DAN25} nhip={NHIP25} mo={[true, false]} />;
 const DAN_CUOI_CANH25 = ketThuc(DAN25, NHIP25);
 
-// ======================================================================== cảnh 26: bác Lương, cuộn chỉ đỏ và tiếng chân trần
+// ======================================================================== cảnh 26: bác Lương, cuộn chỉ đỏ và dấu chân trần
 const DAN26: DanCanh = {
   ...DAN_CUOI_CANH25,
   nguoi: {
@@ -578,54 +733,109 @@ const DAN26: DanCanh = {
 
 // @@canh 26
 export const NHIP26: Nhip[] = [
-  dungNoi({neo: 'Tôi nghe tiếng chân sau lưng.', ten: 'giật mình đứng dậy giấu đế giày', tam: [DONG], phong: [1.14, 1.24],
+  dungNoi({neo: 'Tôi nghe tiếng chân sau lưng', ten: 'giật mình đứng dậy giấu đế giày', tam: [DONG], phong: [1.14, 1.24],
     doi: {dong: {tu: 'dung', x: 1120, lat: false, h: -1, cam: {T: <g />, P: <g />}}},
-    nguoi: {dong: {giat: [0.3], nhin: -1, bieu: 'so'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+    nguoi: {dong: {giat: [0.3], nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
   diQua({neo: 'Dưới ánh trăng, bóng người hiện ra', ten: 'bóng lưng còng bác Lương hiện dưới trăng', tam: [LUONG, DONG], phong: [1.04, 1.12],
     nguoi: {luong: {di: {x: 680, tu: 0.1, den: 2.8, vao: true}, nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
   dungNoi({neo: 'Bác đưa ngón tay lên môi', ten: 'bác ra hiệu im rồi chỉ lò đốt', tam: [LUONG, DONG], phong: [1.15, 1.23],
-    nguoi: {luong: {tayP: [[0.2, 8], [0.8, 132], [2.0, 128], [2.7, 72]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  dungNoi({neo: 'Rồi bác làm một việc làm tôi lặng người', ten: 'lục áo rút ra đôi giày giấy đỏ tươi', tam: [LUONG, DONG], phong: [1.16, 1.24],
+    nguoi: {luong: {tayP: [[0.2, 8], [0.8, 132], [2.0, 128], [3.0, 72]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  dungNoi({neo: 'Rồi bác làm một việc làm tôi lặng người', ten: 'bác đưa tay vào vạt áo', tam: [LUONG, DONG], phong: [1.12, 1.2],
+    nguoi: {luong: {tayP: [[0.2, 12], [1.6, 50]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  dungNoi({neo: 'Bác lục trong vạt áo', ten: 'lôi ra đôi giày giấy đỏ tươi thêu chỉ vàng', tam: [LUONG, DONG], phong: [1.16, 1.24],
     doi: {luong: {cam: {P: 'giayGiayDoi'}}},
-    nguoi: {luong: {tayP: [[0.2, 12], [2.0, 56]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'so'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  hoiUc({kieu: 'bong', neo: 'Rồi bác làm một việc làm tôi lặng người', lech: 4.5, ten: 'đôi giày bác nhặt trên bậc cửa tiệm', quanh: DONG, dx: -250, dy: -240, r: 185, tam: [LUONG, DONG], phong: [1.1, 1.18],
-    noi: <NhatGiayBong />, nguoi: {luong: {tayP: 56, nhin: 1}, dong: {nhin: -1, bieu: 'so'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  canVat({neo: 'Bác chìa nó ra cho tôi xem', ten: 'nâng đôi giày như nâng một đứa bé', nen: NEN_AO, phong: [1.0, 1.06],
+    nguoi: {luong: {tayP: [[0.2, 12], [2.0, 56]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  hoiUc({kieu: 'bong', neo: 'Bác lục trong vạt áo', lech: 3.8, ten: 'đôi giày bác nhặt trên bậc cửa tiệm', quanh: DONG, dx: -250, dy: -240, r: 185, tam: [LUONG, DONG], phong: [1.1, 1.18],
+    noi: <NhatGiayBong />, nguoi: {luong: {tayP: 56, nhin: 1}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canVat({neo: 'Bác nâng nó lên', ten: 'nâng đôi giày như nâng một đứa bé', nen: NEN_AO, phong: [1.0, 1.06],
     vat: [{loai: 'node', node: <NangGiayGiayCan />}], them: [TRANG_AO]}),
-  canVat({neo: 'Rồi bác chỉ vào ngực mình.', ten: 'bác chỉ vào ngực mình nhận đôi giày', nen: NEN_AO, phong: [1.0, 1.05],
+  canVat({neo: 'Bác chỉ vào ngực mình', ten: 'bác chỉ vào ngực mình nhận đôi giày', nen: NEN_AO, phong: [1.0, 1.05],
     vat: [{loai: 'node', node: <LuongChiNgucCan />}]}),
-  canMat({neo: 'Tôi hiểu.', ten: 'Đồng sững người hiểu đôi giày bác làm', ai: DONG, phong: [2.0, 2.15],
+  canMat({neo: 'Tôi hiểu ra', ten: 'Đồng sững người hiểu đôi giày bác làm', ai: DONG, phong: [2.0, 2.15],
     nguoi: {dong: {bieu: 'buon', nhin: -1}}, them: [TRANG_AO]}),
   hoiUc({kieu: 'khung', neo: 'Mỗi năm, vào hàn y', ten: 'mỗi năm nhà Tần đốt hết đồ của Hạnh', nenKy: NEN_AO, canh: <DotDoHanhKyUc />, tam: [960, 640], phong: [1.0, 1.08]}),
   hoiUc({kieu: 'khung', neo: 'Và mỗi năm, bác Lương', ten: 'bác lén làm đôi giày giấy mới cho Hạnh', nenKy: NEN_TIEM_KY, canh: <LuongLamGiayKyUc />, tam: [960, 640], phong: [1.0, 1.08]}),
   hoiUc({kieu: 'khung', neo: 'Và mỗi năm, bác Lương', lech: 4.4, ten: 'đặt trước cửa tiệm cho cô đường về', nenKy: NEN_TIEM, canh: <BacDatGiayKyUc />, tam: [940, 660], phong: [1.04, 1.12]}),
-  dungNoi({neo: 'Cô ấy là gì với bác?', ten: 'Đồng hỏi bác Lương không viết', tam: [LUONG, DONG], phong: [1.18, 1.26],
+  dungNoi({neo: 'Sao bác không để ở đây', ten: 'Đồng hỏi sao không để ở đây', tam: [LUONG, DONG], phong: [1.14, 1.22],
     doi: {luong: {cam: {P: <g />}}},
-    nguoi: {dong: {noi: ['Cô ấy là gì với bác?'], bieu: 'lo', nhin: -1}, luong: {bieu: 'buon', nhin: 1}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+    nguoi: {dong: {noi: ['Sao bác không để ở đây'], bieu: 'lo', nhin: -1}, luong: {bieu: 'buon', nhin: 1}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canVat({neo: 'Bác Lương lấy que khều tro', ten: 'que khều tro viết: phủ có người canh', nen: NEN_AO, phong: [1.0, 1.06],
+    vat: [{loai: 'node', node: <KheuTro dong={BOUT_1} />}]}),
+  canVat({neo: 'Tiệm ông Mạc họ kiêng', ten: 'tiệm ông Mạc họ kiêng, cô ấy tìm được', nen: NEN_AO, phong: [1.0, 1.06],
+    vat: [{loai: 'node', node: <KheuTro dong={BOUT_1} />}]}),
+  canVat({neo: 'Rồi viết thêm', ten: 'năm nay để cháu thấy', nen: NEN_AO, phong: [1.0, 1.08], cang: true,
+    vat: [{loai: 'node', node: <KheuTro dong={BOUT_1} />}], them: [{loai: 'mach', nhip: 36}]}),
+  dungNoi({neo: 'Tôi hỏi: sao nhà họ Tần', ten: 'Đồng hỏi sao giữ nguyên cái kiệu', tam: [LUONG, DONG], phong: [1.14, 1.22],
+    nguoi: {dong: {noi: ['Tôi hỏi: sao nhà họ Tần'], bieu: 'lo', nhin: -1}, luong: {bieu: 'buon', nhin: 1}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canVat({neo: 'Bác viết lên lớp tro mới', ten: 'viết: đốt kiệu là hủy hôn ước', nen: NEN_AO, phong: [1.0, 1.06],
+    vat: [{loai: 'node', node: <KheuTro dong={BOUT_2} />}]}),
+  canVat({neo: 'Họ cần nó', ten: 'họ cần nó, kiệu còn hôn ước còn', nen: NEN_AO, phong: [1.0, 1.06],
+    vat: [{loai: 'node', node: <KheuTro dong={BOUT_2} />}], them: [{loai: 'mach', nhip: 36}]}),
+  canVat({neo: 'Tên ghi bằng chỉ của chính', ten: 'tên ghi bằng chỉ của chính người ấy không ai gỡ được', nen: NEN_AO, phong: [1.04, 1.14], cang: true,
+    vat: [{loai: 'node', node: <KheuTro dong={BOUT_2} />}], them: [{loai: 'mach', nhip: 34}]}),
+  canMat({neo: 'Tôi nhìn mấy chữ ấy', ten: 'nhìn mấy chữ ấy lâu hơn muốn', ai: DONG, phong: [2.0, 2.15],
+    nguoi: {dong: {bieu: 'buon', nhin: -1, nhinY: 0.5}}, them: [TRANG_AO]}),
+  dungNoi({neo: 'Rồi tôi hỏi: cô ấy là gì với bác', ten: 'Đồng hỏi cô ấy là gì với bác', tam: [LUONG, DONG], phong: [1.18, 1.26],
+    nguoi: {dong: {noi: ['Rồi tôi hỏi: cô ấy là gì với bác'], bieu: 'lo', nhin: -1}, luong: {bieu: 'buon', nhin: 1}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canMat({neo: 'Bác Lương không viết', ten: 'bác Lương im lặng không viết', ai: LUONG, phong: [2.0, 2.14],
+    nguoi: {luong: {bieu: 'buon', nhin: 0.6}}, them: [TRANG_AO]}),
   dungNoi({neo: 'Bác đưa bàn tay ngang thắt lưng', ten: 'đưa tay ngang thắt lưng đo chiều cao trẻ nhỏ', tam: [LUONG, DONG], phong: [1.14, 1.22],
     nguoi: {luong: {tayP: 78, nhin: 1, nhinY: 0.35, bieu: 'buon'}, dong: {nhin: -1, bieu: 'buon'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  canMat({neo: 'Bác nhìn tôi, nước mắt chảy', ten: 'nước mắt chảy dọc nếp nhăn bác Lương', ai: LUONG, phong: [2.05, 2.18],
+  canMat({neo: 'Bác đưa bàn tay ngang thắt lưng', lech: 2.4, ten: 'nước mắt chảy dọc nếp nhăn bác Lương', ai: LUONG, phong: [2.05, 2.18],
     nguoi: {luong: {bieu: 'buon', nhin: 0.6}}, them: [TRANG_AO, THEM_NUOC_MAT_LUONG]}),
-  dungNoi({neo: 'Rồi bác đưa tay vào trong ngực áo', ten: 'rút cuộn chỉ đỏ nhỏ bó bằng sợi tóc đen', tam: [LUONG, DONG], phong: [1.12, 1.2],
+  dungNoi({neo: 'Rồi bác rút trong ngực áo', ten: 'rút cuộn chỉ đỏ nhỏ bó bằng sợi tóc đen', tam: [LUONG, DONG], phong: [1.12, 1.2],
     doi: {luong: {cam: {P: <CuonChiToc />}}},
     nguoi: {luong: {tayP: [[0, 12], [1.8, 56]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, tayT: [[1.6, 8], [2.8, 48]], bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  canVat({neo: 'Rồi bác đưa tay vào trong ngực áo', lech: 3.5, ten: 'đặt cuộn chỉ bó tóc vào tay Đồng', nen: NEN_AO, phong: [1.0, 1.06],
+  canVat({neo: 'Rồi bác rút trong ngực áo', lech: 2.7, ten: 'đặt cuộn chỉ bó tóc vào tay Đồng', nen: NEN_AO, phong: [1.0, 1.06],
     vat: [{loai: 'node', node: <TraoCuonChiCan />}]}),
-  canMat({neo: 'Cuộn chỉ ấy nặng hơn tôi tưởng.', ten: 'cuộn chỉ nặng và ấm như tay người sống', ai: DONG, phong: [2.0, 2.14],
+  dungNoi({neo: 'Bác làm điệu bộ khâu', ten: 'bác làm điệu bộ khâu từng mũi kim', tam: [LUONG, DONG], phong: [1.12, 1.2],
     doi: {dong: {cam: {T: <CuonChiToc />}}, luong: {cam: {P: <g />}}},
-    nguoi: {dong: {bieu: 'lo', nhin: -0.5, nhinY: 0.45}},
-    them: [TRANG_AO, {loai: 'den', x: 960, y: 740, r: 240, mau: 'rgba(255,110,55,0.85)', muc: 0.45, seed: 'am-chi-c7'}]}),
-  dungNoi({neo: 'Bác chỉ vào nó, chỉ vào tôi', ten: 'bác chỉ cuộn chỉ chỉ Đồng rồi chỉ về kho', tam: [LUONG, DONG], phong: [1.1, 1.18],
-    nguoi: {luong: {tayP: [[0, 56], [1.2, 72], [2.4, 108]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo', tayT: 48}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  canVat({neo: 'Tôi siết cuộn chỉ vào lòng bàn tay.', ten: 'siết cuộn chỉ nóng lên như viên than thổi', nen: NEN_AO, phong: [1.02, 1.1], cang: true,
-    vat: [{loai: 'node', node: <CuonChiNongCan />}], them: [{loai: 'mach', tu: 'Hơi ấm của nó', nhip: 34}]}),
-  dungNoi({neo: 'Từ hành lang hậu viện', ten: 'giật mình nghe tiếng chân trên sàn gỗ ướt', tam: [LUONG, DONG], phong: [1.1, 1.2], cang: true,
-    nguoi: {dong: {giat: [0], bieu: 'so', nhin: -1}, luong: {giat: [0], bieu: 'so', run: true, nhin: -1}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
-  dungNoi({neo: 'Tiếng chân trần, nhẹ, chậm', ten: 'dấu chân trần ướt tiến dần từ cuối hành lang', ...HANH_LANG, an: [DONG, LUONG], tam: [960, 720], tam1: [960, 820], phong: [1.0, 1.12], cang: true,
-    doi: {lo: {an: true}}, giua: <DauChanUot />,
-    them: [{loai: 'chu', chu: 'tách... tách...', tu: 0.4, den: 3.4, x: 640, y: 760, co: 52, mau: '#a8c2dc', xoay: -4}, {loai: 'mach', nhip: 32}]}),
-  canMat({neo: 'Trong cả phủ Tần này', ten: 'trong phủ Tần không ai đi chân trần', ai: DONG, phong: [2.05, 2.22], cang: true, chuyen: {ra: 'den', dai: 0.75}, doi: {lo: {an: false}},
-    nguoi: {dong: {bieu: 'so', run: true, moHoi: true, nhin: -1}},
-    them: [TRANG_AO, {loai: 'mach', nhip: 28}, {loai: 'den', x: 960, y: 780, r: 280, mau: 'rgba(255,75,35,0.9)', muc: 0.65, seed: 'nong-cuoi-c7'}]}),
+    nguoi: {luong: {tayP: [[0.2, 62], [0.7, 42], [1.2, 62], [1.7, 42]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  dungNoi({neo: 'Bác làm điệu bộ khâu', lech: 2.4, ten: 'chỉ vào đôi giày rồi chỉ vào cuộn chỉ', tam: [LUONG, DONG], phong: [1.14, 1.22],
+    nguoi: {luong: {tayP: [[0, 62], [1.0, 100]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo', tayT: 30}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  hoiUc({kieu: 'bong', neo: 'Đây là chỉ cô Hạnh dùng thêu khăn', ten: 'chỉ cô Hạnh thêu khăn thêu giày lúc còn sống', quanh: DONG, dx: -250, dy: -250, r: 185, tam: [LUONG, DONG], phong: [1.1, 1.18],
+    noi: <TheuBong />, nguoi: {luong: {nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  dungNoi({neo: 'Cô để quên nó trong túi áo bác', ten: 'cô để quên chỉ trong túi áo bác ngày cuối cùng', tam: [LUONG, DONG], phong: [1.14, 1.22],
+    nguoi: {luong: {tayP: [[0.3, 20], [1.5, 62]], nhin: 1, nhinY: 0.35, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  canMat({neo: 'Cô để quên nó trong túi áo bác', lech: 2.4, ten: 'bác giữ suốt mười năm như giữ một nắm tro', ai: LUONG, phong: [2.0, 2.14],
+    nguoi: {luong: {bieu: 'buon', nhin: 0.6}}, them: [TRANG_AO]}),
+  canMat({neo: 'Cuộn chỉ nặng hơn tôi tưởng', ten: 'cuộn chỉ nặng hơn tưởng', ai: DONG, phong: [2.0, 2.14],
+    nguoi: {dong: {bieu: 'lo', nhin: -0.5, nhinY: 0.45}}, them: [TRANG_AO]}),
+  canVat({neo: 'Cuộn chỉ nặng hơn tôi tưởng', lech: 2.2, ten: 'còn hơi người như vừa rời tay người đang sống', nen: NEN_AO, phong: [1.0, 1.06],
+    vat: [{loai: 'node', node: <CuonChiNongCan muc={0.45} />}], them: [{loai: 'den', x: 960, y: 740, r: 240, mau: 'rgba(255,110,55,0.85)', muc: 0.3, seed: 'am-chi-c7'}]}),
+  canVat({neo: 'Sợi tóc bó chỉ cùng màu', ten: 'sợi tóc bó chỉ cùng màu nắm tóc của thầy Thạch', nen: NEN_AO, phong: [1.0, 1.08], tam: [960, 640],
+    vat: [{loai: 'node', node: <NamTocSoSanh />}]}),
+  hoiUc({kieu: 'bong', neo: 'Thầy ta giữ tóc cô', ten: 'thầy giữ tóc cô để giữ chỗ trên kiệu', quanh: DONG, dx: -250, dy: -250, r: 190, tam: [LUONG, DONG], phong: [1.1, 1.18],
+    noi: <NuaKieuBong toc />, nguoi: {luong: {nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo'}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  dungNoi({neo: 'Còn tên khâu bằng chính sợi chỉ', ten: 'tên khâu bằng chỉ của cô chỉ bác giữ được', tam: [LUONG, DONG], phong: [1.1, 1.18],
+    nguoi: {luong: {tayP: [[0, 56], [1.2, 72], [2.8, 108]], nhin: 1, bieu: 'buon'}, dong: {nhin: -1, bieu: 'lo', tayT: 48}}, giua: <LoDotTrongCanh />, them: [TRANG_AO]}),
+  // ---- về khách phòng: dấu chân trần ướt
+  diQua({neo: 'Tôi trở về khách phòng', ten: 'trở về khách phòng lúc trời sắp sáng', nen: NEN_PHONG, gio: 'dem', an: [LUONG], tam: [500, 700], tam1: [760, 700], phong: [1.0, 1.06],
+    doi: {lo: {an: true}, dong: {x: 150, lat: true, h: 1, tu: 'dung', cam: {T: <g />, P: <g />}}}, nguoi: {dong: {di: {x: 760, tu: 0.2, den: 3.6}, nhin: 1, bieu: 'lo'}}, them: [DEN_PHONG]}),
+  dungNoi({neo: 'Trên nền gỗ có dấu chân', ten: 'dừng ở bậu cửa nhìn xuống sàn', nen: NEN_PHONG, gio: 'dem', an: [LUONG], tam: [DONG], phong: [1.18, 1.28],
+    nguoi: {dong: {bieu: 'so', giat: [0], nhin: 1, nhinY: 0.9}}, them: [DEN_PHONG]}),
+  canVat({neo: 'Dấu chân trần, nhỏ, ướt', ten: 'dấu chân trần nhỏ ướt in rõ từng ngón', nen: NEN_PHONG, phong: [1.0, 1.08], cang: true,
+    vat: [{loai: 'node', node: <DauChanCan />}], them: [{loai: 'mach', nhip: 36}]}),
+  dungNoi({neo: 'Chúng đi từ cửa sổ vào trong phòng', ten: 'dấu chân đi từ cửa sổ vào phòng đọng vũng nước', nen: NEN_PHONG, gio: 'dem', an: [DONG, LUONG], tam: [700, 880], tam1: [1100, 880], phong: [1.1, 1.18],
+    giua: <DauChanSan x0={160} x1={1250} tien />, them: [DEN_PHONG]}),
+  dungNoi({neo: 'Trong cả phủ Tần này', ten: 'trong phủ Tần không ai đi chân trần', nen: NEN_PHONG, gio: 'dem', an: [LUONG], tam: [DONG], phong: [1.12, 1.2], cang: true,
+    nguoi: {dong: {bieu: 'lo', nhin: 1, nhinY: 0.7}}, giua: <DauChanSan x0={160} x1={1250} />, them: [DEN_PHONG, {loai: 'mach', nhip: 34}]}),
+  diQua({neo: 'Tôi đi theo dấu chân', ten: 'đi theo dấu chân tim đập thình thịch', nen: NEN_PHONG, gio: 'dem', an: [LUONG], tam: [800, 700], tam1: [1100, 700], phong: [1.0, 1.08],
+    nguoi: {dong: {di: {x: 1090, tu: 0.1, den: 1.9}, nhin: 1, bieu: 'lo'}}, giua: <DauChanSan x0={160} x1={1250} />, them: [DEN_PHONG]}),
+  diQua({neo: 'Chúng băng qua phòng, tới bàn lễ', ten: 'dấu chân băng qua phòng tới bàn lễ', nen: NEN_PHONG, gio: 'dem', an: [LUONG], tam: [1000, 700], tam1: [1250, 700], phong: [1.04, 1.12],
+    nguoi: {dong: {di: {x: 1130, tu: 0.2, den: 2.6}, nhin: 1, bieu: 'lo'}}, giua: <><DauChanSan x0={160} x1={1250} /><BanLeLua /></>, them: [DEN_PHONG]}),
+  dungNoi({neo: 'Chúng băng qua phòng, tới bàn lễ', lech: 3.3, ten: 'dừng lại đúng trước tấm lụa trống', nen: NEN_PHONG, gio: 'dem', an: [LUONG], tam: [1350, 760], phong: [1.2, 1.3],
+    nguoi: {dong: {bieu: 'lo', nhin: 1, nhinY: 0.5}}, giua: <><DauChanSan x0={160} x1={1250} /><BanLeLua /></>, them: [DEN_PHONG, {loai: 'mach', nhip: 38}]}),
+  canVat({neo: 'Cuộn chỉ đỏ trong tay tôi', ten: 'cuộn chỉ nóng lên như viên than vừa thổi', nen: NEN_PHONG, phong: [1.02, 1.1], cang: true,
+    vat: [{loai: 'node', node: <CuonChiNongCan />}], them: [{loai: 'mach', nhip: 34}]}),
+  canVat({neo: 'Trên tấm lụa trống', ten: 'vũng nước nhỏ bằng bàn chân trên tấm lụa trống', nen: NEN_PHONG, phong: [1.0, 1.08],
+    vat: [{loai: 'node', node: <LuaVungNuoc />}]}),
+  dungNoi({neo: 'Nước hồ, mùi rêu', ten: 'nước hồ mùi rêu', nen: NEN_PHONG, gio: 'dem', an: [LUONG], tam: [DONG], phong: [1.12, 1.2],
+    nguoi: {dong: {bieu: 'ngui', ngui: [[0, 1.4]], nhin: 1}}, giua: <BanLeLua />,
+    them: [DEN_PHONG, {loai: 'mui', tu: 0, x0: 1500, y0: 840, x1: 1130, y1: 700, mau: 'rgba(120,170,140,0.45)', day: 5, so: 3, bien: 14, mo: 0.45, giua: 26}]}),
+  canMat({neo: 'Chỗ ấy là chỗ của cô', ten: 'chỗ ấy là chỗ của cô', ai: DONG, phong: [2.0, 2.15],
+    nguoi: {dong: {bieu: 'buon', nhin: 1, nhinY: 0.5}}, them: [DEN_PHONG]}),
+  canMat({neo: 'Cô không nói gì', ten: 'cô không nói gì nhưng tôi biết cô muốn gì', ai: DONG, phong: [2.05, 2.22], cang: true, chuyen: {ra: 'den', dai: 0.75},
+    nguoi: {dong: {bieu: 'dutKhoat', nhin: 1}}, them: [{loai: 'mach', nhip: 28}, {loai: 'den', x: 960, y: 780, r: 280, mau: 'rgba(255,75,35,0.9)', muc: 0.55, seed: 'nong-cuoi-c7'}]}),
 ];
 export const Canh26: React.FC = () => <CanhNhip dan={DAN26} nhip={NHIP26} mo={[false, false]} />;

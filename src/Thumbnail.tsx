@@ -4,14 +4,13 @@
 //               trong suốt), logo + tên kênh, tên truyện in hoa trắng to (cụm *nhấn* đỏ), nút SUBSCRIBE ở đáy cột trái.
 //   TikTokCover 1080×1920: nền cánh cửa; logo, tên truyện (như bìa YouTube), nhãn "PHẦN n/N" ở nửa trên, không câu móc;
 //               ảnh tràn nửa dưới, mờ dần lên trên.
-//   Backdrop    nền sau footage không phủ kín khung (viền quanh ô video YouTube, hai dải bên clip dọc).
 //   Logo        logo tạm: thái cực đỏ xanh trong vòng bát quái (render ra public/brand/watermark.png, xem README).
-import {AbsoluteFill, Img, random, staticFile} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {loadFont as loadFreeman} from '@remotion/google-fonts/Freeman';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {brand} from './brand';
-import {videoBox} from './footagePlan';
 import type {EpisodeProps} from './types';
+import {BIA_CODE} from './tap/bia-code';
 
 // Font chữ bìa: Freeman (không chân, khổ hẹp, nét đậm sẵn, đủ dấu tiếng Việt). Chỉ có một nét 400: không đặt fontWeight cao hơn,
 // trình duyệt sẽ tự làm đậm giả.
@@ -21,7 +20,6 @@ const FONT = {fontFamily: titleFont, fontWeight: 400} as const;
 const {fontFamily: btnFont} = loadOswald('normal', {weights: ['700'], subsets: ['vietnamese', 'latin']});
 
 const INK = '#07070B';          // nền
-const TEXT = '#FFFFFF';         // chữ tên truyện
 const RED = brand.accent;       // dương
 const BLUE = brand.accent2;     // âm
 const GOLD = '#E9C46A';         // nét quẻ bát quái trên logo
@@ -64,33 +62,6 @@ const BaGua = ({cx, cy, r, w, stroke, color, op = 1, ring = true}:
         </g>
       ))}
     </g>
-  );
-};
-
-// ---------- Nền ----------
-
-// Nền tối: ánh đỏ, ánh xanh, khói (nhiễu mờ), vòng bát quái mờ. glow: vị trí hai ánh theo % khung.
-const DarkBg = ({W, H, seed, red = [15, 85], blue = [85, 15], rings = [], smoke = 0.45}:
-  {W: number; H: number; seed: string; smoke?: number; red?: [number, number]; blue?: [number, number]; rings?: {cx: number; cy: number; r: number; op: number}[]}) => {
-  const sd = Math.floor(random(seed) * 1000);
-  return (
-    <AbsoluteFill style={{background: INK}}>
-      <div style={{position: 'absolute', inset: 0,
-        background: `radial-gradient(circle at ${red[0]}% ${red[1]}%, ${RED}55 0%, transparent 45%),
-                     radial-gradient(circle at ${blue[0]}% ${blue[1]}%, ${BLUE}50 0%, transparent 45%)`}} />
-      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-        <defs>
-          <filter id={`smoke-${seed}`} x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves={4} seed={sd} />
-            <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.85  0 0 0 0 0.9  0 0 0 1.6 -0.75" />
-          </filter>
-        </defs>
-        <rect width={W} height={H} filter={`url(#smoke-${seed})`} opacity={smoke} />
-        {rings.map((g, i) => (
-          <BaGua key={i} cx={g.cx} cy={g.cy} r={g.r} w={g.r * 0.62} stroke={Math.max(4, g.r * 0.045)} color="#FFFFFF" op={g.op} />
-        ))}
-      </svg>
-    </AbsoluteFill>
   );
 };
 
@@ -248,6 +219,21 @@ const Subscribe = ({cx, top, h, text = 'SUBSCRIBE'}: {cx: number; top: number; h
 
 // ---------- Ảnh nhân vật ----------
 
+// Bìa vẽ bằng code (thumbCode): cùng khung, cùng kiểu mờ dần như FadePhoto, thay cho ảnh.
+const FadeCode = ({code, box, fade, doc}: {code: string; box: Box; fade: 'left' | 'top' | 'none'; doc?: boolean}) => {
+  const C = BIA_CODE[code];
+  if (!C) throw new Error(`thumbCode "${code}" không có trong BIA_CODE (src/tap/bia-code.tsx)`);
+  const mask = fade === 'none' ? 'none' : fade === 'left'
+    ? 'linear-gradient(to right, transparent 0%, #000 32%, #000 100%)'
+    : 'linear-gradient(to bottom, transparent 0%, #000 30%, #000 100%)';
+  return (
+    <div style={{position: 'absolute', ...box, overflow: 'hidden', WebkitMaskImage: mask, maskImage: mask}}>
+      <C doc={doc} />
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 70%, rgba(7,7,11,0.55) 100%)'}} />
+    </div>
+  );
+};
+
 // Ảnh trong khung chữ nhật (x, y, w, h), mờ dần về phía `fade` ('left' | 'top' | 'none'). Có `face` ("x% y%") thì đặt mặt vào điểm `at`
 // (tọa độ trong khung ảnh) với ảnh rộng `zoom` × w; không có thì objectFit cover + `focus`.
 const FadePhoto = ({src, focus, box, fade, face, zoom = 1, at}:
@@ -278,8 +264,10 @@ export const Thumbnail = (p: EpisodeProps) => {
   return (
     <AbsoluteFill style={{background: INK}}>
       {/* ảnh nhân vật nằm dưới; phần nhìn rõ: x ~700–1280 → mặt đặt ở (1000, 300) trên khung hình */}
-      <FadePhoto src={p.thumbBg} focus={p.thumbFocus || '50% 30%'} box={photo} fade="none" face={p.thumbFace} zoom={p.thumbZoom ?? 1}
-        at={[1000 - photo.left, 300 - photo.top]} />
+      {p.thumbCode
+        ? <FadeCode code={p.thumbCode} box={photo} fade="none" />
+        : <FadePhoto src={p.thumbBg ?? ""} focus={p.thumbFocus || '50% 30%'} box={photo} fade="none" face={p.thumbFace} zoom={p.thumbZoom ?? 1}
+          at={[1000 - photo.left, 300 - photo.top]} />}
       {/* ảnh mẫu của kênh: nửa trái cánh cửa tối, logo + tên kênh, mép khói mực; vùng bên phải trong suốt để lộ ảnh nhân vật */}
       <Img src={staticFile(brand.thumbFrame)} style={{position: 'absolute', inset: 0, width: 1280, height: 720, filter: 'brightness(1.4)'}} />
       {/* vùng tối mềm sau tên truyện: tăng tương phản, chữ nổi khỏi ảnh cửa */}
@@ -295,7 +283,7 @@ export const Thumbnail = (p: EpisodeProps) => {
 
 // Bìa phần TikTok. Lưới hồ sơ TikTok cắt bìa còn khoảng 3:4 giữa khung (y ~240–1680), nên chữ và ảnh nằm trong dải đó.
 export const TikTokCover = (p: EpisodeProps) => {
-  const W = 1080, H = 1920;
+  const W = 1080;
   const photo = {left: 0, top: 960, width: 1080, height: 960};
   const s = seriesLabel(p);
   const doorFade = 'linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 92%)';
@@ -311,8 +299,10 @@ export const TikTokCover = (p: EpisodeProps) => {
       <div style={{position: 'absolute', left: 0, top: 500, width: W, height: 700,
         background: 'radial-gradient(ellipse 55% 50% at 50% 50%, rgba(5,5,9,0.35) 0%, rgba(5,5,9,0.12) 65%, transparent 100%)'}} />
       {/* phần ảnh nhìn rõ: y ~1250–1680 → mặt đặt ở (540, 1400) */}
-      <FadePhoto src={p.thumbBg} focus={p.coverFocus || p.thumbFocus || '50% 30%'} box={photo} fade="top"
-        face={p.coverFace ?? p.thumbFace} zoom={p.coverZoom ?? 1.1} at={[540 - photo.left, 1400 - photo.top]} />
+      {p.thumbCode
+        ? <FadeCode code={p.thumbCode} box={photo} fade="top" doc />
+        : <FadePhoto src={p.thumbBg ?? ""} focus={p.coverFocus || p.thumbFocus || '50% 30%'} box={photo} fade="top"
+          face={p.coverFace ?? p.thumbFace} zoom={p.coverZoom ?? 1.1} at={[540 - photo.left, 1400 - photo.top]} />}
       {/* đồng bộ với bìa YouTube: tên truyện (thumbText) và nhãn phần. Không đặt câu móc phần: khung chọn bìa TikTok cắt
           mất nhiều, câu móc nằm ở caption. Cả khối nằm trong dải giữa y ~420–900 để lưới hồ sơ 3:4 không cắt. */}
       <Brand cx={W / 2} top={300} h={100} />
@@ -339,17 +329,6 @@ export const TikTokKhung = ({text, part, total}: {text: string; part: number; to
       <Pill label={brand.partLabel(part, total)} cx={W / 2} top={1340} h={84} />
     </AbsoluteFill>
   );
-};
-
-// Nền sau footage không phủ kín khung: khung ngang YouTube (viền quanh ô video, hai dải bên clip dọc), khung dọc TikTok.
-// Vòng bát quái mờ đặt lệch ra mép, chỉ lộ ở viền.
-export const Backdrop = ({portrait}: {portrait: boolean}) => {
-  const W = portrait ? 1080 : 1920, H = portrait ? 1920 : 1080;
-  const box = videoBox(W, H);
-  const rings = portrait
-    ? [{cx: 120, cy: 220, r: 300, op: 0.08}, {cx: 980, cy: 1720, r: 340, op: 0.08}]
-    : [{cx: box.left + box.width + 40, cy: 40, r: 300, op: 0.08}, {cx: 60, cy: H - 40, r: 320, op: 0.08}];
-  return <DarkBg W={W} H={H} seed={portrait ? 'bdt' : 'bdy'} red={[0, 100]} blue={[100, 0]} rings={rings} smoke={0.22} />;
 };
 
 // Logo tạm (nền trong): thái cực đỏ xanh giữa vòng bát quái vàng. `bg`: true thì có nền tối tròn (avatar).

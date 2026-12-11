@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Danh mục kho truyện kèm trạng thái, tính từ file thật (không phải ghi tay).
 // Dùng: node scripts/stories.mjs [--todo|--doing|--done] [--genre=ld]
-//   chưa làm = chưa có thư mục tập; đang làm = có tập, chưa xong 7 bước; đã làm = xong 7 bước hoặc đã đăng YouTube
+//   chưa làm = chưa có thư mục tập; đang làm = có tập, chưa xong 6 bước; đã làm = xong 6 bước hoặc đã đăng YouTube
 //   (tập đã đăng có thể đã dọn audio/video local, nên "đã đăng" thắng trạng thái file).
 import fs from 'node:fs';
 import path from 'node:path';

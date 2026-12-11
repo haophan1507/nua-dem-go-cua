@@ -4,8 +4,8 @@
      Ô trống = chưa quyết. Ghi "gợi ý: ..." khi đã đề xuất nhưng chưa chốt. -->
 
 - **Truyện nguồn**: ld002, stories/linh-di/ld002-muon-mat.md
-- **Bước hiện tại**: 5 (giọng đọc)
-- **Cập nhật**: 2026-12-02
+- **Bước hiện tại**: 3 (chờ người dùng duyệt kịch bản bản hoạt hình), rồi 5 (giọng)
+- **Cập nhật**: 2026-12-12
 
 ## Quyết định
 
@@ -16,14 +16,14 @@
 | Điểm: hook / twist / độ dài / dễ nghe / luật và không khí (≥ 15/25) | 5 / 4 / 4 / 4 / 4 = 21/25 (chấm trên bản gốc; bản của kênh bỏ cảnh trẻ em bị hại) |
 | Kênh khác đã kể (ngày dò, nơi dò, bản tìm được) | Chưa thấy (dò 2026-12-02, web và YouTube; còn bỏ ngỏ: TikTok, tên tiếng Trung, từ khóa bị chặn xác nhận tuổi) |
 | Luật cấm hoặc nghi lễ trung tâm (một câu, nguyên văn) | "Mặt mượn của ai, phải trả cho người ấy trước khi đứa trẻ biết gọi mẹ." |
-| Văn án (câu chốt) | "Nha, mai đến lượt em Tư. Con giữ gương cho mẹ." |
+| Văn án (câu chốt) | "Nha, tối nay đến lượt em Tư. Con giữ gương cho mẹ." |
 | Tiêu đề YouTube (một câu) | MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Truyện linh dị |
 | Nhân vật: tên → cách gọi cố định | Lâm Nha (tôi, 17 tuổi), bà Trương (mẹ), bà dì Lục, bà Bạch, Lâm Bảo; các em gọi em Hai, Ba, Tư, Út |
 | Bối cảnh | Làng Thủy Khê bên hồ sen, miền quê Việt Nam |
-| Độ dài: số chương, phút; cách đủ độ dài | 9 chương, ~9.900 chữ, ~37 phút; thêm cảnh nhà gương, dạy em gọi chị, lễ trả mặt dài |
-| Chia phần TikTok | P1 chương 1–2 / P2 chương 6–7 / P3 chương 8 |
+| Độ dài: số chương, phút; cách đủ độ dài | 9 chương, 11.161 chữ, ~46,7 phút (đếm lại 2026-12-12) |
+| Chia phần TikTok | P1 chương 1–3 / P2 chương 4–6 / P3 chương 7–9 (khoảng 15–16 phút mỗi phần) |
 | Giọng: dịch vụ, model, giọng, tốc độ (nguồn chính: `voice` trong `episode.json`) | |
-| Footage: chủ đề, nguồn, tag | |
+| Footage: chủ đề, nguồn, tag | Bỏ: tập hoạt hình nét phẳng (`kieu: hoat-hinh`), danh sách cảnh ở `bang-canh.md` |
 | Ảnh bìa: ảnh nhân vật (nguồn); chữ = tên truyện trong tiêu đề | |
 | Teaser TikTok 60–90 giây | |
 
@@ -53,3 +53,4 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 - 2026-12-02: sửa theo ý người dùng: Nha 17 tuổi, giả ngốc nhưng có kế hoạch từng chương, thương người mất mặt; cảnh rợn viết rõ; viết lại chương 1 (1.399 chữ), sửa dàn ý chương 2–9.
 - 2026-12-02: viết xong 9 chương (10.544 chữ); người dùng duyệt chương 1; chưa đọc lướt toàn truyện để bắt lỗi nhân vật, mâu thuẫn.
 - 2026-12-02: đổi bảng "Khác bản gốc" thành mục "Khác biệt" (dấu vân tay, so với tập trước, so với kênh khác); dò kênh khác, ghi ở ô Kênh khác đã kể.
+- 2026-12-12: chuyển ld002 sang bản hoạt hình theo chuẩn ld001 (`viet-cho-hoat-hinh.md`). Chương 1 mở bằng câu móc và lời chào, bỏ văn án đọc đầu và câu mời đăng ký; chương 9 viết lại thành góc bình 176 chữ; "Cạch. Cạch." đổi thành mốc `[muong-go-bat 1.0]` (tiếng chưa có trong kho); lời gián tiếp thành trực tiếp, thêm nhãn người nói, 1–2 câu góc nhìn người kể mỗi chương. Ba subagent soát (logic, văn phong, dòng thời gian), Claude kiểm từng phát hiện rồi sửa: mẹ nói "tối nay" để bốn lễ liền bốn đêm; Bảo đầy tháng (không phải ba tháng) ở ch4; mặt thật nằm trên kệ, Bảo mặc bóng; mẹ mang mặt tạm; em Hai dặn cách trả mặt (ch6); bà Lục giao gương vì đứa mặt nguyên phải cầm; bà Lục thuê đò bà Bạch; hồn các em về nhà; giấu em Hai trong chum gạo; mẹ xưng "cháu" với dì; luật gọi tên trong gương; nhiều câu dài, lặp từ. Không nhận: luật "tiếng gọi đầu tiên thuộc về ai" (Bảo đã gọi chị ở ch7, nhận thì cao trào ch8 mất căng). Lập `bang-canh.md` (49 cảnh, lịch truyện, cơ chế mặt, đồ cần mới). `episode.json` thêm `kieu: hoat-hinh` và tên 9 chương. Chờ: người dùng duyệt kịch bản; chọn giọng.

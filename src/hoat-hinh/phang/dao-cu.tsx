@@ -7,6 +7,7 @@
 import React from 'react';
 import {interpolate, random, useCurrentFrame} from 'remotion';
 import {VIEN} from './toc';
+import {DO_MOI, type TenDoMoi} from './kho-do';
 
 const W = 5; // nét viền chuẩn
 const GIAY = '#efe3c2';
@@ -516,13 +517,16 @@ export const DatDaoCu: React.FC<{x: number; y: number; s?: number; xoay?: number
 );
 
 // ---------------------------------------------------------------- bảng tra
-export type TenDaoCu =
+type TenCu =
   | 'dienThoai' | 'dienThoaiGach' | 'keo' | 'toCatHangMa' | 'xoGo' | 'phongBi' | 'donDatHang' | 'denDau' | 'chumChiaKhoa'
   | 'gayKheu' | 'batThuoc' | 'bienLai' | 'canhThiepDong' | 'canhThiepMo' | 'xapGiayVang' | 'boNhang' | 'hopBanhTra'
   | 'cuonChiDo' | 'cuonChiDoKeo' | 'giayGiayMot' | 'giayGiayDoi' | 'daiLuaDo' | 'batGoNuocDen' | 'quyenSoDong'
   | 'quyenSoMo' | 'manhGiayChay' | 'gheGo' | 'chuoiHat' | 'phongBiNen';
 
-export const DAO_CU: Record<TenDaoCu, React.FC> = {
+export type TenDaoCu = TenCu | TenDoMoi;
+const moi = <K extends 'C' | 'nhan' | 'khung'>(k: K) => Object.fromEntries(Object.entries(DO_MOI).map(([t, d]) => [t, (d as Record<K, unknown>)[k]])) as Record<TenDoMoi, any>;
+
+const DAO_CU_CU: Record<TenCu, React.FC> = {
   dienThoai: () => <DienThoai sang />,
   dienThoaiGach: () => <DienThoaiGach sang />,
   keo: () => <Keo />,
@@ -553,10 +557,11 @@ export const DAO_CU: Record<TenDaoCu, React.FC> = {
   chuoiHat: () => <ChuoiHat />,
   phongBiNen: () => <PhongBiNen />,
 };
+export const DAO_CU: Record<TenDaoCu, React.FC> = {...DAO_CU_CU, ...moi('C')};
 // Phần phủ lên trên cảnh (quầng sáng), cùng gốc với đạo cụ cùng tên
 export const DAO_CU_QUANG: Partial<Record<TenDaoCu, React.FC>> = {denDau: () => <QuangDenDau r={200} />};
 
-export const NHAN_DAO_CU: Record<TenDaoCu, string> = {
+const NHAN_CU: Record<TenCu, string> = {
   dienThoai: 'điện thoại thông minh', dienThoaiGach: 'điện thoại cục gạch', keo: 'kéo', toCatHangMa: 'giấy cắt hàng mã', xoGo: 'xô gỗ có quai',
   phongBi: 'phong bì', donDatHang: 'tờ đơn đặt hàng', denDau: 'đèn dầu cầm tay', chumChiaKhoa: 'chùm chìa khóa', gayKheu: 'gậy khều',
   batThuoc: 'bát thuốc', bienLai: 'tờ biên lai', canhThiepDong: 'canh thiếp gấp tư', canhThiepMo: 'canh thiếp mở', xapGiayVang: 'xấp giấy vàng mã',
@@ -565,7 +570,9 @@ export const NHAN_DAO_CU: Record<TenDaoCu, string> = {
   quyenSoMo: 'quyển sổ mở', manhGiayChay: 'mảnh giấy cháy mép', gheGo: 'ghế gỗ (gốc ở sàn)', chuoiHat: 'chuỗi hạt gỗ trầm', phongBiNen: 'phong bì nằm trên nền',
 };
 // Khung bao gần đúng ở s = 1 để bảng duyệt căn giữa: [trái, phải, trên, dưới] so với gốc cầm
-export const KHUNG_DAO_CU: Record<TenDaoCu, [number, number, number, number]> = {
+export const NHAN_DAO_CU: Record<TenDaoCu, string> = {...NHAN_CU, ...moi('nhan')};
+// Khung bao gần đúng (đồ mới khai trong kho-do)
+const KHUNG_CU: Record<TenCu, [number, number, number, number]> = {
   dienThoai: [-26, 26, -72, 34], dienThoaiGach: [-25, 25, -92, 36], keo: [-29, 29, -104, 23], toCatHangMa: [-42, 42, -100, 0],
   xoGo: [-50, 50, 0, 130], phongBi: [-50, 50, -66, 0], donDatHang: [-46, 46, -128, 0], denDau: [-31, 31, -10, 124],
   chumChiaKhoa: [-30, 30, -16, 100], gayKheu: [-10, 42, -246, 52], batThuoc: [-54, 54, -160, 0], bienLai: [-36, 36, -120, 0],
@@ -574,3 +581,4 @@ export const KHUNG_DAO_CU: Record<TenDaoCu, [number, number, number, number]> = 
   giayGiayDoi: [-62, 68, -62, 30], daiLuaDo: [-38, 38, -4, 230], batGoNuocDen: [-62, 62, -64, 0], quyenSoDong: [-42, 42, -104, 4],
   quyenSoMo: [-80, 80, -104, 4], manhGiayChay: [-28, 28, -46, 0], gheGo: [-70, 70, -176, 0], chuoiHat: [-20, 20, -6, 78], phongBiNen: [-78, 78, -80, 14],
 };
+export const KHUNG_DAO_CU: Record<TenDaoCu, [number, number, number, number]> = {...KHUNG_CU, ...moi('khung')};

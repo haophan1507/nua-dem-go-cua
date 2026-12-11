@@ -1,6 +1,9 @@
 // node scripts/render-canh.mjs <mã> [--canh=1-7] [--giong=<file trong public/>] [--lai] [--chi-noi] [--gl=angle|swangle] [--concurrency=N]
 // Tập hoạt hình: Remotion render từng cảnh (không tiếng) ra out/<mã>/canh/canh-NN.mp4, rồi ffmpeg nối các cảnh
 // và ghép audio cắt đúng đoạn, ra out/<mã>/hoat-hinh[-<từ>-<đến>].mp4. Cảnh đã có clip thì bỏ qua (--lai: render lại).
+// Render cả tập (không --canh) thì chèn màn hình miễn trừ ở đầu: file cố định public/brand/mien-tru.mp4 (scripts/mien-tru.mjs, thiếu thì tự xuất)
+// và ghi lại chapters.txt cộng thêm độ dài màn hình đó; tắt bằng "mienTru": false trong episode.json hoặc --khong-mien-tru.
+// Bản từng đoạn (--canh, nguồn của TikTok) không có màn hình này.
 // Mốc cảnh lấy từ public/<mã>/cau.json (scripts/moc-cau.mjs). Audio mặc định: public/<mã>/tron.wav (tron-am), rồi giong.wav (moc-cau --giong-that), rồi giong-tam.wav.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +11,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
+import {epPaths, CHANNEL} from './lib/paths.mjs';
 
 const args = process.argv.slice(2);
 const ma = args.find((a) => !a.startsWith('--'));
@@ -53,13 +57,51 @@ for (const {id, comp} of ds) {
   console.log(`\rcảnh ${id}: ${(comp.durationInFrames / fps).toFixed(0)} giây phim, render ${s.toFixed(0)} giây (${(comp.durationInFrames / s).toFixed(1)} khung/giây)`);
 }
 
+// màn hình miễn trừ: chỉ bản cả tập (YouTube), lấy từ file cố định; đưa hình về đúng chuẩn clip cảnh để nối không mã hóa lại
+const E = epPaths(ma);
+const ep = JSON.parse(fs.readFileSync(E.json, 'utf8'));
+const coMienTru = !opt.canh && !('khong-mien-tru' in opt) && ep.mienTru !== false;
+const fileMienTru = path.join('public', 'brand', 'mien-tru.mp4');
+let mienTru = 0;
+if (coMienTru) {
+  if (!fs.existsSync(fileMienTru)) {
+    console.log(`chưa có ${fileMienTru}, xuất bằng scripts/mien-tru.mjs`);
+    const x = spawnSync('node', ['scripts/mien-tru.mjs'], {stdio: 'inherit'});
+    if (x.status !== 0) process.exit(x.status ?? 1);
+  } else if (fs.statSync(path.join(CHANNEL, 'channel.json')).mtimeMs > fs.statSync(fileMienTru).mtimeMs) {
+    console.warn(`chú ý: channel.json sửa sau ${fileMienTru}; nếu đã đổi chữ miễn trừ thì chạy lại node scripts/mien-tru.mjs`);
+  }
+  const x = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', fileMienTru, '-an', '-vf', `scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=${fps},format=yuv420p`,
+    '-c:v', 'libx264', '-profile:v', 'high', '-crf', '18', '-video_track_timescale', '90000', path.join(ra, 'mien-tru.mp4')], {stdio: 'inherit'});
+  if (x.status !== 0) process.exit(x.status ?? 1);
+  mienTru = Number(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(ra, 'mien-tru.mp4')]).stdout.toString());
+  console.log(`màn hình miễn trừ: ${mienTru.toFixed(2)} giây`);
+}
+
 // nối và ghép audio
 const danhSach = path.join(ra, 'noi.txt');
-fs.writeFileSync(danhSach, ds.map(({id}) => `file 'canh-${String(id).padStart(2, '0')}.mp4'`).join('\n'));
+fs.writeFileSync(danhSach, [...(coMienTru ? ['mien-tru.mp4'] : []), ...ds.map(({id}) => `canh-${String(id).padStart(2, '0')}.mp4`)].map((f) => `file '${f}'`).join('\n'));
 const dai = ds.reduce((a, d) => a + d.comp.durationInFrames, 0) / fps;
 const ten = opt.canh ? `hoat-hinh-${ds[0].id}-${ds.at(-1).id}.mp4` : 'hoat-hinh.mp4';
 const out = path.join('out', ma, ten);
+// có màn hình miễn trừ: audio = tiếng gõ (đệm im lặng cho đủ độ dài màn hình) nối với giọng kể
+const am = coMienTru
+  ? ['-i', fileMienTru, '-filter_complex',
+    `[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${mienTru},apad=whole_dur=${mienTru}[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[a0][a1]concat=n=2:v=0:a=1[a]`,
+    '-map', '0:v', '-map', '[a]']
+  : ['-map', '0:v', '-map', '1:a'];
 const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', danhSach, '-ss', String(batDau / fps), '-t', String(dai), '-i', path.join('public', giong),
-  '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], {stdio: 'inherit'});
+  ...am, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], {stdio: 'inherit'});
 if (r.status !== 0) process.exit(r.status ?? 1);
-console.log(`đã ghi ${out} (${(dai / 60).toFixed(1)} phút, ${cau.length} câu trong cau.json)`);
+console.log(`đã ghi ${out} (${((dai + mienTru) / 60).toFixed(1)} phút, ${cau.length} câu trong cau.json)`);
+// mốc chương cho mô tả YouTube: giây câu đầu mỗi chương trong cau.json (đúng dòng thời gian của bản hoạt hình),
+// cộng độ dài màn hình miễn trừ; tên chương lấy từ episode.json. Ghi đè chapters.txt của build-audio (mốc audio cũ).
+if (coMienTru && ep.chapters?.length) {
+  const dau = {};
+  for (const c of cau) if (!(c.ch in dau)) dau[c.ch] = c.start;
+  const ts = (s) => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = String(s % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${String(m).padStart(2, '0')}:${x}`; };
+  fs.mkdirSync(E.out, {recursive: true});
+  fs.writeFileSync(path.join(E.out, 'chapters.txt'), ep.chapters.map((c, i) => `${ts(i === 0 ? 0 : (dau[i + 1] ?? c.startSec) + mienTru)} ${c.title}`).join('\n') + '\n');
+  console.log(`mốc chương (đã cộng ${mienTru.toFixed(1)} giây miễn trừ): ${path.join(E.out, 'chapters.txt')}`);
+}

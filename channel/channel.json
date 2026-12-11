@@ -11,7 +11,13 @@
   "voice": {
     "speed": 1.1
   },
-  "watermark": "brand/watermark.png",
   "logo": "brand/logo-cua.webp",
-  "thumbFrame": "brand/bia-nen.webp"
+  "thumbFrame": "brand/bia-nen.webp",
+  "mienTru": {
+    "tieuDe": "{name}",
+    "doan": [
+      "Những câu chuyện ở đây đều do kênh sáng tác, để kể cho nhau nghe lúc nửa đêm.",
+      "Nhân vật và sự việc không có thật. Địa danh, phong tục chỉ là phông nền, không nhắm tới bất kỳ ai, bất kỳ vùng đất nào."
+    ]
+  }
 }

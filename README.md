@@ -1,20 +1,20 @@
 # Nửa Đêm Gõ Cửa
 
-Kênh audio truyện **linh dị**, **huyền môn** và **phá án tâm linh**: giọng đọc AI kể truyện trên nền footage dễ xem, dựng tự động bằng [Remotion](https://www.remotion.dev).
+Kênh audio truyện **linh dị**, **huyền môn** và **phá án tâm linh**: giọng đọc AI kể truyện kèm hoạt hình 2D nét phẳng vẽ bằng code, dựng bằng [Remotion](https://www.remotion.dev).
 
 Mỗi truyện ra:
 - 1 video YouTube ngang 1920×1080, dài 30–60 phút.
-- 3 phần TikTok dọc 1080×1920, mỗi phần 5–9 phút.
-- Ảnh bìa YouTube và bìa từng phần TikTok.
+- Các phần TikTok dọc 1080×1920, mỗi phần khoảng 15 phút.
+- Ảnh bìa YouTube và bìa từng phần TikTok (vẽ bằng code).
 
 Làm việc cùng Claude Code: bạn nói truyện nào, Claude đọc hướng dẫn trong repo và làm từng bước, chỉ hỏi bạn ở các điểm cần duyệt.
 
 ## Cài đặt
 
-Cần: Node.js ≥ 22.18, ffmpeg (kèm ffprobe), yt-dlp, Git, tài khoản [GenMax](https://genmax.io).
+Cần: Node.js ≥ 22.18, ffmpeg (kèm ffprobe), Git, tài khoản [GenMax](https://genmax.io).
 
 ```bash
-brew install node ffmpeg yt-dlp git
+brew install node ffmpeg git
 npm install
 cp .env.example .env      # điền GENMAX_API_KEY và VOICE_ID
 npm run typecheck         # không báo lỗi là ổn
@@ -34,8 +34,7 @@ Mở thư mục bằng Claude Code rồi nói:
 | 3 | Viết chương | Chương 1 |
 | 4 | Soát chữ cho giọng đọc | |
 | 5 | Gen giọng | Giọng, nghe thử chương 1 |
-| 6 | Footage | Danh sách clip trước khi tải |
-| 7 | Dựng, render | Ảnh nhân vật cho bìa (bạn tự tìm hoặc tạo) |
+| 6 | Dựng, render | Xem chương 1 dựng xong trước khi dựng tiếp |
 
 Chi tiết từng bước: [SKILL.md](SKILL.md).
 
@@ -64,14 +63,14 @@ SKILL.md, CLAUDE.md   quy trình cho Claude
 references/           hướng dẫn chi tiết theo bước
 stories/              kho truyện nguồn + danh mục, series, các tập
 episodes/<thể-loại>/<mã>-slug/   mọi thứ của một tập
-channel/              thương hiệu, logo, nguồn footage
+channel/              thương hiệu, logo
 research/             phân tích kênh cùng thể loại
 scripts/              script dùng chung
-src/                  code Remotion
-public/footage/<tag>/ kho footage (ngoài git)
+src/                  code Remotion: hoạt hình, kho hình vẽ bằng code, cảnh từng tập
+art/                  sổ vai, hướng dẫn kho hình
 ```
 
-**Không nằm trong git** (nặng hoặc dựng lại được): `node_modules/`, `.env`, `raw/`, `.tmp/`, `public/` (trừ `public/brand/`), `research/data/`, audio và video trong các tập. Máy mới cần tải lại footage theo `public/footage/<tag>/sources.txt` và gen lại giọng.
+**Không nằm trong git** (nặng hoặc dựng lại được): `node_modules/`, `.env`, `raw/`, `.tmp/`, `public/` (trừ `public/brand/`), `research/data/`, audio và video trong các tập. Máy mới cần gen lại giọng và render lại.
 
 ## Gặp lỗi
 

@@ -8,7 +8,7 @@
 //   tay       nhịp khó: component tự viết, vẫn dùng Khung để có người, nền, máy quay
 // Chữ tiếng động và hiệu ứng khác gắn lên mọi khuôn qua trường `them`.
 import React from 'react';
-import {AbsoluteFill, interpolate, random, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {Canh, type MocMay} from '../Canh';
 import {chuTay} from '../GiayViet';
 import {clamp, ease, theoMoc, type Moc} from '../dong';
@@ -16,13 +16,14 @@ import {Den, Tro, Vat, rungVat} from '../hieu-ung';
 import {NguoiPhang, gocToi, type DoCam} from './NguoiPhang';
 import {BanTayCan, HaiTayNam, type PropsBanTay} from './ban-tay';
 import {DAO_CU} from './dao-cu';
+import {DoCodeC, DcCodeC} from './do-code';
 import {tinhHinh} from './ao';
 import {DOAN} from './vai';
 import {BongHoiUc, ChuBat, VetMui} from './hieu-ung-phang';
 import {VIEN} from './toc';
 import {
   gocDau, mapTay, mayTrong, useNhip, xTai,
-  type Cam, type ChiTiet, type DanCanh, type Do, type Nguoi, type Nhip, type NhipChung, type NhipProps, type Tam, type Tg, type Them, type Toi, type VatLon,
+  type ChiTiet, type DanCanh, type Do, type Nhip, type NhipChung, type NhipProps, type Tam, type Tg, type Them, type Toi, type VatLon,
 } from './nhip';
 
 export {GheGo, ChuoiHat, PhongBiNen} from './dao-cu';
@@ -197,7 +198,7 @@ export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may, locThem = '', a
   const vatTheo = Object.entries(dan.vat ?? {});
   return (
     <>
-      <Canh nen={nen ?? dan.nen} gio={gio ?? dan.gio ?? 'dem'} locNen={`${dan.loc ?? ''} ${locThem}`.trim()} moc={may} mo={mo}
+      <Canh nen={nen ?? dan.nen} gio={gio ?? dan.gio ?? 'dem'} thoiTiet={dan.thoiTiet} locNen={`${dan.loc ?? ''} ${locThem}`.trim()} moc={may} mo={mo}
         rung={(nhip.rung ?? []).map(at)} sau={dan.sau} man={<LopThem them={nhip.them} lop="man" />}>
         {vatTheo.filter(([, v]) => !v.truoc).map(([k, v]) => veVat(k, v))}
         {sapXep.map(ve)}
@@ -220,8 +221,16 @@ const VatTheo: React.FC<{v: VatLon; x: number | Moc; y: number; hien?: [number, 
     const loc = sa === 1 ? v.loc : `${v.loc ?? ''} brightness(${sa})`.trim();
     return <Vat src={v.src} x={X} y={y} cao={v.cao ?? 300} lat={v.lat} xoay={goc} loc={loc} mo={op} bong={v.bong ?? 0} />;
   }
-  const C = v.C!;
-  return <svg width={1} height={1} style={{position: 'absolute', left: X, top: y, overflow: 'visible', opacity: op, filter: sa === 1 ? undefined : `brightness(${sa})`}}><g transform={`rotate(${goc})`}><C /></g></svg>;
+  const C = v.C ?? (v.do ? DoCodeC(v.do, v.cao) : v.dc ? DcCodeC(v.dc, v.s) : null);
+  if (!C) throw new Error('Đồ vật thiếu src, C, do hoặc dc');
+  const loc = `${v.loc ?? ''} ${sa === 1 ? '' : `brightness(${sa})`}`.trim() || undefined;
+  const bong = v.bong ?? 0;
+  return (
+    <svg width={1} height={1} style={{position: 'absolute', left: X, top: y, overflow: 'visible', opacity: op, filter: loc}}>
+      {bong ? <ellipse cx={0} cy={0} rx={bong / 2} ry={bong * 0.04} fill="rgba(0,0,0,0.35)" /> : null}
+      <g transform={`rotate(${goc})${v.lat ? ' scale(-1 1)' : ''}`}><C /></g>
+    </svg>
+  );
 };
 
 // ---------------------------------------------------------------- máy quay mặc định

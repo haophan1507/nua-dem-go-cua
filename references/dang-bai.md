@@ -35,33 +35,21 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 | Vùng | Nội dung |
 |---|---|
 | Nền | Gần đen `#07070B`, ánh đỏ góc dưới trái, ánh xanh góc trên phải, khói mờ, vòng bát quái rất mờ sau cột chữ |
-| Phải ~60% | Ảnh nhân vật (`thumbBg`) tràn mép phải, trên, dưới, mờ dần sang trái; mặt đặt bằng `thumbFace` (mục Neo mặt), nằm quanh (1.000, 300) |
+| Phải ~60% | Ảnh nhân vật (vẽ bằng code qua `thumbCode`) tràn mép phải, trên, dưới, nằm quanh (1.000, 300) |
 | Trái: nhãn | `thumbTag` (mặc định "Truyện linh dị" cho `ld`, "Huyền môn" cho `hm`, "Phá án" cho `pa`), chữ nhỏ giãn, chấm đỏ và xanh hai bên |
 | Trái: tên truyện | `thumbText`: in hoa, Oswald đậm, trắng, bóng đen; `*cụm*` đỏ có quầng sáng (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 4 dòng) |
 | Trái: đáy | Logo + tên kênh |
 | Góc dưới phải | Thuộc ảnh; YouTube đặt nhãn thời lượng ở đây, không đặt chi tiết quan trọng |
 
-### Neo mặt
+### Ảnh nhân vật (vẽ bằng code)
 
-`"thumbFace": "x% y%"` = tâm mặt đo trên ảnh gốc; bìa đặt điểm đó vào (1.000, 300) trên bìa YouTube và (540, 1.400) trên bìa TikTok. `thumbZoom` (mặc định 1) = bề rộng ảnh / bề rộng ô ảnh 760 px; `coverZoom` (mặc định 1,1) cho bìa TikTok (ô ảnh 1.080 px); `coverFace` để khác vị trí ở bìa TikTok. Zoom nhỏ nhất mà ảnh vẫn phủ kín ô, xem trước: `npx remotion still src/index.ts Thumbnail out.png --props=<episode.json>`.
+Ảnh nhân vật trên bìa vẽ bằng code: `"thumbCode": "<mã>"` trong `episode.json`, bìa là một component trong `src/tap/bia-code.tsx` (nhận `doc` để vẽ bản dọc TikTok; khung 760×720 cho YouTube, 1080×960 cho TikTok). Mẫu: bìa ld001. Tập mới vẽ thêm một component và đặt `thumbCode` (chưa đặt thì chưa render được bìa). Tiêu chí:
+1. **Một khoảnh khắc chính của truyện, ban đêm**: nhân vật chính lo sợ, thứ ma quái phía sau (hồn ma xanh lạnh, vật trung tâm như kiệu hoa), có điểm đỏ hoặc lửa hợp tông kênh.
+2. **Đúng truyện**: vai, trang phục, đồ vật đúng như trong các cảnh.
+3. **Rõ ở cỡ nhỏ**: mặt nhân vật chính to, nằm quanh giữa phần ảnh; vật trung tâm thấy được trọn hình dạng.
+4. Bản YouTube chỉ thấy khoảng 560 px bên phải của khung (phần trái mờ dần dưới mép mực); đừng đặt thứ quan trọng sát mép trái.
+5. Không chữ trên ảnh.
 
-### Ảnh nhân vật
-
-Người dùng tự tìm hoặc tự tạo ảnh. Tiêu chí:
-1. **Minh họa kiểu anime hoặc bán thực, tông tối**, một nhân vật chính diện: mỹ nữ ma mắt đỏ, thiên sư áo đen cầm bùa, đạo sĩ đội nón, cô dâu áo đỏ. Kiểu ảnh này phủ cả bốn kênh trong mẫu ở bìa; khung cắt từ footage không dùng.
-2. **Đúng truyện**: vật hoặc trang phục trên ảnh có trong truyện (bùa, chuông, hỉ phục, đèn lồng).
-3. **Rõ ở cỡ nhỏ**: mặt chiếm ≥ 1/3 chiều cao ảnh, mắt có thần; có điểm đỏ hoặc xanh hợp tông kênh.
-4. **Đặt được vào nửa phải**: ảnh dọc hoặc vuông từ 1.000 px, mặt ở nửa trên, không bị cắt; bìa TikTok chỉ thấy phần giữa và dưới của ảnh trong ô dưới.
-5. Không chữ, không logo lớn trên ảnh.
-
-Chuẩn hóa ảnh đã chọn: `node scripts/prep-thumb.mjs <mã> raw/anh.jpg` → `public/<mã>/thumb-bg.jpg`. Ghi nguồn ảnh vào `tap.md`.
-
-Prompt mẫu khi tự tạo ảnh AI (thay phần trong ngoặc):
-```
-Dark Chinese supernatural illustration, semi-realistic anime style, [a beautiful female ghost in a red wedding dress / a young Taoist exorcist in black robes holding a yellow talisman],
-[bối cảnh: red paper lanterns at night, misty temple, old graveyard], cinematic rim light in crimson red and cold blue, glowing eyes, smoke,
-face clearly visible, subject on the right half, upper body, no text, no watermark, 3:4 vertical
-```
 
 ### Kiểm tra trước khi tải lên
 
@@ -117,7 +105,7 @@ Chưa chốt. Gợi ý ban đầu: mỗi ngày 1 tập YouTube cùng giờ (kên
 ## 6. Khai báo AI và nội dung hàng loạt (YouTube)
 
 - **Phải khai báo** ("AI use" trong Studio) khi cảnh trông thật mà chưa từng xảy ra, làm người thật nói hoặc làm điều họ không làm. **Không cần** khi dùng AI viết kịch bản, tiêu đề, bìa minh họa, hoặc giọng đọc tổng hợp kể truyện hư cấu. Kiểm tra lại trước khi đăng tập đầu (support.google.com/youtube/answer/14328491).
-- Quy tắc kiếm tiền yêu cầu nội dung không hàng loạt, giống nhau: mô tả riêng mỗi video, đổi footage và cách mở giữa các tập, kịch bản viết lại bằng lời kể riêng (`van-phong.md`) (support.google.com/youtube/answer/1311392).
+- Quy tắc kiếm tiền yêu cầu nội dung không hàng loạt, giống nhau: mô tả riêng mỗi video, đổi cảnh dựng và cách mở giữa các tập, kịch bản viết lại bằng lời kể riêng (`van-phong.md`) (support.google.com/youtube/answer/1311392).
 
 ## 7. Trước khi bấm đăng
 

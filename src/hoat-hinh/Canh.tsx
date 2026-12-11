@@ -1,9 +1,15 @@
 // Khung một cảnh hoạt hình: nền, máy quay trôi có thị sai, chỉnh màu, cận cảnh chèn, góc tối và hạt nhiễu.
 // Thứ tự lớp (edit-yeu-cau.md, Chuyển động): nền, nhân vật và đạo cụ (children), hiệu ứng trước mặt (truoc), chỉnh màu, cận cảnh, hạt nhiễu và góc tối.
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, interpolate, random, useCurrentFrame} from 'remotion';
 import {useCanh} from './cau';
 import {clamp, ease} from './dong';
+import {NenCode} from './phang/canh/NenCode';
+import {laBoiCanhCode} from './phang/canh/ds-canh';
+import {BangMau, type ThoiTiet} from './phang/canh/mau';
+
+// Bộ lọc nền cho bối cảnh code: bỏ blur (chỉ dành cho nền ảnh vẽ kỹ), giữ sáng tối, sepia của hồi ức.
+const locCode = (loc: string) => loc.replace(/blur\([^)]*\)/g, '').trim() || undefined;
 
 // Máy quay: các mốc [khung hình, độ phóng, tâm x, tâm y] trên sân khấu 1920×1080, nội suy mềm giữa hai mốc.
 export type MocMay = [number, number, number, number];
@@ -34,12 +40,20 @@ const MAU: Record<Gio, {lop: string; mo: number; loc: string}> = {
   chieu: {lop: 'rgba(90,50,30,1)', mo: 0.12, loc: 'saturate(0.9)'},
 };
 
+// Bối cảnh code đã tự đổi màu theo giờ: lớp phủ chỉ còn nhẹ để người hòa cùng ánh sáng cảnh
+const MAU_CODE: Record<Gio, {lop: string; mo: number; loc: string}> = {
+  dem: {lop: 'rgba(18,26,58,1)', mo: 0.14, loc: 'none'},
+  ngay: {lop: 'rgba(60,50,40,1)', mo: 0, loc: 'none'},
+  chieu: {lop: 'rgba(90,50,30,1)', mo: 0.08, loc: 'none'},
+};
+
 // Cận cảnh: ảnh (src) hoặc khung tự vẽ bằng code (noi). s: độ phóng đầu, cuối; tam: tâm phóng.
 export type CanCanh = {src?: string; noi?: React.ReactNode; tu: number; den: number; s?: [number, number]; tam?: string; loc?: string};
 
 export const Canh: React.FC<{
-  nen: string; // đường dẫn trong public/
+  nen: string; // mã bối cảnh code (phang/canh/ds-canh.tsx) hoặc đường dẫn ảnh trong public/ (cũ, bỏ khi ld001 chuyển xong)
   gio?: Gio;
+  thoiTiet?: ThoiTiet; // chỉ cho bối cảnh code
   locNen?: string; // filter CSS thêm cho nền (đổi đêm thành ngày...)
   moc?: MocMay[];
   rung?: number[]; // khung hình rung khung (cửa sập, va đập)
@@ -50,12 +64,14 @@ export const Canh: React.FC<{
   sau?: React.ReactNode; // lớp ngay trên nền, dưới nhân vật (quầng sáng, vệt nắng)
   mo?: [boolean, boolean]; // mờ dần vào, ra; false khi cảnh trước hoặc sau cùng chỗ, nối liền
   children?: React.ReactNode;
-}> = ({nen, gio = 'dem', locNen = '', moc, rung = [], toi, canCanh = [], truoc, sau, man, mo: moVR = [true, true], children}) => {
+}> = ({nen, gio = 'dem', thoiTiet = 'quang', locNen = '', moc, rung = [], toi, canCanh = [], truoc, sau, man, mo: moVR = [true, true], children}) => {
   const frame = useCurrentFrame();
   const {dur} = useCanh();
   const m = may(frame, moc ?? [[0, 1, 960, 540], [dur, 1.06, 900, 520]]);
   const r = rung.reduce((a, f) => a + (frame >= f && frame < f + 6 ? (random(`rung-${f}-${frame}`) - 0.5) * 12 * (1 - (frame - f) / 6) : 0), 0);
-  const tg = MAU[gio];
+  const code = laBoiCanhCode(nen);
+  if (!code) throw new Error(`Bối cảnh "${nen}" không có trong kho code (canh/ds-canh.tsx); từ 2026-12-12 không dùng ảnh nền`);
+  const tg = code ? MAU_CODE[gio] : MAU[gio];
   const mo = Math.min(moVR[0] ? interpolate(frame, [0, 10], [0, 1], clamp) : 1, moVR[1] ? interpolate(frame, [dur - 12, dur], [1, 0], clamp) : 1);
   const den = toi ? interpolate(frame, toi.map((t) => t[0]), toi.map((t) => t[1]), clamp) : 0;
   const cc = canCanh.find((c) => frame >= c.tu && frame < c.den);
@@ -64,10 +80,11 @@ export const Canh: React.FC<{
       <AbsoluteFill style={{opacity: mo}}>
         <AbsoluteFill style={{filter: tg.loc}}>
           <Lop d={0.75} m={m} rung={r * 0.8}>
-            <Img src={staticFile(nen)} style={{position: 'absolute', left: -96, top: -54, width: 2112, height: 1188, objectFit: 'cover', filter: locNen || undefined}} />
+            <div style={{position: 'absolute', inset: 0, filter: locCode(locNen)}}><NenCode ma={nen} gio={gio} tt={thoiTiet} /></div>
           </Lop>
           <Lop d={0.9} m={m} rung={r * 0.9}>{sau}</Lop>
-          <Lop d={1} m={m} rung={r}>{children}</Lop>
+          <Lop d={1} m={m} rung={r}><BangMau gio={gio} tt={thoiTiet}>{children}</BangMau></Lop>
+          {code ? <Lop d={1} m={m} rung={r}><NenCode ma={nen} gio={gio} tt={thoiTiet} lop="truoc" /></Lop> : null}
           <Lop d={1.25} m={m} rung={r * 1.2}>{truoc}</Lop>
           <AbsoluteFill style={{background: '#000', opacity: den}} />
           <AbsoluteFill style={{background: tg.lop, opacity: tg.mo, mixBlendMode: 'multiply'}} />
@@ -86,8 +103,7 @@ const ChenCanCanh: React.FC<{c: CanCanh; frame: number}> = ({c, frame}) => {
   const s = interpolate(frame, [c.tu, c.den], [a, b], {...clamp, easing: ease});
   return (
     <AbsoluteFill style={{backgroundColor: '#000', overflow: 'hidden'}}>
-      {c.src ? <Img src={staticFile(c.src)} style={{width: '100%', height: '100%', objectFit: 'cover', scale: String(s), transformOrigin: c.tam ?? '50% 50%', filter: c.loc}} />
-        : <AbsoluteFill style={{scale: String(s), transformOrigin: c.tam ?? '50% 50%'}}>{c.noi}</AbsoluteFill>}
+      <AbsoluteFill style={{scale: String(s), transformOrigin: c.tam ?? '50% 50%'}}>{c.noi}</AbsoluteFill>
       <AbsoluteFill style={{background: 'rgba(18,26,58,1)', opacity: 0.12, mixBlendMode: 'multiply'}} />
     </AbsoluteFill>
   );

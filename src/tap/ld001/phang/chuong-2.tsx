@@ -2,7 +2,7 @@
 // Mỗi cảnh là một dàn cảnh (DAN*) và một mảng nhịp (NHIP*). Thời điểm chỉ neo vào câu kể.
 // Quy ước cho script xem ảnh tĩnh: mỗi nhịp viết dạng `neo: '...', [lech: n,] ten: '...'`, mỗi cảnh mở bằng `// @@canh N`.
 import React from 'react';
-import {Img, staticFile, useCurrentFrame} from 'remotion';
+import {useCurrentFrame} from 'remotion';
 import {TayTronCan, HaiTayNam} from '../../../hoat-hinh/phang/ban-tay';
 import {ChuoiHat, DonDatHang, GiayGiayTheu, PhongBiNen, XoGo} from '../../../hoat-hinh/phang/dao-cu';
 import {NguoiPhang as Nguoi, type BieuCam} from '../../../hoat-hinh/phang/NguoiPhang';
@@ -10,14 +10,15 @@ import {CanhNhip, ketThuc, useNhip, type DanCanh, type Di, type Khoang, type Nhi
 import {canMat, canVat, diQua, dungNoi, hoiUc, type DongGiay, type ThamDungNoi} from '../../../hoat-hinh/phang/khuon';
 import {DOAN, type VaiPhang} from '../../../hoat-hinh/phang/vai';
 import type {TuThe} from '../../../hoat-hinh/phang/ao';
-import {DAN_CUOI_CANH4} from './chuong-1';
+import {KieuHoa} from '../../../hoat-hinh/phang/canh/khoi/do-lon-2';
+import {DAN_CUOI_CANH4, OToLat} from './chuong-1';
 
 const DONG = 'dong';
 const LUONG = 'luong';
 const TAN = 'tan';
 const QG = 'qg';
 const Y = 1030;
-const NEN_TIEM = 'kho/nen/nen-tiem-chay-dem.webp';
+const NEN_TIEM = 'tiem-chay';
 const BuiNang: Them = {loai: 'tro', so: 25, mau: 'rgba(255,250,230,0.8)', seed: 'bui-nang-c2', vung: [500, 300, 1600, 1000]};
 
 // Xô của bác Lương có một vết nứt dọc thân, giữ cùng nét vẽ với đạo cụ chung.
@@ -133,11 +134,11 @@ const CauCaNam: React.FC = () => (
   </>
 );
 
-// Kiệu mới trong lời ông Tần: ảnh kho là kiệu cháy nửa, nên chỉ cắt lấy mặt trước còn nguyên.
+// Kiệu mới trong lời ông Tần: kiệu hoa giấy còn nguyên vẹn, vẽ bằng code.
 const KieuNguyen: React.FC = () => (
-  <div style={{position: 'absolute', left: 95, top: 50, width: 300, height: 400, overflow: 'hidden'}}>
-    <Img src={staticFile('ld001/kieu-hoa.webp')} style={{position: 'absolute', left: 0, top: 0, width: 640}} />
-  </div>
+  <svg width={300} height={400} viewBox="-290 -650 580 660" style={{position: 'absolute', left: 95, top: 50, overflow: 'visible'}}>
+    <KieuHoa chay={0} />
+  </svg>
 );
 
 // ======================================================================== cảnh 5: bác Lương
@@ -211,6 +212,28 @@ export const NHIP5: Nhip[] = [
 export const Canh5: React.FC = () => <CanhNhip dan={DAN5} nhip={NHIP5} mo={[false, false]} />;
 const DAN_CUOI_CANH5 = ketThuc(DAN5, NHIP5);
 
+// Hai bên đường: sạp hạ cửa (tấm chắn trượt xuống), người bán đứng nền cúi đầu, không ai ngẩng lên.
+const DamDongCui: React.FC = () => {
+  const f = useCurrentFrame();
+  const ha = (t0: number, cao: number) => Math.min(1, Math.max(0, (f - t0) / 22)) * cao;
+  return (
+    <>
+      <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}>
+        {[[110, 20], [1480, 60], [1690, 95]].map(([x, t], k) => (
+          <g key={k}>
+            <rect x={x} y={520} width={170} height={18} fill="#4b3526" stroke="#1b1414" strokeWidth={5} />
+            <rect x={x + 6} y={538} width={158} height={ha(t, 250)} fill="#6b4a33" stroke="#1b1414" strokeWidth={5} />
+          </g>
+        ))}
+      </svg>
+      {[[330, 0, 'dv-dan-lang-nu'], [520, 18, 'dv-dan-lang-nam'], [1380, 40, 'dv-dan-lang-nam']].map(([x, t, vai], k) => (
+        <Nguoi key={k} x={x as number} y={800} s={0.62} vai={vai as string} seed={`ban-cui-${k}`} quay={0.2} nhin={0} bieu={[[0, 'buon']]}
+          cui={[[0, 0], [(t as number) + 6, 0], [(t as number) + 26, 1]]} tayT={25} tayP={25} />
+      ))}
+    </>
+  );
+};
+
 // ======================================================================== cảnh 6: ông Tần tới tiệm
 const DAN6: DanCanh = {
   ...DAN_CUOI_CANH5,
@@ -221,7 +244,7 @@ const DAN6: DanCanh = {
   },
   vat: {
     ...DAN_CUOI_CANH5.vat,
-    xe: {src: 'kho/dc/bang-09-3.webp', x: 2900, y: Y + 5, cao: 440, bong: 1200, an: true},
+    xe: {C: OToLat(440), x: 2900, y: Y + 5, an: true},
     ghe: {C: Ghe, x: 1150, y: Y, an: true},
     ban: {C: BanGoAmKhoi, x: 930, y: Y - 40},
     phongBi: {C: PhongBiNen, x: 930, y: Y - 258, an: true},
@@ -233,7 +256,11 @@ export const NHIP6: Nhip[] = [
   dungNoi({neo: 'Tiếng phanh xe', ten: 'tiếng phanh ngoài chợ', tam: [DONG], phong: [1.2, 1.3], cang: true, rung: [0],
     nguoi: {dong: {giat: [0], bieu: 'lo', nhin: 1}}, them: [BuiNang]}),
   diQua({neo: 'Chiếc xe đen chạy chậm', ten: 'xe đen dừng trước tiệm', tam: [DONG, 'xe'], phong: [1.0, 1.05],
-    nguoi: {xe: {di: {x: 1830, tu: 0.1, den: 1.9, vao: true}}, dong: {nhin: 1}}, them: [BuiNang]}),
+    nguoi: {xe: {di: {x: 1830, tu: 0.1, den: 1.4, vao: true}}, dong: {nhin: 1}}, them: [BuiNang]}),
+  dungNoi({neo: 'Hai bên đường', ten: 'sạp hàng hạ cửa, người bán cúi đầu', tam: [DONG], phong: [1.0, 1.08], giua: <DamDongCui />,
+    nguoi: {dong: {nhin: 1, nhinY: 0.3, bieu: 'lo'}}, them: [BuiNang]}),
+  dungNoi({neo: 'Chiếc xe dừng ngay trước tiệm', ten: 'xe dừng ngay trước tiệm', tam: [DONG, 'xe'], phong: [1.12, 1.2],
+    nguoi: {dong: {nhin: 1, bieu: 'lo', giat: [0.1]}}, them: [BuiNang]}),
   dungNoi({neo: 'Người quản gia mở cửa', ten: 'quản gia mở cửa sau', tam: [DONG, QG], phong: [1.08, 1.14],
     nguoi: {qg: {di: {x: 1700, tu: 0.1, den: 1.0, vao: true}, tayT: 45}, dong: {nhin: 1}}, them: [BuiNang]}),
   tanDung({neo: 'Một người đàn ông bước xuống', ten: 'ông Tần bước xuống xe', tam: [DONG, TAN], phong: [1.05, 1.12],
@@ -261,10 +288,8 @@ export const NHIP6: Nhip[] = [
     nguoi: {dong: {bieu: 'so', nhin: 1, moHoi: true}}, them: [BuiNang]}),
   tanDung({neo: 'Ông bước vào tiệm', ten: 'ông Tần bước vào tiệm', tam: [DONG, TAN], phong: [1.02, 1.08],
     doi: {qg: {an: true}}, tan: {...TAN_CUA, di: {x: 1150, tu: 0.1, den: 2.0}}, nguoi: {dong: {nhin: 1}}, them: [BuiNang]}),
-  tanDung({neo: 'Ông nhìn cái mái sập', ten: 'nhìn mái sập vách đen', tam: [1100, 650], tam1: [1100, 390], phong: [1.08, 1.18],
-    tan: {...TAN_DUNG, nhinY: -1}, nguoi: {dong: {nhinY: -0.8}}, them: [BuiNang]}),
-  tanDung({neo: 'Tiếc quá, ông nói', ten: 'tiếc quá', tam: [DONG, TAN], phong: [1.25, 1.34],
-    tan: {...TAN_DUNG, bieu: 'buon', noi: ['Tiếc quá, ông nói']}, nguoi: {dong: {nhin: 1}}, them: [BuiNang]}),
+  tanDung({neo: 'Ông bước vào tiệm', lech: 1.4, ten: 'nhìn quanh mái sập vách đen, tiếc nuối', tam: [1100, 650], tam1: [1100, 390], phong: [1.08, 1.18],
+    tan: {...TAN_DUNG, nhinY: -1, bieu: 'buon'}, nguoi: {dong: {nhinY: -0.8}}, them: [BuiNang]}),
   tanDung({neo: 'Cha cô là bậc thầy', ten: 'cha cô là bậc thầy', tam: [DONG, TAN], phong: [1.3, 1.38],
     tan: {...TAN_DUNG, bieu: 'buon', noi: ['Cha cô là bậc thầy']}, nguoi: {dong: {nhin: 1, bieu: 'buon'}}, them: [BuiNang]}),
   tanDung({neo: 'Cả trấn này không ai', ten: 'không ai đẹp bằng cha', tam: [DONG, TAN], phong: [1.25, 1.34],
@@ -287,12 +312,14 @@ export const NHIP6: Nhip[] = [
     tan: {...TAN_NGOI, bieu: 'buon', quay: -0.35, nhin: -0.5, noi: ['Tôi là người cha']}, them: [BuiNang]}),
   tanDung({neo: 'Tôi không chịu nổi', ten: 'không nỡ con đi không ai đón', tam: [DONG, TAN], phong: [1.25, 1.35],
     tan: {...TAN_NGOI, bieu: 'buon', noi: ['Tôi không chịu nổi']}, nguoi: {dong: {nhin: 1}}, them: [BuiNang]}),
-  tanDung({neo: 'Tôi muốn gả nó', ten: 'muốn gả con đàng hoàng', tam: [DONG, TAN], phong: [1.22, 1.32],
-    tan: {...TAN_NGOI, noi: ['Tôi muốn gả nó']}, nguoi: {dong: {nhin: 1}}, them: [BuiNang]}),
-  hoiUc({neo: 'Một lễ cưới âm', ten: 'đủ kiệu đủ cô dâu', kieu: 'bong', quanh: DONG, dx: 330, dy: -250, r: 220, noi: <KieuNguyen />, tam: [DONG, TAN], phong: [1.12, 1.18],
-    an: [TAN], giua: <OngTan {...TAN_NGOI} noi={[['Một lễ cưới âm', 0, -2.8]]} />, nguoi: {dong: {nhin: 1, bieu: 'lo'}}, them: [BuiNang]}),
-  tanDung({neo: 'Một lễ cưới âm', lech: 3.0, ten: 'đúng hạ nguyên', tam: [DONG, TAN], phong: [1.2, 1.3],
-    tan: {...TAN_NGOI, noi: [['Một lễ cưới âm', 3.0, 0]]}, nguoi: {dong: {nhin: 1}}, them: [BuiNang]}),
+  tanDung({neo: 'Thầy bói xem cho thằng bé', ten: 'thầy bói bảo làm lễ xung hỷ', tam: [DONG, TAN], phong: [1.22, 1.32],
+    tan: {...TAN_NGOI, noi: [['Thầy bói xem cho thằng bé', 0, -2.7]]}, nguoi: {dong: {nhin: 1}}, them: [BuiNang]}),
+  canMat({neo: 'Thầy bói xem cho thằng bé', lech: 2.7, ten: 'cưới vợ đẩy bệnh, cưới âm luôn', ai: DONG, phong: [2.0, 2.15],
+    nguoi: {dong: {bieu: 'lo', nhin: 1}}, them: [BuiNang]}),
+  hoiUc({neo: 'Đủ kiệu, đủ cô dâu', ten: 'đủ kiệu đủ cô dâu', kieu: 'bong', quanh: DONG, dx: 330, dy: -250, r: 220, noi: <KieuNguyen />, tam: [DONG, TAN], phong: [1.12, 1.18],
+    an: [TAN], giua: <OngTan {...TAN_NGOI} noi={[['Đủ kiệu, đủ cô dâu', 0, -1.6]]} />, nguoi: {dong: {nhin: 1, bieu: 'lo'}}, them: [BuiNang]}),
+  tanDung({neo: 'Đủ kiệu, đủ cô dâu', lech: 2.4, ten: 'đúng hạ nguyên, mười lăm tháng mười', tam: [DONG, TAN], phong: [1.2, 1.3],
+    tan: {...TAN_NGOI, noi: [['Đủ kiệu, đủ cô dâu', 2.4, 0]]}, nguoi: {dong: {nhin: 1}}, them: [BuiNang]}),
   tanDung({neo: 'Cả trấn này, tôi chỉ tin', ten: 'cận ông Tần: chỉ tin họ Mạc', tam: TAN, phong: [1.75, 1.85], an: [DONG, QG],
     tan: {...TAN_NGOI, quay: -0.35, nhin: -0.5, noi: ['Cả trấn này, tôi chỉ tin']}, them: [BuiNang]}),
   canMat({neo: 'Cưới âm, người ta còn gọi', ten: 'lời kể về minh hôn', ai: DONG, phong: [1.95, 2.05],
@@ -379,7 +406,7 @@ export const NHIP7: Nhip[] = [
     doi: {xe: {lat: true}, qg: {an: true}},
     nguoi: {xe: {di: {x: 3000, tu: 0.2, den: 3.8, ra: true}}, dong: {nhin: 1}},
     them: [BuiNang, {loai: 'mui', tu: 0.2, den: 3.8, x0: 1500, y0: 650, x1: 760, y1: 690, mau: 'rgba(210,190,150,0.4)', day: 4, so: 2, bien: 26, mo: 0.5, giua: 40}]}),
-  dungNoi({neo: 'Tôi đứng im rất lâu', ten: 'Đồng mở tờ giấy', tam: [DONG], phong: [1.25, 1.35],
+  dungNoi({neo: 'Tôi đứng im một lúc lâu', ten: 'Đồng mở tờ giấy', tam: [DONG], phong: [1.25, 1.35],
     nguoi: {dong: {tayP: [[0, 12], [0.8, 70]], nhinY: [[0.4, 0], [1.0, 0.8]], bieu: 'lo'}}, them: [BuiNang]}),
   canVat({neo: 'Một bản đơn đặt hàng', ten: 'đơn viết tay mực đen', nen: NEN_TIEM,
     vat: [{loai: 'giay', dong: DON_DONG, tieuDe: 'Đơn đặt hàng'}]}),

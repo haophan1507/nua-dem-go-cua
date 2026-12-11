@@ -6,7 +6,8 @@ import {BanTayCan, HaiTayNam, type DangTay} from './ban-tay';
 import {VIEN} from './toc';
 import {ease} from '../dong';
 import type {TuThe} from './ao';
-import {DOAN, MA_VAI} from './vai';
+import {DOAN, MA_VAI, NHOM_VAI, type KieuAo, type KieuPhuThan, type VaiPhang} from './vai';
+import {BC, BIEU_CAM_MA} from './bieu-cam';
 
 const NEN = '#8a8a8a';
 const CHU = '"Helvetica Neue", Helvetica, Arial, sans-serif';
@@ -18,12 +19,15 @@ const Nhan: React.FC<{x: number; y: number; w: number; dong1: string; dong2?: st
   </div>
 );
 
-// Bảng cả đoàn: 26 vai, 7 cột, đứng thẳng, nhìn thẳng, cùng một cỡ để thấy cao thấp
-export const BangDoanPhang: React.FC = () => {
-  const COT = 7, W = 2400 / COT, H = 380, S = 0.66;
+// Bảng cả đoàn: 7 cột, đứng thẳng, nhìn thẳng, cùng một cỡ để thấy cao thấp. nhom: 'cu' (26 vai gốc), 'tre', 'lon', 'nghe-ma', 'tat-ca'
+const COT_DOAN = 7, H_DOAN = 380;
+const dsVai = (nhom = 'cu') => MA_VAI.filter((m) => nhom === 'tat-ca' || NHOM_VAI[m] === nhom);
+export const tinhBangDoan = ({props}: {props: {nhom?: string}}) => ({height: Math.max(400, Math.ceil(dsVai(props.nhom).length / COT_DOAN) * H_DOAN + 60)});
+export const BangDoanPhang: React.FC<{nhom?: string}> = ({nhom = 'cu'}) => {
+  const COT = COT_DOAN, W = 2400 / COT, H = H_DOAN, S = 0.66;
   return (
     <AbsoluteFill style={{backgroundColor: NEN}}>
-      {MA_VAI.map((ma, i) => {
+      {dsVai(nhom).map((ma, i) => {
         const cx = (i % COT) * W + W / 2, hang = Math.floor(i / COT);
         const chan = hang * H + 330;
         return (
@@ -71,7 +75,7 @@ const Cheo: React.FC<{p: [number, number]}> = ({p}) => (
 
 // Bảng tư thế: hàng 1 bốn dáng và ba hướng mặt; hàng 2 bảy biểu cảm; hàng 3 ngồi, quỳ của ba vai và hồn ma.
 // Phần thêm (gói A1): hàng 4 nằm, chạy, ma có tro; hàng 5 cầm đồ, nắm tay, kiểm tọa độ tay; hàng 6 bàn tay cận cảnh.
-// Cao cả bảng 2560: Root cần Still BangTuThePhang cao 2560 (đang đặt 1200 cho ba hàng đầu).
+// Hàng 7, 8 (2026-12-11): 11 tư thế thêm. Cao cả bảng 3800: Root đặt Still BangTuThePhang cao 3800.
 export const BangTuThePhang: React.FC = () => {
   const dong = 'dv-co-gai-tre';
   const hang1: O[] = [
@@ -167,6 +171,131 @@ export const BangTuThePhang: React.FC = () => {
           </>
         );
       })()}
+      {/* hàng 7, 8: tư thế thêm (2026-12-11) */}
+      {(() => {
+        const dongV = DOAN[dong];
+        const r7 = 7 * H + 335, r8 = 8 * H + 335, cx = (i: number) => i * W + W / 2;
+        const lab = (Y: number, i: number, a: string, b: string) => <Nhan x={cx(i)} y={Y + 18} w={W - 16} dong1={a} dong2={b} />;
+        const Ghe: React.FC<{x: number; y: number}> = ({x, y}) => (
+          <svg style={{position: 'absolute', left: 0, top: 0, width: 2400, height: 3800, overflow: 'visible', pointerEvents: 'none'}}>
+            <rect x={x - 70} y={y} width={140} height={10} fill="#6b4a32" stroke={VIEN} strokeWidth={4} />
+            <path d={`M ${x - 58} ${y + 10} L ${x - 58} ${y + 96 * S} M ${x + 58} ${y + 10} L ${x + 58} ${y + 96 * S}`} stroke={VIEN} strokeWidth={6} />
+          </svg>
+        );
+        void dongV;
+        return (
+          <>
+            <NguoiPhang x={cx(0)} y={r7} s={S} seed="p0" vai={dong} tu="bet" />{lab(r7, 0, dong, 'ngồi bệt')}
+            <NguoiPhang x={cx(1)} y={r7} s={S} seed="p1" vai={dong} tu="boGoi" bieu={[[0, 'buon']]} />{lab(r7, 1, dong, 'ngồi bó gối')}
+            <Ghe x={cx(2)} y={r7} /><NguoiPhang x={cx(2)} y={r7} s={S} seed="p2" vai={dong} tu="ghe" />{lab(r7, 2, dong, 'ngồi ghế (y = mặt ghế)')}
+            <NguoiPhang x={cx(3) + 230 * S} y={r7} s={S} seed="p3" vai={dong} tu="sap" />{lab(r7, 3, dong, 'nằm sấp')}
+            <NguoiPhang x={cx(4) + 230 * S} y={r7} s={S} seed="p4" vai={dong} tu="co" bieu={[[0, 'ngui']]} />{lab(r7, 4, dong, 'nằm co')}
+            <NguoiPhang x={cx(5)} y={r7} s={S} seed="p5" vai={dong} tu="lay" />{lab(r7, 5, dong, 'quỳ lạy')}
+            <NguoiPhang x={cx(6)} y={r7} s={S} seed="p6" vai={dong} tu="bo" bieu={[[0, 'so']]} />{lab(r7, 6, dong, 'bò')}
+            <NguoiPhang x={cx(0)} y={r8} s={S} seed="q0" vai={dong} tu="nga" bieu={[[0, 'so']]} />{lab(r8, 0, dong, 'ngã ngồi')}
+            <NguoiPhang x={cx(1)} y={r8} s={S} seed="q1" vai="dv-ba-cu" tu="khom" />{lab(r8, 1, 'dv-ba-cu', 'đứng khom')}
+            <NguoiPhang x={cx(2)} y={r8} s={S} seed="q2" vai="dv-ma-nu-ao-do" tu="treo" ma={1} bieu={[[0, 'matTrang']]} />{lab(r8, 2, 'dv-ma-nu-ao-do', 'treo, ma 1')}
+            <NguoiPhang x={cx(3)} y={r8} s={S} seed="q3" vai={dong} tu="nep" quay={0.8} bieu={[[0, 'lo']]} />{lab(r8, 3, dong, 'nghiêng người nép')}
+            <NguoiPhang x={cx(4)} y={r8} s={S} seed="q4" vai="dv-thieu-nu" tu="boGoi" bieu={[[0, 'khoc']]} />{lab(r8, 4, 'dv-thieu-nu', 'bó gối, khóc')}
+            <Ghe x={cx(5)} y={r8} /><NguoiPhang x={cx(5)} y={r8} s={S} seed="q5" vai="dv-ma-nu-ao-do" tu="ghe" ma={0.6} />{lab(r8, 5, 'dv-ma-nu-ao-do', 'ghế, áo dài')}
+            <NguoiPhang x={cx(6)} y={r8} s={S} seed="q6" vai="dv-dan-ong-gay" tu="lay" />{lab(r8, 6, 'dv-dan-ong-gay', 'quỳ lạy')}
+          </>
+        );
+      })()}
+    </AbsoluteFill>
+  );
+};
+
+// ---- Bảng áo: mọi kiểu áo (8 gốc, 22 thêm) trên một người hợp kiểu, rồi phụ kiện thân và kiểu quần
+type MauAo = {vai: string; ao?: Partial<VaiPhang['ao']>; quan?: Partial<VaiPhang['quan']>; ex?: Partial<VaiPhang>};
+const MAU_AO: Record<KieuAo, MauAo> = {
+  aoYem: {vai: 'dv-co-gai-tre'}, baBa: {vai: 'dv-thieu-nu'}, soMi: {vai: 'dv-co-gai-tre-2'}, vest: {vai: 'dv-quan-gia'}, aoDai: {vai: 'dv-thay-cung'},
+  caSa: {vai: 'dv-su-thay'}, thun: {vai: 'dv-be-gai'}, dongPhuc: {vai: 'dv-cong-an'},
+  aoNauSong: {vai: 'dv-dan-lang', ao: {mau: '#6b4a32'}},
+  aoTuThan: {vai: 'dv-phu-nu-trung-nien', ao: {mau: '#6a4a3a', phu: '#d98f8f', caVat: '#c8a45a'}, quan: {mau: '#1d1c22'}},
+  aoDaiNam: {vai: 'dv-ong-cu', ao: {mau: '#2b3a6a', phu: '#d9b43a'}, quan: {mau: '#ece6d6'}},
+  aoKhoacGio: {vai: 'dv-chang-trai-tre', ao: {mau: '#2f6a8a', phu: '#e0a73a', tayNgan: false}},
+  aoLen: {vai: 'dv-co-gai-tre-2', ao: {mau: '#b9694a', phu: '#8a4a34'}},
+  aoPhao: {vai: 'dv-phu-nu-tre', ao: {mau: '#c23a3a'}},
+  aoBlouse: {vai: 'dv-can-bo-xa', ao: {mau: '#f6f6f2', phu: '#9fc2dc', tayNgan: false}},
+  aoBenhNhan: {vai: 'dv-dan-ong-gay', ao: {mau: '#d4e4ee', phu: '#7a9bbd'}},
+  aoBoDoi: {vai: 'dv-cong-an', ao: {mau: '#5a6a3a', caVat: undefined}},
+  aoHocSinh: {vai: 'dv-be-gai-2', ao: {mau: '#f4f1ea', phu: '#d8262c'}, quan: {mau: '#2a3a6a', kieu: 'dai'}},
+  vayLien: {vai: 'dv-co-gai-tre-2', ao: {mau: '#c25a7a', phu: '#f0d0d8'}},
+  aoCuoiTrang: {vai: 'dv-thieu-nu', ao: {mau: '#f4f1ea', phu: '#e6cdd6'}},
+  aoDaiCuoiDo: {vai: 'dv-co-gai-tre', ao: {mau: '#b3262b', phu: '#e0b84a'}, quan: {mau: '#f0e6c8'}},
+  aoTang: {vai: 'dv-phu-nu-trung-nien', ao: {mau: '#e4dcc4'}, ex: {giay: 'chanTran'}},
+  aoMua: {vai: 'dv-chang-trai-tre', ao: {mau: '#e0c43a', tayNgan: false}},
+  aoHoodie: {vai: 'dv-chang-trai-tre', ao: {mau: '#5a5f6e', phu: '#d9d9de', tayNgan: false}},
+  aoThunBaLo: {vai: 'dv-dan-ong-trung-nien', ao: {mau: '#efe9d8'}},
+  aoNgu: {vai: 'dv-co-gai-tre-2', ao: {mau: '#a9c4de', phu: '#ffffff'}, quan: {mau: '#a9c4de'}},
+  daoBao: {vai: 'dv-thay-cung', ao: {mau: '#2a2f4a', phu: '#d9b43a', caVat: '#8c2b2b'}},
+  aoDa: {vai: 'dv-chang-trai-quyen-quy', ao: {mau: '#1c1b20'}},
+  tapDe: {vai: 'dv-phu-nu-trung-nien', ao: {mau: '#d9cfae', phu: '#e8e4d6'}},
+  yemDao: {vai: 'dv-co-gai-lang', ao: {mau: '#e9a598', phu: '#b8554a', caVat: '#f0d36a'}},
+};
+export const vaiMauAo = (k: KieuAo): VaiPhang => {
+  const m = MAU_AO[k], b = DOAN[m.vai];
+  return {...b, ...(m.ex ?? {}), ten: k, ao: {...b.ao, kieu: k, ...(m.ao ?? {})}, quan: {...b.quan, ...(m.quan ?? {})}};
+};
+
+export const BangAo: React.FC = () => {
+  const COT = 8, W = 2400 / COT, H = 380, S = 0.66;
+  const ds = Object.keys(MAU_AO) as KieuAo[];
+  const co = DOAN['dv-co-gai-tre-2'];
+  const phu: [string, KieuPhuThan[], Partial<VaiPhang>?][] = [
+    ['túi đeo chéo', ['tuiCheo']], ['ba lô', ['balo']], ['đồng hồ + vòng tay', ['dongHo', 'vongTay']], ['khăn quàng cổ', ['khanQuang']],
+    ['thắt lưng', ['thatLung']], ['dây chuyền', ['dayChuyen']], ['thẻ đeo cổ', ['theDeo']], ['băng tang + huy hiệu', ['bangTang', 'huyHieu']],
+    ['ba lô + khăn + túi', ['balo', 'khanQuang', 'tuiCheo'], {mauPhu: '#4f7a5a'}],
+    ['váy dài', [], {quan: {mau: '#6b5a8c', kieu: 'vayDai'}}], ['váy ngắn', [], {quan: {mau: '#c25a7a', kieu: 'vayNgan'}, giay: 'giay'}],
+    ['quần ống loe', [], {quan: {mau: '#5c4737', kieu: 'loe'}}],
+  ];
+  return (
+    <AbsoluteFill style={{backgroundColor: NEN}}>
+      {ds.map((k, i) => {
+        const cx = (i % COT) * W + W / 2, chan = Math.floor(i / COT) * H + 330;
+        return (
+          <React.Fragment key={k}>
+            <NguoiPhang x={cx} y={chan} s={S} seed={`ao-${k}`} vai={vaiMauAo(k)} />
+            <Nhan x={cx} y={chan + 18} w={W - 10} dong1={k} dong2={vaiMauAo(k).ao.kieu === k ? MAU_AO[k].vai : ''} />
+          </React.Fragment>
+        );
+      })}
+      {phu.map(([t, ds2, ex], i) => {
+        const cx = (i % COT) * W + W / 2, chan = (4 + Math.floor(i / COT)) * H + 330;
+        const v: VaiPhang = {...co, ten: t, phuThan: ds2, ...(ex ?? {})};
+        return (
+          <React.Fragment key={t}>
+            <NguoiPhang x={cx} y={chan} s={S} seed={`pt-${i}`} vai={v} />
+            <Nhan x={cx} y={chan + 18} w={W - 10} dong1={t} dong2={ds2.join(', ')} />
+          </React.Fragment>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// ---- Bảng biểu cảm: 17 biểu cảm × ba hướng mặt (quay -0,6; 0; 0,6), chỉ thấy đầu
+export const BangBieuCam: React.FC = () => {
+  const COT = 4, W = 2400 / COT, H = 250, S = 0.8;
+  const ds = BIEU_CAM_MA;
+  void BC;
+  return (
+    <AbsoluteFill style={{backgroundColor: NEN}}>
+      {ds.map((b, i) => {
+        const x0 = (i % COT) * W, y0 = Math.floor(i / COT) * H;
+        const ma = b === 'matTrang' || b === 'cuoiGan';
+        return (
+          <React.Fragment key={b}>
+            <div style={{position: 'absolute', left: x0, top: y0, width: W, height: H - 30, overflow: 'hidden'}}>
+              {[-0.6, 0, 0.6].map((q, j) => (
+                <NguoiPhang key={j} x={W / 2 + (j - 1) * 190} y={105 + 292 * S} s={S} seed={`bc-${b}-${j}`} vai={ma ? 'dv-ma-nu-ao-do' : 'dv-co-gai-tre'} ma={ma ? 1 : 0} quay={q} bieu={[[0, b]]} />
+              ))}
+            </div>
+            <Nhan x={x0 + W / 2} y={y0 + H - 34} w={W - 16} dong1={b} />
+          </React.Fragment>
+        );
+      })}
     </AbsoluteFill>
   );
 };

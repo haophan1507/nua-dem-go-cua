@@ -1,30 +1,17 @@
 // Tóc, mũ, râu, kính, nếp nhăn của đoàn nét phẳng. Mọi hình vẽ trong hệ tọa độ đầu: gốc ở tâm mặt,
 // mặt rộng 100, cao 94, đỉnh mặt ở y = -94. fx là độ dời của mặt khi xoay (quay * 18).
+// 16 kiểu tóc gốc, 4 mũ, 4 râu ở file này; kiểu thêm ở toc-them.tsx (tóc), mu.tsx (mũ, khăn), rau-them.tsx (râu), phu-dau.tsx (phụ kiện).
 import React from 'react';
 import type {KieuMu, KieuRau, KieuToc} from './vai';
+import {Bong, Dam, Sau, Th, VIEN, type NguCanh, type PhanToc} from './toc-co-so';
+import {TOC_THEM} from './toc-them';
+import {MU_THEM} from './mu';
+import {RAU_THEM} from './rau-them';
 
-export const VIEN = '#1b1414';
+export {VIEN, type NguCanh, type PhanToc};
 
-export type NguCanh = {fx: number; toc: string; da: string; duoi: number; mau: string};
-// Ba phần: sau thân (đuôi tóc), sau mặt (tóc sau đầu, trước thân), trước mặt (mái, lọn)
-export type PhanToc = {sauThan?: React.ReactNode; sauMat?: React.ReactNode; truoc?: React.ReactNode};
-
-const Th: React.FC<{d: string; f: string; w?: number}> = ({d, f, w = 5}) => (
-  <path d={d} fill={f} stroke={VIEN} strokeWidth={w} strokeLinejoin="round" />
-);
-const Sau: React.FC<{f: string; rx?: number; ry?: number; cy?: number}> = ({f, rx = 110, ry = 104, cy = -8}) => (
-  <ellipse cx={0} cy={cy} rx={rx} ry={ry} fill={f} stroke={VIEN} strokeWidth={5} />
-);
-const Bong: React.FC<{d: string}> = ({d}) => <path d={d} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.18} />;
-// Dải tóc: đám tròn kiểu mây, chỉ viền phía ngoài
-const Dam: React.FC<{ds: [number, number, number][]; f: string}> = ({ds, f}) => (
-  <g>
-    {ds.map(([x, y, r], k) => <circle key={`o${k}`} cx={x} cy={y} r={r} fill={f} stroke={VIEN} strokeWidth={5} />)}
-    {ds.map(([x, y, r], k) => <circle key={`i${k}`} cx={x} cy={y} r={r - 2} fill={f} />)}
-  </g>
-);
-
-export const KIEU_TOC: Record<KieuToc, (c: NguCanh) => PhanToc> = {
+type FToc = (c: NguCanh) => PhanToc;
+const TOC_GOC: Partial<Record<KieuToc, FToc>> = {
   // Tóc của Đồng: mái rẽ ngôi, hai lọn ôm má, đuôi ngựa buộc dây đỏ
   duoiNgua: ({fx, toc, duoi}) => {
     const a = (k: number) => fx * k;
@@ -247,14 +234,32 @@ export const KIEU_TOC: Record<KieuToc, (c: NguCanh) => PhanToc> = {
 };
 
 // Mũ: vẽ trên đầu, sau lớp tóc trước
-export const KIEU_MU: Record<KieuMu, (c: NguCanh) => React.ReactNode> = {
+type FMu = (c: NguCanh) => React.ReactNode;
+const MU_GOC: Partial<Record<KieuMu, FMu>> = {
+  // Khăn đóng: vành khăn quấn nhiều nếp chéo song song ôm sát đầu, đỉnh dẹt
   khanXep: ({fx, mau}) => {
     const a = (k: number) => fx * k;
+    const id = `khan-dong-${Math.round(fx * 10)}`;
+    const dau = `M ${-112 + a(0.2)} -26 Q ${-122 + a(0.3)} -92 ${-90 + a(0.45)} -124 Q ${-72 + a(0.55)} -140 ${-56 + a(0.6)} -142 Q ${a(0.65)} -150 ${56 + a(0.6)} -142 Q ${72 + a(0.55)} -140 ${90 + a(0.45)} -124 Q ${122 + a(0.3)} -92 ${112 + a(0.2)} -26 Q ${60 + a(0.8)} -52 ${a(1)} -48 Q ${-60 + a(0.8)} -52 ${-112 + a(0.2)} -26 Z`;
+    const nep: string[] = [];
+    const sang: string[] = [];
+    for (let k = -5; k <= 5; k++) {
+      const x = k * 28 + a(0.7);
+      nep.push(`M ${x - 40} -36 Q ${x} -92 ${x + 44} -156`);
+      sang.push(`M ${x - 33} -36 Q ${x + 7} -92 ${x + 51} -156`);
+    }
     return (
       <g>
-        <Th f={mau} d={`M ${-110 + a(0.2)} -26 Q ${-122 + a(0.3)} -122 ${a(0.6)} -142 Q ${122 + a(0.3)} -122 ${110 + a(0.2)} -26 Q ${60 + a(0.8)} -52 ${a(1)} -48 Q ${-60 + a(0.8)} -52 ${-110 + a(0.2)} -26 Z`} />
-        <path d={`M ${-96 + a(0.4)} -56 Q ${a(0.9)} -86 ${96 + a(0.4)} -56 M ${-100 + a(0.4)} -84 Q ${a(0.9)} -112 ${100 + a(0.4)} -84 M ${-70 + a(0.5)} -112 Q ${a(0.9)} -134 ${70 + a(0.5)} -112`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.2} />
-        <path d={`M ${-110 + a(0.2)} -26 Q ${a(1)} -62 ${110 + a(0.2)} -26`} fill="none" stroke={VIEN} strokeWidth={4} opacity={0.5} />
+        <Th f={mau} d={dau} />
+        <clipPath id={id}><path d={dau} /></clipPath>
+        <g clipPath={`url(#${id})`}>
+          <path d={sang.join(' ')} fill="none" stroke="#fff" strokeWidth={6} opacity={0.16} />
+          <path d={nep.join(' ')} fill="none" stroke={VIEN} strokeWidth={3.5} opacity={0.55} />
+          <path d={`M ${-120 + a(0.2)} -40 Q ${a(0.9)} -72 ${120 + a(0.2)} -40 L ${120 + a(0.2)} -10 L ${-120 + a(0.2)} -10 Z`} fill={mau} />
+        </g>
+        <path d={`M ${-58 + a(0.6)} -142 Q ${a(0.65)} -132 ${58 + a(0.6)} -142`} fill="none" stroke={VIEN} strokeWidth={3} opacity={0.5} />
+        <path d={`M ${-111 + a(0.2)} -34 Q ${a(0.95)} -66 ${111 + a(0.2)} -34`} fill="none" stroke={VIEN} strokeWidth={4} opacity={0.55} />
+        <path d={dau} fill="none" stroke={VIEN} strokeWidth={5} strokeLinejoin="round" />
       </g>
     );
   },
@@ -293,7 +298,8 @@ export const KIEU_MU: Record<KieuMu, (c: NguCanh) => React.ReactNode> = {
 };
 
 // Râu ria: vẽ sau miệng. Miệng ở y = 52
-export const KIEU_RAU: Record<KieuRau, (c: {fx: number; mau: string}) => React.ReactNode> = {
+type FRau = (c: {fx: number; mau: string}) => React.ReactNode;
+const RAU_GOC: Partial<Record<KieuRau, FRau>> = {
   ria: ({fx, mau}) => (
     <path d={`M ${fx - 4} 40 Q ${fx - 26} 26 ${fx - 52} 44 Q ${fx - 26} 56 ${fx - 4} 46 Q ${fx + 26} 56 ${fx + 52} 44 Q ${fx + 26} 26 ${fx + 4} 40 Z`} fill={mau} stroke={VIEN} strokeWidth={4} strokeLinejoin="round" />
   ),
@@ -312,6 +318,10 @@ export const KIEU_RAU: Record<KieuRau, (c: {fx: number; mau: string}) => React.R
     </g>
   ),
 };
+
+export const KIEU_TOC = {...TOC_GOC, ...TOC_THEM} as Record<KieuToc, FToc>;
+export const KIEU_MU = {...MU_GOC, ...MU_THEM} as Record<KieuMu, FMu>;
+export const KIEU_RAU = {...RAU_GOC, ...RAU_THEM} as Record<KieuRau, FRau>;
 
 export const Kinh: React.FC<{fx: number}> = ({fx}) => (
   <g fill="rgba(255,255,255,0.14)" stroke={VIEN} strokeWidth={4}>

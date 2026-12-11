@@ -4,7 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, staticFile, type CalculateMetadataFunction} from 'remotion';
 import {Audio} from '@remotion/media';
 import {TAP} from '../tap';
-import {FPS} from '../footagePlan';
+import {FPS} from '../types';
 import {CanhCtx, chiaCanh, type Cau} from './cau';
 
 export type HoatHinhProps = {
@@ -23,9 +23,13 @@ const chon = (p: HoatHinhProps, fps: number) => {
 };
 
 export const tinhHoatHinh: CalculateMetadataFunction<HoatHinhProps> = async ({props}) => {
-  const r = await fetch(staticFile(`${props.ma}/cau.json`));
-  if (!r.ok) throw new Error(`Thiếu public/${props.ma}/cau.json: chạy node scripts/moc-cau.mjs ${props.ma}`);
-  const cau: Cau[] = await r.json();
+  // props.cau có sẵn (truyền từ script, ví dụ mốc câu bản cũ để soát hình) thì dùng luôn, không đọc cau.json
+  let cau: Cau[] = props.cau ?? [];
+  if (!cau.length) {
+    const r = await fetch(staticFile(`${props.ma}/cau.json`));
+    if (!r.ok) throw new Error(`Thiếu public/${props.ma}/cau.json: chạy node scripts/moc-cau.mjs ${props.ma}`);
+    cau = await r.json();
+  }
   const ds = chon({...props, cau}, FPS);
   const dai = ds.reduce((a, k) => a + k.den - k.tu, 0);
   return {props: {...props, cau}, durationInFrames: Math.max(1, dai)};

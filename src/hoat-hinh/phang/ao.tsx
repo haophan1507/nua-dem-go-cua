@@ -1,10 +1,17 @@
 // Áo, quần, giày, tay áo của đoàn nét phẳng. Hình học tính một lần từ `dang` và tư thế (tinhHinh),
 // chi tiết áo vẽ trong "hệ tọa độ thân": vai ở y = 0, đáy áo thường ở y = 122, rồi giãn theo rong và k.
 import React from 'react';
-import type {VaiPhang} from './vai';
+import type {KieuAo, VaiPhang} from './vai';
 import {VIEN} from './toc';
+import {chiTietAoMoi} from './ao-them';
+import {PhuTay} from './phu-than';
 
-export type TuThe = 'dung' | 'ngoi' | 'quy' | 'xom' | 'nam';
+// 5 tư thế gốc, rồi 11 tư thế thêm (2026-12-11): ngồi bệt, ngồi bó gối, ngồi ghế (y là mặt ghế, chân buông xuống dưới), nằm sấp, nằm co,
+// quỳ lạy (cúi rạp), bò, ngã ngồi, đứng khom, treo lơ lửng (chân không chạm đất), đứng nghiêng người nép.
+export type TuThe = 'dung' | 'ngoi' | 'quy' | 'xom' | 'nam'
+  | 'bet' | 'boGoi' | 'ghe' | 'sap' | 'co' | 'lay' | 'bo' | 'nga' | 'khom' | 'treo' | 'nep';
+// Tư thế nằm: cả thân xoay -90 độ quanh gốc, lưng tựa mặt phẳng ở y
+export const laNam = (tu: TuThe) => tu === 'nam' || tu === 'sap' || tu === 'co';
 
 export type HinhHoc = {
   cao: number; w: number; chan: number; lw: number; // lw: bề ngang chân
@@ -15,23 +22,31 @@ export type HinhHoc = {
   tu: TuThe;
 };
 
-const AO_DAI: VaiPhang['ao']['kieu'][] = ['aoDai', 'caSa'];
+export const AO_DAI: KieuAo[] = ['aoDai', 'caSa', 'aoTuThan', 'aoDaiNam', 'vayLien', 'aoCuoiTrang', 'aoDaiCuoiDo', 'aoTang', 'daoBao'];
+const LOE: Partial<Record<KieuAo, number>> = {caSa: 1.5, aoCuoiTrang: 1.8, aoDaiNam: 1.2, aoDaiCuoiDo: 1.25, aoTang: 1.25, daoBao: 1.4};
+// tư thế vẽ như đứng thẳng (chân duỗi): gấu áo dài xuống gần đất
+const NHU_DUNG: TuThe[] = ['dung', 'nam', 'sap', 'co', 'treo', 'nep', 'khom'];
+const HA: Partial<Record<TuThe, (chan: number) => number>> = {
+  ngoi: (c) => 0.45 * c, quy: (c) => c - 34, xom: (c) => 0.75 * c,
+  bet: (c) => c - 22, boGoi: (c) => c - 22, nga: (c) => c - 22, ghe: (c) => c, lay: (c) => c - 34, bo: (c) => c - 72, khom: () => 6,
+};
 
 export const tinhHinh = (vai: VaiPhang, tu: TuThe): HinhHoc => {
   const d = vai.dang ?? {};
   const cao = d.cao ?? 1, rong = d.rong ?? 1, gu = d.gu ?? 0;
   const chan = 88 * cao;
-  const ha = tu === 'ngoi' ? 0.45 * chan : tu === 'quy' ? chan - 34 : tu === 'xom' ? 0.75 * chan : 0;
+  const ha = HA[tu]?.(chan) ?? 0;
   const hip = -(chan + 4) + ha;
   const sY = hip - 130 * cao;
   const bY = hip - 8;
   const w = rong * (cao < 1 ? 0.8 + 0.2 * cao : 1); // trẻ con: thân hẹp lại một chút
   const dai = AO_DAI.includes(vai.ao.kieu);
-  const hem = tu === 'dung' || tu === 'nam' ? -(4 + 0.32 * chan) : -10; // nằm: chân duỗi thẳng như đứng
+  // ngồi ghế: gấu áo dài phủ qua đùi, xuống quá đầu gối (đầu gối ở hip + 28), chỉ chừa nửa cẳng chân
+  const hem = NHU_DUNG.includes(tu) ? -(4 + 0.32 * chan) : dai && tu === 'ghe' ? hip + 28 + 0.3 * chan : -10; // nằm: chân duỗi thẳng như đứng
   return {
     cao, w, chan, lw: 32 * (0.65 + 0.35 * Math.min(1, cao)), hip, sY, bY, face: sY - 70 + 14 * gu,
     sw: 58 * w, hw: 70 * w, k: (dai ? hem - sY : bY - sY) / 122,
-    dai, hem, loe: vai.ao.kieu === 'caSa' ? 1.5 : 1.3, rach: !!vai.ao.cuoi, tu,
+    dai, hem, loe: LOE[vai.ao.kieu] ?? 1.3, rach: !!vai.ao.cuoi || vai.ao.kieu === 'aoTang', tu,
   };
 };
 
@@ -61,6 +76,14 @@ export const ChiTietAo: React.FC<{vai: VaiPhang; g: HinhHoc}> = ({vai, g}) => {
   const phu = ao.phu;
   const V = {stroke: VIEN, strokeLinejoin: 'round' as const};
   let ct: React.ReactNode = null;
+  if (g.tu === 'sap') { // nằm sấp: thấy lưng áo, chỉ có đường sống lưng
+    return (
+      <g transform={`translate(0 ${g.sY}) scale(${g.w} ${g.k})`}>
+        <path d="M 0 -6 L 0 124" stroke={VIEN} strokeWidth={3} opacity={0.35} />
+        <path d="M -40 30 Q 0 40 40 30" fill="none" stroke={VIEN} strokeWidth={3} opacity={0.2} />
+      </g>
+    );
+  }
   switch (ao.kieu) {
     case 'aoYem': // yếm: đúng như bản đã duyệt của Đồng
       ct = (
@@ -179,6 +202,7 @@ export const ChiTietAo: React.FC<{vai: VaiPhang; g: HinhHoc}> = ({vai, g}) => {
       );
       break;
   }
+  if (ct === null) return chiTietAoMoi(vai, g);
   return (
     <g transform={`translate(0 ${g.sY}) scale(${g.w} ${g.k})`}>{ct}</g>
   );
@@ -188,12 +212,17 @@ export const ChiTietAo: React.FC<{vai: VaiPhang; g: HinhHoc}> = ({vai, g}) => {
 export const ChanThang: React.FC<{ben: 1 | -1; ang: number; vai: VaiPhang; g: HinhHoc}> = ({ben, ang, vai, g}) => {
   const {quan, da} = vai;
   const L = g.chan, lw = g.lw, x0 = -lw / 2;
+  const vay = quan.kieu === 'vayDai' || quan.kieu === 'vayNgan'; // váy: chân trần, váy vẽ riêng (VayQuan)
   const f = quan.kieu === 'sooc' ? 0.5 : quan.kieu === 'xanGau' ? 0.7 : 1;
-  const ngan = f < 1;
+  const ngan = f < 1 || vay;
   return (
     <g transform={`translate(${ben * 24 * g.w} ${g.hip}) rotate(${ang})`}>
-      <rect x={x0} y={0} width={lw} height={L} rx={13} fill={ngan ? da : quan.mau} stroke={VIEN} strokeWidth={5} />
-      {ngan ? <path d={`M ${x0} 13 Q ${x0} 0 ${x0 + 13} 0 L ${x0 + lw - 13} 0 Q ${x0 + lw} 0 ${x0 + lw} 13 L ${x0 + lw} ${L * f} L ${x0} ${L * f} Z`} fill={quan.mau} stroke={VIEN} strokeWidth={5} strokeLinejoin="round" /> : null}
+      {quan.kieu === 'loe' ? (
+        <path d={`M ${x0} 10 Q ${x0} 0 ${x0 + 10} 0 L ${x0 + lw - 10} 0 Q ${x0 + lw} 0 ${x0 + lw} 10 L ${x0 + lw + 12} ${L} L ${x0 - 12} ${L} Z`} fill={quan.mau} stroke={VIEN} strokeWidth={5} strokeLinejoin="round" />
+      ) : (
+        <rect x={x0} y={0} width={lw} height={L} rx={13} fill={ngan ? da : quan.mau} stroke={VIEN} strokeWidth={5} />
+      )}
+      {ngan && !vay ? <path d={`M ${x0} 13 Q ${x0} 0 ${x0 + 13} 0 L ${x0 + lw - 13} 0 Q ${x0 + lw} 0 ${x0 + lw} 13 L ${x0 + lw} ${L * f} L ${x0} ${L * f} Z`} fill={quan.mau} stroke={VIEN} strokeWidth={5} strokeLinejoin="round" /> : null}
       <Giay vai={vai} y={L} />
     </g>
   );
@@ -253,11 +282,47 @@ export const ChanQuy: React.FC<{vai: VaiPhang; g: HinhHoc; truoc?: boolean}> = (
 };
 
 // Tọa độ tâm bàn tay trong hệ tọa độ thân (trước khi lật `lat`): gốc vai, quay `-ben*(goc+4)`, bàn tay ở cuối tay
-export const goiVai = (g: HinhHoc, ben: 1 | -1): [number, number] => [ben * 56 * g.w, g.sY + 10];
+// Dáng tay, thân, đầu riêng của từng tư thế thêm (tư thế gốc: mọi thứ bằng 0, không đổi gì).
+// sy: co thân quanh hông theo chiều dọc; dyThan: dời cả thân xuống; dyTay: dời hai vai và tay xuống (không co, để bàn tay vẫn tròn);
+// dGoc: cộng thêm vào góc giơ tay; dxDau, dyDau: dời đầu; cui: dời nét mặt xuống như cúi; nghieng: nghiêng đầu quanh cổ (độ);
+// tayTruoc: tay trái cũng vẽ trước thân (ôm gối); nhac: nhấc cả người lên (treo); xoay, sx: nghiêng và thu hẹp cả người (nép).
+export type TS = {moi: boolean; sx: number; sy: number; dyThan: number; dyTay: number; dGoc: number; dxDau: number; dyDau: number; cui: number; nghieng: number; tayTruoc: boolean; nhac: number; xoay: number};
+export const tuTheTS = (g: HinhHoc): TS => {
+  const N: TS = {moi: false, sx: 1, sy: 1, dyThan: 0, dyTay: 0, dGoc: 0, dxDau: 0, dyDau: 0, cui: 0, nghieng: 0, tayTruoc: false, nhac: 0, xoay: 0};
+  const H = g.hip - g.sY, c = g.cao;
+  switch (g.tu) {
+    case 'lay': { // quỳ lạy: thân co một nửa, trán sát đất, hai tay chống hai bên đầu
+      const sy = 0.5, dyThan = 14, sNew = g.hip - sy * H + dyThan;
+      return {...N, moi: true, sy, dyThan, dyTay: sNew - g.sY, dGoc: 40, dyDau: -92 * c - g.face, cui: 1};
+    }
+    case 'bo': { // bò: tay thẳng chống đất, thân nhìn từ phía trước co lại, đầu ngẩng ra trước
+      const sy = 0.5, sNew = -(14 + 102 * c) - 10;
+      return {...N, moi: true, sy, dyThan: sNew - (g.hip - sy * H), dyTay: sNew - g.sY, dGoc: 0, dyDau: -126 * c - g.face};
+    }
+    case 'bet': return {...N, moi: true, dGoc: 10};
+    case 'boGoi': return {...N, moi: true, dGoc: -28, tayTruoc: true};
+    case 'nga': { // ngã ngồi: người ngả ra sau (thân co), hai tay chống phía sau
+      const sy = 0.86, sNew = g.hip - sy * H;
+      return {...N, moi: true, sy, dyTay: sNew - g.sY, dGoc: 50, dyDau: sNew - g.sY + 4, nghieng: -6, cui: 0};
+    }
+    case 'ghe': return {...N, moi: true, dGoc: 6};
+    case 'sap': return {...N, moi: true, nghieng: 75};
+    case 'co': return {...N, moi: true, nghieng: 45, dGoc: -10};
+    case 'khom': { // đứng khom: lưng còng, đầu chúi ra trước
+      const sy = 0.8, sNew = g.hip - sy * H + 8;
+      return {...N, moi: true, sy, dyThan: 8, dyTay: sNew - g.sY, dyDau: sNew - g.sY + 38, dxDau: 16, cui: 0.5};
+    }
+    case 'treo': return {...N, moi: true, nhac: 70};
+    case 'nep': return {...N, moi: true, sx: 0.84, xoay: 9};
+    default: return N;
+  }
+};
+
+export const goiVai = (g: HinhHoc, ben: 1 | -1): [number, number] => [ben * 56 * g.w, g.sY + 10 + tuTheTS(g).dyTay];
 export const doDaiTay = (g: HinhHoc) => 106 * g.cao - 2;
 export const toaDoTay = (g: HinhHoc, ben: 1 | -1, goc: number): [number, number] => {
   const [sx, sy] = goiVai(g, ben);
-  const th = (-ben * (goc + 4) * Math.PI) / 180, L = doDaiTay(g);
+  const th = (-ben * (goc + tuTheTS(g).dGoc + 4) * Math.PI) / 180, L = doDaiTay(g);
   return [sx - L * Math.sin(th), sy + L * Math.cos(th)];
 };
 
@@ -270,10 +335,13 @@ export const TayAo: React.FC<{ben: 1 | -1; goc: number; vai: VaiPhang; g: HinhHo
   const {ao, da} = vai;
   const La = 106 * g.cao;
   const hr = 12 + 4 * Math.min(1, g.cao);
-  const rong = ao.tayRong || ao.kieu === 'caSa';
+  const rong = ao.tayRong || ao.kieu === 'caSa' || ao.kieu === 'daoBao' || ao.kieu === 'aoTang';
+  const tran = ao.kieu === 'aoThunBaLo' || ao.kieu === 'yemDao'; // tay trần
   return (
     <g transform={`translate(${ben * 56 * g.w} ${g.sY + 10}) rotate(${-ben * (goc + 4)})`}>
-      {ao.tayNgan ? (
+      {tran ? (
+        <rect x={-12} y={-8} width={24} height={La} rx={12} fill={da} stroke={VIEN} strokeWidth={5} />
+      ) : ao.tayNgan ? (
         <>
           <rect x={-12} y={-8} width={24} height={La} rx={12} fill={da} stroke={VIEN} strokeWidth={5} />
           <rect x={-15} y={-8} width={30} height={La * 0.46} rx={15} fill={ao.mau} stroke={VIEN} strokeWidth={5} />
@@ -286,6 +354,8 @@ export const TayAo: React.FC<{ben: 1 | -1; goc: number; vai: VaiPhang; g: HinhHo
       )}
       <circle cx={0} cy={La - 2} r={hr} fill={da} stroke={VIEN} strokeWidth={5} />
       {rong ? <rect x={-22} y={-8} width={44} height={La * 0.84} rx={18} fill={ao.mau} stroke={VIEN} strokeWidth={5} /> : null}
+      {rong && ao.kieu === 'daoBao' ? <rect x={-22} y={La * 0.84 - 22} width={44} height={12} fill={ao.phu ?? '#d9b43a'} opacity={0.95} /> : null}
+      <PhuTay vai={vai} ben={ben} La={La} rong={rong} />
       {cam ? (
         <g transform={`translate(0 ${La - 2})${xoayTheoTay ? '' : ` rotate(${ben * (goc + 4)})`}${lat ? ' scale(-1 1)' : ''}`}>{cam}</g>
       ) : null}

@@ -40,7 +40,7 @@ if (data.intro === true && fs.existsSync(INTRO)) {
 data.introSec = Math.round(t * 100) / 100;
 delete data.episodeLabel; delete data.hookSec; // trường cũ, không còn dùng
 data.audioSrc = `${E.pubRel}/audio.mp3`;
-data.thumbBg ??= `${E.pubRel}/thumb-bg.jpg`;
+if (!data.thumbCode) data.thumbBg ??= `${E.pubRel}/thumb-bg.jpg`; // có thumbCode thì vẽ bìa bằng code, không cần ảnh
 // voice.tempo: tăng tốc audio chương sau khi gen (giữ cao độ). Mốc chương đo trên file đã tăng tốc nên tự khớp.
 const tempo = data.voice?.tempo ?? 1;
 if (!(tempo >= 0.5 && tempo <= 2)) throw new Error(`voice.tempo phải trong 0,5–2, đang là ${tempo}`);

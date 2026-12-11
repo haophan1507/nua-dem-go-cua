@@ -63,7 +63,6 @@ for (const s of targets) {
   fs.writeFileSync(path.join(dir, 'tap.md'), tap);
   const ep = JSON.parse(epTpl);
   ep.title = s.title;
-  ep.footageTag = ''; // chọn ở bước 6; để trống thì status.mjs báo chưa có footage
   ep.thumbTag = GENRES[s.id.slice(0, 2)].thumbTag ?? ep.thumbTag; // nhãn thể loại trên bìa
   // Truyện thuộc series: dòng "Series: <Tên> #<số>" trong file truyện
   const sm = fs.readFileSync(path.join(ROOT, s.rel), 'utf8').match(/^-?\s*\**Series\**:?\**\s*(.+?)\s*#(\d+)/m);

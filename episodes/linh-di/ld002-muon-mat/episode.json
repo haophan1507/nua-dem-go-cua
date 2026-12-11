@@ -1,22 +1,41 @@
 {
   "title": "Mượn mặt",
-  "footageTag": "",
-  "dim": 0.15,
-  "captionsSrc": "",
+  "kieu": "hoat-hinh",
   "voice": {
     "provider": "minimax",
     "model": "speech-2.8-hd",
     "voiceId": "",
     "language": "Vietnamese",
     "speed": 1,
-    "tempo": 1.1
+    "tempo": 1.2
   },
   "chapters": [
     {
-      "title": "Tên chương 1"
+      "title": "Bữa sáng không có mặt"
     },
     {
-      "title": "Tên chương 2"
+      "title": "Kế hoạch thứ nhất"
+    },
+    {
+      "title": "Giữ gương"
+    },
+    {
+      "title": "Cậu con trai"
+    },
+    {
+      "title": "Người mượn nhiều mặt nhất"
+    },
+    {
+      "title": "Xuống hồ"
+    },
+    {
+      "title": "Dạy em gọi chị"
+    },
+    {
+      "title": "Trả mặt"
+    },
+    {
+      "title": "Mặt mẹ"
     }
   ],
   "parts": [

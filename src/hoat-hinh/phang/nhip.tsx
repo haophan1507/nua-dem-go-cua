@@ -8,7 +8,7 @@
 //  Camera: canTam tính tâm phóng để tâm điểm hiện đúng chỗ mong muốn.
 import React, {createContext, useContext} from 'react';
 import {Sequence} from 'remotion';
-import {FPS} from '../../footagePlan';
+import {FPS} from '../../types';
 import {CanhCtx, timCau, type Cau} from '../cau';
 import {type Gio, type MocMay} from '../Canh';
 import {theoMoc, type Moc} from '../dong';
@@ -33,12 +33,14 @@ export type Nguoi = {
   ma?: number; cam?: Cam; bieu?: BieuCam; seed?: string; vienSang?: string; mauTay?: string;
 };
 export type VatLon = {
-  src?: string; C?: React.FC; // ảnh trong public/ hoặc vẽ bằng code (gốc ở giữa đáy)
+  src?: string; C?: React.FC; // ảnh trong public/ (cũ) hoặc vẽ bằng code (gốc ở giữa đáy)
+  do?: string; // đồ lớn trong kho code (canh/khoi/do-lon.tsx, DO_LON_TAT_CA), gốc giữa đáy; `cao` đổi cỡ theo chiều cao, mặc định cỡ thật
+  dc?: string; s?: number; // đạo cụ cầm tay trong kho code (DAO_CU), gốc ở điểm cầm; s: tỉ lệ
   x: number; y?: number; cao?: number; lat?: boolean; xoay?: number; loc?: string; bong?: number; an?: boolean;
   truoc?: boolean; // vẽ đè lên người (cột, bàn chắn phía trước)
 };
 export type DanCanh = {
-  nen: string; gio?: Gio; loc?: string; // loc: bộ lọc nền (LOC) để nền vẽ kỹ lùi xuống sau nhân vật phẳng
+  nen: string; gio?: Gio; thoiTiet?: import('./canh/mau').ThoiTiet; loc?: string; // nen: mã bối cảnh code hoặc ảnh cũ; // loc: bộ lọc nền (LOC) để nền vẽ kỹ lùi xuống sau nhân vật phẳng
   y?: number; s?: number; // mặt đất và cỡ người mặc định
   sau?: React.ReactNode; vienSang?: string;
   nguoi: Record<string, Nguoi>;

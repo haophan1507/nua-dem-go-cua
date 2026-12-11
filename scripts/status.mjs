@@ -154,28 +154,9 @@ export function status(arg) {
   step('Giọng đọc', !ttsFiles.length ? 'todo' : voiceDone ? 'done' : pct(mp3Ok.length, ttsFiles.length + (bridgeMiss ? 1 : 0)),
     ttsFiles.length ? `${mp3Ok.length}/${ttsFiles.length} chương có mp3 mới nhất${mp3Ok.length && !hasMeta ? ' (chưa có voice-meta.json)' : ''}${bridgeMiss ? `; thiếu ${bridgeMiss} lời chuyển phần TikTok (gen-voice)` : ''}; nghe thử chương 1 do bạn xác nhận` : 'chưa có .tts.txt');
 
-  // 6. Footage: tag phải phủ được độ dài tập. Tag ngắn hơn thì vẫn render được nhưng footage lặp lại
-  // (nguồn nên dài ≥ độ dài tập), nên chỉ báo partial; không đặt chỉ tiêu số clip.
-  const manifest = readJson(path.join(ROOT, 'public', 'footage', 'manifest.json')) ?? [];
-  const tags = readJson(path.join(ROOT, 'public', 'footage', 'tags.json')) ?? {};
-  const code = path.basename(E.dir).split('-')[0];
-  const choice = readJson(path.join(ROOT, 'public', 'footage', 'choices.json'))?.[code];
-  const tag = choice ?? ep?.footageTag;
-  const localTags = [...new Set(manifest.map((f) => f.tag))];
-  const clips = !tag ? [] : manifest.filter((f) => f.tag === tag && fs.existsSync(path.join(ROOT, 'public', f.src)));
-  const speed = tags[tag]?.speed ?? 1;
-  const firstSrc = [...clips].sort((a, b) => a.src.localeCompare(b.src))[0]?.src;
-  const usableSec = clips.reduce((n, f) => n + Math.max(0, f.sec - (f.src === firstSrc ? tags[tag]?.start ?? 0 : 0)) / speed, 0);
   const audioDur = ep?.audioSrc ? sec(path.join(ROOT, 'public', ep.audioSrc)) : 0;
-  const needSec = audioDur || Math.max(30 * 60, (total / WORDS_PER_MIN) * 60); // tập chưa có audio: ước từ số chữ, tối thiểu 30 phút
-  const enough = clips.length > 0 && usableSec >= needSec;
-  if (ep?.kieu === 'hoat-hinh') step('Footage', 'done', 'bỏ qua: tập hoạt hình nét phẳng, không dùng footage (episode.json kieu = hoat-hinh)');
-  else step('Footage', enough ? 'done' : clips.length ? 'partial' : 'todo',
-    !tag ? `chưa chọn tag footage; tag có trên máy này: ${localTags.join(', ') || '(trống)'}; chọn: node scripts/footage-pick.mjs <mã> <tag>`
-      : !clips.length ? `tag "${tag}" chưa có trên máy này; có: ${localTags.join(', ') || '(trống)'}; chọn: node scripts/footage-pick.mjs <mã> <tag>`
-      : `${clips.length} clip tag "${tag}", ${mmss(usableSec)} sau tốc độ ${speed}${enough ? '' : ` — ngắn hơn tập ${mmss(needSec)}, footage sẽ lặp`}`);
 
-  // 7. Dựng, render
+  // 6. Dựng, render
   const nParts = ep?.parts?.length ?? 0;
   const tiktoks = ls(E.out, /^tiktok-\d+\.mp4$/).length;
   const audioBuilt = !!ep?.audioSrc && fs.existsSync(path.join(ROOT, 'public', ep.audioSrc)) && (ep.chapters ?? []).length > 0;
@@ -189,8 +170,8 @@ export function status(arg) {
       + (ep.introSec > 0 ? ep.introSec : 0); // introSec = câu chào + nghỉ, nằm trước chương 1
     if (expect > 0 && Math.abs(audioDur - expect) > 2) missing7.push(`audio.mp3 ${mmss(audioDur)} lệch tổng chương ${mmss(expect)} (chạy lại build-audio)`);
   }
-  const posted = /đã đăng YouTube/.test(tap ?? ''); // đăng rồi thì youtube.mp4 được dọn
-  if (!posted && !fs.existsSync(path.join(E.out, 'youtube.mp4'))) missing7.push('youtube.mp4');
+  const posted = /đã đăng YouTube/.test(tap ?? ''); // đăng rồi thì bản video được dọn
+  if (!posted && !fs.existsSync(path.join(ROOT, 'out', E.id, 'hoat-hinh.mp4'))) missing7.push(`out/${E.id}/hoat-hinh.mp4 (render-canh.mjs, cả tập)`);
   if (!nParts || tiktoks < nParts) missing7.push(`tiktok ${tiktoks}/${nParts}`);
   const covers = ls(E.out, /^tiktok-\d+-cover\.png$/).length;
   if (!nParts || covers < nParts) missing7.push(`bìa tiktok ${covers}/${nParts}`);
@@ -244,13 +225,13 @@ export function status(arg) {
   step('Dựng, render', missing7.length === 0 ? 'done' : ep || tiktoks || audioBuilt ? 'partial' : 'todo', detail7);
 
   const next = steps.find((s) => s.state !== 'done');
-  return {id: E.id, name: E.name, current: next ? next.n : null, currentName: next?.name ?? 'đã xong cả 7 bước', posted: /đã đăng YouTube/.test(tap ?? ''), steps};
+  return {id: E.id, name: E.name, current: next ? next.n : null, currentName: next?.name ?? 'đã xong cả 6 bước', posted: /đã đăng YouTube/.test(tap ?? ''), steps};
 }
 
 const print = (r) => {
   const icon = {done: '✓', partial: '◐', todo: '○'};
   console.log(`\n${r.name}: ${r.current ? `bước hiện tại = ${r.current}. ${r.currentName}` : r.currentName}`);
-  if (r.posted) console.log('  (đã đăng YouTube: audio/video local có thể đã dọn và máy này có thể không có tag footage, nên bước 5–7 vẫn có thể báo thiếu)');
+  if (r.posted) console.log('  (đã đăng YouTube: audio/video local có thể đã dọn nên bước 5–6 vẫn có thể báo thiếu)');
   for (const s of r.steps) console.log(`  ${icon[s.state]} ${s.n}. ${s.name}${s.detail ? ` — ${s.detail}` : ''}`);
 };
 

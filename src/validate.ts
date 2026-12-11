@@ -5,14 +5,12 @@ const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinit
 
 export const validateEpisode = (p: Record<string, any>, opts: {needThumb?: boolean} = {}): string[] => {
   const e: string[] = [];
-  for (const k of ['title', 'audioSrc', 'footageTag']) if (!filled(p[k])) e.push(`"${k}" đang trống${k === 'audioSrc' ? ' (chạy node scripts/build-audio.mjs để điền)' : ''}`);
-  if (opts.needThumb) for (const k of ['thumbText', 'thumbBg']) if (!filled(p[k])) e.push(`"${k}" đang trống (ảnh bìa cần cả chữ và ảnh nền)`);
+  for (const k of ['title', 'audioSrc']) if (!filled(p[k])) e.push(`"${k}" đang trống${k === 'audioSrc' ? ' (chạy node scripts/build-audio.mjs để điền)' : ''}`);
+  if (opts.needThumb) for (const k of ['thumbText', 'thumbBg']) if (!filled(p[k]) && !(k === 'thumbBg' && filled(p.thumbCode))) e.push(`"${k === 'thumbBg' ? 'thumbCode' : k}" đang trống (bìa cần chữ và thumbCode vẽ trong src/tap/bia-code.tsx)`);
   if (filled(p.thumbText) && p.thumbText.split('|').length > 4) e.push('"thumbText" tối đa 4 dòng (ngắt bằng "|")');
-  if (p.captionsSrc != null && typeof p.captionsSrc !== 'string') e.push('"captionsSrc" phải là chữ ("" = tắt phụ đề)');
   if (p.series != null && !(typeof p.series === 'object' && filled(p.series.name) && Number.isInteger(p.series.no) && p.series.no >= 1))
     e.push('"series" phải là null hoặc { name: "Tên series", no: số tập từ 1 }');
   if (p.intro != null && typeof p.intro !== 'boolean') e.push('"intro" phải là true hoặc false');
-  if (!(num(p.dim) && p.dim >= 0 && p.dim <= 1)) e.push('"dim" phải là số từ 0 đến 1');
   if (!(num(p.introSec) && p.introSec >= 0)) e.push('"introSec" phải là số >= 0 (build-audio điền)');
 
   const chapters = p.chapters;

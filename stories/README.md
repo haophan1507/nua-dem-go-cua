@@ -8,8 +8,8 @@ AI đọc file này để hiểu "truyện số N" và "tập X" là gì. Cách 
 
 | Thứ | Đường dẫn | Ví dụ |
 |---|---|---|
-| Truyện nguồn | `stories/<thể-loại>/<mã>-slug.md` | `stories/linh-di/ld001-quy-gia-dang-than-tai.md` |
-| Tập | `episodes/<thể-loại>/<mã>-slug/` (cùng tên file truyện, bỏ `.md`) | `episodes/linh-di/ld001-quy-gia-dang-than-tai/` |
+| Truyện nguồn | `stories/<thể-loại>/<mã>-slug.md` | `stories/linh-di/ld001-nua-chiec-kieu-hoa.md` |
+| Tập | `episodes/<thể-loại>/<mã>-slug/` (cùng tên file truyện, bỏ `.md`) | `episodes/linh-di/ld001-nua-chiec-kieu-hoa/` |
 | Lệnh | truyền mã ngắn, script tự tìm thư mục | `node scripts/build-audio.mjs ld001` |
 
 **Ba thể loại** (nguồn duy nhất: `stories/genres.json`; thêm thể loại thì thêm một dòng ở đó và tạo thư mục cùng tên trong `stories/` và `episodes/`):
@@ -48,7 +48,7 @@ Nguồn và cách lọc: `references/truyen.md` mục 2.
 
 ## Các tập
 
-Chỉ thêm dòng khi đã chốt giọng, footage hoặc có ghi chú.
+Chỉ thêm dòng khi đã chốt giọng hoặc có ghi chú.
 
-| Mã | Giọng | Footage | Ghi chú |
-|---|---|---|---|
+| Mã | Giọng | Ghi chú |
+|---|---|---|

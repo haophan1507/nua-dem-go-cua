@@ -1,9 +1,6 @@
 {
   "title": "Nửa chiếc kiệu hoa",
   "kieu": "hoat-hinh",
-  "footageTag": "",
-  "dim": 0.15,
-  "captionsSrc": "",
   "voice": {
     "provider": "minimax",
     "model": "speech-2.8-hd",
@@ -77,11 +74,7 @@
   "thumbText": "Nửa chiếc | *kiệu hoa*",
   "thumbTag": "Truyện linh dị",
   "thumbFocus": "100% 30%",
-  "thumbFace": "65% 41.7%",
-  "thumbZoom": 1.684,
-  "coverFace": "64% 45.8%",
-  "coverZoom": 1.58,
-  "thumbBg": "ld001/bia-ld001.webp",
+  "thumbCode": "ld001",
   "introSec": 0,
   "audioSrc": "ld001/audio.mp3"
 }

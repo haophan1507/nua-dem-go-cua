@@ -12,7 +12,7 @@ Số liệu trong file này lấy từ phân tích 7 kênh linh dị và trinh t
 | `hm` | Huyền môn hài | Kênh series: tập đầu series 23–83k, tập sau tụt dần còn 5–11k; video tổng hợp 3–4 giờ vẫn 36–67k |
 | `pa` | Phá án tâm linh | Một kênh audio: nhãn trinh thám trung vị 60k, nhãn linh dị 41,5k; kênh khác chuyển sang trinh thám còn 2–4k |
 
-- Các kênh audio trong mẫu đều dùng truyện ngắn mạng Trung Quốc kể ngôi "tôi", giọng AI, nền footage dễ xem. Kênh mạnh nhất (trung vị 55k, cao nhất 357k) thắng bằng tên ghép hai thế giới: *đạo sĩ thành pháp y*, *huyền môn phá án*.
+- Các kênh audio trong mẫu đều dùng truyện ngắn mạng Trung Quốc kể ngôi "tôi", giọng AI, nền hình dễ xem. Kênh mạnh nhất (trung vị 55k, cao nhất 357k) thắng bằng tên ghép hai thế giới: *đạo sĩ thành pháp y*, *huyền môn phá án*.
 - Kênh kể phim có người thật dẫn chuyện (37–210k): chỉ học **câu chuyện** (câu gây tò mò, chỗ cắt tập), không theo định dạng, không kể lại phim.
 - Lượt xem có đuôi dài: vài tập vọt gấp 10–20 lần nhờ **một ý tưởng nghịch lý cực rõ** ("Đạo sĩ giả, đại sư thật"), không nhờ dựng. Thử nhiều ý tưởng, nhân bản kiểu ý tưởng thắng.
 - **`pa` nhận truyện chỉ pha ít tâm linh** (người chết báo tin, một điềm không giải thích được, "tôi" có một khả năng âm). Điều kiện: yếu tố đó có thật và lộ ngay trong văn án. Số liệu `pa` còn trái chiều (bảng trên).

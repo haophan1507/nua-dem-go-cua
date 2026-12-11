@@ -4,16 +4,23 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {DAO_CU, DAO_CU_QUANG, KHUNG_DAO_CU, NHAN_DAO_CU, type TenDaoCu} from './dao-cu';
 import {VIEN} from './toc';
+import {DO_MOI} from './kho-do';
 
 const CHU = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 const COT = 6, CW = 400, CH = 780, BIG = 2.5;
-const TEN = Object.keys(DAO_CU) as TenDaoCu[];
-const HANG = Math.ceil(TEN.length / COT);
+const nhomCua = (ten: string): string => (DO_MOI as Record<string, {nhom: string}>)[ten]?.nhom ?? 'cu';
+// nhom: lọc theo nhóm ('cu', 'thay-anh', 'tam-linh', 'do-dung', ...); bỏ trống thì hiện tất cả
+const layTen = (nhom?: string) => (Object.keys(DAO_CU) as TenDaoCu[]).filter((t) => !nhom || nhom === 'tat-ca' || nhomCua(t) === nhom);
+const chieuCao = (nhom?: string) => Math.ceil(layTen(nhom).length / COT) * CH + 940;
+export const tinhBangDaoCu = ({props}: {props: BangDaoCuProps}) => ({width: COT * CW, height: chieuCao(props.nhom)});
+export type BangDaoCuProps = {nhom?: string};
 
 const Tay: React.FC = () => <circle cx={0} cy={0} r={16} fill="#f5d5b8" stroke={VIEN} strokeWidth={5} />;
 const Goc: React.FC<{r: number}> = ({r}) => <circle cx={0} cy={0} r={r} fill="#ff2a2a" stroke="#fff" strokeWidth={r * 0.35} />;
 
-export const BangDaoCu: React.FC = () => {
+export const BangDaoCu: React.FC<BangDaoCuProps> = ({nhom}) => {
+  const TEN = layTen(nhom);
+  const HANG = Math.ceil(TEN.length / COT);
   const rong = COT * CW, cao = HANG * CH + 940;
   const SoSanh = ['dienThoai', 'xoGo', 'keo', 'boNhang'] as TenDaoCu[];
   return (

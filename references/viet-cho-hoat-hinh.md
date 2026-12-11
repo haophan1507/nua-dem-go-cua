@@ -4,7 +4,7 @@ Rút ra từ ld001 (2026-12-08, 2026-12-09). Kịch bản ld001 viết cho audio
 
 ## 1. Thứ tự làm
 
-1. Dàn ý ghi luôn danh sách cảnh: mỗi chương 5–7 cảnh, mỗi cảnh một nền có sẵn trong `public/kho/nen/`. Cần nền, vai, đạo cụ chưa có thì ghi **(cần mới)** ngay ở dàn ý.
+1. Dàn ý ghi luôn danh sách cảnh: mỗi chương 5–7 cảnh, mỗi cảnh một bối cảnh có sẵn trong kho code (`src/hoat-hinh/phang/canh/ds-canh.tsx`, xem bằng `BangCanh`). Cần nền, vai, đạo cụ chưa có thì ghi **(cần mới)** ngay ở dàn ý.
 2. Viết chương xong thì **soát cho hình ngay** (lập `bang-canh.md`), rồi mới sang bước 4 và gen giọng. Lý do: đổi chữ sau khi gen giọng làm hỏng `cau.json` và `chuong-*.tsx`; ld001 mất công dựng lại vì thứ tự ngược (2026-12-09).
 3. Sau mỗi lần viết lại lớn, chạy ba subagent soát độc lập: logic, văn phong, dòng thời gian và số liệu. Kiểm từng phát hiện với văn bản rồi mới nhận. Từ chối đề xuất trái quyết định đã chốt (ld001: đổi tiền đồng sang tệ, công an sang cảnh sát).
 4. Sửa bằng script thay chữ có kiểm `count == 1`, chạy `normalize-vi.mjs` và đếm chữ từng chương sau mỗi lượt.
@@ -21,7 +21,7 @@ Rút ra từ ld001 (2026-12-08, 2026-12-09). Kịch bản ld001 viết cho audio
 | Hình ảnh then chốt dùng lại **đúng một khung**: ngón út cong, đôi giày giấy (mũi vào, mũi ra), kiệu chia đôi. | Người xem nhận ra mà không cần lời nhắc. |
 | Số ngày, giờ, tiền viết một lần trong dàn ý, kiểm lịch, rồi hiện thành bộ đếm trên hình. | ld001 lệch một ngày ở bốn chỗ (2026-12-09). |
 | Người không hiện mặt khi hợp lý: người trong điện thoại, hồn ma, kẻ đứng ngoài cửa. Hiện bằng bóng, tay, dấu chân, mùi, tiếng. | Giữ rợn và đỡ vẽ. |
-| Cảnh đông người: một lớp đám đông mờ chung, tối đa bốn người rõ ở tiền cảnh. Mở cảnh bằng một khung toàn cảnh chỉ vị trí. | Đoàn vai chỉ 26 vai vẽ bằng code. |
+| Cảnh đông người: một lớp đám đông mờ chung, tối đa bốn người rõ ở tiền cảnh. Mở cảnh bằng một khung toàn cảnh chỉ vị trí. | Đoàn vai có 116 vai vẽ bằng code, nhưng đám đông vẫn tốn thời gian render. |
 | Biểu cảm `so` (mắt to, há mồm): tối đa một lần mỗi chương, chỉ cho cú giật mình thật. | Góp ý của người dùng 2026-12-09. |
 | Thời gian trôi, đổi nơi: viết thành một câu có hành động ("tôi lật lịch", "xe chạy qua chợ"), không viết "mười năm sau" trống không. | Mỗi câu phải có thứ để vẽ. |
 

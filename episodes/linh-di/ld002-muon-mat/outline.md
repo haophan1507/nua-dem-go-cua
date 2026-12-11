@@ -1,6 +1,6 @@
 # ld002. Mượn mặt: dàn ý
 
-**Tổng**: 9 chương, khoảng 10.500 chữ, khoảng 39 phút sau khi tăng tốc. Thể loại `ld`, truyện lẻ. Bối cảnh: làng Thủy Khê bên hồ sen, miền quê Việt Nam, thời hiện đại; tiền là đồng.
+**Tổng**: 9 chương, 11.161 chữ, khoảng 46,7 phút (239 chữ/phút), bản hoạt hình nét phẳng. Thể loại `ld`, truyện lẻ. Bối cảnh: làng Thủy Khê bên hồ sen, miền quê Việt Nam, thời hiện đại; tiền là đồng.
 
 ## Luật trung tâm (nguyên văn)
 
@@ -13,8 +13,8 @@ Xuất hiện năm lần: bà Lục nói ở chương 2, bà Bạch nhắc ở c
 | Tên | Cách gọi cố định | Vai |
 |---|---|---|
 | Lâm Nha | tôi (người nhà gọi "Nha ngố") | Chị cả, 17 tuổi, còn bốn mươi ngày nữa tròn mười tám; giả ngốc để sống sót |
-| Bà Trương | mẹ | Mẹ của năm chị em |
-| Bà Lục | bà dì Lục | Chị họ của mẹ, thầy "mượn tướng", kẻ ác |
+| Bà Trương (tên Quế) | mẹ | Mẹ của năm chị em; bị lấy mặt năm mười tuổi, mang mặt tạm |
+| Bà Lục | bà dì Lục | Người dì trong dòng họ Trương, thầy "mượn tướng", kẻ ác. Mẹ gọi "dì", xưng "cháu"; bà gọi mẹ là "Quế", "cháu" (chốt 2026-12-12) |
 | Bà Bạch | bà Bạch | Người chèo đò hồ sen, chỗ dựa của tôi |
 | Lâm Bảo | em Bảo, "thằng bé" | Cậu em trai mẹ mong |
 
@@ -29,11 +29,22 @@ Bốn em gái gọi theo thứ tự: em Hai, em Ba, em Tư, em Út (không đọ
 - **Nhược điểm**: tự trách quá sức (nghĩ mọi việc hỏng là do mình); tin kế hoạch hơn tin người; khó mở miệng với mẹ vì vừa hận vừa thương bà.
 - **Cảm giác "chấp chới"**: mỗi lần nhìn thẳng vào khoảng mặt trắng, cô có cảm giác đứng bên miệng giếng sâu, thấy có thứ nhìn lên. Dùng đúng ba lần: chương 1, chương 3 (cảnh lễ), chương 8.
 
-## Văn án
+## Văn án (dùng cho mô tả video, không đọc ở chương 1)
 
-> Mẹ tôi sinh liền năm cô con gái. Đến đứa thứ năm, bà cười rất lạ: "Đủ bộ rồi." Sáng hôm sau, em Ba của tôi ngồi vào bàn ăn mà không còn mặt. Không mắt, không mũi, không miệng, chỉ một khoảng da trắng nhẵn như quả trứng luộc. Mẹ vẫn múc cháo cho nó, bình thản như mọi sáng. Bà dì Lục ngồi đầu bàn, gật gù như đang xem hát. Tôi cúi đầu ăn, giả ngốc như mọi khi. Vì tôi biết, trong cái nhà này, đứa nào còn giữ được mặt thì đứa đó đang được tính. Mẹ nhìn tôi, nói nhẹ: "Nha, mai đến lượt em Tư. Con giữ gương cho mẹ."
+> Mẹ tôi sinh liền năm cô con gái. Đến đứa thứ năm, bà cười rất lạ: "Đủ bộ rồi." Sáng hôm sau, em Ba của tôi ngồi vào bàn ăn mà không còn mặt. Không mắt, không mũi, không miệng, chỉ một khoảng da trắng nhẵn như quả trứng luộc. Mẹ vẫn múc cháo cho nó, bình thản như mọi sáng. Bà dì Lục ngồi đầu bàn, gật gù như đang xem hát. Tôi cúi đầu ăn, giả ngốc như mọi khi. Vì tôi biết, trong cái nhà này, đứa nào còn giữ được mặt thì đứa đó đang được tính. Mẹ nhìn tôi, nói nhẹ: "Nha, tối nay đến lượt em Tư. Con giữ gương cho mẹ."
 
-## Các chương
+## Bản hoạt hình (2026-12-12)
+
+Kịch bản đã sửa cho bản có hình; **kịch bản là bản chuẩn**, phần tóm tắt các chương bên dưới là dàn ý gốc. Lịch truyện, cơ chế mặt, danh sách cảnh và đồ cần làm mới ở `bang-canh.md`. Điểm đổi so với dàn ý gốc:
+
+- Chương 1 mở bằng một câu móc rồi lời chào "Chào các bạn, tôi là Lâm Nha…", không đọc văn án; bỏ câu mời đăng ký cuối chương 1. Chương 9 kết bằng góc bình 176 chữ.
+- Mẹ nói "tối nay đến lượt em Tư": bốn lễ rơi vào bốn đêm liền (mùng 9 đến 12), Bảo ra đời ngày 13.
+- Mặt thật nằm trên kệ gương dưới hồ; Bảo chỉ mặc bóng mặt. Mẹ mang mặt tạm từ năm mười tuổi, luật đọc xong thì mặt tạm cũng trả, nên mặt mẹ trống.
+- Em Hai dặn cách trả mặt ở chương 6 (đứng giữa đò, giơ gương đồng cho trăng rọi, đọc nguyên văn luật trước khi Bảo gọi). Bà Lục vẫn giao gương cho Nha vì gương phải do đứa còn nguyên mặt cầm.
+- Bà Lục thuê đò bà Bạch ở chương 8 ("chèo đò thì chở cả hai bên"). Hồn các em mờ đi về nhà, thân xác tỉnh dậy trên giường.
+- Mỗi chương 1–2 câu góc nhìn người kể; mọi lời nói viết trực tiếp, có nhãn người nói.
+
+## Các chương (dàn ý gốc)
 
 ### Chương 1. Bữa sáng không có mặt (1.395 chữ)
 - **Hook mở**: văn án, rồi ngay sau đó là tiếng muỗng của em Ba gõ vào bát.
@@ -92,11 +103,11 @@ Bốn em gái gọi theo thứ tự: em Hai, em Ba, em Tư, em Út (không đọ
 
 | Phần | Chương | Chữ | Phút | Dừng ở | Hook |
 |---|---|---|---|---|---|
-| 1/3 | 1–3 | 3.616 | ~13,6 | Không phải đêm nay, chị còn sống | Em gái tôi ngồi ăn sáng mà không còn mặt |
-| 2/3 | 4–6 | 3.407 | ~12,8 | Chị đừng để nó gọi mẹ | Mẹ sinh con trai, đôi mắt nó là mắt em gái tôi |
-| 3/3 | 7–9 | 3.480 | ~13,1 | Kết truyện, bông sen không có tâm | Tôi phải dạy một đứa bé không có mặt gọi tôi bằng chị |
+| 1/3 | 1–3 | 3.586 | ~15,0 | Không phải đêm nay, chị còn sống | Em gái tôi ngồi ăn sáng mà không còn mặt |
+| 2/3 | 4–6 | 3.785 | ~15,8 | Chị đừng để nó gọi mẹ | Mẹ sinh con trai, đôi mắt nó là mắt em gái tôi |
+| 3/3 | 7–9 | 3.790 | ~15,9 | Kết truyện, bông sen không có tâm | Tôi phải dạy một đứa bé không có mặt gọi tôi bằng chị |
 
-Tổng 10.503 chữ, ~39,5 phút, 100% truyện.
+Tổng 11.161 chữ, ~46,7 phút, 100% truyện (đếm lại 2026-12-12).
 
 ## Tiêu đề YouTube
 

@@ -1,14 +1,15 @@
-// Ảnh bìa, nền khung và logo tạm theo tông âm dương bát quái: nền gần đen, ánh đỏ (dương) và xanh (âm), vòng bát quái mờ.
+// Ảnh bìa và nền khung: nền gần đen, ánh đỏ (dương) và xanh (âm); logo là avatar cô gái (src/AvatarKenh.tsx).
 // Quy tắc nội dung và cách chọn ảnh: references/dang-bai.md mục 2 (YouTube) và mục 4 (TikTok).
 //   Thumbnail   1280×720: ảnh nhân vật dưới cùng, phủ ảnh mẫu kênh (brand/bia-nen.webp: nền trái, khói mực, bên phải
 //               trong suốt), logo + tên kênh, tên truyện in hoa trắng to (cụm *nhấn* đỏ), nút SUBSCRIBE ở đáy cột trái.
 //   TikTokCover 1080×1920: nền cánh cửa; logo, tên truyện (như bìa YouTube), nhãn "PHẦN n/N" ở nửa trên, không câu móc;
 //               ảnh tràn nửa dưới, mờ dần lên trên.
-//   Logo        logo tạm: thái cực đỏ xanh trong vòng bát quái (xem thử trong Studio; ảnh đại diện kênh dùng Avatar, xem README).
+//   Logo        avatar cô gái cắt tròn, nền trong. Ảnh đại diện kênh dùng Avatar (vuông, đủ nền), xem README.
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {loadFont as loadFreeman} from '@remotion/google-fonts/Freeman';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {brand} from './brand';
+import {AvatarKenh} from './AvatarKenh';
 import type {EpisodeProps} from './types';
 import {BIA_CODE} from './tap/bia-code';
 
@@ -22,48 +23,7 @@ const {fontFamily: btnFont} = loadOswald('normal', {weights: ['700'], subsets: [
 const INK = '#07070B';          // nền
 const RED = brand.accent;       // dương
 const BLUE = brand.accent2;     // âm
-const GOLD = '#E9C46A';         // nét quẻ bát quái trên logo
 const HI_TOP = '#FF6B6B', HI = '#E3242F'; // chữ nhấn trên bìa: đỏ sáng chuyển từ hồng đỏ xuống đỏ tươi, không quầng đỏ (quầng làm chói)
-
-// ---------- Bát quái ----------
-
-// 8 quẻ tiên thiên, mỗi quẻ 3 hào từ trong ra ngoài: 1 = hào dương (liền), 0 = hào âm (đứt).
-const TRIGRAMS = [[1, 1, 1], [1, 1, 0], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1], [0, 1, 0], [0, 1, 1]];
-
-// Thái cực đỏ (dương) và xanh (âm), tâm (cx, cy), bán kính r.
-const YinYang = ({cx, cy, r, rot = 0}: {cx: number; cy: number; r: number; rot?: number}) => (
-  <g transform={`translate(${cx} ${cy}) rotate(${rot})`}>
-    <circle r={r} fill={BLUE} />
-    <path d={`M0 ${-r} A${r} ${r} 0 0 1 0 ${r} A${r / 2} ${r / 2} 0 0 1 0 0 A${r / 2} ${r / 2} 0 0 0 0 ${-r} Z`} fill={RED} />
-    <circle cy={-r / 2} r={r / 7} fill={RED} />
-    <circle cy={r / 2} r={r / 7} fill={BLUE} />
-  </g>
-);
-
-// Vòng bát quái: 8 quẻ xếp quanh tâm, mỗi quẻ quay mặt vào tâm. r: bán kính hào trong cùng; w: độ dài hào.
-const BaGua = ({cx, cy, r, w, stroke, color, op = 1, ring = true}:
-  {cx: number; cy: number; r: number; w: number; stroke: number; color: string; op?: number; ring?: boolean}) => {
-  const gap = stroke * 1.9;
-  return (
-    <g opacity={op} transform={`translate(${cx} ${cy})`}>
-      {ring ? <circle r={r - gap * 1.2} fill="none" stroke={color} strokeWidth={stroke * 0.35} /> : null}
-      {ring ? <circle r={r + gap * 3.2} fill="none" stroke={color} strokeWidth={stroke * 0.35} /> : null}
-      {TRIGRAMS.map((tg, i) => (
-        <g key={i} transform={`rotate(${i * 45})`}>
-          {tg.map((yang, k) => {
-            const y = -(r + k * gap), half = w / 2 + k * gap * 0.3; // hào ngoài dài hơn: khớp hình bát giác
-            return yang
-              ? <line key={k} x1={-half} x2={half} y1={y} y2={y} stroke={color} strokeWidth={stroke} />
-              : <g key={k}>
-                <line x1={-half} x2={-half * 0.18} y1={y} y2={y} stroke={color} strokeWidth={stroke} />
-                <line x1={half * 0.18} x2={half} y1={y} y2={y} stroke={color} strokeWidth={stroke} />
-              </g>;
-          })}
-        </g>
-      ))}
-    </g>
-  );
-};
 
 // ---------- Chữ ----------
 
@@ -169,14 +129,13 @@ const BrandName = ({size}: {size: number}) => (
   </div>
 );
 
-// Logo + tên kênh. Logo phóng vào cánh cửa (ảnh gốc nhiều chi tiết, thu nhỏ cả khung thì nhòe), viền đỏ và quầng đỏ.
+// Logo + tên kênh. Logo là avatar cô gái cắt tròn, viền đỏ và quầng đỏ.
 const Brand = ({cx, top, h}: {cx: number; top: number; h: number}) => (
   <div style={{position: 'absolute', left: cx - 400, width: 800, top, height: h, display: 'flex', justifyContent: 'center',
     alignItems: 'center', gap: h * 0.26}}>
-    <div style={{width: h, height: h, borderRadius: h * 0.16, overflow: 'hidden', border: `${Math.max(2, h * 0.04)}px solid ${RED}`,
-      boxShadow: `0 0 ${h * 0.3}px ${RED}AA, 0 4px 10px rgba(0,0,0,0.8)`, flexShrink: 0}}>
-      <Img src={staticFile(brand.logo)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.5)',
-        transformOrigin: '47% 55%'}} />
+    <div style={{width: h, height: h, borderRadius: '50%', overflow: 'hidden', border: `${Math.max(2, h * 0.04)}px solid ${RED}`,
+      boxShadow: `0 0 ${h * 0.3}px ${RED}AA, 0 4px 10px rgba(0,0,0,0.8)`, flexShrink: 0, boxSizing: 'border-box'}}>
+      <AvatarKenh size={h - 2 * Math.max(2, h * 0.04)} can />
     </div>
     <BrandName size={h * 0.56} />
   </div>
@@ -273,7 +232,7 @@ export const Thumbnail = (p: EpisodeProps) => {
       {/* vùng tối mềm sau tên truyện: tăng tương phản, chữ nổi khỏi ảnh cửa */}
       <div style={{position: 'absolute', left: 0, top: 130, width: 680, height: 440,
         background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(5,5,9,0.3) 0%, rgba(5,5,9,0.12) 60%, transparent 100%)'}} />
-      {/* logo rõ nét (phóng vào cánh cửa, viền đỏ) + tên kênh chữ trắng đậm; ảnh mẫu đã xóa bản logo nhỏ in sẵn */}
+      {/* logo avatar tròn viền đỏ + tên kênh chữ trắng đậm; ảnh mẫu đã xóa bản logo nhỏ in sẵn */}
       <Brand cx={330} top={40} h={68} />
       <Title text={p.thumbText} box={{left: 20, width: 620, top: 160, height: 380}} maxFont={170} />
       <Subscribe cx={330} top={590} h={62} />
@@ -290,7 +249,7 @@ export const TikTokCover = (p: EpisodeProps) => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: INK}} />
-      {/* nền cánh cửa (ảnh logo làm tối) ở nửa trên, như nửa trái bìa YouTube; mờ dần xuống dưới để nối ảnh nhân vật */}
+      {/* nền cánh cửa (ảnh cửa logo-cua.webp làm tối) ở nửa trên, như nửa trái bìa YouTube; mờ dần xuống dưới để nối ảnh nhân vật */}
       <div style={{position: 'absolute', left: -60, top: 90, width: W + 120, height: W + 120, opacity: 0.5,
         WebkitMaskImage: doorFade, maskImage: doorFade}}>
         <Img src={staticFile(brand.logo)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(1.5px)'}} />
@@ -331,24 +290,9 @@ export const TikTokKhung = ({text, part, total}: {text: string; part: number; to
   );
 };
 
-// Logo tạm (nền trong): thái cực đỏ xanh giữa vòng bát quái vàng. `bg`: true thì có nền tối tròn (avatar).
-export const Logo = ({bg = false}: {bg?: boolean}) => {
-  const S = 800, c = S / 2;
-  return (
-    <AbsoluteFill style={{background: bg ? INK : 'transparent'}}>
-      <svg width={S} height={S} viewBox={`0 0 ${S} ${S}`}>
-        <defs>
-          <radialGradient id="logo-bg">
-            <stop offset="0" stopColor="#1A1424" /><stop offset="1" stopColor={INK} />
-          </radialGradient>
-        </defs>
-        <circle cx={c} cy={c} r={c * 0.98} fill="url(#logo-bg)" />
-        <circle cx={c} cy={c} r={c * 0.95} fill="none" stroke={RED} strokeWidth={10} strokeDasharray={`${Math.PI * c * 0.95} ${Math.PI * c * 0.95}`} />
-        <circle cx={c} cy={c} r={c * 0.95} fill="none" stroke={BLUE} strokeWidth={10} strokeDasharray={`${Math.PI * c * 0.95} ${Math.PI * c * 0.95}`}
-          strokeDashoffset={Math.PI * c * 0.95} />
-        <BaGua cx={c} cy={c} r={c * 0.56} w={c * 0.34} stroke={c * 0.045} color={GOLD} ring={false} />
-        <YinYang cx={c} cy={c} r={c * 0.38} />
-      </svg>
-    </AbsoluteFill>
-  );
-};
+// Logo kênh = avatar cô gái (src/AvatarKenh.tsx). `bg`: true thì vuông đủ nền (ảnh đại diện, YouTube tự cắt tròn); false thì cắt tròn, ngoài vòng trong suốt.
+export const Logo = ({bg = false}: {bg?: boolean}) => (
+  <AbsoluteFill style={{background: 'transparent'}}>
+    <AvatarKenh size={800} tron={!bg} />
+  </AbsoluteFill>
+);

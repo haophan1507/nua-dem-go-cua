@@ -7,7 +7,7 @@ const fill = (tpl: string, vars: Record<string, string | number>) =>
 
 export const brand = {
   name: channel.name,               // tên kênh (chữ nhỏ ở bìa)
-  logo: channel.logo,               // logo cánh cửa (bìa TikTok)
+  logo: channel.logo,               // ảnh cánh cửa làm nền bìa và khung TikTok (logo kênh là src/AvatarKenh.tsx)
   thumbFrame: channel.thumbFrame,   // ảnh mẫu bìa YouTube 1280×720: nền trái, logo, tên kênh, khói mực; bên phải trong suốt
   accent: channel.accent,           // màu dương (đỏ): chữ nhấn, nhãn series, nhãn phần
   accent2: channel.accent2,         // màu âm (xanh): ánh sáng nền, viền

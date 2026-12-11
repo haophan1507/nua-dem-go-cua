@@ -107,9 +107,11 @@ Cách viết code Remotion: dùng skill `remotion-best-practices`. Cập nhật 
 
 ## Logo và màu
 
-- Màu ở `channel/channel.json`: `accent` đỏ `#D62839` (dương: chữ nhấn bìa, nhãn phần), `accent2` xanh `#2F7BFF` (âm: ánh nền). Vàng `#E9C46A` chỉ cho nét quẻ trên logo.
-- **Video hoạt hình không có logo nhỏ** (chốt 2026-12-08). Logo kênh nằm trên ảnh bìa (`logo-cua.webp`) và khung TikTok.
-- **Logo hiện là bản tạm** vẽ bằng code (composition `Logo`, `Avatar`). Lệnh render lại ở `README.md`.
+- Màu ở `channel/channel.json`: `accent` đỏ `#D62839` (dương: chữ nhấn bìa, nhãn phần), `accent2` xanh `#2F7BFF` (âm: ánh nền).
+- **Logo là avatar cô gái "Một mắt sau tóc"** (chốt 2026-12-12): nền vàng `#f7c531`, áo dài xanh ngọc `#1fb3a3`, da tái, tóc đen trùm nửa trái mặt, một mắt trắng tròng đỏ phát sáng, không có miệng. Nét phẳng, viền đậm như nhân vật. Code: `src/AvatarKenh.tsx`.
+- Logo xuất hiện ở: ảnh đại diện kênh (composition `Avatar`, vuông 800×800, YouTube tự cắt tròn), ô tròn viền đỏ cạnh tên kênh trên bìa YouTube, bìa phần TikTok và khung TikTok (`Brand` trong `src/Thumbnail.tsx`). Composition `Logo` là bản cắt tròn nền trong.
+- Ảnh cánh cửa `logo-cua.webp` chỉ còn làm **nền** bìa và khung TikTok, không còn là logo.
+- **Video hoạt hình không có logo nhỏ** (chốt 2026-12-08).
 
 ## Ảnh bìa
 

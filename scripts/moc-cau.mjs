@@ -85,7 +85,7 @@ if ('giong-that' in opt) {
       chen.push({c, p: Math.min(a + 0.25, (a + b) / 2)});
     });
     const doi = (x) => chen.filter((n) => n.p <= x).reduce((s, n) => s + n.c.moc, 0);
-    doc.forEach((c) => { c.start = +(t + c.start + doi(c.start)).toFixed(3); c.end = +(t + c.end + doi(c.start)).toFixed(3); });
+    doc.forEach((c) => { const d = doi(c.start); c.start = +(t + c.start + d).toFixed(3); c.end = +(t + c.end + d).toFixed(3); });
     let cat = 0, cong = 0;
     for (const n of chen) {
       n.c.start = +(t + n.p + cong).toFixed(3); n.c.end = +(n.c.start + n.c.moc).toFixed(3); cong += n.c.moc;

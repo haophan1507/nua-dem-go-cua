@@ -16,7 +16,7 @@ export type KieuRau = 'ria' | 'riaMong' | 'de' | 'lunPhun'
   | 'quaiNon' | 'daiBac' | 'chuBat' | 'nganhTre';
 // Phụ kiện ở đầu và mặt (phu-dau.tsx); kính `kinh: true` cũ giữ nguyên
 export type KieuPhuDau = 'kinhTron' | 'kinhVuong' | 'kinhRam' | 'khauTrang' | 'hoaTai' | 'kepToc' | 'bangDo'
-  | 'hoaCai' | 'seo' | 'notRuoi' | 'bangGac' | 'mauTran';
+  | 'hoaCai' | 'seo' | 'notRuoi' | 'bangGac' | 'mauTran' | 'taiNghe' | 'maiUot';
 export type KieuAo = 'aoYem' | 'baBa' | 'soMi' | 'vest' | 'aoDai' | 'caSa' | 'thun' | 'dongPhuc'
   | 'aoNauSong' | 'aoTuThan' | 'aoDaiNam' | 'aoKhoacGio' | 'aoLen' | 'aoPhao' | 'aoBlouse' | 'aoBenhNhan' | 'aoBoDoi' | 'aoHocSinh'
   | 'vayLien' | 'aoCuoiTrang' | 'aoDaiCuoiDo' | 'aoTang' | 'aoMua' | 'aoHoodie' | 'aoThunBaLo' | 'aoNgu' | 'daoBao' | 'aoDa' | 'tapDe' | 'yemDao';
@@ -31,6 +31,7 @@ export type VaiPhang = {
   kinh?: boolean;
   phuDau?: KieuPhuDau[]; // phụ kiện đầu, mặt: kính, khẩu trang, hoa tai, sẹo, máu... (vẽ ở PhuDau trong phu-dau.tsx)
   mat?: 'cham' | 'him' | 'cong'; // chấm (mặc định), híp mi (lạnh lùng), cong (hiền)
+  matDuc?: -1 | 1; // một con mắt hỏng, đục: -1 mắt bên trái màn hình, 1 bên phải
   tuoi?: 0 | 1 | 2; // 1: nếp mũi má; 2: thêm nếp trán, bọng mắt
   maHop?: boolean; // má hóp
   ma?: boolean; // da xám, không má hồng (chỉ dv-ma-nu-ao-do vẽ sẵn kiểu này)

@@ -5,20 +5,28 @@ import {theoMoc, type Moc} from '../dong';
 import {VIEN} from './toc';
 
 export type BieuCam = 'thuong' | 'lo' | 'so' | 'dutKhoat' | 'buon' | 'ngui' | 'nham'
-  | 'nghiNgo' | 'nheNhom' | 'gian' | 'coNen' | 'cuoiGuong' | 'met' | 'khoc' | 'haHoc' | 'matTrang' | 'cuoiGan';
+  | 'nghiNgo' | 'nheNhom' | 'gian' | 'coNen' | 'cuoiGuong' | 'met' | 'khoc' | 'haHoc' | 'matTrang' | 'cuoiGan' | 'vui' | 'dai' | 'hoangSo' | 'kinhHai' | 'rungRung' | 'cuoiTuoi' | 'cuoiToe';
 
 export type ThongSo = {
   may: number; mayY: number; to: number; w: number; c: number; o: number; nham: number; // gốc
   dy1: number; dy2: number; r1: number; r2: number; // mày trái, phải màn hình: dời dọc (px), xoay thêm (độ; mày phải: âm là đầu trong cụp)
   lech: number; // miệng nhếch một bên (px): mép phải lên, mép trái xuống nhẹ
-  rang: number; // 1 nghiến răng, 2 cười rộng lộ răng
+  rang: number; // 1 nghiến răng
   khoc: number; // 0..1 nước mắt hai dòng từ hai mắt
   trang: number; // 0..1 mắt trắng dã không con ngươi
   bong: number; // 0..1 bọng mắt dưới
   run: number; // 0..1 môi run
+  vach: number; // 0..1 mặt tái: bóng xám phủ trán và vạch dọc
+  giot: number; // 0..1 mồ hôi lạnh trên mặt
+  meo: number; // 0..1 miệng méo lượn sóng
+  long: number; // 0..1 mắt long lanh: con ngươi to, thêm đốm sáng, nước đọng mí dưới mà chưa rơi
+  ha: number; // 0..1 miệng há vuông hết cỡ, thấy răng trên
+  cuoi: number; // 0..1 miệng cười lưỡi liềm, răng trắng liền một dải
+  cong: number; // 0..1 mắt nhắm cong vòm như đang cười
+  hong: number; // 0..1 hai má ửng hồng
 };
 
-const Z = {dy1: 0, dy2: 0, r1: 0, r2: 0, lech: 0, rang: 0, khoc: 0, trang: 0, bong: 0, run: 0};
+const Z = {dy1: 0, dy2: 0, r1: 0, r2: 0, lech: 0, rang: 0, khoc: 0, trang: 0, bong: 0, run: 0, vach: 0, giot: 0, meo: 0, ha: 0, long: 0, cuoi: 0, cong: 0, hong: 0};
 export const BC: Record<BieuCam, ThongSo> = {
   thuong: {may: 0, mayY: 0, to: 0, w: 22, c: 3, o: 0, nham: 0, ...Z},
   lo: {may: 1, mayY: -4, to: 0.35, w: 18, c: -4, o: 0, nham: 0, ...Z},
@@ -37,7 +45,14 @@ export const BC: Record<BieuCam, ThongSo> = {
   khoc: {may: 1.7, mayY: -3, to: 0, w: 28, c: -8, o: 0.5, nham: 0.4, ...Z, khoc: 1}, // khóc: nước mắt từ hai mắt
   haHoc: {may: 0.5, mayY: -7, to: 0, w: 22, c: 0, o: 0.9, nham: 0, ...Z}, // há hốc: mắt chấm, miệng to, khác `so` ở chỗ mắt không trắng dã
   matTrang: {may: 0.2, mayY: -2, to: 0, w: 22, c: -1, o: 0, nham: 0, ...Z, trang: 1}, // ma: lòng trắng không con ngươi
-  cuoiGan: {may: -0.4, mayY: -6, to: 0.55, w: 74, c: 0, o: 0, nham: 0, ...Z, rang: 2}, // ma: trợn mắt, cười rộng đáng sợ
+  vui: {may: 0.3, mayY: -7, to: 0, w: 40, c: 11, o: 0, nham: 0, ...Z}, // vui: mày nhướng, cười rộng khép miệng
+  dai: {may: 0, mayY: -5, to: 0.5, w: 12, c: 0, o: 0, nham: 0, ...Z, trang: 0.5}, // mắt dại: mở to, con ngươi đục, không chớp, mặt không cảm xúc
+  hoangSo: {may: 1.5, mayY: -9, to: 0.75, w: 44, c: 0, o: 0, nham: 0, ...Z, vach: 0.7, giot: 1, meo: 1}, // hoảng: mắt trợn, con ngươi nhỏ, miệng méo run, trán tái
+  kinhHai: {may: 1.6, mayY: -14, to: 1.2, w: 42, c: 0, o: 1, nham: 0, ...Z, vach: 1, giot: 1, ha: 1}, // kinh hãi: mắt trắng to, con ngươi chấm, miệng há hết cỡ, mặt tái
+  rungRung: {may: 1.35, mayY: -8, to: 0, w: 15, c: 0, o: 0.22, nham: 0, ...Z, run: 0.6, long: 1}, // xúc động, bất ngờ: mày nhướn, mắt long lanh ngấn nước, môi hé
+  cuoiGan: {may: -0.4, mayY: -6, to: 0.65, w: 104, c: 0, o: 0, nham: 0, ...Z, cuoi: 1}, // cười rợn: trợn mắt, miệng lưỡi liềm ngoác rộng
+  cuoiTuoi: {may: 0.35, mayY: -9, to: 0, w: 82, c: 0, o: 0, nham: 0, ...Z, cuoi: 0.8, cong: 1, hong: 1}, // cười tươi: mắt cong vòm, miệng lưỡi liềm, má hồng
+  cuoiToe: {may: 0.35, mayY: -9, to: 0, w: 100, c: 0, o: 0, nham: 0, ...Z, cuoi: 1, cong: 1, hong: 1}, // như cuoiTuoi, miệng rộng hơn (bà Bạch ld002)
 };
 
 export const BIEU_CAM_MA = Object.keys(BC) as BieuCam[];
@@ -66,6 +81,23 @@ export const NuocMat: React.FC<{b: number; k: number; frame: number}> = ({b, k, 
   );
 };
 
+// Mắt ngấn nước: con ngươi to, hai đốm sáng, vũng nước đầy mí dưới sóng sánh. Vẽ trong hệ tọa độ một mắt
+export const MatLong: React.FC<{k: number; frame: number; dx: number; dy: number}> = ({k, frame, dx, dy}) => {
+  if (k <= 0.02) return null;
+  const r = Math.sin(frame / 4) * 0.9;
+  return (
+    <g opacity={k}>
+      <ellipse cx={0} cy={1} rx={17} ry={20} fill="#fff" stroke={VIEN} strokeWidth={3} />
+      <ellipse cx={dx} cy={dy + 1} rx={12.5} ry={15.5} fill={VIEN} />
+      <circle cx={dx - 4} cy={dy - 5} r={5 + r * 0.4} fill="#fff" />
+      <circle cx={dx + 5} cy={dy + 4} r={2.8 - r * 0.4} fill="#fff" />
+      <path d={`M -16 ${8 + r * 0.6} Q -7 ${11 - r} 0 ${9 + r} T 16 ${8 - r * 0.6} Q 13 22 0 22 Q -13 22 -16 ${8 + r * 0.6} Z`} fill="#a8dcf7" opacity={0.85} />
+      <path d="M -16 9 Q -13 23 0 23 Q 13 23 16 9" fill="none" stroke={VIEN} strokeWidth={3} strokeLinecap="round" />
+      <ellipse cx={-6} cy={16} rx={4} ry={1.8} fill="#fff" />
+    </g>
+  );
+};
+
 // Bọng mắt dưới: hai nếp cong
 export const BongMat: React.FC<{k: number}> = ({k}) => (k > 0.02 ? (
   <g opacity={0.5 * k}>
@@ -74,16 +106,44 @@ export const BongMat: React.FC<{k: number}> = ({k}) => (k > 0.02 ? (
   </g>
 ) : null);
 
+// Mặt tái vì sợ: bóng xám từ trán xuống, vạch dọc dài hai bên thái dương. Vẽ trong clip mặt, trước mắt mũi.
+export const MatTai: React.FC<{k: number; fx: number}> = ({k, fx}) => (k > 0.02 ? (
+  <g opacity={k}>
+    {[[-30, 0.16], [-4, 0.16], [20, 0.14]].map(([y, o]) => <rect key={y} x={-120} y={-120} width={240} height={120 + y} fill="#51607c" opacity={o} />)}
+    {[[-86, 46], [-74, 30], [-63, 12], [-17, -14], [-6, -4], [6, -10], [17, -18], [63, 14], [74, 34], [86, 44]].map(([x, y]) => <path key={x} d={`M ${x + fx} -80 V ${y}`} stroke="#2b3350" strokeWidth={3.4} strokeLinecap="round" opacity={0.6} />)}
+  </g>
+) : null);
+// Mồ hôi lạnh: ba giọt to ở thái dương và má, trượt chậm
+export const MoHoiLanh: React.FC<{k: number; fx: number; frame: number}> = ({k, fx, frame}) => (k > 0.02 ? (
+  <g opacity={k}>
+    {[[-80, 0, 1], [81, -16, 1.15], [70, 46, 0.75]].map(([x, y, s], i) => { const t = ((frame + i * 19) % 56) / 56; return <path key={i} transform={`translate(${x + fx} ${y + 20 * t}) scale(${s})`} opacity={Math.min(1, 4 * t, 5 * (1 - t))} d="M 0 -15 Q 10 1 6 8 Q 0 14 -6 8 Q -10 1 0 -15 Z" fill="#a9dbf6" stroke={VIEN} strokeWidth={3} />; })}
+  </g>
+) : null);
+
 // Miệng: giữ nguyên hai kiểu cũ (elip khi há, nét cong khi ngậm); thêm miệng nhếch, môi run, nghiến răng, cười rộng
-export const Mieng: React.FC<{fx: number; w: number; c: number; mo: number; lech: number; rang: number; run: number; frame: number}> = ({fx, w, c, mo, lech, rang, run, frame}) => {
-  if (rang >= 1.5) {
-    const hw = w / 2, up = 40;
-    const teeth = Array.from({length: 9}, (_, i) => fx - hw * 0.86 + (i * hw * 1.72) / 8);
+export const Mieng: React.FC<{fx: number; w: number; c: number; mo: number; lech: number; rang: number; run: number; frame: number; meo?: number; ha?: number; cuoi?: number}> = ({fx, w, c, mo, lech, rang, run, frame, meo = 0, ha = 0, cuoi = 0}) => {
+  if (ha > 0.5) {
+    const a = w * 0.42, b = w * 0.56, y2 = 40 + 40 * ha + Math.sin(frame * 1.7) * 1.2;
     return (
       <g>
-        <path d={`M ${fx - hw} ${up} Q ${fx} ${56} ${fx + hw} ${up} Q ${fx + hw * 0.7} ${96} ${fx} ${98} Q ${fx - hw * 0.7} ${96} ${fx - hw} ${up} Z`} fill="#3a0f12" stroke={VIEN} strokeWidth={5} strokeLinejoin="round" />
-        <path d={`M ${fx - hw * 0.86} ${up + 6} Q ${fx} ${58} ${fx + hw * 0.86} ${up + 6} L ${fx + hw * 0.8} ${up + 22} Q ${fx} ${76} ${fx - hw * 0.8} ${up + 22} Z`} fill="#f4f1e6" />
-        {teeth.map((x, i) => <path key={i} d={`M ${x} ${50 + 8 * Math.abs(i - 4) / 4 - 2} L ${x} ${72 - 6 * Math.abs(i - 4) / 4}`} stroke={VIEN} strokeWidth={2} opacity={0.5} />)}
+        <path d={`M ${fx - a} 42 Q ${fx} 34 ${fx + a} 42 Q ${fx + b + 2} 60 ${fx + b} ${y2 - 4} Q ${fx} ${y2 + 6} ${fx - b} ${y2 - 4} Q ${fx - b - 2} 60 ${fx - a} 42 Z`} fill="#4a1417" stroke={VIEN} strokeWidth={5} strokeLinejoin="round" />
+        <path d={`M ${fx - a + 3} 43 Q ${fx} 36 ${fx + a - 3} 43 L ${fx + a - 4} 51 Q ${fx} 46 ${fx - a + 4} 51 Z`} fill="#f6f2e8" />
+        <ellipse cx={fx} cy={y2 - 5} rx={b * 0.6} ry={6} fill="#b5585a" />
+      </g>
+    );
+  }
+  if (meo > 0.5 && mo < 0.12) {
+    const q = w / 8, r = Math.sin(frame * 1.6) * 1.6, cy = 56;
+    return <path d={`M ${fx - w / 2} ${cy + 3} q ${q} ${-11 - r} ${q * 2} 0 t ${q * 2} 0 t ${q * 2} 0 t ${q * 2} 0`} fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />;
+  }
+  if (cuoi > 0.3) {
+    // lưỡi liềm: mép trên võng nhẹ, mép dưới sâu, răng là một dải trắng trơn; đang nói thì mép dưới nhấp nhô
+    const hw = w / 2, up = 37, day = 50 + 18 * cuoi + 9 * mo;
+    const liem = (d: number, dx: number) => `M ${fx - hw + dx} ${up + d} Q ${fx} ${up + 17 + d * 0.5} ${fx + hw - dx} ${up + d} C ${fx + hw - dx} ${up + 18} ${fx + hw * 0.5} ${day - d} ${fx} ${day - d} C ${fx - hw * 0.5} ${day - d} ${fx - hw + dx} ${up + 18} ${fx - hw + dx} ${up + d} Z`;
+    return (
+      <g>
+        <path d={liem(0, 0)} fill={VIEN} stroke={VIEN} strokeWidth={7} strokeLinejoin="round" />
+        <path d={liem(2, 7)} fill="#faf7ee" stroke="#faf7ee" strokeWidth={1.5} strokeLinejoin="round" />
       </g>
     );
   }

@@ -73,7 +73,7 @@ Kho hình, khuôn nhịp và cách viết cảnh: `art/kho-code.md`. Chuẩn hì
 3. Hiệu ứng: tiếng động trong truyện viết thành mốc `[tên giây]` đứng riêng như một câu trong `chNN.tts.txt` (ví dụ `[ho-khan 1.3]`, tên là thư mục trong `public/sfx/`): `gen-voice` không đọc mốc, `moc-cau` chèn chừng ấy giây im lặng và ghi câu `[tên]` vào `cau.json`, cảnh neo bằng `'[ho-khan]'`, `'[ho-khan]#2'`. Tiếng nền và tiếng nhấn khác khai trong `episodes/<…>/sfx-moc.json` (định dạng ở đầu `scripts/tron-am.mjs`). Trộn: `node scripts/tron-am.mjs <mã> [--liet-ke] [--do]` ghi `public/<mã>/tron.wav` (-14 LUFS). Chạy lại `tron-am` mỗi lần chạy lại `moc-cau` hoặc sửa `sfx-moc.json`.
 4. Dựng cảnh ở `src/tap/<mã>/phang/` bằng khuôn nhịp (`art/kho-code.md` mục 5), nạp vào `src/tap/index.ts`. Soát từng cảnh: `node scripts/xem-nhip.mjs <mã> 1-4`. Gửi người dùng xem chương 1 dựng xong rồi mới dựng tiếp.
 5. Render: `node scripts/render-canh.mjs <mã> [--canh=1-7]` render từng cảnh ra `out/<mã>/canh/`, ffmpeg nối và ghép audio (`tron.wav` trước `giong.wav` trước `giong-tam.wav`). Cảnh đã có clip thì bỏ qua, `--lai` render lại. Render cả tập (không `--canh`) thì tự chèn màn hình miễn trừ 5 giây ở đầu, lấy từ file cố định `public/brand/mien-tru.mp4` (xuất bằng `node scripts/mien-tru.mjs`, thiếu thì tự xuất; chữ ở `channel.json` mục `mienTru`; có thể thay bằng bản dựng tay 16:9 có tiếng) và ghi lại `out/chapters.txt` theo mốc câu cộng độ dài màn hình đó. Tắt: `"mienTru": false` trong `episode.json` hoặc `--khong-mien-tru`.
-6. TikTok: `node scripts/tiktok-hoat-hinh.mjs <mã> [--parts=1,3]` ra `out/tiktok-NN.mp4` từ các đoạn cảnh theo ranh giới chương.
+6. TikTok: `node scripts/tiktok-hoat-hinh.mjs <mã> [--parts=1,3]` ra `out/tiktok-NN.mp4` từ các đoạn cảnh theo ranh giới chương. Tập khác 3 phần: ghép từng đoạn bằng `render-canh.mjs <mã> --canh=<từ>-<đến> --chi-noi`, rồi thêm `--tong=4 --files=<4 file cách nhau bằng dấu phẩy>`. Script tự bỏ đoạn mờ đen ở hai đầu phần và giữ khung sáng trong lúc đọc lời chuyển. Đừng bắt đầu hai lệnh cùng lúc: ảnh khung vẽ khi máy đang nén nặng có thể lỗi "Target closed", chạy lại là được.
 7. Bìa: tập mới vẽ bìa trong `src/tap/bia-code.tsx` (một component, khung 760×720 cho YouTube, 1080×960 cho TikTok), đăng ký vào `BIA_CODE` và đặt `thumbCode` trong `episode.json`; chưa có `thumbCode` thì chưa render được bìa. Render: `node scripts/render-episode.mjs <mã> --only=thumb` ra `out/thumb.png`; `--only=cover` ra `out/tiktok-NN-cover.png`. Xem trước: `npm run studio`.
 
 Render lâu thì chạy nền. Cách vẽ (`--gl`) và số luồng (`--concurrency`) mặc định theo máy, khai ở `scripts/lib/may.mjs`:
@@ -83,9 +83,14 @@ Render lâu thì chạy nền. Cách vẽ (`--gl`) và số luồng (`--concurre
 | Mac | `--gl=angle`, số luồng bằng số nhân | trung bình 21 khung/giây với bản dựng hiện tại (người dùng đo, 2026-12-12) |
 | Windows có card NVIDIA | `--gl=vulkan`, 6 luồng | 22 khung/giây khi render trọn cảnh 1 ld001 (2026-12-12, RTX A1000). `angle` trên Windows rơi vào card Intel, chỉ được 7–10 |
 
+Đã kiểm chứng 2026-12-17 (ld003 cảnh 6, cận mặt phóng khoảng 1,9–2,1 lần): `vulkan` và `swangle` đôi khi vẽ lặp một mảnh nhân vật hoặc đồ vật sang chỗ khác; `angle` không bị. Render xong thì trích mỗi giây một khung để soi. Cảnh nào bị thì chạy `render-canh <mã> --canh=N --lai --gl=angle`, rồi nối lại bằng `--chi-noi`.
+
+Soát ảnh tĩnh cũng vậy (kiểm 2026-12-18): `xem-nhip` chạy `vulkan` hay vỡ ô vuông và lặp bóng người dù bản vẽ không sai. Thêm `--gl=angle` trước khi kết luận là lỗi hình.
+
 - Thêm luồng không nhanh hơn khi card đồ họa đã chạy hết sức. Trên Windows, chạy 4–10 luồng cho tốc độ như nhau, 20 luồng còn chậm đi một nửa.
 - Nén hình mặc định là x264 crf 18. `--encoder=hw` dùng bộ nén của card (NVENC hoặc VideoToolbox), chỉ nhanh hơn khoảng 8% nhưng file nặng gấp đôi ở `--bitrate=10M`.
-- TikTok (`tiktok-hoat-hinh.mjs`) nén bằng phần cứng: VideoToolbox trên Mac, NVENC trên Windows. `--encoder=sw` dùng x264.
+- TikTok (`tiktok-hoat-hinh.mjs`) nén bằng phần cứng: VideoToolbox trên Mac, NVENC trên Windows. `--encoder=sw` dùng x264, cả 3 phần ld001 mất khoảng 15 phút.
+- NVENC của ffmpeg 9.1 (bản winget) cần driver NVIDIA từ 610 trở lên. Driver cũ hơn thì báo "Driver does not support the required nvenc API version", khi đó dùng `--encoder=sw`. ffmpeg kèm Remotion vẫn chạy NVENC với driver cũ, nhưng thiếu bộ lọc `overlay`, `tpad` nên không dùng cho TikTok được (kiểm 2026-12-12, driver 596.71).
 
 **Kiểm trước khi báo xong**:
 - `node scripts/status.mjs <mã>` sạch (audio khớp tổng chương, tiêu đề ≤ 100 ký tự, bìa 1280×720, tên trên bìa trùng tiêu đề).

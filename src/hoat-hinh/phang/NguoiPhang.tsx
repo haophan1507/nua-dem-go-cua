@@ -8,7 +8,7 @@ import {clamp, ease, giatMinh, theoMoc, type Moc} from '../dong';
 import {ChanGap, ChanQuy, ChanThang, ChiTietAo, TayAo, doDaiTay, goiVai, laNam, thanPath, tinhHinh, toaDoTay, tuTheTS, type TuThe} from './ao';
 import {KIEU_MU, KIEU_RAU, KIEU_TOC, Kinh, NepNhan, VIEN} from './toc';
 import {DOAN, type VaiPhang} from './vai';
-import {BongMat, Mieng, NuocMat, theoBieuCam, type BieuCam, type ThongSo} from './bieu-cam';
+import {BongMat, MatLong, MatTai, Mieng, MoHoiLanh, NuocMat, theoBieuCam, type BieuCam, type ThongSo} from './bieu-cam';
 import {ChanMoi, VatAo, VayQuan} from './tu-the';
 import {phuThanLop} from './phu-than';
 import {PhuDau} from './phu-dau';
@@ -98,16 +98,50 @@ const TroMa: React.FC<{k: number; frame: number; seed: string; y0: number}> = ({
 
 export type DoCam = {T?: React.ReactNode; P?: React.ReactNode; xoayTheoTay?: boolean};
 
+// Sau đầu khi quay lưng: mảng tóc phủ kín mặt, chừa gáy; tóc dài thì phủ xuống lưng. Nam cắt ngắn hở gáy nhiều hơn.
+const LungDau: React.FC<{toc: string; dai?: React.ReactNode; nam: boolean}> = ({toc, dai, nam}) => (
+  <g>
+    {dai}
+    <path d={nam ? 'M -103 6 Q -112 -106 0 -110 Q 112 -106 103 6 Q 98 44 72 52 Q 0 70 -72 52 Q -98 44 -103 6 Z' : 'M -106 10 Q -116 -108 0 -112 Q 116 -108 106 10 Q 102 70 66 82 Q 0 98 -66 82 Q -102 70 -106 10 Z'} fill={toc} stroke={VIEN} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M -58 -64 Q -20 -88 26 -84" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.14} />
+    <path d="M -34 10 Q -30 40 -22 56 M 4 14 Q 4 44 4 62 M 40 8 Q 36 38 28 56" fill="none" stroke="#000" strokeWidth={4} strokeLinecap="round" opacity={0.25} />
+  </g>
+);
+
+// Tay gập khuỷu đưa lên má, vẽ đè trên mặt. k: 0 (bàn tay ở chỗ buông) .. 1 (bàn tay áp má)
+const TayGap: React.FC<{ben: 1 | -1; k: number; goc: number; vai: VaiPhang; g: ReturnType<typeof tinhHinh>; fx: number; dauTo: number}> = ({ben, k, goc, vai, g, fx, dauTo}) => {
+  const [sx, sy] = goiVai(g, ben), [ax, ay] = toaDoTay(g, ben, goc);
+  const mx = ben * 60 * dauTo + fx * 0.5, my = g.face + 46 * dauTo;
+  // bàn tay đi vòng ra ngoài rồi áp vào má, không xuyên thẳng qua ngực
+  const hx = ax + (mx - ax) * k + ben * 46 * Math.sin(Math.PI * k), hy = ay + (my - ay) * k;
+  // khuỷu: từ giữa cánh tay buông tới chỗ thấp hơn vai, hơi chìa ra ngoài thân
+  const ex = (sx + ax) / 2 + (sx + ben * 36 - (sx + ax) / 2) * k, ey = (sy + ay) / 2 + (sy + 56 - (sy + ay) / 2) * k;
+  const tran = vai.ao.kieu === 'aoThunBaLo' || vai.ao.kieu === 'yemDao', ngan = vai.ao.tayNgan;
+  const ong = (p: string, w: number, c: string) => <path d={p} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+  const ca = `M ${sx} ${sy} L ${ex} ${ey} L ${hx} ${hy}`, tren = `M ${sx} ${sy} L ${sx + (ex - sx) * 0.8} ${sy + (ey - sy) * 0.8}`;
+  return (
+    <g>
+      {ong(ca, tran || ngan ? 29 : 35, VIEN)}{ong(ca, tran || ngan ? 19 : 25, tran || ngan ? vai.da : vai.ao.mau)}
+      {ngan && !tran ? <>{ong(tren, 35, VIEN)}{ong(tren, 25, vai.ao.mau)}</> : null}
+      <circle cx={hx} cy={hy} r={12 + 4 * Math.min(1, g.cao)} fill={vai.da} stroke={VIEN} strokeWidth={5} />
+    </g>
+  );
+};
+
 export const NguoiPhang: React.FC<{
   x: number | Moc; y: number; s?: number | Moc; lat?: boolean; seed?: string;
   vai?: string | VaiPhang; // mã vai trong DOAN hoặc một bản mô tả; mặc định Đồng
   tu?: TuThe; // dáng: đứng, ngồi, quỳ, ngồi xổm, nằm ngửa (đầu về trái màn hình, lat thì về phải; y là mặt phẳng nằm); thêm: bet, boGoi, ghe (y là mặt ghế), sap, co, lay, bo, nga, khom, treo (chân cách đất), nep (nghiêng người). Tư thế thêm bỏ qua `cui`
   ma?: number; // 0..1 hồn ma: xám xanh, viền sáng lạnh, mờ, chân tan dần
+  lung?: boolean; // quay lưng về phía người xem: không mặt, thấy gáy và tóc sau, lưng áo trơn. tayT vẫn là tay bên trái màn hình, và đó là tay trái thật
+  vet?: number | Moc; // 0..1 vết trắng nhẵn từ thái dương trái (bên phải màn hình) vào đuôi lông mày (ld002)
   tron?: number | Moc; // 0..1 mặt trơn (ld002): mắt, mày, mũi, miệng nhạt dần thành mặt da trắng căng bóng, chỗ mũi lõm phồng theo hơi thở
   quay?: number | Moc; // -1..1: mặt xoay sang trái, phải (mắt miệng dời theo)
   bieu?: [number, BieuCam][];
   nhin?: number | Moc; nhinY?: number | Moc; // con ngươi lệch -1..1
   tayT?: number | Moc; tayP?: number | Moc; // độ giơ tay trái, phải (0 buông, 90 ngang, 160 giơ cao)
+  anTay?: {T?: number; P?: number}; // khung bắt đầu ẩn tay (khi cánh tay khác được vẽ đè: khách cầm đũa)
+  tayMat?: {T?: number | Moc; P?: number | Moc}; // 0..1 tay gập khuỷu đưa lên má
   noi?: [number, number][]; // khoảng miệng mấp máy
   run?: [number, number][]; // khoảng run
   moHoi?: [number, number][];
@@ -118,7 +152,7 @@ export const NguoiPhang: React.FC<{
   hien?: [number, number];
   ngui?: [number, number][]; // khoảng hít hít (mũi, đầu nhích lên)
   vienSang?: string; // màu viền sáng hắt từ nguồn sáng của cảnh
-}> = ({x, y, s = 1, lat, seed = 'nv', vai = 'dv-co-gai-tre', tu = 'dung', ma = 0, tron = 0, quay = 0, bieu = [], nhin = [[0, 0]], nhinY = [[0, 0]], tayT = 8, tayP = 8, noi = [], run = [], moHoi = [], giat = [], hien, ngui = [], cam, chay = [], cui = 0, vienSang = 'rgba(255,170,90,0.45)'}) => {
+}> = ({x, y, s = 1, lat, seed = 'nv', vai = 'dv-co-gai-tre', tu = 'dung', lung = false, ma = 0, tron = 0, vet = 0, quay = 0, bieu = [], nhin = [[0, 0]], nhinY = [[0, 0]], tayT = 8, tayP = 8, anTay, tayMat, noi = [], run = [], moHoi = [], giat = [], hien, ngui = [], cam, chay = [], cui = 0, vienSang = 'rgba(255,170,90,0.45)'}) => {
   const frame = useCurrentFrame();
   if (hien && (frame < hien[0] || frame >= hien[1])) return null;
   const V = layVai(vai);
@@ -136,7 +170,8 @@ export const NguoiPhang: React.FC<{
   const vungT = he * (20 - 45 * Math.sin(pha)), vungP = he * (20 + 45 * Math.sin(pha));
   const nga = he * 8 * (dx >= 0 ? 1 : -1);
   const matTho = Math.max(0, Math.min(1, ma));
-  const tr = Math.max(0, Math.min(1, so(tron, frame))), conMat = 1 - tr;
+  const tr = Math.max(0, Math.min(1, so(tron, frame))), conMat = lung ? 0 : 1 - tr;
+  const vt = Math.max(0, Math.min(1, so(vet, frame)));
   const hon = matTho > 0.4; // hồn ma thật sự: tro, phập phồng như trong nước
   const troi = hon ? Math.sin(frame / 38 + random(seed) * 6) * 3 * matTho : 0;
   const nhun = -Math.abs(Math.sin(pha)) * (10 + 8 * he) * buoc + troi;
@@ -151,6 +186,7 @@ export const NguoiPhang: React.FC<{
     const d = frame - t; if (d >= 0 && d < 6) chop = Math.max(chop, interpolate(d, [0, 2, 5], [0, 1, 0], clamp));
   }
   const p = (k: keyof ThongSo) => theoBieuCam(frame, bieu, k);
+  if (bieu && bieu.filter(([f]) => f <= frame).slice(-1)[0]?.[1] === 'dai') chop = 0; // mắt dại không chớp
   const nham = Math.max(p('nham'), chop);
   const to = p('to');
   const trang = p('trang'), tw = Math.max(to, trang); // tw: độ trắng dã của mắt (to: sợ, trang: mắt ma)
@@ -164,6 +200,8 @@ export const NguoiPhang: React.FC<{
   const may = p('may'), mayY = p('mayY'), w = p('w'), c = p('c');
   const dau = -3 * gm + hit * -3 + tho * 1.2;
   const tT = so(tayT, frame) + vungT + (dangRun ? jit * 2 : 0) + ts.dGoc, tP = so(tayP, frame) + vungP + (dangRun ? -jit * 2 : 0) + ts.dGoc;
+  const gap = {T: tayMat?.T === undefined ? 0 : so(tayMat.T, frame), P: tayMat?.P === undefined ? 0 : so(tayMat.P, frame)};
+  const veTay = {T: gap.T <= 0.01 && !(anTay?.T !== undefined && frame >= anTay.T), P: gap.P <= 0.01 && !(anTay?.P !== undefined && frame >= anTay.P)};
   const phapPhong = hon ? Math.sin(frame / 34 + 1) * matTho : 0; // -1..1, chậm: tóc, tà áo
   const duoiToc = Math.sin(frame / 18) * 5 + Math.sin(pha) * 6 * buoc - gm * 8 + phapPhong * 6;
   const mohoi = moHoi.find(([a, b]) => frame >= a && frame < b);
@@ -232,7 +270,7 @@ export const NguoiPhang: React.FC<{
         <g transform={thanhNguoi}>
           {/* tóc sau lưng (đuôi ngựa, tóc dài) */}
           {phu.sau}
-          {toc.sauThan ? <g transform={dauG}><g transform={dauT}><g transform={dauO}>{toc.sauThan}</g></g></g> : null}
+          {toc.sauThan && !lung ? <g transform={dauG}><g transform={dauT}><g transform={dauO}>{toc.sauThan}</g></g></g> : null}
           {/* mũ trùm áo hoodie, phần sau: túi vải phồng sau vai, lòi ra hai bên cằm (phần trước vẽ sau thân) */}
           {V.ao.kieu === 'aoHoodie' ? (
             <g transform={thanG}>
@@ -258,13 +296,13 @@ export const NguoiPhang: React.FC<{
             <ChanMoi vai={V} g={g} lop="sau" />
           )}
           <g transform={tayG}>
-            {ts.tayTruoc ? null : <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} />}
+            {ts.tayTruoc || !veTay.T ? null : <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} />}
           </g>
           <g transform={thanG}>
           {/* thân, chi tiết áo, viền thân */}
           <path d={thanD} fill={V.ao.mau} />
           <g clipPath={`url(#${id}-than)`}>
-            <ChiTietAo vai={V} g={g} />
+            <ChiTietAo vai={V} g={lung ? {...g, tu: 'sap'} : g} />
             {phu.trong}
             {/* bóng nửa thân phía xa nguồn sáng */}
             <g transform={`translate(0 ${g.sY}) scale(${g.w} ${g.k})`}><ellipse cx={90} cy={72} rx={60} ry={110} fill="#000" opacity={0.14} /></g>
@@ -283,8 +321,8 @@ export const NguoiPhang: React.FC<{
           <VatAo vai={V} g={g} />
           </g>
           <g transform={tayG}>
-            {ts.tayTruoc ? <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} /> : null}
-            <TayAo ben={1} goc={tP} vai={V} g={g} cam={cam?.P} xoayTheoTay={cam?.xoayTheoTay} lat={lat} />
+            {ts.tayTruoc && veTay.T ? <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} /> : null}
+            {veTay.P ? <TayAo ben={1} goc={tP} vai={V} g={g} cam={cam?.P} xoayTheoTay={cam?.xoayTheoTay} lat={lat} /> : null}
           </g>
           <g transform={dauG}>
           {/* đầu: gốc ở tâm mặt */}
@@ -309,7 +347,14 @@ export const NguoiPhang: React.FC<{
                   <ellipse cx={fx * 0.6} cy={22} rx={7 + 3 * tho} ry={4 + 1.5 * tho} fill="#b9ad9f" opacity={0.45} />
                 </g>
               ) : null}
+              {vt > 0 ? (
+                <g clipPath={`url(#${id}-mat)`} opacity={vt}>
+                  <path d={`M ${fx + 40} -34 Q ${fx + 70} -46 ${fx + 96} -26 Q ${fx + 100} 0 ${fx + 86} 10 Q ${fx + 66} -6 ${fx + 44} -22 Z`} fill="#eee8df" />
+                  <ellipse cx={fx + 78} cy={-24} rx={10} ry={5} fill="#fff" opacity={0.6} />
+                </g>
+              ) : null}
               <g opacity={conMat}><NepNhan fx={fx} tuoi={V.tuoi ?? 0} /></g>
+              {p('vach') > 0 && conMat > 0 ? <g clipPath={`url(#${id}-mat)`} opacity={conMat}><MatTai k={p('vach')} fx={fx} /></g> : null}
               {/* má */}
               {maHong && conMat > 0 ? (
                 <g opacity={conMat}>
@@ -317,15 +362,32 @@ export const NguoiPhang: React.FC<{
                   <ellipse cx={62 + fx} cy={34} rx={18} ry={10} fill="#ef8f8f" opacity={0.35} />
                 </g>
               ) : null}
+              {p('hong') > 0.02 && conMat > 0 ? (
+                <g opacity={conMat * p('hong') * 0.6}>
+                  <ellipse cx={-62 + fx} cy={34} rx={18} ry={10} fill="#f0786a" />
+                  <ellipse cx={62 + fx} cy={34} rx={18} ry={10} fill="#f0786a" />
+                </g>
+              ) : null}
               {/* nét mặt dời xuống khi cúi: đầu gập về phía người xem */}
               <g transform={cuiC > 0 ? `translate(0 ${16 * cuiC})` : undefined} opacity={conMat}>
               {/* mắt */}
               {[-1, 1].map((b) => (
                 <g key={b} transform={`translate(${b * 38 + fx} 4)`}>
-                  {nham > 0.85 ? (
+                  {p('cong') > 0.6 ? (
+                    <path d="M -19 6 Q 0 -19 19 6" fill="none" stroke={VIEN} strokeWidth={7} strokeLinecap="round" />
+                  ) : nham > 0.85 ? (
                     <path d="M -12 2 Q 0 10 12 2" fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" />
                   ) : (
                     <g transform={`scale(1 ${1 - nham})`}>
+                      {V.matDuc === b ? (
+                        <g>
+                          <ellipse cx={0} cy={0} rx={12.5} ry={13} fill="#d8ccb4" stroke={VIEN} strokeWidth={2} strokeOpacity={0.55} />
+                          <ellipse cx={0} cy={1} rx={9} ry={10.5} fill="#6f5643" />
+                          <ellipse cx={0} cy={1} rx={9} ry={10.5} fill="#cfcabd" opacity={0.42} />
+                          <ellipse cx={-1} cy={0} rx={4.2} ry={4.8} fill="#e9e6dc" opacity={0.7} />
+                          <path d="M -17 -8 Q 0 -19 17 -7 L 17 -20 L -17 -20 Z" fill={V.da} /><path d="M -17 -7 Q 0 -16 17 -6" fill="none" stroke={VIEN} strokeWidth={4} strokeLinecap="round" />
+                        </g>
+                      ) : <>
                       <ellipse cx={0} cy={0} rx={9 + 9 * tw} ry={13 + 7 * tw} fill="#fff" opacity={tw} stroke={VIEN} strokeWidth={tw > 0.05 ? 3 : 0} />
                       <ellipse cx={dn + runMat} cy={dnY} rx={(mat === 'cong' ? 8 : 9) - 3 * to} ry={(mat === 'cong' ? 10.5 : 13) - 6 * to} fill={VIEN} opacity={1 - trang} />
                       <circle cx={dn - 3 + runMat} cy={dnY - 5 + 2 * to} r={3 - to} fill="#fff" opacity={1 - trang} />
@@ -336,6 +398,8 @@ export const NguoiPhang: React.FC<{
                         </g>
                       ) : null}
                       {mat === 'cong' ? <path d="M -13 16 Q 0 23 13 16" fill="none" stroke={VIEN} strokeWidth={3} strokeLinecap="round" opacity={0.5} /> : null}
+                      <MatLong k={p('long')} frame={frame} dx={dn} dy={dnY} />
+                      </>}
                     </g>
                   )}
                   <NuocMat b={b} k={p('khoc')} frame={frame} />
@@ -348,14 +412,15 @@ export const NguoiPhang: React.FC<{
               ))}
               {/* mũi, miệng */}
               <path d={`M ${fx - 3} 26 q 3 ${4 - hit * 2} 6 0`} fill="none" stroke="#c78f74" strokeWidth={3} strokeLinecap="round" />
-              <Mieng fx={fx} w={w} c={c} mo={moMieng} lech={p('lech')} rang={p('rang')} run={p('run')} frame={frame} />
+              <Mieng fx={fx} w={w} c={c} mo={moMieng} lech={p('lech')} rang={p('rang')} run={p('run')} frame={frame} meo={p('meo')} ha={p('ha')} cuoi={p('cuoi')} />
               {/* râu, tóc trước, mũ, kính */}
               {(V.rau ?? []).map((r) => <g key={r}>{KIEU_RAU[r]({fx, mau: mauRau})}</g>)}
               </g>
-              <g transform={hon ? `skewX(${phapPhong * 2.2})` : undefined}>{toc.truoc}</g>
+              {lung ? <LungDau toc={V.toc} dai={toc.sauThan} nam={!!V.nam} /> : <g transform={hon ? `skewX(${phapPhong * 2.2})` : undefined}>{toc.truoc}</g>}
               {mu}
-              {V.kinh ? <Kinh fx={fx} /> : null}
-              <PhuDau fx={fx} da={V.da} ds={V.phuDau} />
+              {V.kinh && !lung ? <Kinh fx={fx} /> : null}
+              {lung ? null : <PhuDau fx={fx} da={V.da} toc={V.toc} ds={V.phuDau} />}
+              {lung || p('giot') <= 0 ? null : <MoHoiLanh k={p('giot') * conMat} fx={fx} frame={frame} />}
               {mohoi ? (
                 <path transform={`translate(${-96 + fx} ${-38 + interpolate(frame, [mohoi[0], mohoi[1]], [0, 40], clamp)})`} d="M 0 -16 Q 10 0 6 8 Q 0 14 -6 8 Q -10 0 0 -16 Z" fill="#9fd4f5" stroke={VIEN} strokeWidth={3}
                   opacity={interpolate(frame, [mohoi[0], mohoi[0] + 6, mohoi[1] - 6, mohoi[1]], [0, 1, 1, 0], {...clamp, easing: ease})} />
@@ -363,6 +428,8 @@ export const NguoiPhang: React.FC<{
             </g>
           </g>
           </g>
+          {gap.T > 0.01 ? <TayGap ben={-1} k={gap.T} goc={tT - ts.dGoc} vai={V} g={g} fx={fx} dauTo={dauTo} /> : null}
+          {gap.P > 0.01 ? <TayGap ben={1} k={gap.P} goc={tP - ts.dGoc} vai={V} g={g} fx={fx} dauTo={dauTo} /> : null}
         </g>
         </g>
         </g>

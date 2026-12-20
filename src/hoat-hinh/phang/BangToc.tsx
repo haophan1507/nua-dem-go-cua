@@ -60,7 +60,7 @@ const Chong: React.FC<{x: number; y: number; q: number; v: VaiPhang}> = ({x, y, 
     <div style={{position: 'absolute', left: x, top: y, width: 0, height: 0}}>
       <svg width={600} height={640} viewBox="-300 -560 600 640" style={{position: 'absolute', left: -300 * S, top: -560 * S, width: 600 * S, height: 640 * S, overflow: 'visible'}}>
         <g transform={`rotate(${q * 3} 0 ${g.sY + 2}) translate(0 ${g.face})`}>
-          <PhuDau fx={q * 18} da={v.da} ds={v.phuDau} />
+          <PhuDau fx={q * 18} da={v.da} toc={v.toc} ds={v.phuDau} />
         </g>
       </svg>
     </div>

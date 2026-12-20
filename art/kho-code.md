@@ -10,7 +10,7 @@ Nhân vật, bối cảnh, đạo cụ và ảnh bìa đều vẽ bằng code SV
 | Kiểu tóc, mũ, râu, phụ kiện đầu | 40, 20, 8, 12 | `toc.tsx`, `toc-co-so.tsx`, `toc-them.tsx`, `mu.tsx`, `rau-them.tsx`, `phu-dau.tsx` | `BangToc` |
 | Kiểu áo, phụ kiện thân | 30, 10 | `ao.tsx`, `ao-them.tsx`, `phu-than.tsx` | `BangAo` |
 | Tư thế | 16 | `ao.tsx`, `tu-the.tsx`, `NguoiPhang.tsx` | `BangTuThePhang` |
-| Biểu cảm | 17 | bảng `BC` trong `bieu-cam.tsx` | `BangBieuCam` |
+| Biểu cảm | 24 | bảng `BC` trong `bieu-cam.tsx` | `BangBieuCam` |
 | Bối cảnh | 82 | `canh/bo/*.tsx`, ghép từ khối trong `canh/khoi/` | `BangCanh` (mỗi cảnh ở bốn giờ) |
 | Đạo cụ cầm tay | 221 | `dao-cu.tsx`, `kho-do/*.tsx` | `BangDaoCu` |
 | Đồ lớn (xe, giường, quan tài, bàn thờ, kiệu) | 68 | `canh/khoi/do-lon.tsx`, `do-lon-2.tsx` | `BangDoLon` (lọc theo `nhom`, `ten`) |
@@ -24,8 +24,27 @@ Mọi đường dẫn ở bảng tính từ `src/hoat-hinh/phang/`, trừ dòng 
 - Mã `dv-<mô tả ngắn>`. Vai dùng chung nhiều truyện: thêm vào file nhóm trong `vai-them/`; trùng mã thì `vai.ts` báo lỗi lúc nạp.
 - Vai riêng của một truyện (biến thể già đi, đổi áo): khai ở `src/tap/<mã>/phang/vai-<mã>.ts` bằng cách chép từ vai gốc (`DOAN['ld001-co-ha'] = {...DOAN['dv-phu-nu-trung-nien-gia'], ...}`) rồi nạp file đó ở `index.ts` của tập. Mã riêng bắt đầu bằng mã tập.
 - Hồn ma: prop `ma` từ 0 đến 1 của `NguoiPhang` (da xám xanh, mờ, chân tan thành tro, viền sáng lạnh), dùng cho mọi vai.
+- Mặt trơn: prop `tron` từ 0 đến 1 (mặt nhẵn không mắt mũi miệng, thêm 2026-12-12 cho ld002). Vệt trắng thái dương: prop `vet` từ 0 đến 1 (thêm 2026-12-14). Cả hai nhận mốc theo thời gian trong nhịp (`tron: [[0, 0], [2, 1]]`), mặc định 0.
+- Quay lưng: prop `lung` (thêm 2026-12-17 cho ld003): không mặt, thấy tóc sau và lưng áo trơn; trong khuôn nhịp đặt `lung: true` ở dàn người. `tayT` là tay trái thật của nhân vật.
+- Ngồi ghế: dùng `tu: 'ghe'` với y = sàn - 96 và đặt `GheTua` (trong `do-ld003.tsx`) ở cùng x, y = sàn. Không dùng `tu: 'ngoi'` khi không có đồ che chân, vì chân trông như dị tật (người dùng góp ý 2026-12-17).
+- Vui: biểu cảm `vui` (cười khép miệng), tai nghe: phụ kiện đầu `taiNghe` (cùng ngày). Không dùng `haHoc` cho cảnh vui, vì trông như hoảng sợ.
+- Nền và đồ riêng của ld003 (nhà ống, buồng, kho, quán phở đồ chơi, khung nóc tủ, cận tay nắm cửa): `src/tap/ld003/phang/nen-ld003.tsx`, `do-ld003.tsx`.
+- Biểu cảm `rungRung` (thêm 2026-12-19): xúc động, bất ngờ, mắt long lanh ngấn nước mà chưa khóc. Mắt đục một bên: `matDuc: -1 | 1` trong vai.
+- Cười lộ răng (vẽ lại 2026-12-19, người dùng duyệt): miệng lưỡi liềm, răng một dải trắng không kẻ sọc. `cuoiTuoi`: mắt cong vòm, má hồng, miệng vừa, dùng cho cười vui. `cuoiToe`: như trên, miệng rộng hơn (bà Bạch ld002). `cuoiGan`: mắt mở trừng, miệng ngoác, chỉ dùng cho cười rợn.
+- Người tan chảy (thêm 2026-12-19): `tan: [đầu, cuối, nâng]` trong chi tiết người, thân chìm và sẫm thành bùn đen. Nhịp sau đặt `doi: {<người>: {an: true}}`. `nâng` là số px đưa vũng bùn lên khi mạn đò che chân (ld002: 62).
+- Biểu cảm `dai` (thêm 2026-12-17 cho ld003): mắt mở to, dại, không chớp. Dùng cho người bị dẫn vào quán.
+- Biểu cảm sợ (thêm 2026-12-17): `hoangSo` (mắt trợn, miệng méo run, trán tái, mồ hôi lạnh) cho lúc rợn; `kinhHai` (mắt trắng to, miệng há hết cỡ) cho cao trào. `lo` và `so` giữ cho mức nhẹ.
+- Đũa gắp: đầu đũa dừng ở mặt nước dùng trong lòng bát, không vắt qua thành bát; cẳng tay khuất sau mặt quầy hoặc có khuỷu rõ.
+- Cánh tay vẽ riêng (cầm đũa, bưng bát) thì ẩn tay gốc bằng `anTay: {P: true}` trong chi tiết người, nếu không sẽ thành ba cánh tay.
+- Tay đưa lên mặt (lau mồ hôi, lau miệng, vã nước): dùng `tayMat: {P: [[giây, 0..1], ...]}`, tay gập khuỷu áp má. Không giơ `tayP` quá 110 độ để giả động tác này.
+- Đồ treo tường (lịch, tranh) khai `tuong: true` để đi cùng lớp nền; nếu không, máy phóng là đồ trượt khỏi tường.
+- Nhịp có bát, bóng vẽ riêng theo từng người thì thêm `giuNguoi: true` cho `dungNoi`, vì khuôn tự ẩn người sát mép khung.
+- Quán phở thật của ld003: nền `nen-quan.tsx`; quầy, bát phở, người đứng bếp (mũ kéo thấp, tóc mái che mắt, chỉ lộ mũi miệng; không làm nhòe mặt), khách ăn, cái bóng, khung chia đôi tay trái tay phải ở `do-quan.tsx`; chăn trùm, tóc ướt, ba bát đặt xuống ở `do-chuong-4.tsx`; hai dàn quán `quanA` (nhìn từ ngưỡng cửa), `quanB` (nhìn từ sau quầy) và `doiDan` ở `chung.tsx`.
 - Bộ phận mới (tóc, áo, phụ kiện) thêm vào file bộ phận rồi gọi bằng tên trong `VaiPhang`. Sau khi thêm, vai cũ **không được đổi hình**: so bảng duyệt trước và sau.
 - Tên vai trong truyện chỉ là nhãn; phân vai ở `outline.md`, cập nhật sổ vai.
+
+- Lối viết gọn của ld003 (chương 5–10): `src/tap/ld003/phang/gon.tsx` có `D` (đứng nói), `M` (cận mặt), `C` (cận vật), `H` (hồi ức), `E` (đổi dàn); đồ của các chương sau ở `do-sau.tsx`. Tập mới muốn dùng thì chép `gon.tsx` sang và đổi dàn.
+- Vai tóc bím to che mất tay: ẩn tay gốc bằng `anTay`, vẽ tay ở lớp trước (mẫu `tayBe` trong `chuong-10.tsx`).
 
 ## 3. Thêm bối cảnh
 

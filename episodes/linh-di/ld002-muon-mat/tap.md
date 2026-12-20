@@ -4,8 +4,8 @@
      Ô trống = chưa quyết. Ghi "gợi ý: ..." khi đã đề xuất nhưng chưa chốt. -->
 
 - **Truyện nguồn**: ld002, stories/linh-di/ld002-muon-mat.md
-- **Bước hiện tại**: 6 (dựng chương 1, chờ người dùng xem)
-- **Cập nhật**: 2026-12-12
+- **Bước hiện tại**: 6 (đã dựng đủ 10 chương, render cả tập; chờ người dùng xem)
+- **Cập nhật**: 2026-12-19
 
 ## Quyết định
 
@@ -34,7 +34,7 @@
 - [x] 3. Viết chương: `script/chNN.tts.txt`
 - [x] 4. Soát TTS (script sạch; chưa đọc lướt bắt lỗi): báo cáo `normalize-vi.mjs` sạch; đã đọc lướt bắt lỗi theo mục 4B (`san-xuat.md` 1), ghi nhật ký
 - [x] 5. Giọng: `audio/chNN.mp3` (người dùng nghe chương 1, duyệt 2026-12-12)
-- [ ] 6. Footage: `public/footage/<tag>/`
+- [x] 6. Footage: hoạt hình code, `src/tap/ld002/phang/` (49 cảnh, 503 nhịp)
 - [ ] 7. Render: `out/`
 
 ## Nhật ký
@@ -57,3 +57,7 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 - 2026-12-12: nhận góp ý người dùng (file "muon mat 1.txt"): nhập các chỗ sửa câu chữ; viết lại câu "rất lạnh, rất rõ: không" (ch1) và "Chị còn sống" (ch3); thêm cảm giác rợn khi Nha thấy mặt em Ba trong mảnh gương (ch2). Phần xuống hồ viết lại thành cao trào và tách đôi: ch6 "Xuống hồ" (luật hồ cho mượn hơi, nén nhang, hốc trống mang chữ Nha), ch7 "Nén nhang" (Nha ở quá giờ để nghe hết, suýt mất mặt, bà Bạch kéo lên, vết trắng ở thái dương). Chương 7–9 cũ đổi thành 8–10; nối vết trắng vào ch8, ch9, ch10. Cả tập 10 chương, 12.333 chữ. Chờ người dùng duyệt ch6, ch7.
 - 2026-12-12: duyệt lại cả 10 chương theo yêu cầu người dùng (Claude tự đọc, không dùng subagent). Dòng thời gian, luật, xưng hô khớp. Sửa: tiếng giày thành tiếng guốc (ch2); hứa với em Hai "đêm tới" thay "đêm nay" vì lúc ấy đã quá nửa đêm (ch3); mẹ là đứa "của đợt trước", bỏ "năm ấy mẹ con tên Quế" vì mẹ vẫn tên Quế (ch5); lỗi "mẹ gọi là tôi dạ" thành "mẹ gọi thì tôi dạ" (ch7); rút ch9 từ 1.495 xuống 1.399 chữ, bỏ chỗ lặp "Bảo nhìn mẹ, môi chụm lại", tách câu dài; bà dì Lục "chẳng ai rõ từ đâu đến" mâu thuẫn với người họ Trương, đổi thành sáng nay không ai thấy, cũng không ai đi tìm (ch10). Dựng lại `kich-ban-duyet.txt` từ các chương. Ghi voiceId vào `episode.json`, chạy gen-voice cả tập và 5 lời chuyển phần TikTok.
 - 2026-12-12: gen-voice xong 15 file, 53.935 credit. Giọng thô dài 55 phút 27 giây (tốc độ 1,0), sau tempo 1,2 còn khoảng 46 phút 13 giây; đo được 265 chữ/phút, lệch 1% so với 268 nên giữ nguyên số chữ chuẩn.
+- 2026-12-12: người dùng duyệt giọng. Chạy build-audio, moc-cau --giong-that (1.129 câu, không câu nào lệch tốc độ), tron-am (-14 LUFS). Tiếng `muong-go-bat` chưa có trong kho nên ghép hai tiếng `cach-go` cách nhau 0,38 giây (`public/sfx/muong-go-bat/`). Dựng chương 1 (4 cảnh, 93 nhịp) ở `src/tap/ld002/`; xem-nhip sạch. Thêm vào kho dùng chung: thuộc tính `tron` cho NguoiPhang (mặt nhẵn, mặc định 0 nên vai cũ không đổi), truyền qua `nhip.tsx` và `khuon.tsx`; chữ bật `ChuBat` đổi font Georgia sang Noto Serif vì Georgia tách lệch dấu chữ hoa (NGỐ, RỒI). Kho chưa có bếp nên bữa sáng dùng nền nhà quê kèm bàn dài; em bé, chậu nước, gương đồng, bọc vải vẽ riêng ở `do-ld002.tsx`. Phân vai ghi ở `art/doan-dien-vien.md`. Chờ: người dùng xem chương 1.
+- 2026-12-14: dựng chương 2–10 theo `bang-canh.md` (cảnh 5–49, tổng 503 nhịp, trung bình 5,5 giây một nhịp), mỗi chương một file `chuong-N.tsx`; xem-nhip từng chương sạch, đã xem ảnh soát các cảnh chính và sửa: mặt nhìn qua lỗ khóa thấp, gương nổi trên lòng bàn tay, mặt trong gương quá to, đạo cụ kim hiện thành kìm (bỏ), bàn ăn còn hiện ở cảnh hồ, các em cười toe (đổi nét cười hiền). Đồ vẽ riêng mới ở `do-ld002-b.tsx` (lỗ khóa, mảnh gương trong tay, nhà gương đáy hồ, kệ mặt, dây đỏ cổ chân, mặt Bảo cận, sóng tròn, Bảo tan, cụm sen, chia đôi khung) và hằng dùng chung ở `chung.tsx`. Thêm vào kho dùng chung: thuộc tính `vet` cho NguoiPhang (vệt trắng thái dương 0..1, mặc định 0 nên vai cũ không đổi), truyền qua `nhip.tsx` và `khuon.tsx`; Nha mang vệt từ cảnh 31 tới hết. Góc bình (cảnh 49) dùng khung riêng: nền tối, chữ "Góc bình", một bông sen. Không thêm hiệu ứng âm thanh mới. Điểm còn bỏ ngỏ: gương của bà Bạch dùng tạm `guongDong`; tư thế `ngoi` không có ghế nên trông như đứng thấp; bốn bóng quay lưng ở cảnh 28 vẽ mặt trơn quay ra trước (kho chưa có dáng quay lưng). Render cả tập `render-canh.mjs ld002`.
+- 2026-12-15: render cả tập xong, `out/ld002/hoat-hinh.mp4` dài 46 phút 38 giây (có 5 giây màn hình miễn trừ), hình và tiếng khớp độ dài; mốc chương ở `out/chapters.txt`. Đã xem lướt khung đầu (miễn trừ, bữa sáng) và cuối (góc bình). Còn thiếu cho bước 6: mốc chương "Góc bình" trong `chapters.txt` (script chưa sinh), TikTok 3 phần, bìa YouTube, bìa TikTok, tiêu đề trong `dang-bai.md`.
+- 2026-12-19: sửa theo góp ý người dùng sau khi xem bản cả tập. Vẽ lại điệu cười lộ răng (`cuoiTuoi` cho Nha, `cuoiToe` cho bà Bạch, `cuoiGan` cho mẹ và bà dì Lục ở cảnh rợn). Cảnh 26: đổi tay để Nha và cô gái chạm tay nhau. Tiếng `thi-tham-ma` cắt sau 13,5 giây (tắt ở 26:54). Cảnh 42: bà dì Lục tan thành bùn đen, cảnh 43 không còn bà. Cảnh 43: thêm em Út trong tay em Hai, các em mờ dần, chữ bật đổi thành "em muốn ăn kẹo" cho khớp giọng. Trộn lại âm thanh theo mức tiếng nhấn mới trong `edit-yeu-cau.md`. Render lại cảnh 3, 4, 5, 22, 24, 26, 33, 35, 42, 43 và ghép lại cả tập (46 phút 38 giây); đã soát mỗi 2 giây một khung của 10 cảnh này. Bản cũ cất ở `.tmp/ld002-cu/`.

@@ -55,7 +55,8 @@ for (const {id, comp} of ds) {
   if ('chi-noi' in opt) continue;
   const t0 = Date.now();
   // GPU (angle) nhanh gấp 2,5–4 lần với nét phẳng; đo 2026-12-08: 1000 khung ThuKhuon 155 giây xuống 24 giây, hình khác không thấy được (PSNR 45 dB)
-  await renderMedia({serveUrl, composition: comp, codec: 'h264', muted: true, outputLocation: file, inputProps: comp.props, ...nen,
+  // chờ 2 phút thay cho 30 giây: mỗi tab tải lại font Google, mạng chậm thì quá hạn (ld001 2026-12-12, cảnh 9)
+  await renderMedia({serveUrl, composition: comp, codec: 'h264', muted: true, outputLocation: file, inputProps: comp.props, ...nen, timeoutInMilliseconds: 120000,
     chromiumOptions: {gl: opt.gl ?? GL_MAC_DINH}, concurrency: Number(opt.concurrency) || LUONG_MAC_DINH,
     onProgress: ({progress}) => process.stdout.write(`\rcảnh ${id}: ${Math.round(progress * 100)}%  `)});
   const s = (Date.now() - t0) / 1000;

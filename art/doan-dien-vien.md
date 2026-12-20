@@ -10,7 +10,8 @@ Sổ đăng ký 26 vai gốc dùng chung cho mọi tập hoạt hình. Mỗi vai
 - Hồn ma là hiệu ứng `ma` trên vai đang đóng, không vẽ riêng. Ngoại lệ: `dv-ma-nu-ao-do` vẽ sẵn kiểu ma.
 - Cần vai chưa có: thêm vào `vai.ts` hoặc `vai-them/` trước, rồi ghi một dòng ở đây.
 - Biến thể của một truyện (già đi, đổi áo) khai ở `src/tap/<mã>/phang/vai-<mã>.ts`, không đưa vào sổ chung.
-- ld002 chưa phân vai. Khi phân, đối chiếu quy tắc tránh vai trái ngược với ld001: `dv-dai-gia`, `dv-chang-trai-quyen-quy`, `dv-thay-cung` đóng phía ác; `dv-co-gai-tre`, `dv-dan-ong-gay`, `dv-ma-nu-ao-do` đóng phía nạn nhân.
+- ld002 (2026-12-12, Claude chọn, chờ người dùng duyệt): Nha `dv-thieu-nu` (chân trần), mẹ Quế `dv-phu-nu-tre` (già đi một bậc), bà dì Lục `dv-me-chong-kho-tinh` (tóc bạc trắng, da tái), bà Bạch `dv-ba-cu-2` (tóc ngắn, bỏ nón), em Hai `dv-be-gai-2`, em Ba `dv-be-gai`, em Tư `dv-be-gai-5-tuoi`, bên nội `dv-dan-lang-nam`, cha `dv-dan-ong-trung-nien`. Biến thể ở `src/tap/ld002/phang/vai-ld002.ts`. Không vai nào trái phía với ld001.
+- ld003 (2026-12-17, người dùng đã chốt): Thư `dv-hs-tieu-hoc-nu`, mẹ `dv-nong-dan-vo`, bố `dv-bo-vo`, anh Khải `dv-hs-cap-ba-nam` (tai nghe), Thư lớn `dv-sinh-vien-nu`, con gái Thư `dv-be-gai-bim-ma-nhat`, ông Nhẫn `dv-cu-ong-chong-gay`, chú Hiển `dv-cong-an`, anh Vũ `dv-trung-uy-tre`, chị Loan `dv-co-gai-thanh-pho`, bà bán rau `dv-ba-ban-hang-cho`, anh giao hàng `dv-shipper`, chú xe ôm `dv-ong-xe-om`. Mã và chỗ đổi: `src/tap/ld003/phang/vai-ld003.ts`.
 
 ## Đoàn diễn viên (26 vai gốc)
 

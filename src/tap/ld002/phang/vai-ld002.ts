@@ -40,3 +40,17 @@ DOAN['ld002-em-tu'] = {
 DOAN['ld002-ho-noi'] = {...DOAN['dv-dan-lang-nam'], ten: 'Người bên nội'};
 // Cha: nông dân đi làm xa, sơ mi nhăn (chương 4)
 DOAN['ld002-cha'] = {...DOAN['dv-dan-ong-trung-nien'], ten: 'Cha, sơ mi nhăn', ao: {kieu: 'soMi', mau: '#a9b3ba'}, quan: {mau: '#4a4040'}, giay: 'dep', mauGiay: '#3a3030'};
+// Quế mười tuổi (mẹ hồi bé, ch5 hồi ức, ch8–10 trong gương và trên mặt Bảo): hai chỏm tóc, áo vàng đất
+DOAN['ld002-que-be'] = {
+  ...DOAN['dv-be-gai-5-tuoi'], ten: 'Quế mười tuổi, hai chỏm tóc',
+  ao: {kieu: 'baBa', mau: '#c9a55a'}, quan: {mau: QUAN_TOI}, giay: 'chanTran', dang: {cao: 0.66},
+};
+// Bà đỡ (ch4)
+DOAN['ld002-ba-do'] = {...DOAN['dv-ba-cu'], ten: 'Bà đỡ trong làng'};
+// Cô gái tóc tết áo vá dưới nhà gương (ch6): người của một đợt trước
+DOAN['ld002-co-toc-tet'] = {
+  ...DOAN['dv-co-gai-lang'], ten: 'Cô gái tóc tết, áo vá',
+  ao: {kieu: 'baBa', mau: '#8c8a76'}, quan: {mau: QUAN_TOI}, giay: 'chanTran',
+};
+// Phụ nữ đợt trước dưới hồ (đám đông mặt trơn)
+DOAN['ld002-nguoi-ho'] = {...DOAN['dv-dan-lang-nu'], ten: 'Người đợt trước dưới hồ', giay: 'chanTran'};

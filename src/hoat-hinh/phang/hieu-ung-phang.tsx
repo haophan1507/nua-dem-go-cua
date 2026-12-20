@@ -1,3 +1,4 @@
+import {loadFont as loadNotoSerif} from '@remotion/google-fonts/NotoSerif';
 // Hiệu ứng nét phẳng cho bản thử: chữ âm thanh bật lên, vệt mùi, ổ khóa và chìa, bong bóng hồi ức, tua kiệu, than âm ỉ.
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
@@ -6,6 +7,9 @@ import {clamp, ease} from '../dong';
 const VIEN = '#1b1414';
 
 // Chữ tiếng động: bật to, rung nhẹ, mờ dần (kiểu truyện tranh, tông rùng rợn)
+// Chữ bật dùng Noto Serif: Georgia thiếu chữ hoa hai dấu (Ố, Ề, Ồ) nên dấu bị tách lệch.
+export const {fontFamily: chuBat} = loadNotoSerif('normal', {weights: ['900'], subsets: ['vietnamese', 'latin']});
+
 export const ChuBat: React.FC<{chu: string; tu: number; den: number; x: number; y: number; co?: number; mau?: string; xoay?: number}> = ({chu, tu, den, x, y, co = 120, mau = '#f3eee2', xoay = -6}) => {
   const frame = useCurrentFrame();
   if (frame < tu || frame >= den) return null;
@@ -14,7 +18,7 @@ export const ChuBat: React.FC<{chu: string; tu: number; den: number; x: number; 
   const j = (random(`cb-${chu}-${frame}`) - 0.5) * 4;
   return (
     <div style={{position: 'absolute', left: x + j, top: y, translate: '-50% -50%', scale: String(s), rotate: `${xoay}deg`, opacity: o,
-      fontFamily: 'Georgia, serif', fontWeight: 900, fontSize: co, color: mau, letterSpacing: 4,
+      fontFamily: chuBat, fontWeight: 900, fontSize: co, color: mau, letterSpacing: 4,
       WebkitTextStroke: `${co / 14}px ${VIEN}`, paintOrder: 'stroke', textShadow: `0 0 ${co / 5}px rgba(200,30,20,0.7)`, whiteSpace: 'nowrap'}}>
       {chu}
     </div>

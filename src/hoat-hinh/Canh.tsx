@@ -61,10 +61,11 @@ export const Canh: React.FC<{
   canCanh?: CanCanh[];
   truoc?: React.ReactNode;
   man?: React.ReactNode; // lớp phủ ngoài máy quay, cố định trên màn hình (chữ tiếng động), phía trên cận cảnh
+  tuong?: React.ReactNode; // đồ gắn trên tường (lịch, tranh): đi cùng lớp nền nên đứng yên trên tường khi máy phóng, trượt
   sau?: React.ReactNode; // lớp ngay trên nền, dưới nhân vật (quầng sáng, vệt nắng)
   mo?: [boolean, boolean]; // mờ dần vào, ra; false khi cảnh trước hoặc sau cùng chỗ, nối liền
   children?: React.ReactNode;
-}> = ({nen, gio = 'dem', thoiTiet = 'quang', locNen = '', moc, rung = [], toi, canCanh = [], truoc, sau, man, mo: moVR = [true, true], children}) => {
+}> = ({nen, gio = 'dem', thoiTiet = 'quang', locNen = '', moc, rung = [], toi, canCanh = [], truoc, tuong, sau, man, mo: moVR = [true, true], children}) => {
   const frame = useCurrentFrame();
   const {dur} = useCanh();
   const m = may(frame, moc ?? [[0, 1, 960, 540], [dur, 1.06, 900, 520]]);
@@ -81,6 +82,7 @@ export const Canh: React.FC<{
         <AbsoluteFill style={{filter: tg.loc}}>
           <Lop d={0.75} m={m} rung={r * 0.8}>
             <div style={{position: 'absolute', inset: 0, filter: locCode(locNen)}}><NenCode ma={nen} gio={gio} tt={thoiTiet} /></div>
+            {tuong ? <div style={{position: 'absolute', inset: 0, filter: locCode(locNen)}}><BangMau gio={gio} tt={thoiTiet}>{tuong}</BangMau></div> : null}
           </Lop>
           <Lop d={0.9} m={m} rung={r * 0.9}>{sau}</Lop>
           <Lop d={1} m={m} rung={r}><BangMau gio={gio} tt={thoiTiet}>{children}</BangMau></Lop>

@@ -4,7 +4,7 @@ import React from 'react';
 import type {KieuPhuDau} from './vai';
 import {VIEN} from './toc-co-so';
 
-type F = (c: {fx: number; da: string}) => React.ReactNode;
+type F = (c: {fx: number; da: string; toc: string}) => React.ReactNode;
 
 export const PHU_DAU: Record<KieuPhuDau, F> = {
   // Kính tròn gọng mảnh
@@ -34,6 +34,20 @@ export const PHU_DAU: Record<KieuPhuDau, F> = {
       <path d={`M ${-10 + fx} -6 Q ${fx} -12 ${10 + fx} -6`} fill="none" />
       <path d={`M ${-66 + fx} -8 L ${-98 + fx * 0.4} -12 M ${66 + fx} -8 L ${98 + fx * 0.4} -12`} fill="none" strokeWidth={4} />
       <path d={`M ${-58 + fx} -4 L ${-44 + fx} -4 M ${18 + fx} -4 L ${32 + fx} -4`} stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.3} />
+    </g>
+  ),
+  // Mái tóc ướt bết thành lọn trên trán: gốc lọn nằm trong chân tóc, cùng màu tóc, đi theo đầu. Dùng cho tóc ngắn, không đội mũ
+  maiUot: ({fx, toc}) => {
+    const r = 'M -80 -52 Q -82 -34 -73 -20 Q -66 -32 -60 -48 Q -56 -28 -47 -12 Q -38 -30 -34 -50 Q -28 -38 -20 -26 Q -12 -38 -8 -50 Q -4 -26 6 -8 Q 14 -28 18 -50 Q 24 -36 32 -24 Q 39 -36 42 -50 Q 47 -30 56 -14 Q 62 -32 64 -48 Q 70 -36 76 -24 Q 81 -38 80 -52';
+    return <g transform={`translate(${fx * 0.8} 0)`}><path d={`${r} L 72 -66 Q 0 -84 -72 -66 Z`} fill={toc} /><path d={r} fill="none" stroke={VIEN} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" /></g>;
+  },
+  // Tai nghe máy cát-xét: quai mảnh vòng qua đỉnh đầu, hai miếng mút cam ở tai, dây thả xuống
+  taiNghe: ({fx}) => (
+    <g>
+      <path d="M -104 8 Q -112 -118 0 -121 Q 112 -118 104 8" fill="none" stroke="#1b1414" strokeWidth={13} strokeLinecap="round" />
+      <path d="M -104 8 Q -112 -118 0 -121 Q 112 -118 104 8" fill="none" stroke="#9aa0a8" strokeWidth={6} strokeLinecap="round" />
+      {[-1, 1].map((b) => <ellipse key={b} cx={b * 103 + fx * 0.2} cy={14} rx={15} ry={25} fill="#e07b39" stroke="#1b1414" strokeWidth={5} />)}
+      <path d="M 103 40 Q 116 92 84 122" fill="none" stroke="#1b1414" strokeWidth={4} strokeLinecap="round" />
     </g>
   ),
   // Khẩu trang y tế: che mũi miệng, dây quàng tai, hai nếp gấp
@@ -111,6 +125,6 @@ export const PHU_DAU: Record<KieuPhuDau, F> = {
 };
 
 // Vẽ cả dãy phụ kiện của một vai. NguoiPhang gọi một lần, ngay sau {V.kinh ? <Kinh/> : null}.
-export const PhuDau: React.FC<{fx: number; da: string; ds?: KieuPhuDau[]}> = ({fx, da, ds}) => (
-  <>{(ds ?? []).map((p) => <g key={p}>{PHU_DAU[p]({fx, da})}</g>)}</>
+export const PhuDau: React.FC<{fx: number; da: string; toc?: string; ds?: KieuPhuDau[]}> = ({fx, da, toc = '#1d1d24', ds}) => (
+  <>{(ds ?? []).map((p) => <g key={p}>{PHU_DAU[p]({fx, da, toc})}</g>)}</>
 );

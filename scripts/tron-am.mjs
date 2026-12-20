@@ -19,6 +19,7 @@
 //     bo: bỏ chừng ấy giây đầu file tiếng nhấn (lấy đoạn giữa file). vao, ra: giây fade của tiếng nền (mặc định 1,5 và 2). file: đường dẫn trong public/ nếu khác mặc định.
 //     tram, cao: nền lọc bỏ dưới/trên chừng ấy Hz (mặc định 150 và 9000). toiDa: nền chạy tối đa chừng ấy giây rồi nhỏ dần tắt (mặc định 100).
 //     Cấp tập: nenDb (mặc định -6) hạ mọi tiếng nền, nenTram đổi mức lọc trầm, nenToiDa đổi mức tối đa.
+//     nhanDb (mặc định -6) hạ mọi tiếng nhấn; nhuongGiong (mặc định bật) cho tiếng nhấn nhỏ thêm khi chồng lên lời kể.
 // Tiếng nền bị nén xuống khi có tiếng nhấn (sidechain); cả bài nâng hạ đều rồi qua limiter, đưa về -14 LUFS, đỉnh -1,5 dBTP (edit-yeu-cau.md).
 // --do: đo độ lớn (LUFS) bản trộn. --liet-ke: chỉ in danh sách hiệu ứng và thời điểm, không trộn.
 import fs from 'node:fs';
@@ -105,7 +106,17 @@ ds.forEach((q, i) => {
 });
 const bus = (ten, ds) => ds.length === 1 ? loc.push(`${ds[0]}anull[${ten}]`) : loc.push(`${ds.join('')}amix=inputs=${ds.length}:normalize=0:duration=longest[${ten}]`);
 const tron = ['[giong]'];
-if (nhan.length) { bus('nhan', nhan); }
+if (nhan.length) {
+  // tiếng nhấn: hạ chung theo nhanDb (mặc định -6, tức thấp hơn giọng khoảng 8–10 dB), rồi nhường lời kể:
+  // giọng làm khóa nén, đang có chữ thì tiếng nhấn nhỏ thêm khoảng 8 dB, khoảng nghỉ thì hồi lại sau chừng 0,25 giây.
+  // Tắt nhường: "nhuongGiong": false trong sfx-moc.json.
+  bus('nhanGoc', nhan);
+  loc.push(`[nhanGoc]volume=${khai.nhanDb ?? -6}dB[nhanH]`);
+  if (khai.nhuongGiong !== false) {
+    loc[0] = loc[0].replace(/\[giong\]$/, '[giongV]');
+    loc.push('[giongV]asplit=2[giong][giongK]', '[nhanH][giongK]sidechaincompress=threshold=0.03:ratio=3:attack=10:release=250:knee=4[nhan]');
+  } else loc.push('[nhanH]anull[nhan]');
+}
 if (nen.length) {
   bus('nen0', nen);
   if (nhan.length) { loc.push('[nhan]asplit=2[nhan1][nhanK]', '[nen0][nhanK]sidechaincompress=threshold=0.1:ratio=2:attack=60:release=1500:knee=6[nen]'); tron.push('[nhan1]', '[nen]'); }
@@ -119,12 +130,12 @@ fs.mkdirSync('.tmp', {recursive: true});
 // trộn ra số thực (không vỡ tiếng khi cộng lớp), đo độ to, rồi nâng hạ đều cả bài về -14 LUFS và chặn đỉnh -1,5 dB
 const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-stats', ...vao, '-filter_complex', loc.join(';'), '-map', '[ra]', '-c:a', 'pcm_f32le', '-ar', '48000', tam], {stdio: 'inherit'});
 if (r.status !== 0) process.exit(r.status ?? 1);
-const doLuong = (f) => {
-  const d = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 1 << 30}).stderr;
+const doLuong = (f, dinh = true) => { // dinh: đo cả đỉnh thật (chậm gấp nhiều lần); chỉ cần độ to thì bỏ
+  const d = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', dinh ? 'ebur128=peak=true' : 'ebur128', '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 1 << 30}).stderr;
   const tom = d.slice(d.lastIndexOf('Summary:'));
   return {I: Number(tom.match(/I:\s+(-?[\d.]+) LUFS/)[1]), TP: Number(tom.match(/Peak:\s+(-?[\d.]+) dBFS/)?.[1])};
 };
-const truoc = doLuong(tam);
+const truoc = doLuong(tam, false);
 const tang = -14 - truoc.I;
 const r2 = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', tam, '-af', `volume=${tang.toFixed(2)}dB,alimiter=limit=0.76:level=false:attack=2:release=60`,
   '-c:a', 'pcm_s16le', '-ar', '48000', ra], {stdio: 'inherit'});

@@ -1,0 +1,92 @@
+{
+  "title": "Đừng mở cửa bằng tay trái",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "22c9410f-1a4d-4530-9611-d9d427a8f0c7",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Quà của bố",
+      "startSec": 0
+    },
+    {
+      "title": "Tay trái",
+      "startSec": 220.87
+    },
+    {
+      "title": "Khách quen",
+      "startSec": 493.25
+    },
+    {
+      "title": "Quầy trống",
+      "startSec": 728.51
+    },
+    {
+      "title": "Tay phải",
+      "startSec": 1079.94
+    },
+    {
+      "title": "Ông Nhẫn",
+      "startSec": 1405.85
+    },
+    {
+      "title": "Một ngày một đêm",
+      "startSec": 1820.58
+    },
+    {
+      "title": "Mọi cánh cửa",
+      "startSec": 2116.55
+    },
+    {
+      "title": "Ghế thứ năm",
+      "startSec": 2346.24
+    },
+    {
+      "title": "Sau quầy",
+      "startSec": 2668.57
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Cửa kho nhà tôi mở *tay trái* thì ra quán phở năm ghế"
+    },
+    {
+      "chapters": [
+        4,
+        5
+      ],
+      "hook": "Ba người ăn cạn bát, đúng *một ngày một đêm* sau cả ba đều chết"
+    },
+    {
+      "chapters": [
+        6,
+        7
+      ],
+      "hook": "Nửa đêm, mẹ đứng trong bếp với *cái bát sạch trơn*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Đêm ấy, *mọi cánh cửa* trong nhà đều mở ra quán phở"
+    }
+  ],
+  "series": null,
+  "thumbText": "Đừng mở cửa|bằng *tay trái*",
+  "thumbTag": "Truyện linh dị",
+  "thumbCode": "ld003",
+  "introSec": 0,
+  "thumbMau": "#F2B84B",
+  "thumbVat": "cuaXanhReu",
+  "thumbBg": "ld003/thumb-bg.jpg"
+}

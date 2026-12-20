@@ -1,4 +1,5 @@
-// node scripts/xem-nhip.mjs <mã> <cảnh,...|a-b> [--nhip=1,3|2-5] [--tai=0.5] [--ra=.tmp/xem-nhip/<mã>] [--thong-ke]
+// node scripts/xem-nhip.mjs <mã> <cảnh,...|a-b> [--nhip=1,3|2-5] [--tai=0.5] [--ra=.tmp/xem-nhip/<mã>] [--thong-ke] [--gon]
+//   --gon  bảng 4 cột, 16 nhịp một ảnh, xem nhanh.
 // Soát cảnh hoạt hình nét phẳng: render một ảnh tĩnh ở giữa mỗi nhịp (tai=0.5) rồi ghép bảng 3 cột, mỗi ô ghi số nhịp, độ dài, tên nhịp.
 //   --thong-ke  chỉ in độ dài nhịp (trung bình, ngắn nhất, dài nhất) từng cảnh, không render.
 // Đọc nhịp từ src/tap/<mã>/phang/*.tsx: mỗi cảnh mở bằng dòng `// @@canh N`, mỗi nhịp viết `neo: '...', [lech: n,] ten: '...'`.
@@ -44,7 +45,9 @@ const nhipCanh = (k) => {
   const cuoi = sau ? cau[sau.i0].start : (cau.find((x, j) => j > c.i0 && x.ch !== cau[c.i0].ch) ?? cau.at(-1)).start;
   if (!khoi[c.id]) throw new Error(`cảnh ${c.id}: không thấy dòng "// @@canh ${c.id}" trong ${thuMuc}`);
   const ds = []; let tu = c.i0;
-  for (const m of khoi[c.id].matchAll(/neo: '([^']+)'(?:, lech: ([\d.]+))?, ten: '([^']+)'/g)) {
+  // hai lối viết: {neo: '..', lech: n, ten: '..'} và lối gọn D('neo', 'tên', ..., {lech: n}) trên cùng một dòng (gon.tsx)
+  const gon = [...khoi[c.id].matchAll(/^.*?\b(?:[DMCHG]|noc|nocLon)\('([^']+)', '([^']+)'(.*)$/gm)].map((m) => [m[0], m[1], m[3].match(/\blech: ([\d.]+)/)?.[1], m[2]]);
+  for (const m of gon.length ? gon : khoi[c.id].matchAll(/neo: '([^']+)'(?:, lech: ([\d.]+))?, ten: '([^']+)'/g)) {
     tu = timCau(m[1], tu);
     ds.push({neo: m[1], ten: m[3], t: cau[tu].start + Number(m[2] ?? 0)});
   }
@@ -68,7 +71,7 @@ if ('thong-ke' in opt) {
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), symlinkPublicDir: true});
 process.on('exit', () => { try { fs.rmSync(serveUrl, {recursive: true, force: true}); } catch {} });
 const giong = fs.existsSync(path.join('public', ma, 'giong.wav')) ? `${ma}/giong.wav` : `${ma}/giong-tam.wav`;
-const chromiumOptions = {gl: GL_MAC_DINH};
+const chromiumOptions = {gl: opt.gl ?? GL_MAC_DINH};
 const browser = await openBrowser('chrome', {chromiumOptions});
 let loi = 0;
 for (const {c, k} of viec) {
@@ -79,26 +82,27 @@ for (const {c, k} of viec) {
   if (opt.nhip) { const s = khoang(opt.nhip); ds = ds.filter((n) => s.has(n.so)); }
   const tmp = path.join(ra, `canh-${c.id}`); fs.mkdirSync(tmp, {recursive: true});
   const hang = [...ds];
-  await Promise.all(Array.from({length: 4}, async () => {
+  await Promise.all(Array.from({length: 6}, async () => {
     while (hang.length) {
       const n = hang.shift();
       const f = Math.max(0, Math.min(comp.durationInFrames - 1, Math.round((n.t + (n.t1 - n.t) * tai - t0) * FPS)));
       const file = path.join(tmp, `${String(n.so).padStart(2, '0')}.png`);
-      try { await renderStill({composition: comp, serveUrl, output: file, frame: f, scale: 0.5, inputProps: props, puppeteerInstance: browser, chromiumOptions, overwrite: true}); }
+      const chup = () => renderStill({composition: comp, serveUrl, output: file, frame: f, scale: 0.5, inputProps: props, puppeteerInstance: browser, chromiumOptions, overwrite: true});
+      try { await chup().catch((e) => { if (/ERR_|Timeout/i.test(String(e.message))) return chup(); throw e; }); }
       catch (e) { loi++; console.error(`LỖI cảnh ${c.id} nhịp ${n.so} (${n.ten}): ${String(e.message).split('\n')[0]}`); }
     }
   }));
-  const W = 960, H = 540, per = 6;
+  const gonAnh = 'gon' in opt, cot = gonAnh ? 4 : 3, W = gonAnh ? 640 : 960, H = gonAnh ? 360 : 540, per = gonAnh ? 16 : 6;
   for (let s = 0; s < ds.length; s += per) {
     const grp = ds.slice(s, s + per), comps = [];
     for (let j = 0; j < grp.length; j++) {
       const n = grp[j], file = path.join(tmp, `${String(n.so).padStart(2, '0')}.png`);
       if (!fs.existsSync(file)) continue;
-      const nhan = Buffer.from(`<svg width="${W}" height="46"><rect width="${W}" height="46" fill="rgba(0,0,0,0.72)"/><text x="12" y="32" font-size="28" fill="#ffe27a" font-family="Helvetica, Arial, sans-serif">#${n.so}  ${(n.t1 - n.t).toFixed(1)}s  ${n.ten.replace(/[&<>]/g, ' ')}</text></svg>`);
-      comps.push({input: await sharp(file).resize(W, H).composite([{input: nhan, top: 0, left: 0}]).png().toBuffer(), left: (j % 3) * W, top: Math.floor(j / 3) * H});
+      const nhan = Buffer.from(`<svg width="${W}" height="46"><rect width="${W}" height="46" fill="rgba(0,0,0,0.72)"/><text x="12" y="32" font-size="${gonAnh ? 24 : 28}" fill="#ffe27a" font-family="Helvetica, Arial, sans-serif">#${n.so}  ${(n.t1 - n.t).toFixed(1)}s  ${n.ten.replace(/[&<>]/g, ' ')}</text></svg>`);
+      comps.push({input: await sharp(file).resize(W, H).composite([{input: nhan, top: 0, left: 0}]).png().toBuffer(), left: (j % cot) * W, top: Math.floor(j / cot) * H});
     }
     const ten = path.join(ra, `canh-${c.id}-${String(s / per + 1).padStart(2, '0')}.jpg`);
-    await sharp({create: {width: 3 * W, height: Math.ceil(grp.length / 3) * H, channels: 3, background: '#000'}}).composite(comps).jpeg({quality: 82}).toFile(ten);
+    await sharp({create: {width: cot * W, height: Math.ceil(grp.length / cot) * H, channels: 3, background: '#000'}}).composite(comps).jpeg({quality: 82}).toFile(ten);
     console.log('bảng', ten, `nhịp ${grp[0].so}–${grp.at(-1).so}`);
   }
 }

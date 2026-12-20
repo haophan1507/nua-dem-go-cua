@@ -26,24 +26,30 @@ const src = PHAN.length ? PHAN : [files.find((f) => /hoat-hinh-1-10/.test(f)), f
 if (src.some((f) => !f || !fs.existsSync(f))) { console.error('Thiếu file nguồn:', src); process.exit(1); }
 const want = (opt('parts') || '1,2,3').split(',').map(Number);
 const tmp = path.join(ROOT, '.tmp', 'tiktok'); fs.mkdirSync(tmp, {recursive: true});
-const sh = (cmd, args) => { const r = spawnSync(cmd, args, {stdio: ['ignore', 'inherit', 'inherit']}); if (r.status) { console.error('Lỗi:', cmd, args.join(' ').slice(0, 300)); process.exit(1); } };
+// r.error: lệnh không chạy được (không có mã thoát), cũng phải dừng
+const sh = (cmd, args) => { const r = spawnSync(cmd, args, {stdio: ['ignore', 'inherit', 'inherit']}); if (r.status || r.error) { console.error('Lỗi:', cmd, args.join(' ').slice(0, 300)); process.exit(1); } };
 const dur = (f) => Number(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], {encoding: 'utf8'}).stdout);
 
 const ep = JSON.parse(fs.readFileSync(path.join(epDir, 'episode.json'), 'utf8'));
 const tenTruyen = ep.thumbText || ep.title;
 const BOX_W = 1080, BOX_H = 608, BOX_Y = (1920 - BOX_H) / 2;
 const PAUSE = 0.5;
+// Cảnh đầu và cuối chương mờ từ màn đen, về màn đen. Bỏ đoạn mờ ở hai đầu phần (giây) và giữ đứng khung sáng thay vào,
+// để lời "Tiếp tục với phần n", "Mời bạn sang phần n" không đọc trên ô đen. Tiếng không đổi. Đo trên ld003 ngày 2026-12-19: mờ vào tối đa 0,7 giây, mờ ra tối đa 0,9 giây.
+const MO_VAO = 0.7, MO_RA = 0.9;
 for (const n of want) {
   const video = src[n - 1];
   const bd = path.join(tmp, `khung-${n}.png`);
-  sh('npx', ['remotion', 'still', 'TikTokKhung', bd, `--props=${JSON.stringify({text: tenTruyen, part: n, total: N})}`]);
+  // gọi thẳng CLI bằng node: trên Windows npx là file .cmd, spawnSync không chạy được nếu không qua shell
+  sh(process.execPath, [path.join(ROOT, 'node_modules', '@remotion', 'cli', 'remotion-cli.js'), 'still','TikTokKhung', bd, `--props=${JSON.stringify({text: tenTruyen, part: n, total: N, theLoai: code.slice(0, 2).toLowerCase(), thumbMau: ep.thumbMau, thumbVat: ep.thumbVat})}`]);
   const inF = n >= 2 ? path.join(ROOT, 'public', code, 'bridge', `part-in-${String(n).padStart(2, '0')}.mp3`) : null;
   const outF = path.join(ROOT, 'public', code, 'bridge', n < N ? `part-out-${String(n + 1).padStart(2, '0')}.mp3` : 'part-end.mp3');
   const lead = inF ? dur(inF) + PAUSE : 0;
   const tail = PAUSE + dur(outF);
   const main = limit ? Math.min(limit, dur(video)) : dur(video);
   const total = lead + main + (limit ? 0 : tail);
-  const args = ['-y', '-v', 'error', '-stats', '-loop', '1', '-framerate', '30', '-i', bd];
+  const cuoi = limit || n === N ? 0 : MO_RA; // phần cuối kết ở màn hình đăng ký, không mờ ra
+  const args = ['-y', '-v', 'error', '-stats', '-framerate', '30', '-i', bd];
   args.push('-t', String(main), '-i', video);
   let ai = 2;
   if (inF) args.push('-i', inF);
@@ -56,8 +62,8 @@ for (const n of want) {
   fa.push('[1:a]aresample=48000,aformat=channel_layouts=stereo[am]'); seg.push('[am]');
   if (!limit) { fa.push(`[${outIdx}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(PAUSE * 1000)}:all=1[ao]`); seg.push('[ao]'); }
   fa.push(`${seg.join('')}concat=n=${seg.length}:v=0:a=1[a]`);
-  const fv = `[1:v]scale=${BOX_W}:${BOX_H},setsar=1,tpad=start_mode=clone:start_duration=${lead}:stop_mode=clone:stop_duration=${limit ? 0 : tail}[v0];` +
-    `[0:v]scale=1080:1920[bg];[bg][v0]overlay=0:${BOX_Y}:shortest=0,format=yuv420p[v]`;
+  const fv = `[1:v]trim=start=${MO_VAO}:end=${(main - cuoi).toFixed(3)},setpts=PTS-STARTPTS,scale=${BOX_W}:${BOX_H},setsar=1,tpad=start_mode=clone:start_duration=${lead + MO_VAO}:stop_mode=clone:stop_duration=${(limit ? 0 : tail) + cuoi}[v0];` +
+    `[0:v]scale=1080:1920,format=yuv420p,loop=loop=-1:size=1:start=0,setpts=N/30/TB[bg];[bg][v0]overlay=0:${BOX_Y}:shortest=0,format=yuv420p[v]`;
   const enc = sw ? ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-profile:v', 'high', '-level:v', '4.2']
     : process.platform === 'darwin' ? ['-c:v', 'h264_videotoolbox', '-b:v', '6M', '-profile:v', 'high', '-allow_sw', '1']
       // Windows, Linux: bộ nén phần cứng của card NVIDIA

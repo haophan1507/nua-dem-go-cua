@@ -29,8 +29,9 @@ export type Nguoi = {
   vai: string; x: number; y?: number; s?: number; lat?: boolean; tu?: TuThe;
   h?: number; // hướng nhìn trên màn hình -1 (trái) .. 1 (phải); khuôn tự đổi sang nhìn người kia khi có hai người
   an?: boolean; // chưa vào khung hoặc đã rời
+  lung?: boolean; // quay lưng về phía người xem (không thấy mặt); tay trái thật nằm bên trái màn hình
   phu?: boolean; // người đứng nền (quản gia): không tính khi người khác tự nhìn sang nhau
-  ma?: number; tron?: number; cam?: Cam; bieu?: BieuCam; seed?: string; vienSang?: string; mauTay?: string;
+  ma?: number; tron?: number; vet?: number; cam?: Cam; bieu?: BieuCam; seed?: string; vienSang?: string; mauTay?: string;
 };
 export type VatLon = {
   src?: string; C?: React.FC; // ảnh trong public/ (cũ) hoặc vẽ bằng code (gốc ở giữa đáy)
@@ -38,6 +39,7 @@ export type VatLon = {
   dc?: string; s?: number; // đạo cụ cầm tay trong kho code (DAO_CU), gốc ở điểm cầm; s: tỉ lệ
   x: number; y?: number; cao?: number; lat?: boolean; xoay?: number; loc?: string; bong?: number; an?: boolean;
   truoc?: boolean; // vẽ đè lên người (cột, bàn chắn phía trước)
+  tuong?: boolean; // gắn trên tường: vẽ cùng lớp nền, không trượt khỏi tường khi máy phóng
 };
 export type DanCanh = {
   nen: string; gio?: Gio; thoiTiet?: import('./canh/mau').ThoiTiet; loc?: string; // nen: mã bối cảnh code hoặc ảnh cũ; // loc: bộ lọc nền (LOC) để nền vẽ kỹ lùi xuống sau nhân vật phẳng
@@ -59,10 +61,14 @@ export type ChiTiet = {
   nhinY?: number | [Tg, number][];
   cui?: number | [Tg, number][]; // cúi chào 0..1
   tayT?: number | [Tg, number][]; tayP?: number | [Tg, number][]; // theo màn hình; độ giơ tay (0 buông, 90 ngang)
+  anTay?: {T?: boolean | Tg; P?: boolean | Tg}; // ẩn tay gốc (từ đầu nhịp, hoặc từ một mốc) khi có cánh tay khác vẽ đè: khách cầm đũa, bưng bát
+  tayMat?: {T?: [Tg, number][]; P?: [Tg, number][]}; // tay gập khuỷu đưa lên má 0..1 (lau mặt, vã nước); 0 là tay thường theo tayT/tayP
   toi?: {T?: Toi; P?: Toi}; // tay chĩa tới điểm (tính bằng gocToi); thắng tayT/tayP
   cam?: Cam; di?: Di; hien?: [Tg, Tg];
   liec?: [Tg, number][]; // mắt liếc trái phải theo thời gian (-1..1), thay cho hướng nhìn của mắt, không đổi hướng mặt
+  vet?: number | [Tg, number][]; // vết trắng thái dương 0..1 theo thời gian
   tron?: number | [Tg, number][]; // mặt trơn 0..1 theo thời gian (thắng `tron` của người trong dàn cảnh)
+  tan?: [Tg, Tg, number?]; // tan chảy thành vũng bùn đen trong khoảng này rồi mất hẳn (nhịp sau nhớ doi an: true); số thứ ba: nâng vũng bùn lên mấy px (nền đò, mạn đò che chân)
   // chỉ cho đồ lớn (vật) trong dàn cảnh:
   xoay?: number | [Tg, number][]; // góc nghiêng (độ) theo thời gian
   rung?: [Tg, number?, number?][]; // rung lắc tắt dần: [thời điểm, độ dài (khung), biên (độ)]

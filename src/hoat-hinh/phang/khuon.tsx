@@ -74,6 +74,35 @@ const LopThem: React.FC<{them?: Them[]; lop: 'may' | 'man'}> = ({them, lop}) => 
   );
 };
 
+// Người tan chảy: thân lún xuống, sẫm lại, mờ dần; vũng bùn đen loang ra dưới chân
+const TanChay: React.FC<{x: number; y: number; s: number; tu: number; den: number; nang?: number; children: React.ReactNode}> = ({x, y, s, tu, den, nang = 0, children}) => {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [tu, den], [0, 1], clamp);
+  const vung = interpolate(t, [0, 0.8], [0, 1], clamp);
+  return (
+    <>
+      {vung > 0 ? (
+        <svg width={1} height={1} style={{position: 'absolute', left: x, top: y - nang, overflow: 'visible'}}>
+          <path d={`M ${-170 * s * vung} 2 Q ${-120 * s * vung} ${-24 * s * vung} ${-30 * s * vung} ${-18 * s * vung} Q ${70 * s * vung} ${-32 * s * vung} ${165 * s * vung} 0 Q ${110 * s * vung} ${24 * s * vung} 0 ${20 * s * vung} Q ${-120 * s * vung} ${26 * s * vung} ${-170 * s * vung} 2 Z`} fill="#17130f" stroke="#0b0908" strokeWidth={4} />
+          <ellipse cx={-50 * s * vung} cy={-4 * s} rx={46 * s * vung} ry={5 * s * vung} fill="#4a4136" opacity={0.7} />
+        </svg>
+      ) : null}
+      {/* chìm dần qua mặt đất: phần dưới vũng bùn bị cắt, nên trông như chảy xuống chứ không bẹp */}
+      <div style={{position: 'absolute', inset: 0, clipPath: t > 0 ? `inset(-2000px -2000px ${1080 - y + nang * Math.min(1, t * 5)}px -2000px)` : undefined}}>
+        <div style={{position: 'absolute', inset: 0, transformOrigin: `${x}px ${y}px`, transform: `translateY(${480 * s * t}px) scale(${1 - 0.12 * t}, ${1 + 0.12 * t})`, filter: t > 0 ? `brightness(${1 - 0.88 * Math.min(1, t * 1.5)})` : undefined}}>{children}</div>
+      </div>
+      {t > 0 && t < 1 ? (
+        <svg width={1} height={1} style={{position: 'absolute', left: x, top: y - nang, overflow: 'visible'}}>
+          {Array.from({length: 11}, (_, k) => {
+            const p = ((f + k * 7) % 26) / 26, cao = Math.max(0, 400 - 480 * t) * s;
+            return <ellipse key={k} cx={(k - 5) * 15 * s} cy={-cao * (1 - p) * (0.5 + 0.1 * (k % 5))} rx={7 * s} ry={15 * s} fill="#17130f" opacity={Math.min(1, t * 5) * Math.min(1, 4 * (1 - p))} />;
+          })}
+        </svg>
+      ) : null}
+    </>
+  );
+};
+
 // Đen dần hoặc lóe sáng ở đầu, cuối cảnh
 const Chuyen: React.FC<{c?: NhipChung['chuyen']}> = ({c}) => {
   const frame = useCurrentFrame();
@@ -171,18 +200,25 @@ export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may, locThem = '', a
       return moc(sc === 'T' ? ct.tayT : ct.tayP, 8);
     };
     const tayMan = {T: gocTay('T'), P: gocTay('P')};
+    const anTay: {T?: number; P?: number} = {}, tayMat: {T?: number | Moc; P?: number | Moc} = {};
+    (['T', 'P'] as const).forEach((sc) => {
+      const a = ct.anTay?.[sc], b = mapTay(lat, sc);
+      if (a !== undefined && a !== false) anTay[b] = a === true ? 0 : at(a);
+      if (ct.tayMat?.[sc]) tayMat[b] = moc(ct.tayMat[sc], 0);
+    });
     const camG = {...st.cam, ...ct.cam};
     const cam: DoCam = {xoayTheoTay: camG.xoayTheoTay};
     (['T', 'P'] as const).forEach((sc) => { cam[mapTay(lat, sc)] = doThanhNode(camG[sc]); });
     const bieu: [number, import('./NguoiPhang').BieuCam][] = typeof ct.bieu === 'string' ? [[0, ct.bieu]]
       : [[0, st.bieu ?? 'thuong'], ...((ct.bieu ?? []).map(([t, b]) => [at(t), b]) as [number, import('./NguoiPhang').BieuCam][])];
-    return (
-      <NguoiPhang key={k} x={x} y={y} s={s} lat={lat} seed={st.seed ?? k} vai={st.vai} tu={st.tu} ma={st.ma} tron={ct.tron === undefined ? st.tron ?? 0 : moc(ct.tron, st.tron ?? 0)}
+    const nguoi = (
+      <NguoiPhang key={k} x={x} y={y} s={s} lat={lat} seed={st.seed ?? k} vai={st.vai} tu={st.tu} lung={st.lung} ma={st.ma} tron={ct.tron === undefined ? st.tron ?? 0 : moc(ct.tron, st.tron ?? 0)} vet={ct.vet === undefined ? st.vet ?? 0 : moc(ct.vet, st.vet ?? 0)}
         quay={dau * h * 0.75} nhin={ct.liec ? moc(ct.liec.map(([t, g]) => [t, g * dau] as [Tg, number]), 0) : dau * h} nhinY={moc(ct.nhinY, 0)}
-        tayT={tayMan[mapTay(lat, 'T')]} tayP={tayMan[mapTay(lat, 'P')]}
+        tayT={tayMan[mapTay(lat, 'T')]} tayP={tayMan[mapTay(lat, 'P')]} anTay={anTay} tayMat={tayMat}
         cui={moc(ct.cui, 0)} noi={(ct.noi ?? []).map(noi)} run={khoang(ct.run)} moHoi={khoang(ct.moHoi)} ngui={khoang(ct.ngui)} giat={(ct.giat ?? []).map(at)}
         bieu={bieu} cam={cam} hien={hien} chay={ct.di?.chay ? [[f0, f1]] : []} vienSang={st.vienSang ?? dan.vienSang} />
     );
+    return ct.tan ? <TanChay key={k} x={st.x} y={y} s={s} tu={at(ct.tan[0])} den={at(ct.tan[1])} nang={ct.tan[2]}>{nguoi}</TanChay> : nguoi;
   };
 
   const veVat = (k: string, v: VatLon) => {
@@ -201,8 +237,8 @@ export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may, locThem = '', a
   return (
     <>
       <Canh nen={nen ?? dan.nen} gio={gio ?? dan.gio ?? 'dem'} thoiTiet={dan.thoiTiet} locNen={`${dan.loc ?? ''} ${locThem}`.trim()} moc={may} mo={mo}
-        rung={(nhip.rung ?? []).map(at)} sau={dan.sau} man={<LopThem them={nhip.them} lop="man" />}>
-        {vatTheo.filter(([, v]) => !v.truoc).map(([k, v]) => veVat(k, v))}
+        rung={(nhip.rung ?? []).map(at)} sau={dan.sau} tuong={vatTheo.some(([, v]) => v.tuong) ? vatTheo.filter(([, v]) => v.tuong).map(([k, v]) => veVat(k, v)) : undefined} man={<LopThem them={nhip.them} lop="man" />}>
+        {vatTheo.filter(([, v]) => !v.truoc && !v.tuong).map(([k, v]) => veVat(k, v))}
         {sapXep.map(ve)}
         {vatTheo.filter(([, v]) => v.truoc).map(([k, v]) => veVat(k, v))}
         {giua}
@@ -275,6 +311,7 @@ export type ThamDungNoi = {
   tam?: Tam; tam1?: Tam; // tâm máy (người, nhóm người, điểm px, hoặc {mat: người}); tam1 là tâm cuối nếu máy trượt
   theo?: string; // máy bám theo người đang đi (tâm đầu là chỗ lúc bắt đầu, tâm cuối là chỗ lúc kết thúc)
   an?: string[]; doiMat?: boolean; giua?: React.ReactNode; nen?: string;
+  giuNguoi?: boolean; // không tự ẩn người sát mép khung (khi bát, bóng của họ vẫn được vẽ riêng)
   gio?: DanCanh['gio']; loc?: string; // thay giờ và bộ lọc nền cho riêng nhịp này (đổi địa điểm trong cảnh mở đầu)
 };
 export const DungNoi: React.FC<NhipProps> = ({dan, nhip, mo}) => {
@@ -298,7 +335,7 @@ export const DungNoi: React.FC<NhipProps> = ({dan, nhip, mo}) => {
       }
     }
   }
-  return <Khung dan={p.loc === undefined ? dan : {...dan, loc: p.loc}} nhip={nhip} mo={mo} may={may} an={an} doiMat={p.doiMat} giua={p.giua} nen={p.nen} gio={p.gio} />;
+  return <Khung dan={p.loc === undefined ? dan : {...dan, loc: p.loc}} nhip={nhip} mo={mo} may={may} an={an} doiMat={p.doiMat} giua={p.giua} nen={p.nen} gio={p.gio} cull={!p.giuNguoi} />;
 };
 export const dungNoi = (p: NhipChung & ThamDungNoi): Nhip => ({...p, C: DungNoi});
 

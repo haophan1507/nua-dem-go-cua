@@ -1,0 +1,72 @@
+{
+  "title": "Cụ tổ còn năm vạch pin",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Tổ tiên đây"
+    },
+    {
+      "title": "Sống chung với cụ"
+    },
+    {
+      "title": "Đạo sĩ đánh nhầm"
+    },
+    {
+      "title": "Về báo danh với tổ tiên"
+    },
+    {
+      "title": "Các cụ quay mặt vào tường"
+    },
+    {
+      "title": "Ảnh chân dung"
+    },
+    {
+      "title": "Cái thớt sơn đen"
+    },
+    {
+      "title": "Đêm rằm"
+    },
+    {
+      "title": "Bốn con vít"
+    },
+    {
+      "title": "Cụ đi bế quan"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Đồng hồ nhặt ngoài đường có *cụ bà tổ* báo tôi sắp toi"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Cậu đạo sĩ non choẹt chụp ảnh lại ra *ông lão hai trăm tuổi*"
+    },
+    {
+      "chapters": [
+        7,
+        10
+      ],
+      "hook": "Cụ còn *một vạch*, tôi chỉ còn bốn con vít"
+    }
+  ],
+  "series": null,
+  "thumbText": "CỤ TỔ CÒN *NĂM VẠCH PIN*",
+  "thumbTag": "Huyền môn",
+  "thumbCode": "",
+  "introSec": 0
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Ác quỷ học đi đều",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Tám nghìn tám"
+    },
+    {
+      "title": "Con lợn béo xe đen"
+    },
+    {
+      "title": "Đêm thứ ba"
+    },
+    {
+      "title": "Nhà rẻ cạnh nghĩa trủng"
+    },
+    {
+      "title": "Báo cáo, tôi không có chân"
+    },
+    {
+      "title": "Nội gián"
+    },
+    {
+      "title": "Cái bóng cạnh giường bệnh"
+    },
+    {
+      "title": "Đêm vỡ đê"
+    },
+    {
+      "title": "Giữ đê"
+    },
+    {
+      "title": "Điểm danh"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        4
+      ],
+      "hook": "Thầy bói bảo tôi bị quỷ đeo, tôi ôm chăn ra *nghĩa trủng* ngủ"
+    },
+    {
+      "chapters": [
+        5,
+        7
+      ],
+      "hook": "Ác quỷ đeo tôi bị ông già bắt *tập đi đều*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Tôi viết *tên mình* vào sổ của thầy bói"
+    }
+  ],
+  "series": null,
+  "thumbText": "ÁC QUỶ HỌC *ĐI ĐỀU*",
+  "thumbTag": "Huyền môn",
+  "thumbCode": "",
+  "introSec": 0
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Hoàng đại tiên ăn vạ",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Chủ nợ trên bàn thờ"
+    },
+    {
+      "title": "Ăn vạ giữa chợ"
+    },
+    {
+      "title": "Giếng sôi lúc nửa đêm"
+    },
+    {
+      "title": "Kim Quang quán khai trương"
+    },
+    {
+      "title": "Nụ cười căng da"
+    },
+    {
+      "title": "Món nợ là tôi"
+    },
+    {
+      "title": "Sổ bán chu sa"
+    },
+    {
+      "title": "Dưới miếu Hồ tiên"
+    },
+    {
+      "title": "Mặc cả với kẻ mượn thọ"
+    },
+    {
+      "title": "Đạo sĩ bình thường"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Sư phụ trốn nợ, chồn vàng chiếm bàn thờ đòi *tôi trả*"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Đạo quán mới phát thẻ bình an, ai đeo cũng *cười không ngừng*"
+    },
+    {
+      "chapters": [
+        7,
+        10
+      ],
+      "hook": "Đêm Đông chí, tôi mặc cả với kẻ *mượn thọ* dưới miếu Hồ tiên"
+    }
+  ],
+  "series": null,
+  "thumbText": "HOÀNG ĐẠI TIÊN *ĂN VẠ*",
+  "thumbTag": "Huyền môn",
+  "thumbCode": "",
+  "introSec": 0
+}

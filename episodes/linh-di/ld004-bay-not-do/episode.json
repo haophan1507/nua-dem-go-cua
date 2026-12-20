@@ -1,0 +1,72 @@
+{
+  "title": "Bảy nốt đỏ sau lưng",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Bát thịt trên mâm cúng"
+    },
+    {
+      "title": "Mụ điên chân núi"
+    },
+    {
+      "title": "Đừng thưa"
+    },
+    {
+      "title": "Mười chín cây đinh"
+    },
+    {
+      "title": "Sổ khách nhà họ Đàm"
+    },
+    {
+      "title": "Khách của ông là tôi"
+    },
+    {
+      "title": "Bà không còn là bà"
+    },
+    {
+      "title": "Trước mặt cả làng"
+    },
+    {
+      "title": "Đêm thứ bảy"
+    },
+    {
+      "title": "Chỗ có nắng"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Tôi ăn thịt trên mâm cúng, nửa đêm người khuất *gõ cửa sổ*"
+    },
+    {
+      "chapters": [
+        4,
+        7
+      ],
+      "hook": "Bà nhận làm khách thay tôi, rồi *bà không còn là bà*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Đêm thứ bảy, khách nào *bước theo trước*, chủ phải nhận"
+    }
+  ],
+  "series": null,
+  "thumbText": "*BẢY NỐT ĐỎ* SAU LƯNG",
+  "thumbTag": "Truyện linh dị",
+  "thumbCode": "",
+  "introSec": 0
+}

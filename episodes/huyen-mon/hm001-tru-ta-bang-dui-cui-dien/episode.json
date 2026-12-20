@@ -1,0 +1,72 @@
+{
+  "title": "Trừ tà bằng dùi cui điện",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Trừ tà kiểu công nghệ"
+    },
+    {
+      "title": "Cô bạn trên trần"
+    },
+    {
+      "title": "Xếp hàng cầm căn cước"
+    },
+    {
+      "title": "Vệ sĩ canh nhầm người"
+    },
+    {
+      "title": "Đội nhảy quảng trường"
+    },
+    {
+      "title": "Hòm công đức rỗng"
+    },
+    {
+      "title": "Giá của một chữ ký"
+    },
+    {
+      "title": "Mười tiếng đếm"
+    },
+    {
+      "title": "Loa kéo phá trận"
+    },
+    {
+      "title": "Ngủ một đêm"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Cậu ấm im quá mười tiếng đếm là tôi *chích điện*"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Vệ sĩ nhà giàu không canh cậu ấm, họ canh *tôi*"
+    },
+    {
+      "chapters": [
+        7,
+        10
+      ],
+      "hook": "Đêm rằm trong đạo quán, tôi đếm tới *mười*"
+    }
+  ],
+  "series": null,
+  "thumbText": "TRỪ TÀ BẰNG *DÙI CUI ĐIỆN*",
+  "thumbTag": "Huyền môn",
+  "thumbCode": "",
+  "introSec": 0
+}

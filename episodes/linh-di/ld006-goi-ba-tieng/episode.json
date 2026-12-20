@@ -1,0 +1,72 @@
+{
+  "title": "Gọi ba tiếng trước lò thiêu",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Lò số bảy"
+    },
+    {
+      "title": "Thìa bên phải"
+    },
+    {
+      "title": "Người đốt lò"
+    },
+    {
+      "title": "Lễ đầu thất"
+    },
+    {
+      "title": "Tiếng gọi thứ tư"
+    },
+    {
+      "title": "Người cụt nửa ngón"
+    },
+    {
+      "title": "Đêm trên núi Ngưu Đầu"
+    },
+    {
+      "title": "Giếng khô"
+    },
+    {
+      "title": "Chữ ký tay phải"
+    },
+    {
+      "title": "Ba tiếng cuối cùng"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        4
+      ],
+      "hook": "Tro của bố tự xếp thành họ chồng sắp cưới của tôi"
+    },
+    {
+      "chapters": [
+        5,
+        7
+      ],
+      "hook": "Tôi gọi bố thêm một tiếng, và lần đầu chiếc thìa nằm bên tay trái"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Dưới giếng khô, cạnh bố tôi, là miếng ngọc anh ấy bảo đã đánh rơi"
+    }
+  ],
+  "series": null,
+  "thumbText": "GỌI BA TIẾNG *TRƯỚC LÒ THIÊU*",
+  "thumbTag": "Truyện linh dị",
+  "thumbCode": "",
+  "introSec": 0
+}

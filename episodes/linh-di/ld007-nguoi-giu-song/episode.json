@@ -1,0 +1,72 @@
+{
+  "title": "Ngạt nước trên giường khô",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Giường khô"
+    },
+    {
+      "title": "Ba mươi chín chiếc lược"
+    },
+    {
+      "title": "Đêm canh"
+    },
+    {
+      "title": "Tám người khiêng"
+    },
+    {
+      "title": "Chạm đất"
+    },
+    {
+      "title": "Viên sỏi đen"
+    },
+    {
+      "title": "Vệt nước biết đường"
+    },
+    {
+      "title": "Hai mươi hai giờ"
+    },
+    {
+      "title": "Người giữ sông"
+    },
+    {
+      "title": "Hai cái tên trên một tấm bia"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Nhà ông tôi bỗng có cỗ *quan tài sắt* rỉ nước sông"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Quan tài sắt *chạm đất*, nước sông bò ngược lên làng"
+    },
+    {
+      "chapters": [
+        7,
+        10
+      ],
+      "hook": "Câu luật cả làng thuộc lòng *còn giấu một vế sau*"
+    }
+  ],
+  "series": null,
+  "thumbText": "Ngạt nước | trên *giường khô*",
+  "thumbTag": "Truyện linh dị",
+  "thumbCode": "",
+  "introSec": 0
+}

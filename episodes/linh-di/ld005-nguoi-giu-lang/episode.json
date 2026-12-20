@@ -1,0 +1,72 @@
+{
+  "title": "Người giữ làng",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Thừa một"
+    },
+    {
+      "title": "Người quỳ bên giếng"
+    },
+    {
+      "title": "Tấm ảnh sứt răng"
+    },
+    {
+      "title": "Ba người cầm đinh"
+    },
+    {
+      "title": "Hai A Căn"
+    },
+    {
+      "title": "Hơi thở trong sương"
+    },
+    {
+      "title": "Hộp gỗ khắc mắt"
+    },
+    {
+      "title": "Quan tài đỏ"
+    },
+    {
+      "title": "Đừng quay đầu"
+    },
+    {
+      "title": "Lại thừa một"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Gã ngốc đầu làng đếm sỏi, sáng nay hắn *đếm thừa một người*"
+    },
+    {
+      "chapters": [
+        4,
+        7
+      ],
+      "hook": "Người ngồi đầu làng ba mươi năm *không phải A Căn*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Ba mươi năm trước họ đóng nhầm người, đêm nay *đến lượt tôi*"
+    }
+  ],
+  "series": null,
+  "thumbText": "Người giữ | *làng*",
+  "thumbTag": "Truyện linh dị",
+  "thumbCode": "",
+  "introSec": 0
+}

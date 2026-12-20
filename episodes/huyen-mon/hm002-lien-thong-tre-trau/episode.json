@@ -1,0 +1,72 @@
+{
+  "title": "Sống trăm tuổi, mất nửa tháng",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Một quẻ chín tệ chín"
+    },
+    {
+      "title": "Mặt không mở được khóa"
+    },
+    {
+      "title": "Bát cơm ở ngã ba"
+    },
+    {
+      "title": "Bạn gái về sớm"
+    },
+    {
+      "title": "Căn hộ không có cửa ra"
+    },
+    {
+      "title": "Chồn tha người"
+    },
+    {
+      "title": "Tấm ảnh đoàn dẫn xác"
+    },
+    {
+      "title": "Bốn mươi chín đồng xu"
+    },
+    {
+      "title": "Ngã ba cây hòe"
+    },
+    {
+      "title": "Đoàn về quê"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Cậu streamer nhặt tiền ở ngã ba lúc *nửa đêm*"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Bạn gái rủ chơi trốn tìm, cái đầu *lộn ngược dưới giường*"
+    },
+    {
+      "chapters": [
+        7,
+        10
+      ],
+      "hook": "Bốn mươi chín đồng xu, tôi bắt cô ta *cúi xuống nhặt*"
+    }
+  ],
+  "series": null,
+  "thumbText": "SỐNG TRĂM TUỔI, *MẤT NỬA THÁNG*",
+  "thumbTag": "Huyền môn",
+  "thumbCode": "",
+  "introSec": 0
+}

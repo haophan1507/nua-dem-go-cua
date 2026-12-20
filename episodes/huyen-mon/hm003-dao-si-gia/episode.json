@@ -1,0 +1,72 @@
+{
+  "title": "Con ma đeo dây chuyền vàng",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Đạo sĩ bốn sao tám"
+    },
+    {
+      "title": "Giấy nợ năm bảy chín"
+    },
+    {
+      "title": "Tiếng ông nội ngoài hồ cá"
+    },
+    {
+      "title": "Lễ đính hôn trước bàn thờ"
+    },
+    {
+      "title": "Hai bàn chân biến mất"
+    },
+    {
+      "title": "Ông làm vườn không nói"
+    },
+    {
+      "title": "Nói dối cho ma no"
+    },
+    {
+      "title": "Ván bài một mình trong mưa"
+    },
+    {
+      "title": "Gọi tên ông nội"
+    },
+    {
+      "title": "Mười năm nữa đánh tiếp"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Tôi nói dối một câu, ông cụ mất *hai bàn chân*"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Ông làm vườn câm có mùi dầu gió của *ông nội tôi*"
+    },
+    {
+      "chapters": [
+        7,
+        10
+      ],
+      "hook": "Gọi tên ông nội một tiếng là ông phải *theo âm sai*"
+    }
+  ],
+  "series": null,
+  "thumbText": "CON MA ĐEO *DÂY CHUYỀN VÀNG*",
+  "thumbTag": "Huyền môn",
+  "thumbCode": "",
+  "introSec": 0
+}

@@ -60,3 +60,51 @@ Năm mười tuổi, tôi lắp xong quán phở đồ chơi bố gửi từ tro
 ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 4/4): Đêm ấy, mọi cánh cửa trong nhà đều mở ra quán phở | Truyện linh dị
 #truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
 ```
+
+## YouTube Short
+
+Người dùng duyệt đoạn 2 và 5 ngày 2026-12-20. Trong Studio chọn video liên quan là bản đầy đủ, khai báo AI giống bản đầy đủ.
+
+### Short 2: ba cái bóng
+
+File: `out/short/2-ba-cai-bong.mp4`
+
+Tiêu đề:
+
+```
+Ba người ăn cạn bát phở, ba cái bóng cùng cúi xuống | Truyện linh dị
+```
+
+Mô tả:
+
+```
+Sau cánh cửa kho nhà tôi có một quán phở. Trưa hôm ấy, ba người khách húp đến giọt cuối cùng, và tôi nhìn thấy thứ đứng sau lưng họ.
+
+🎧 Nghe trọn truyện ĐỪNG MỞ CỬA BẰNG TAY TRÁI: https://youtu.be/adX4BdpSSPk
+
+⚠️ Truyện do kênh sáng tác. Nhân vật và sự việc đều hư cấu.
+
+#truyenlinhdi #truyenaudio #nuademgocua #shorts
+```
+
+### Short 5: hình nhân ăn thay
+
+File: `out/short/5-hinh-nhan-an-thay.mp4`
+
+Tiêu đề:
+
+```
+Con búp bê vải này phải ăn cạn bát phở thay mẹ tôi | Truyện linh dị
+```
+
+Mô tả:
+
+```
+Trước mười hai giờ năm phút đêm, hình nhân tôi tự tay khâu phải ăn cạn bát phở ở chiếc ghế thứ năm, không được chừa lại một miếng nào.
+
+🎧 Nghe trọn truyện ĐỪNG MỞ CỬA BẰNG TAY TRÁI: https://youtu.be/adX4BdpSSPk
+
+⚠️ Truyện do kênh sáng tác. Nhân vật và sự việc đều hư cấu.
+
+#truyenlinhdi #truyenaudio #nuademgocua #shorts
+```

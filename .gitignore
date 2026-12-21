@@ -22,6 +22,7 @@ public/sfx/*/goc.mp3
 public/*/*.wav
 episodes/*/*/audio/
 episodes/*/*/out/*.mp4
+episodes/*/*/out/short/
 
 # Footage thô và log tạm
 raw_*/

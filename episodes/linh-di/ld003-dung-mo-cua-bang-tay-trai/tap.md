@@ -92,6 +92,8 @@
 - 2026-12-19: người dùng duyệt bản phim cả tập. Vẽ bìa (`thumbCode` ld003, `thumbVat` cuaXanhReu) và xuất `out/thumb.png`, `out/tiktok-01..04-cover.png`. Chờ duyệt bìa. Chưa làm: bốn phần TikTok, `dang-bai.md`.
 - 2026-12-19: người dùng duyệt bìa và mô tả (`dang-bai.md`). Lên lịch YouTube công khai 19:30 ngày 19/12/2026 (GMT+7), video đầu tiên của kênh: https://youtu.be/adX4BdpSSPk. Khai báo: không có quảng cáo trả tiền, có dùng AI (người dùng chọn). Chưa làm: bốn phần TikTok, caption TikTok, câu hỏi ghim.
 - 2026-12-19: người dùng duyệt bìa. Xuất bốn phần TikTok `out/tiktok-01..04.mp4` (12:16, 11:27, 11:59, 12:42), thêm caption vào `dang-bai.md`. Script TikTok bỏ đoạn mờ đen ở hai đầu phần. Chờ người dùng xem.
+- 2026-12-20: cắt năm đoạn Short xem thử ở `out/short/`, người dùng duyệt đoạn 2 (ba cái bóng) và 5 (hình nhân ăn thay). Tiêu đề, mô tả ở `dang-bai.md`.
+- 2026-12-20: lên lịch hai Short lúc 19:30 (GMT+7): Short 2 ngày 20/12/2026 (https://youtube.com/shorts/OxWUWUwp8Gc), Short 5 ngày 21/12/2026 (https://youtube.com/shorts/EUvOcSo7gjs). Khai báo: không dành cho trẻ em, không có quảng cáo trả tiền, có dùng AI. Chưa gắn được "Video có liên quan" vì YouTube đòi chủ kênh xác minh một lần. Mô tả bản đầy đủ trên YouTube đang là bản mặc định của kênh, không phải bản trong `dang-bai.md`; chờ người dùng quyết có thay lại không.
 
 ## Hiệu suất
 

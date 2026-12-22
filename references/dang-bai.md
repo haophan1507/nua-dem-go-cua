@@ -1,6 +1,6 @@
 # Tiêu đề, ảnh bìa, mô tả (tham khảo)
 
-Việc đăng do người làm tay. File giữ chuẩn tiêu đề và ảnh bìa dùng ở bước 2 và 7, cùng mô tả, caption, lịch để tham khảo khi đăng. Quan sát thể loại: `research/phan-tich-kenh.md` (2026-12-01); quy định YouTube đọc 2026-11-19, ghi rõ chỗ nào là ước đoán.
+Người dùng tự tải file video lên; Claude cài đặt và lên lịch trong YouTube Studio khi được nhờ (mục 9). File giữ chuẩn tiêu đề và ảnh bìa dùng ở bước 2 và 7, cùng mô tả, caption, lịch để tham khảo khi đăng. Quan sát thể loại: `research/phan-tich-kenh.md` (2026-12-01); quy định YouTube đọc 2026-11-19, ghi rõ chỗ nào là ước đoán.
 
 ## 1. Tiêu đề YouTube
 
@@ -100,6 +100,8 @@ Caption ghi vào `dang-bai.md` của tập, mục "Caption TikTok", mỗi phần
 
 ## 5. Lịch
 
+**Short (chốt 2026-12-21)**: mỗi video đăng tối đa 2 Short, đăng sau khi bản đầy đủ đã công khai.
+
 Chưa chốt. Gợi ý ban đầu: mỗi ngày 1 tập YouTube cùng giờ (kênh trong mẫu đăng 1 tập/ngày), TikTok mỗi ngày một phần. Chọn nhịp giữ được ≥ 12 tuần; chỉnh giờ theo analytics. Truyện linh dị được nghe nhiều buổi tối (ước đoán): thử khung 19:00–22:00.
 
 ## 6. Khai báo AI và nội dung hàng loạt (YouTube)
@@ -122,3 +124,30 @@ Chưa chốt. Gợi ý ban đầu: mỗi ngày 1 tập YouTube cùng giờ (kên
 - **Chẩn đoán**: hiển thị nhiều mà CTR thấp → sửa bìa và tên truyện; CTR cao mà giữ chân thấp → tiêu đề hứa quá lời hoặc văn án yếu; giữ chân tụt mạnh trong 30 giây đầu → văn án hỏng; lõm ở giữa → thiếu điểm ngoặt hoặc trả câu móc quá muộn (đích là phút 4–6).
 - Series: so lượt xem 7 ngày mỗi tập với tập 1 (`truyen.md` mục 6).
 - Mỗi tập ghi vào `tap.md`: lượt xem sau 7 ngày, CTR, giữ chân. Sau 10 tập, so `ld`, `hm`, `pa` để chọn hướng.
+
+## 9. Cài đặt và lên lịch trong YouTube Studio
+
+Chuẩn lấy từ ld003, áp dụng cho ld002 ngày 2026-12-22. Làm trên Studio bằng Claude in Chrome, ở bản nháp người dùng đã tải lên. Người dùng cho ngày giờ; chưa cho thì hỏi. Kiểm đúng tập bằng độ dài video (các tập đều tên file `hoat-hinh.mp4`).
+
+| Ô | Giá trị |
+|---|---|
+| Tiêu đề, mô tả | Chép nguyên từ `dang-bai.md` của tập (thay cả mô tả mặc định của kênh) |
+| Hình thu nhỏ | `out/thumb.png` của tập |
+| Danh sách phát | Theo thể loại: `ld` "Truyện linh dị", `hm` "Truyện huyền môn", `pa` "Truyện phá án tâm linh" |
+| Đối tượng | Không dành cho trẻ em; không giới hạn độ tuổi |
+| Nội dung được trả tiền để quảng cáo | Không |
+| Sử dụng AI | Có |
+| Thẻ từ khóa | truyện audio, truyện ma, truyện kinh dị, nghe truyện đêm khuya, nửa đêm gõ cửa (mặc định của kênh) |
+| Ngôn ngữ video, tiêu đề và mô tả | Tiếng Việt |
+| Danh mục | Phim và hoạt hình |
+| Bình luận | Bật, kiểm duyệt cơ bản, ai cũng bình luận được |
+| Phối lại | Cho phép video và âm thanh |
+| Màn hình kết thúc | Mẫu lấy của video gần nhất: nút đăng ký, video phù hợp nhất với người xem, danh sách phát của thể loại (20 giây cuối) |
+| Thẻ (card), phụ đề | Không thêm |
+| Hiển thị | Lên lịch công khai, giờ Việt Nam; không đặt công chiếu |
+
+Short: không dành cho trẻ em, không quảng cáo trả tiền, có dùng AI (mục 5).
+
+Sau khi lên lịch: mở lại trang chi tiết của video để kiểm các ô, rồi ghi ngày giờ và địa chỉ video vào nhật ký `tap.md`.
+
+File để đăng: chạy `node scripts/gom-dang.mjs`, lấy trong `out/<mã>/youtube/` và `out/<mã>/tiktok/`. Render lại tập hay sửa `dang-bai.md` thì chạy lại.

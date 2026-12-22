@@ -74,6 +74,7 @@ node scripts/render-canh.mjs ld001 [--canh=1-7] [--lai]   # 6: render từng c�
 node scripts/mien-tru.mjs                      # 6: xuất màn hình miễn trừ ra public/brand/mien-tru.mp4
 node scripts/tiktok-hoat-hinh.mjs ld001 [--parts=1,3]   # 6: TikTok, khung ngang giữa khung dọc
 node scripts/render-episode.mjs ld001 [--only=thumb|cover]   # 6: bìa YouTube (thumb), bìa từng phần TikTok (cover)
+node scripts/gom-dang.mjs [ld001]              # gom file đăng vào out/<mã>/youtube, tiktok
 node scripts/status.mjs [ld001]                # bước hiện tại, kiểm tra audio, tiêu đề, bìa
 npm run studio                                 # xem trước
 ```
@@ -104,6 +105,7 @@ Mỗi chủ đề chỉ ghi ở một nơi. Chỉ đọc khi tới bước cần
 
 - **Đổi chuẩn hình, giọng, bìa**: sửa `edit-yeu-cau.md` trước, rồi mới sửa code.
 - **Văn phong tài liệu**: quy tắc dạng mệnh lệnh ngắn; bảng, danh sách, lệnh dùng ngay. Lý do (nếu cần) ghi bằng số liệu kèm ngày quan sát. Tách **đã kiểm chứng** với **ước đoán**.
+- **Đăng YouTube**: khi được nhờ đặt tiêu đề, cài đặt hay lên lịch, làm theo `dang-bai.md` mục 9.
 - **Không ghi tên kênh khác** trong hướng dẫn, chỉ mô tả đặc điểm ("kênh linh dị truyện lẻ, 73 nghìn lượt"). Tên kênh chỉ nằm ở `research/`.
 - Không nhắc rủi ro bản quyền hay bị gỡ video.
 - Remotion: theo tài liệu hiện tại (remotion.dev/docs). Trước khi sửa `src/` đọc `san-xuat.md` mục 5.

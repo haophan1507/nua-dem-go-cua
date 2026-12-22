@@ -20,7 +20,7 @@
 | Tiêu đề YouTube (một câu) | gợi ý: `TRỪ TÀ BẰNG DÙI CUI ĐIỆN: cậu ấm im quá mười tiếng đếm là tôi chích điện \| Truyện huyền môn` |
 | Nhân vật: tên → cách gọi cố định | gợi ý: Lâm Quý → "tôi"; Tiêu Chấn Nghiệp → "ông Tiêu"; Tiêu Gia Khang → "Khang"; Ninh Diệu → "Diệu"; đạo trưởng Trác → "đạo trưởng Trác"; vệ sĩ "Tủ Lạnh", "dì Loa" là biệt danh. Bảng đủ và phân vai ở `outline.md` |
 | Bối cảnh | gợi ý: Trung Quốc hiện đại, thành phố Hoài Châu: hộp đêm Kim Đỉnh, biệt thự nhà Tiêu, quảng trường và phố đi bộ Thạch Kiều, Bích Vân quán, chợ đêm Đông Môn |
-| Độ dài: số chương, phút; cách đủ độ dài | 10 chương, ước khoảng 10.550 chữ, khoảng 39 phút. Người dùng chốt 2026-12-19: 20–50 phút đều được, đúng nhịp, không cố kéo dài hay cắt ngắn |
+| Độ dài: số chương, phút; cách đủ độ dài | 10 chương, ước khoảng 10.700 chữ, khoảng 40 phút. Người dùng chốt 2026-12-19: 20–50 phút đều được, đúng nhịp, không cố kéo dài hay cắt ngắn |
 | Chia phần TikTok | gợi ý: 3 phần (chương 1–3, 4–6, 7–10) |
 | Giọng: dịch vụ, model, giọng, tốc độ (nguồn chính: `voice` trong `episode.json`) | |
 | Bìa: khoảnh khắc vẽ (`thumbCode` trong `src/tap/bia-code.tsx`); chữ = tên truyện trong tiêu đề | |
@@ -41,6 +41,7 @@
 - 2026-12-13: dàn ý chi tiết; 10 chương, ~11.450 chữ, ~43 phút; chưa duyệt.
 - 2026-12-19: người dùng chọn sửa bản đang có. Viết bản 2: vá động cơ ông Tiêu (cuộc thi tuyển là cái lưới tìm chữ ký), thêm bộ luật ngầm L1–L7, sửa lịch, bỏ lựu đạn choáng, đổi cảnh phá trận và kết. Bản cũ lưu ở `outline-nhap-1.md`. Chưa duyệt.
 - 2026-12-19: viết thử chương 1, giọng hài độc thoại theo gợi ý của người dùng. Chờ duyệt văn phong trước khi viết chương 2.
+- 2026-12-21: người dùng duyệt văn phong bản 2 (phóng đại, câu liền mạch) làm chương 1; thêm cảnh Khang choàng áo và hôn bình cứu hỏa. Bản 1 lưu ở `nhap/ch01-ban-1.tts.txt`. Chốt thêm cho chương 10: Khang mặc váy, tô son, quỳ xin lỗi cái bình.
 
 ## Hiệu suất
 

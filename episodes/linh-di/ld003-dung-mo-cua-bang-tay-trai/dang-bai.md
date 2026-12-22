@@ -31,36 +31,6 @@ Năm mười tuổi, tôi lắp xong quán phở đồ chơi bố gửi từ tro
 ☯️ #truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
 ```
 
-## Caption TikTok
-
-### Phần 1/4
-
-```
-ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 1/4): Cửa kho nhà tôi mở tay trái thì ra quán phở năm ghế | Truyện linh dị
-#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
-```
-
-### Phần 2/4
-
-```
-ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 2/4): Ba người ăn cạn bát, đúng một ngày một đêm sau cả ba đều chết | Truyện linh dị
-#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
-```
-
-### Phần 3/4
-
-```
-ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 3/4): Nửa đêm, mẹ đứng trong bếp với cái bát sạch trơn | Truyện linh dị
-#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
-```
-
-### Phần 4/4
-
-```
-ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 4/4): Đêm ấy, mọi cánh cửa trong nhà đều mở ra quán phở | Truyện linh dị
-#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
-```
-
 ## YouTube Short
 
 Người dùng duyệt đoạn 2 và 5 ngày 2026-12-20. Trong Studio chọn video liên quan là bản đầy đủ, khai báo AI giống bản đầy đủ.
@@ -107,4 +77,34 @@ Trước mười hai giờ năm phút đêm, hình nhân tôi tự tay khâu ph�
 ⚠️ Truyện do kênh sáng tác. Nhân vật và sự việc đều hư cấu.
 
 #truyenlinhdi #truyenaudio #nuademgocua #shorts
+```
+
+## Caption TikTok
+
+### Phần 1/4
+
+```
+ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 1/4): Cửa kho nhà tôi mở tay trái thì ra quán phở năm ghế | Truyện linh dị
+#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
+```
+
+### Phần 2/4
+
+```
+ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 2/4): Ba người ăn cạn bát, đúng một ngày một đêm sau cả ba đều chết | Truyện linh dị
+#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
+```
+
+### Phần 3/4
+
+```
+ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 3/4): Nửa đêm, mẹ đứng trong bếp với cái bát sạch trơn | Truyện linh dị
+#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
+```
+
+### Phần 4/4
+
+```
+ĐỪNG MỞ CỬA BẰNG TAY TRÁI (Phần 4/4): Đêm ấy, mọi cánh cửa trong nhà đều mở ra quán phở | Truyện linh dị
+#truyenaudio #truyenlinhdi #nuademgocua #truyenkinhdi
 ```

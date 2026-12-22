@@ -94,6 +94,7 @@
 - 2026-12-19: người dùng duyệt bìa. Xuất bốn phần TikTok `out/tiktok-01..04.mp4` (12:16, 11:27, 11:59, 12:42), thêm caption vào `dang-bai.md`. Script TikTok bỏ đoạn mờ đen ở hai đầu phần. Chờ người dùng xem.
 - 2026-12-20: cắt năm đoạn Short xem thử ở `out/short/`, người dùng duyệt đoạn 2 (ba cái bóng) và 5 (hình nhân ăn thay). Tiêu đề, mô tả ở `dang-bai.md`.
 - 2026-12-20: lên lịch hai Short lúc 19:30 (GMT+7): Short 2 ngày 20/12/2026 (https://youtube.com/shorts/OxWUWUwp8Gc), Short 5 ngày 21/12/2026 (https://youtube.com/shorts/EUvOcSo7gjs). Khai báo: không dành cho trẻ em, không có quảng cáo trả tiền, có dùng AI. Chưa gắn được "Video có liên quan" vì YouTube đòi chủ kênh xác minh một lần. Mô tả bản đầy đủ trên YouTube đang là bản mặc định của kênh, không phải bản trong `dang-bai.md`; chờ người dùng quyết có thay lại không.
+- 2026-12-21: đổi lịch Short 5 sang 06:00 ngày 22/12/2026 (GMT+7) để thử giờ sáng. Short 2 đăng 19:30 ngày 20/12, tới 10:17 hôm sau được 689 lượt xem; ước lượng từ biểu đồ: khoảng 460 lượt tới 23:00, thêm khoảng 100 lượt từ 5:20 đến 7:20 sáng. So hai Short sau cùng số giờ đăng rồi mới chọn giờ.
 
 ## Hiệu suất
 

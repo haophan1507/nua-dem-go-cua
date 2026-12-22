@@ -1,0 +1,75 @@
+{
+  "title": "Đêm nay không ai gõ cửa",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Tiếng gì cũng được"
+    },
+    {
+      "title": "Mẹ hiền"
+    },
+    {
+      "title": "Mười lăm tệ"
+    },
+    {
+      "title": "Hai mươi tư tiếng"
+    },
+    {
+      "title": "Mái ngói đen"
+    },
+    {
+      "title": "Hai cỗ quan tài"
+    },
+    {
+      "title": "Cậu điếc à"
+    },
+    {
+      "title": "Tiếng thứ ba"
+    },
+    {
+      "title": "Chờ cho hết câu"
+    },
+    {
+      "title": "Hộp số mười một"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Giấy ghi cô đã mất, nhưng nửa đêm *không có tiếng gì*"
+    },
+    {
+      "chapters": [
+        4,
+        7
+      ],
+      "hook": "Còn hai mươi tư tiếng để tìm một người *cả làng bảo đã mất*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Từ dưới hố đất, có tiếng *gọi dê*"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 6
+  },
+  "thumbText": "ĐÊM NAY *KHÔNG AI* GÕ CỬA",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

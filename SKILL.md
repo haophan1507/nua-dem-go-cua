@@ -2,7 +2,25 @@
 
 Giọng AI kể truyện linh dị kèm hoạt hình 2D nét phẳng vẽ bằng code. Người xem ở lại vì **truyện và giọng kể**; hình chỉ giữ mắt. Dồn công cho truyện, văn án, nhịp trước; dựng cảnh và render sau.
 
+## Truyện hay là chính
+
+Người dùng chốt 2026-12-21. Mục này thắng mọi quy tắc viết ở các file khác.
+
+- Thước đo duy nhất của kịch bản là **truyện hay, cuốn người nghe**. Văn phong, số chữ, số chương, kiểu mở, kiểu kết, nhịp theo phần trăm, số lần nhắc luật, bảng kiểm: tất cả **chỉ để tham khảo**.
+- Làm đúng hết quy tắc thì các video trên kênh sẽ giống nhau. Mỗi truyện tự chọn **cách kể riêng**: giọng người kể, cách mở, cách kết, độ dài từng chương. Có truyện không cần luật cấm, không cần văn án, không cần góc bình.
+- Trước khi viết, trả lời ba câu: Truyện này có gì mà truyện khác không có? Vì sao người nghe không tắt được? Ai kể, và người ấy nói khác người kể ở các tập trước chỗ nào?
+- Không thêm cảnh, thêm chữ, thêm câu treo chỉ để đủ mục. Không cắt cảnh hay vì quá số chữ.
+- Tập đã duyệt là để học vì sao nó hay, không phải để chép lại khuôn.
+
+**Vẫn phải giữ**, vì sai là hỏng việc chứ không phải chuyện gu:
+- Giọng đọc được: số viết bằng chữ, không ngoặc, người nghe biết ai đang nói.
+- Truyện không tự mâu thuẫn về tên, ngày giờ, ai biết gì.
+- Giới hạn nội dung (`truyen.md` mục 3, từ nhạy cảm ở `van-phong.md` mục 5); không nói truyện hư cấu là có thật.
+- Các bước người dùng duyệt, và chuẩn kỹ thuật về hình, âm thanh, bìa ở `edit-yeu-cau.md`.
+
 ## Định dạng
+
+Số chữ, số chương trong bảng là mức hay gặp, không phải chỉ tiêu.
 
 | | YouTube | TikTok |
 |---|---|---|
@@ -27,9 +45,9 @@ Khi người dùng nói "làm truyện ld001", "tiếp tục tập ld001", "tậ
 
 | # | Bước | Đầu ra | Xong khi | Hỏi người dùng | Đọc |
 |---|---|---|---|---|---|
-| 1 | Chọn truyện | Bảng Quyết định trong `tap.md` | Điểm ≥ 15/25, đã ghi thể loại, series, **đã dò kênh khác** | Truyện nào | `truyen.md` 1–2, skill `nguyen-ban` |
-| 2 | Dàn ý | `outline.md` | 8–12 chương nối liền, có câu treo; bảng tên và phân vai; luật cấm; chia phần TikTok (full truyện); tiêu đề; **mục "Khác biệt" đủ** (dấu vân tay, so với tập trước, so với kênh khác) | Duyệt dàn ý, tên, tiêu đề | `truyen.md` 3–5, `dang-bai.md` 1, `viet-cho-hoat-hinh.md`, skill `nguyen-ban`, `van-an-hook`, `twist-luat-cam` |
-| 3 | Viết chương | `script/chNN.tts.txt`, `bang-canh.md` | Đủ chương, mỗi chương 900–1.400 chữ, qua bảng soát; mỗi câu có thứ để vẽ | Duyệt chương 1 trước khi viết tiếp | `van-phong.md`, `viet-cho-hoat-hinh.md` |
+| 1 | Chọn truyện | Bảng Quyết định trong `tap.md` | Có lý do rõ vì sao truyện này cuốn (điểm chấm để tham khảo), đã ghi thể loại, series, **đã dò kênh khác** | Truyện nào | `truyen.md` 1–2, skill `nguyen-ban` |
+| 2 | Dàn ý | `outline.md` | Trả lời được ba câu ở mục "Truyện hay là chính"; các chương nối liền; bảng tên và phân vai; chia phần TikTok (full truyện); tiêu đề; **mục "Khác biệt" đủ** (dấu vân tay, so với tập trước, so với kênh khác) | Duyệt dàn ý, tên, tiêu đề | `truyen.md` 3–5, `dang-bai.md` 1, `viet-cho-hoat-hinh.md`, skill `nguyen-ban`, `van-an-hook`, `twist-luat-cam` |
+| 3 | Viết chương | `script/chNN.tts.txt`, `bang-canh.md` | Đủ chương theo dàn ý, đọc lại thấy cuốn, không chỗ nào thừa; hình dung được cảnh để vẽ | Duyệt chương 1 trước khi viết tiếp | `van-phong.md`, `viet-cho-hoat-hinh.md` |
 | 4 | Soát chữ | Báo cáo `normalize-vi` sạch, đã đọc lướt | Hết chữ số, ngoặc, câu dài; không lẫn tên, không mâu thuẫn | | `san-xuat.md` 1 |
 | 5 | Giọng | `audio/chNN.mp3` | Mọi chương cùng giọng, cùng tốc độ; đã nghe chương 1 | Giọng, tốc độ | `san-xuat.md` 2 |
 | 6 | Dựng, render | `src/tap/<mã>/`, `out/` | Cảnh đủ cả tập, mốc câu khớp giọng thật, `status` sạch; đã xem lướt đầu, cuối | Xem chương 1 dựng xong trước khi dựng tiếp | `san-xuat.md` 3, `art/kho-code.md`, `edit-yeu-cau.md`, `dang-bai.md` 2 |

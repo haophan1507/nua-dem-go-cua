@@ -10,6 +10,8 @@ import {PhoNgoai, Suong} from './khoi/ngoai';
 import {Dat} from './khoi/ve';
 import {M} from './mau';
 import type {BoiCanh} from './kieu';
+import {BO_PHA_AN} from './bo/pha-an';
+import {BO_PHA_AN_2} from './bo/pha-an-2';
 import {BO_TRONG_NHA} from './bo/trong-nha';
 import {BO_LANG_QUE} from './bo/lang-que';
 import {BO_PHO_TAM_LINH} from './bo/pho-tam-linh';
@@ -81,5 +83,7 @@ export const BOI_CANH: Record<string, BoiCanh> = {
   ...BO_NGOAI_TROI_2,
   ...BO_PHO_2,
   ...BO_PHU_TAN,
+  ...BO_PHA_AN,
+  ...BO_PHA_AN_2,
 };
 export const laBoiCanhCode = (nen: string) => nen in BOI_CANH;

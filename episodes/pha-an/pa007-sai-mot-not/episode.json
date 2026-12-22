@@ -1,0 +1,82 @@
+{
+  "title": "Sai một nốt",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Mùng mười tháng Sáu"
+    },
+    {
+      "title": "Con én bằng nắng"
+    },
+    {
+      "title": "Hai trang giấy, một cái tên"
+    },
+    {
+      "title": "Ông chủ xưởng gỗ"
+    },
+    {
+      "title": "Năm đường tàu đứt"
+    },
+    {
+      "title": "Người viết thư"
+    },
+    {
+      "title": "Mặt trăng bé tí"
+    },
+    {
+      "title": "Dưới gầm cầu"
+    },
+    {
+      "title": "Nốt cuối"
+    },
+    {
+      "title": "Địa chỉ"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Tháng nào chồng cũng gửi thư về, nhưng nửa đêm tôi nghe thấy *ông đã mất rồi*"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Người đã khuất đang *rót rượu mời tôi* ở thành phố"
+    },
+    {
+      "chapters": [
+        7,
+        8
+      ],
+      "hook": "Bà biết thư không phải chồng viết, *từ lá thứ nhất*"
+    },
+    {
+      "chapters": [
+        9,
+        10
+      ],
+      "hook": "Giữa bữa tiệc hai trăm người, bà nói: *ông huýt sai rồi*"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 7
+  },
+  "thumbText": "Sai | *một nốt*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

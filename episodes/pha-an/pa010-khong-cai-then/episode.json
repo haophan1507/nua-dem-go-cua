@@ -1,0 +1,82 @@
+{
+  "title": "Không cài then",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Họ và tên"
+    },
+    {
+      "title": "Lý do rời khỏi nhà"
+    },
+    {
+      "title": "Người gặp sau cùng"
+    },
+    {
+      "title": "Chỗ ở hiện nay"
+    },
+    {
+      "title": "Ngày trình báo"
+    },
+    {
+      "title": "Quần áo, đồ mang theo"
+    },
+    {
+      "title": "Nơi trông thấy lần cuối"
+    },
+    {
+      "title": "Người quen thân"
+    },
+    {
+      "title": "Người phụ trách"
+    },
+    {
+      "title": "Đặc điểm nhận dạng"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Tôi khai phiếu tìm người cho mẹ, *muộn hai mươi hai năm*"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Nửa đêm, ngoài cửa có *giọng tôi năm sáu tuổi*"
+    },
+    {
+      "chapters": [
+        7,
+        8
+      ],
+      "hook": "Hai tiếng gõ của mẹ, dưới khe cửa có *hai bàn chân*"
+    },
+    {
+      "chapters": [
+        9,
+        10
+      ],
+      "hook": "*Người nghe nhầm* thì không ai bọc chìa khóa"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 10
+  },
+  "thumbText": "KHÔNG *CÀI THEN*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

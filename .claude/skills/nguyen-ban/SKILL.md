@@ -32,13 +32,13 @@ Mỗi tập ghi 9 mục, mỗi mục **một nhãn ngắn**. Dùng nhãn có s�
 
 | Mục | Nhãn có sẵn |
 |---|---|
-| Kiểu mở | `4 nhịp`, `luật cấm`, `cảnh lạ trong nhà`, `cảnh nguy ngoài đường`, `lời trăng trối`, `câu hỏi người nghe` |
+| Kiểu mở | `4 nhịp`, `luật cấm`, `cảnh lạ trong nhà`, `cảnh nguy ngoài đường`, `lời trăng trối`, `câu hỏi người nghe`, `người đến nhờ` |
 | Vai người kể | `người trong nhà`, `thầy pháp`, `người làm nghề âm`, `người điều tra`, `người ngoài bị kéo vào` |
 | Bối cảnh | `làng`, `trấn`, `thành phố`, `trường học`, `bệnh viện`, `công trường`, `trên đường` |
 | Loại luật | `kiêng kỵ`, `nghi lễ`, `giao kèo`, `điềm báo`, `luật nhà nghề` |
 | Thứ đáng sợ nhất | `ma`, `người`, `cả hai` |
-| Kiểu twist | `người thân là kẻ ác`, `người thân tự hy sinh`, `nạn nhân là thủ phạm`, `ma không phải ma`, `người không phải người`, `người kể giấu sự thật`, `kẻ giúp là kẻ hại`, `người thân đã chết` |
-| Cách phá | `luật nhà nghề`, `trả lại thứ đã lấy`, `đối đầu trực diện`, `vạch trần trước đám đông`, `người chết tự đòi`, `chịu cái giá`, `thế mạng`, `đám đông phá trận` |
+| Kiểu twist | `người thân là kẻ ác`, `người thân tự hy sinh`, `nạn nhân là thủ phạm`, `ma không phải ma`, `người không phải người`, `người kể giấu sự thật`, `kẻ giúp là kẻ hại`, `người thân đã chết`, `người biết mà im lặng` |
+| Cách phá | `luật nhà nghề`, `trả lại thứ đã lấy`, `đối đầu trực diện`, `vạch trần trước đám đông`, `người chết tự đòi`, `chịu cái giá`, `thế mạng`, `đám đông phá trận`, `chứng cứ lật lời khai` |
 | Kiểu kết | `trọn vẹn`, `cay đắng`, `treo rợn`, `mở` |
 | Cảm xúc chủ đạo | `sợ`, `thương`, `giận`, `cười` |
 
@@ -46,6 +46,10 @@ Mỗi tập ghi 9 mục, mỗi mục **một nhãn ngắn**. Dùng nhãn có s�
 - Trùng từ **4 mục trở lên** với một tập: đổi ít nhất 2 mục trước khi duyệt dàn ý.
 - **Kiểu mở hoặc kiểu twist** đã có ở 2 trong 5 tập gần nhất: tập này dùng kiểu khác.
 - Ngoài 9 mục, soát bằng mắt **chi tiết lặp**: câu mở cùng dáng, cùng tiếng động mở cảnh, cùng câu chốt kiểu "Lần này, con sẽ...", cùng tên một nghề.
+
+- **So cách kể**, thứ các nhãn trên không đo được: đặt chương 1 của tập này cạnh chương 1 của ba tập gần nhất. Cùng giọng, cùng nhịp câu, cùng kiểu dừng chương thì đổi, kể cả khi nhãn không trùng.
+- So với cả các thể loại khác: `status.mjs` chỉ so trong cùng thể loại.
+- Các con số ở trên là mức báo động để xem lại, không phải điểm đỗ.
 
 ### So với kênh khác
 

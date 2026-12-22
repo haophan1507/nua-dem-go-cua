@@ -29,8 +29,7 @@ const dims = (f) => {
   } catch { return ''; }
 };
 
-const CHAPTERS = [6, 12];      // số chương (viết mới nhắm 8–12; 6–7 giữ cho tập cũ)
-const WORDS = [700, 1400];     // chữ mỗi chương (viết mới nhắm 900–1.400; 700 giữ cho tập cũ)
+// Số chương, số chữ tùy truyện (SKILL.md mục "Truyện hay là chính"): chỉ in ra để biết, không chặn bước.
 // Mục "Khác biệt" của bước 2 (skill nguyen-ban): dấu vân tay 9 mục + so với kênh khác.
 // Chỉ chặn khi thiếu mục, thiếu nhãn hoặc chưa ghi phần so với kênh khác; trùng với tập trước chỉ nhắc, không chặn.
 const FP_FIELDS = ['Kiểu mở', 'Vai người kể', 'Bối cảnh', 'Loại luật', 'Thứ đáng sợ nhất', 'Kiểu twist', 'Cách phá', 'Kiểu kết', 'Cảm xúc chủ đạo'];
@@ -87,7 +86,6 @@ function differenceCheck(outline, E) {
   return {ok: true, note: hints.length ? `${base2}; nên xem lại: ${hints.join('; ')}` : `${base2}, không trùng khuôn`};
 }
 
-const MIN_TOTAL = 8600;        // ~32 phút ở 268 chữ/phút (tempo 1,2, đo trên ld001); mục tiêu 9.100 chữ
 
 export function status(arg) {
   const E = epPaths(arg);
@@ -118,29 +116,26 @@ export function status(arg) {
     const nums = new Set([...outline.matchAll(/(?:^|\|)\s*(?:#{1,6}\s*)?(?:\*\*)?Chương\s+(\d{1,2})\b/gim)].map((m) => m[1]));
     const tiktok = /tiktok/i.test(outline);
     const orig = differenceCheck(outline, E);
-    const ok = nums.size >= CHAPTERS[0] && nums.size <= CHAPTERS[1] && tiktok && orig.ok;
-    step('Dàn ý', ok ? 'done' : 'partial', `${nums.size} chương (cần ${CHAPTERS.join('–')}), ${tiktok ? 'có' : 'thiếu'} bảng chia phần TikTok, khác biệt: ${orig.note}`);
+    const ok = nums.size > 0 && tiktok && orig.ok;
+    step('Dàn ý', ok ? 'done' : 'partial', `${nums.size} chương, ${tiktok ? 'có' : 'thiếu'} bảng chia phần TikTok, khác biệt: ${orig.note}`);
   }
 
   // 3. Viết chương: chỉ một file mỗi chương, chNN.tts.txt (viết sẵn dạng máy đọc được)
   const chs = ls(E.script, /^ch\d+\.tts\.txt$/);
+  const loiDan = ls(E.script, /^loi-dan\.tts\.txt$/); // lời dẫn bản YouTube, không tính là chương
   const counts = chs.map((f) => words(read(path.join(E.script, f)) ?? ''));
-  const bad = chs.map((f, i) => [f, counts[i]]).filter(([, c]) => c < WORDS[0] || c > WORDS[1]);
   const total = counts.reduce((a, b) => a + b, 0);
   if (!chs.length) step('Viết chương', 'todo', 'chưa có script/chNN.tts.txt');
   else {
-    const okCount = chs.length >= CHAPTERS[0] && chs.length <= CHAPTERS[1];
-    const detail = [`${chs.length} chương (cần ${CHAPTERS.join('–')}), ${vi(total)} chữ`];
-    // Tập đã gen giọng hoặc đã đăng thì không xét lại độ dài
-    const short = total < MIN_TOTAL && !ls(E.audio, /^ch\d+\.mp3$/).length && !/đã đăng YouTube/.test(tap ?? '');
-    if (short) detail.push(`thiếu ${vi(MIN_TOTAL - total)} chữ để đạt ngưỡng ~32 phút`);
-    if (bad.length) detail.push(`ngoài ${vi(WORDS[0])}–${vi(WORDS[1])} chữ: ${bad.map(([f, c]) => `${f} (${vi(c)})`).join(', ')}`);
-    step('Viết chương', okCount && !bad.length && !short ? 'done' : 'partial', detail.join('; '));
+    const canCo = new Set([...(outline ?? '').matchAll(/^#{1,6}\s*(?:\*\*)?Chương\s+(\d{1,2})\b/gim)].map((m) => m[1])).size;
+    const du = chs.length >= canCo;
+    const detail = [`${chs.length}${canCo ? `/${canCo}` : ''} chương, ${vi(total)} chữ (~${Math.round(total / WORDS_PER_MIN)} phút)`];
+    step('Viết chương', du ? 'done' : 'partial', detail.join('; '));
   }
 
   // 4. Soát TTS: không còn chữ số hay ngoặc (normalize-vi báo thêm tên ngoại, câu dài để người xem)
-  const dirty = chs.filter((f) => { const r = report(read(path.join(E.script, f)) ?? ''); return r.digits.length || r.brackets.length || r.sensitive.length; });
-  step('Soát TTS', chs.length ? pct(chs.length - dirty.length, chs.length) : 'todo',
+  const dirty = [...chs, ...loiDan].filter((f) => { const r = report(read(path.join(E.script, f)) ?? ''); return r.digits.length || r.brackets.length || r.sensitive.length; });
+  step('Soát TTS', chs.length ? pct(chs.length + loiDan.length - dirty.length, chs.length + loiDan.length) : 'todo',
     chs.length ? (dirty.length ? `còn chữ số, ngoặc hoặc từ nhạy cảm: ${dirty.join(', ')} (chạy normalize-vi.mjs)` : 'không còn chữ số, ngoặc; tên ngoại và câu dài do bạn soát') : 'chưa có chương');
 
   // 5. Giọng: mỗi chNN.tts.txt có chNN.mp3 mới hơn
@@ -150,9 +145,10 @@ export function status(arg) {
   // Lời chuyển phần TikTok (part-in-NN, part-out-NN, part-end) theo số phần trong episode.json
   const epJson = (() => { try { return JSON.parse(read(E.json) ?? 'null'); } catch { return null; } })();
   const bridgeMiss = bridgeLines(epJson?.parts?.length ?? 0).filter((b) => !fs.existsSync(path.join(E.audio, `${b.name}.mp3`))).length;
-  const voiceDone = ttsFiles.length && mp3Ok.length === ttsFiles.length && !bridgeMiss;
-  step('Giọng đọc', !ttsFiles.length ? 'todo' : voiceDone ? 'done' : pct(mp3Ok.length, ttsFiles.length + (bridgeMiss ? 1 : 0)),
-    ttsFiles.length ? `${mp3Ok.length}/${ttsFiles.length} chương có mp3 mới nhất${mp3Ok.length && !hasMeta ? ' (chưa có voice-meta.json)' : ''}${bridgeMiss ? `; thiếu ${bridgeMiss} lời chuyển phần TikTok (gen-voice)` : ''}; nghe thử chương 1 do bạn xác nhận` : 'chưa có .tts.txt');
+  const thieuDan = loiDan.some((f) => mtime(path.join(E.audio, 'loi-dan.mp3')) < mtime(path.join(E.script, f)));
+  const voiceDone = ttsFiles.length && mp3Ok.length === ttsFiles.length && !bridgeMiss && !thieuDan;
+  step('Giọng đọc', !ttsFiles.length ? 'todo' : voiceDone ? 'done' : pct(mp3Ok.length, ttsFiles.length + (bridgeMiss || thieuDan ? 1 : 0)),
+    ttsFiles.length ? `${mp3Ok.length}/${ttsFiles.length} chương có mp3 mới nhất${mp3Ok.length && !hasMeta ? ' (chưa có voice-meta.json)' : ''}${bridgeMiss ? `; thiếu ${bridgeMiss} lời chuyển phần TikTok (gen-voice)` : ''}${thieuDan ? '; thiếu giọng lời dẫn (gen-voice)' : ''}; nghe thử chương 1 do bạn xác nhận` : 'chưa có .tts.txt');
 
 
   // 6. Dựng, render

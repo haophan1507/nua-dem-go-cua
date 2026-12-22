@@ -16,6 +16,8 @@ Nhân vật, bối cảnh, đạo cụ và ảnh bìa đều vẽ bằng code SV
 | Đồ lớn (xe, giường, quan tài, bàn thờ, kiệu) | 68 | `canh/khoi/do-lon.tsx`, `do-lon-2.tsx` | `BangDoLon` (lọc theo `nhom`, `ten`) |
 | Bìa | một component mỗi tập | `src/tap/bia-code.tsx` | `npx remotion still src/index.ts Thumbnail` |
 
+Series Tiếng Gõ Nửa Đêm (2026-12-21, chưa cộng vào số ở bảng): vai, đạo cụ, đồ lớn đều ở nhóm `pha-an`; cảnh ở `canh/bo/pha-an.tsx`, khối ở `canh/khoi/pha-an.tsx`, vật chứng ở `kho-do/pha-an.tsx`; đồ nhỏ và đồ lớn vẽ theo bảng cảnh pa001 ở nhóm `pha-an-2` (`kho-do/pha-an-2.tsx`, `canh/khoi/pha-an-2.tsx`, có `KhungTiVi` phủ khung ti vi nhiễu và đồng hồ quay phim lên cả cảnh); cảnh bổ sung ở `canh/bo/pha-an-2.tsx`, đồ nhóm `pha-an-3`; phòng làm việc của đồn trong series dùng `don-khong-co`; vai riêng tập 1 ở nhóm `pa001`.
+
 Mọi đường dẫn ở bảng tính từ `src/hoat-hinh/phang/`, trừ dòng bìa. Xem một bảng: `npx remotion still src/index.ts BangCanh .tmp/bang-canh.png --props='{"ma":"tiem-hang-ma"}'`. Thử bối cảnh trong khung thật: `npx remotion still src/index.ts ThuNenCode`.
 
 ## 2. Thêm vai
@@ -77,6 +79,8 @@ Cách viết (mẫu: `src/tap/ld001/phang/chuong-1.tsx`):
 2. Nhịp ghi `neo` là mấy chữ đầu câu kể (thêm `#2` nếu câu lặp), `lech` là giây lệch, `ten` là tên nhịp. Mọi thời điểm trong nhịp ghi bằng neo câu hoặc giây kể từ đầu nhịp, không ghi số khung; đổi giọng thì chạy lại `moc-cau`, nhịp tự khớp.
 3. `doi` đổi trạng thái ở đầu nhịp và kéo sang nhịp sau; `nguoi` chỉnh từng người (biểu cảm `bieu`, hướng nhìn `nhin`, miệng `noi`, tay `tayT` và `tayP`, đi `di`, cầm `cam`, run, giật mình); `them` gắn hiệu ứng (chữ tiếng động, quầng đèn, tro, vệt mùi); `cang` cho cảnh căng (máy đẩy nhanh hơn).
 4. Khai danh sách cảnh ở `src/tap/<mã>/phang/index.ts` (`{id, ten, neo, C}`, neo là câu mở cảnh), nạp vào `src/tap/index.ts`.
+   - **Ánh sáng** (quy tắc: `edit-yeu-cau.md` mục Ánh sáng; code: `anh-sang.tsx`): khai một lần ở dàn cảnh, lấy từ bảng `SANG` (`trang`, `denVang`, `denBan`, `denTuyp`, `kheCua`, `sauLung`, `nuocToi`). Đèn ở một chỗ rõ thì ghi `anhSang: {...SANG.denBan, nguon: [x, y]}`, tọa độ lấy từ `QuangSang` của nền, mỗi người tự sáng ở phía quay về đèn. Đổi hướng: `huong`. Riêng một người: `anhSang` trong `nguoi` (`null` là không ăn theo). Riêng một nhịp: `anhSang` ở nhịp. Người vẽ thẳng bằng `<NguoiPhang>` trong `canVat` cũng ăn theo.
+   - Đồ lớn và cận bàn tay chưa ăn theo ánh sáng; đồ cầm thì có, nên đèn hay nến cầm tay bị sẫm theo người. Cần thì gắn thêm quầng `den` trong `them`.
 5. Khuôn tự báo lỗi lúc dựng khi hai người đứng chồng nhau hoặc mặt rơi ra ngoài vùng 25–60% chiều cao khung. Thiếu khuôn hoặc đạo cụ thì ghi lại, không sửa file chung giữa chừng một chương.
 6. Soát: `node scripts/xem-nhip.mjs <mã> <cảnh> [--thong-ke]` render một ảnh tĩnh giữa mỗi nhịp và ghép bảng (mỗi cảnh mở bằng dòng `// @@canh N`, mỗi nhịp viết dạng `neo: '...', ten: '...'`). Hướng nhìn, đồ trên tay, ai nói thì người đó mấp máy, nhịp không quá 6 giây trừ khi có chuyển động liên tục.
 7. Render: `node scripts/render-canh.mjs <mã> [--canh=1-7]` render từng cảnh ra `out/<mã>/canh/` (GPU `angle`, khoảng 30 khung/giây), ffmpeg nối và ghép audio. Không render cả tập trong một lần chạy Remotion.

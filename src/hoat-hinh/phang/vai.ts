@@ -20,7 +20,8 @@ export type KieuPhuDau = 'kinhTron' | 'kinhVuong' | 'kinhRam' | 'khauTrang' | 'h
 export type KieuAo = 'aoYem' | 'baBa' | 'soMi' | 'vest' | 'aoDai' | 'caSa' | 'thun' | 'dongPhuc'
   | 'aoNauSong' | 'aoTuThan' | 'aoDaiNam' | 'aoKhoacGio' | 'aoLen' | 'aoPhao' | 'aoBlouse' | 'aoBenhNhan' | 'aoBoDoi' | 'aoHocSinh'
   | 'vayLien' | 'aoCuoiTrang' | 'aoDaiCuoiDo' | 'aoTang' | 'aoMua' | 'aoHoodie' | 'aoThunBaLo' | 'aoNgu' | 'daoBao' | 'aoDa' | 'tapDe' | 'yemDao';
-export type KieuPhuThan = 'tuiCheo' | 'balo' | 'dongHo' | 'vongTay' | 'khanQuang' | 'thatLung' | 'dayChuyen' | 'theDeo' | 'bangTang' | 'huyHieu';
+export type KieuPhuThan = 'tuiCheo' | 'balo' | 'dongHo' | 'vongTay' | 'khanQuang' | 'thatLung' | 'dayChuyen' | 'theDeo' | 'bangTang' | 'huyHieu'
+  | 'ongTay' | 'chumChia' | 'chumChiaBoc' | 'vaKhuyu' | 'chiaDeoCo' | 'congTay' | 'chuTho' | 'butTui'; // ống tay áo bọc vải, chùm chìa bên hông (trần, bọc vải), miếng vá khuỷu tay phải của nhân vật, chìa đồng đeo cổ
 
 export type VaiPhang = {
   ten: string; // mô tả ngắn, hiện dưới hình trên bảng duyệt
@@ -40,7 +41,7 @@ export type VaiPhang = {
   phuThan?: KieuPhuThan[]; mauPhu?: string; // phụ kiện thân: túi, ba lô, đồng hồ, khăn... (vẽ ở phu-than.tsx); mauPhu: màu dây, túi, băng
   ao: {
     kieu: KieuAo; mau: string; phu?: string; // phu: yếm, sơ mi trong vest, viền, tràng hạt
-    tayNgan?: boolean; tayRong?: boolean; // tayRong: áo thụng, cà sa tự rộng
+    tayNgan?: boolean; tayCun?: boolean; tayRong?: boolean; // tayRong: áo thụng, cà sa tự rộng
     caVat?: string; tranhHat?: boolean;
     cuoi?: boolean; // áo dài cưới cũ: viền vàng, gấu rách, rêu bùn (Kiều Hạnh khi là ma)
   };
@@ -192,8 +193,9 @@ DOAN['dv-phu-nu-trung-nien-gia'] = {...DOAN['dv-phu-nu-trung-nien'], ten: 'Phụ
 import {VAI_TRE} from './vai-them/tre';
 import {VAI_LON} from './vai-them/lon';
 import {VAI_NGHE_MA} from './vai-them/nghe-ma';
+import {VAI_PHA_AN} from './vai-them/pha-an';
 export const NHOM_VAI: Record<string, string> = Object.fromEntries(Object.keys(DOAN).map((k) => [k, 'cu']));
-for (const [nhom, bo] of [['tre', VAI_TRE], ['lon', VAI_LON], ['nghe-ma', VAI_NGHE_MA]] as const) {
+for (const [nhom, bo] of [['tre', VAI_TRE], ['lon', VAI_LON], ['nghe-ma', VAI_NGHE_MA], ['pha-an', VAI_PHA_AN]] as const) {
   for (const [k, v] of Object.entries(bo)) {
     if (DOAN[k]) throw new Error(`vai.ts: mã vai "${k}" trùng`);
     DOAN[k] = v; NHOM_VAI[k] = nhom;

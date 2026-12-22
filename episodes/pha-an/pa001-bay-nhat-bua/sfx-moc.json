@@ -1,0 +1,19 @@
+{
+  "moc": {"cua-go-ket": {"bo": 10.8, "dai": 1.8, "db": 3}, "go-ban-qua-may": {"db": 5}, "go-ban-bay-nhat": {"db": 5}},
+  "cues": [
+    {"am": "dien-thoai-ban", "ch": 1, "tu": "Đang viết dở thì chiếc điện thoại", "lech": 2.6, "dai": 1.8, "db": -3, "ghi": "điện thoại reo lúc đang viết"},
+    {"am": "quet-diem", "ch": 1, "tu": "Rồi có tiếng quẹt diêm", "lech": 0.3, "ghi": "chỉ que cháy được, nghe qua máy"},
+    {"am": "giay-xe", "ch": 1, "tu": "Tôi chưa hiểu ra sao", "cuoi": true, "lech": -0.5, "bo": 0.7, "dai": 1.2, "ghi": "xé tờ giấy"},
+    {"am": "cong-tay", "ch": 4, "tu": "Đó là lần đầu tôi dùng còng", "cuoi": true, "lech": -0.4, "db": 3, "ghi": "khóa còng"},
+    {"am": "dien-thoai-ban", "ch": 4, "tu": "Mười hai giờ mười phút", "cuoi": true, "lech": -0.3, "dai": 2, "db": -3, "ghi": "điện thoại đêm thứ ba"},
+    {"am": "quet-diem", "ch": 4, "tu": "Tôi nghe ông quẹt diêm", "lech": 0.2, "ghi": "một que, nghe qua máy"},
+    {"am": "go-ban-bay-nhat", "ch": 5, "tu": "Ông xem hết bốn hình vẽ", "cuoi": true, "lech": -3.2, "dai": 5, "db": -2, "ghi": "sư phụ gõ bàn"},
+    {"am": "kim-cay-dinh", "ch": 5, "tu": "Có tiếng chân chạy", "lech": 1.0, "db": -3, "ghi": "kìm cạy đinh, gỗ răng rắc"},
+    {"am": "bay-nhat-bua", "ch": 8, "tu": "Quách Hưng đóng đinh rất thạo", "cuoi": true, "lech": -1.2, "dai": 5.8, "db": -6, "ghi": "sáu nhát trên băng, cắt trước nhát bảy"},
+    {"am": "bay-nhat-bua", "ch": 9, "tu": "Nhát thứ bảy hạ xuống", "cuoi": true, "lech": -0.9, "bo": 6.4, "dai": 1.2, "db": 2, "ghi": "chỉ nhát bảy, nhẹ và lệch"},
+    {"am": "nap-chai-qua-go", "ch": 9, "tu": "Khi tiếng lanh canh cất lên", "lech": 0.6, "dai": 3, "db": -2, "ghi": "tiếng lắc trên băng trong phòng hỏi cung"},
+    {"am": "dong-ho-tich-tac", "ch": 9, "tu": "Trong phòng im đến mức", "cuoi": true, "lech": -1.0, "ghi": "đồng hồ ngoài hành lang"},
+    {"am": "ghe-do", "ch": 10, "tu": "Bên trong có tiếng ghế đổ", "cuoi": true, "lech": -0.5, "dai": 2.3, "db": -3, "ghi": "bà Đậu làm đổ ghế"},
+    {"am": "tieng-chan-tap-tenh", "ch": 10, "tu": "Một lúc sau, tiếng chân quay đi", "cuoi": true, "lech": -1.2, "db": -5, "ghi": "bước chân đi xa"}
+  ]
+}

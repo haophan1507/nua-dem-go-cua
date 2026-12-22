@@ -2,7 +2,7 @@
 // Một khung người chung cho cả đoàn (vai.ts); mỗi vai chỉ là bản mô tả tóc, mũ, râu, áo, dáng, da.
 // Gốc tọa độ ở giữa hai bàn chân; người lớn chuẩn cao khoảng 430 đơn vị ở s = 1 (vai -222, hông -92, tâm mặt -292).
 // Mọi giá trị là hàm của frame.
-import React from 'react';
+import React, {useContext} from 'react';
 import {interpolate, random, useCurrentFrame} from 'remotion';
 import {clamp, ease, giatMinh, theoMoc, type Moc} from '../dong';
 import {ChanGap, ChanQuy, ChanThang, ChiTietAo, TayAo, doDaiTay, goiVai, laNam, thanPath, tinhHinh, toaDoTay, tuTheTS, type TuThe} from './ao';
@@ -12,6 +12,7 @@ import {BongMat, MatLong, MatTai, Mieng, MoHoiLanh, NuocMat, theoBieuCam, type B
 import {ChanMoi, VatAo, VayQuan} from './tu-the';
 import {phuThanLop} from './phu-than';
 import {PhuDau} from './phu-dau';
+import {AnhSangCanh, LocSang, theoNguon, type AnhSang} from './anh-sang';
 
 export type {BieuCam} from './bieu-cam';
 
@@ -151,9 +152,13 @@ export const NguoiPhang: React.FC<{
   cui?: number | Moc; // 0..1 cúi chào: gập thân trên và đầu về phía trước quanh hông, tối đa 35 độ
   hien?: [number, number];
   ngui?: [number, number][]; // khoảng hít hít (mũi, đầu nhích lên)
+  anhSang?: AnhSang | null; // thắng ánh sáng của cảnh; null thì người này không ăn theo
   vienSang?: string; // màu viền sáng hắt từ nguồn sáng của cảnh
-}> = ({x, y, s = 1, lat, seed = 'nv', vai = 'dv-co-gai-tre', tu = 'dung', lung = false, ma = 0, tron = 0, vet = 0, quay = 0, bieu = [], nhin = [[0, 0]], nhinY = [[0, 0]], tayT = 8, tayP = 8, anTay, tayMat, noi = [], run = [], moHoi = [], giat = [], hien, ngui = [], cam, chay = [], cui = 0, vienSang = 'rgba(255,170,90,0.45)'}) => {
+}> = ({x, y, s = 1, lat, seed = 'nv', vai = 'dv-co-gai-tre', tu = 'dung', lung = false, ma = 0, tron = 0, vet = 0, quay = 0, bieu = [], nhin = [[0, 0]], nhinY = [[0, 0]], tayT = 8, tayP = 8, anTay, tayMat, noi = [], run = [], moHoi = [], giat = [], hien, ngui = [], cam, chay = [], cui = 0, anhSang, vienSang: vienRieng}) => {
   const frame = useCurrentFrame();
+  const sangCanh = useContext(AnhSangCanh);
+  const sangGoc = anhSang === undefined ? sangCanh : anhSang;
+  const vienSang = vienRieng ?? (sangGoc ? 'rgba(0,0,0,0)' : 'rgba(255,170,90,0.45)');
   if (hien && (frame < hien[0] || frame >= hien[1])) return null;
   const V = layVai(vai);
   const maVai = typeof vai === 'string' ? vai : V.ten;
@@ -218,7 +223,7 @@ export const NguoiPhang: React.FC<{
   const neck = g.sY + 2;
   const nam = laNam(tu);
   const nang = nangNam(g);
-  const phu = phuThanLop(V, g);
+  const phu = phuThanLop(lung ? {...V, phuThan: V.phuThan?.filter((k) => !['huyHieu', 'chiaDeoCo', 'butTui'].includes(k))} : V, g); // đồ đeo trước ngực không hiện ở lưng
   const kieuDung = tu === 'dung' || tu === 'nam' || tu === 'sap' || tu === 'treo' || tu === 'nep' || tu === 'khom'; // chân thẳng
   // cúi chào nhìn thẳng: thân trên hạ xuống và co dọc quanh hông (phối cảnh gập về phía người xem), mắt nhìn xuống.
   // Không xoay trong mặt phẳng ảnh: xoay như vậy là nghiêng sang bên, trông như ngửa ra sau.
@@ -235,12 +240,16 @@ export const NguoiPhang: React.FC<{
   const dauO = `translate(0 ${g.face})${dauTo !== 1 ? ` scale(${dauTo})` : ''}`;
   const thanD = thanPath(g, phapPhong * 7);
   const quyTruoc = (tu === 'quy' || tu === 'lay') && !g.dai;
+  const sang = sangGoc && theoNguon(sangGoc, X, y - 250 * S);
+  // đỉnh đầu và nửa bề ngang theo tư thế, để bóng rơi đúng chỗ với trẻ em, người nằm, người quỳ
+  const dinh = nam ? -nang - 100 : ts.nhac ? g.face - 100 * dauTo - ts.nhac : g.face - 100 * dauTo + (ts.dyDau ?? 0);
   const rimLanh = matTho > 0 ? `rgba(170,210,255,${0.3 + 0.45 * matTho})` : vienSang;
 
   return (
     <div style={{position: 'absolute', left: X + jit, top: y, width: 0, height: 0}}>
       <svg width={600} height={640} viewBox="-300 -560 600 640" style={{position: 'absolute', left: -300 * S, top: -560 * S, width: 600 * S, height: 640 * S, overflow: 'visible', filter: `drop-shadow(0 0 ${5 * S}px ${rimLanh})`}}>
         <defs>
+          {sang ? <LocSang id={`${id}-sang`} a={sang} cao={dinh} thap={ts.nhac ? -ts.nhac : 0} rong={nam ? 260 : 110} /> : null}
           <clipPath id={`${id}-mat`}><ellipse cx={fx * 0.4} cy={0} rx={faceRx} ry={94} /></clipPath>
           <clipPath id={`${id}-than`}><path d={thanD} /></clipPath>
           {matTho > 0 ? (
@@ -266,6 +275,7 @@ export const NguoiPhang: React.FC<{
         </defs>
         {tu === 'ghe' ? null : <ellipse cx={nam ? (lat ? 1 : -1) * 130 : 0} cy={4} rx={nam ? 200 : tu === 'treo' ? 64 : tu === 'bo' ? 140 : 100} ry={15} fill="rgba(0,0,0,0.35)" opacity={(1 - 0.6 * matTho) * (tu === 'treo' ? 0.6 : 1)} />}
         <g opacity={1 - 0.38 * matTho} filter={matTho > 0 ? `url(#${id}-ma)` : undefined} mask={matTho > 0 ? `url(#${id}-m)` : undefined}>
+        <g filter={sang ? `url(#${id}-sang)` : undefined}>
         <g transform={`${nga ? `rotate(${nga}) ` : ''}${lat ? 'scale(-1 1) ' : ''}translate(0 ${nhun + 4 * gm}) scale(1 ${1 + tho * 0.008 - 0.04 * Math.max(gm, 0)})`}>
         <g transform={thanhNguoi}>
           {/* tóc sau lưng (đuôi ngựa, tóc dài) */}
@@ -430,6 +440,7 @@ export const NguoiPhang: React.FC<{
           </g>
           {gap.T > 0.01 ? <TayGap ben={-1} k={gap.T} goc={tT - ts.dGoc} vai={V} g={g} fx={fx} dauTo={dauTo} /> : null}
           {gap.P > 0.01 ? <TayGap ben={1} k={gap.P} goc={tP - ts.dGoc} vai={V} g={g} fx={fx} dauTo={dauTo} /> : null}
+        </g>
         </g>
         </g>
         </g>

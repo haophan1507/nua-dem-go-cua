@@ -1,0 +1,79 @@
+{
+  "title": "Người thứ tám nằm im",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Tắt đèn rồi điểm danh"
+    },
+    {
+      "title": "Tám cái bát, bảy cái thìa"
+    },
+    {
+      "title": "Người yêu bảy ngày"
+    },
+    {
+      "title": "Bốn mươi tờ thông báo"
+    },
+    {
+      "title": "Mẹ cháu là Cả"
+    },
+    {
+      "title": "Cái răng đau"
+    },
+    {
+      "title": "Cái then ở phía ngoài"
+    },
+    {
+      "title": "Cả làng gọi tên"
+    },
+    {
+      "title": "Tờ số mười bảy"
+    },
+    {
+      "title": "Lần này là em nhờ"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "hook": "Bảy người đã nằm im, vậy *ai đếm đến tám*?"
+    },
+    {
+      "chapters": [
+        4,
+        5,
+        6
+      ],
+      "hook": "Tôi viết đúng tên cô ấy, và *trao cô ấy cho họ*"
+    },
+    {
+      "chapters": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "hook": "Cả làng dịu dàng gọi tên *một người đang trốn*"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 4
+  },
+  "thumbText": "NGƯỜI THỨ TÁM *NẰM IM*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

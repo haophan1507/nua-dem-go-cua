@@ -20,14 +20,18 @@ Thiết lập đang áp dụng cho mọi tập hoạt hình, **thắng mọi fil
 
 ## Đoạn mở
 
-- Sau màn hình miễn trừ, video vào thẳng cảnh đầu, **không chào ở giây 0**. Chỉ chèn `channel/intro.mp3` khi `episode.json` có `"intro": true`.
-- Chương 1: (1) văn án 80–150 chữ, kết bằng câu chốt; (2) cảnh nguy giữa chừng có thoại; (3) mới lùi lại kể bối cảnh. Không đọc lý lịch nhân vật trong phút đầu.
+- **Series phá án `pa` (chốt 2026-12-22): có lời dẫn** ngay sau màn hình miễn trừ, rồi mới vào truyện. Viết ở file riêng `script/loi-dan.tts.txt`, không viết vào `ch01`:
+  - Người dẫn kênh xưng "mình" (nếu cần xưng), gọi "các bạn", mở bằng "Chào các bạn"; tách hẳn giọng nhân vật "tôi". Khoảng 70–100 chữ, chừng 20 giây.
+  - Tập 1 giới thiệu series và nhân vật chính. Tập sau nhắc dư âm vụ trước một câu rồi dẫn vào vụ mới; **không lộ tên hay nghề kẻ thủ ác**; mỗi tập nối một kiểu.
+  - Hình: `public/<mã>/loi-dan.mp4` nếu có, không thì bìa YouTube phóng chậm. Mốc chương YouTube "Lời dẫn".
+- Các tập khác: sau màn hình miễn trừ, video vào thẳng cảnh đầu, **không chào ở giây 0**. Tập nào không có `loi-dan.tts.txt` thì không có lời dẫn.
+- Cách mở truyện tùy từng tập (đổi 2026-12-21, `SKILL.md` mục "Truyện hay là chính"). Một cách hay dùng: văn án 80–150 chữ, cảnh nguy có thoại, rồi lùi lại kể bối cảnh. Đổi cách mở giữa các tập.
 - Không chèn câu mời đăng ký giữa truyện (chốt 2026-12-08: câu này ngắt mạch truyện). Lời mời chỉ ở cuối tập.
-- TikTok vào thẳng truyện.
+- TikTok vào thẳng truyện, không có lời dẫn.
 
 ## Đoạn kết: góc bình
 
-Chốt 2026-12-08. Truyện kể xong thì có một đoạn **góc bình** ngắn rồi mới hết video.
+Chốt 2026-12-08, từ 2026-12-21 là tùy tập: truyện kể xong **có thể** có một đoạn góc bình ngắn. Truyện kết đã đủ mạnh thì để truyện tự kết. Khi có thì tham khảo:
 
 - Dài 120–200 chữ (khoảng 30–50 giây). Viết ở cuối chương cuối, sau câu kết truyện, tách thành đoạn riêng.
 - Câu đầu báo truyện đã hết và đổi vai: người dẫn kênh xưng "mình", gọi "các bạn". Không xưng "tôi" như nhân vật.
@@ -66,12 +70,26 @@ Chốt 2026-12-08 (bản thử 1 phút ld001 được duyệt). Mẫu tham khả
 | Cúi | Nhân vật nhìn thẳng nên cúi chào bằng cách hạ và co dọc thân trên, dời nét mặt xuống (`cui`); không xoay trong mặt phẳng ảnh, vì xoay trông như ngả ra sau (chê 2026-12-08). |
 | Hồn ma | Hiệu ứng `ma` trên vai đang đóng: da xám xanh, mờ, chân tan thành tro, viền sáng lạnh. Không vẽ vai riêng cho ma (trừ `dv-ma-nu-ao-do`). |
 | Ngày và đêm | Do bảng màu của bối cảnh, không vẽ lại cảnh. |
+| Ánh sáng lên người | Cảnh đêm, cảnh tối, dưới nước hoặc có nguồn sáng rõ thì người phải ăn theo ánh sáng của cảnh, xem mục Ánh sáng. |
 
 Điểm cần chú ý cho mọi tập (người dùng xem hết ld001, 2026-12-09):
 
 - **Tay:** thỉnh thoảng lỗi (tay tròn lệch chỗ, tay không khớp đồ cầm). Mỗi cảnh có tay phải xem lại ở bảng `xem-nhip`, không chỉ xem lướt.
 - **Nước mắt:** phải rơi ra từ hai mắt (mỗi mắt một dòng, đúng vị trí mắt theo hướng `quay`), không chảy từ giữa mặt hay một bên.
 - **Biểu cảm:** không lạm dụng `so` (mắt to, há mồm). Chỉ dùng `so` cho cú giật mình thật, tối đa một lần trong một chương. Cảnh thường xen `thuong`, `lo`, `buon`, `ngui`, `dutKhoat`; thiếu biểu cảm thì thêm vào `BC` trong `bieu-cam.tsx` trước khi dựng.
+
+## Ánh sáng
+
+Người dùng duyệt 2026-12-21, sau khi so hai khung ld002 trước và sau. Áp dụng từ pa001; ld001–ld003 giữ nguyên.
+
+| Mục | Quy tắc |
+|---|---|
+| Khai báo | Mỗi dàn cảnh khai nguồn sáng một lần (`anhSang` trong `DanCanh`), mọi người trong cảnh ăn theo. Ban ngày sáng đều thì không cần khai. |
+| Khớp nền | Hướng sáng phải đúng chỗ nguồn sáng vẽ trên nền: khe cửa ở dưới thì sáng từ dưới, gương ở sau lưng thì chỉ mép đầu và vai bắt sáng. Màu lấy từ chính nguồn sáng ấy. |
+| Ai nổi, ai chìm | Người cần nhìn sáng hơn, đám đông hoặc người nền sẫm hơn. Đặt `anhSang` riêng cho từng người khi cần. |
+| Mặt | Luôn đọc được mắt và miệng. Bóng chuyển dần, không có mép cắt ngang mặt. Da người sống không ngả xám như xác. |
+| Không mách trước | Ánh sáng không được để lộ ai là kẻ xấu. Người mà truyện còn giấu thì chiếu y như những người khác trong cảnh. |
+| Đổi chỗ | Sang nền khác, giờ khác hoặc hồi ức thì ánh sáng của cảnh tự tắt; nhịp ấy cần ánh sáng riêng thì khai ở nhịp. |
 
 ## Chuyển động
 
@@ -143,4 +161,7 @@ Mỗi dòng một quyết định đang áp dụng.
 - 2026-12-12: kênh chuyển hẳn sang hoạt hình, bỏ đường dựng footage và mọi ảnh (kể cả Gemini); không còn bước Footage.
 - 2026-12-12: `tempo` 1,1 sang 1,2 (gen vẫn 1,0); đo ld001 kịch bản mới: 10.822 chữ đọc 40,4 phút, 268 chữ/phút; ngưỡng độ dài tính lại.
 - 2026-12-12: chỉ dùng âm thanh khi cần, bỏ nền không khí chạy dưới lời kể.
+- 2026-12-21: cách mở và góc bình tùy từng tập, không còn là khuôn chung.
+- 2026-12-22: series phá án có lời dẫn đầu video YouTube (mục Đoạn mở); TikTok không có.
+- 2026-12-21: nhân vật ăn theo ánh sáng của cảnh, áp dụng từ pa001 (mục Ánh sáng).
 - 2026-12-12: bỏ ảnh cánh cửa khỏi bìa YouTube (`bia-nen.webp` chỉ còn là khuôn mép mực), bìa phần và khung TikTok, thay bằng nền ánh xanh, ánh đỏ; thêm ảnh bìa kênh `BannerKenh`.

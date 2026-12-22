@@ -341,10 +341,10 @@ export const TayAo: React.FC<{ben: 1 | -1; goc: number; vai: VaiPhang; g: HinhHo
     <g transform={`translate(${ben * 56 * g.w} ${g.sY + 10}) rotate(${-ben * (goc + 4)})`}>
       {tran ? (
         <rect x={-12} y={-8} width={24} height={La} rx={12} fill={da} stroke={VIEN} strokeWidth={5} />
-      ) : ao.tayNgan ? (
+      ) : ao.tayNgan || ao.tayCun ? (
         <>
           <rect x={-12} y={-8} width={24} height={La} rx={12} fill={da} stroke={VIEN} strokeWidth={5} />
-          <rect x={-15} y={-8} width={30} height={La * 0.46} rx={15} fill={ao.mau} stroke={VIEN} strokeWidth={5} />
+          <rect x={-15} y={-8} width={30} height={La * (ao.tayCun ? 0.7 : 0.46)} rx={15} fill={ao.mau} stroke={VIEN} strokeWidth={5} />
         </>
       ) : rong ? null : (
         <>

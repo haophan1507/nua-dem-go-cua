@@ -1,5 +1,9 @@
 # Sinh sẵn kịch bản hàng loạt (bước 1–4)
 
+> **Chỉ để tham khảo.** Truyện hay là thước đo; lệch khỏi file này mà truyện hấp dẫn hơn thì cứ lệch. Xem "Truyện hay là chính" ở `SKILL.md`.
+
+Làm hàng loạt dễ ra truyện giống nhau nhất: mỗi agent phải ghi cách kể riêng của truyện mình ở đầu `outline.md`, phiên chính đọc cạnh nhau rồi mới cho viết.
+
 Làm trước bước 1–4 cho nhiều truyện, mỗi truyện một agent riêng. Agent không dừng chờ duyệt dàn ý và chương 1: tự soát theo bảng soát, ghi "chưa duyệt" vào `tap.md`; người dùng duyệt khi tới lượt làm video.
 
 ## Điều phối (phiên chính)
@@ -19,19 +23,19 @@ Chỉ ghi trong thư mục tập `episodes/<thể-loại>/<mã>-*/`. Không comm
 **Bước 2. Dàn ý** `outline.md` theo `truyen.md` mục 5:
 - Tổng chương, chữ, phút; cách đủ độ dài; văn án.
 - Bảng tên Hán Việt mới (dùng đúng họ được giao; không trùng họ trong `names.mjs --surnames`, không trùng bảng ví dụ trong `van-phong.md`).
-- Luật cấm hoặc nghi lễ trung tâm, một câu nguyên văn.
+- Luật cấm hoặc nghi lễ trung tâm nếu truyện cần, một câu nguyên văn.
 - Mỗi chương: `### Chương N. Tiêu đề (số chữ)`, hook mở, nội dung, câu treo.
 - `## Chia phần TikTok`: đăng full truyện, mỗi phần khoảng 15 phút (3–4 chương), dừng ở câu treo cuối chương; mỗi phần một hook cho caption và bìa.
 - `## Tiêu đề YouTube`: một câu theo `dang-bai.md` mục 1.
 - `## Khác biệt`: theo skill `nguyen-ban` (dấu vân tay 9 mục, so với tập trước, so với kênh khác). Làm hàng loạt thì so cả với các truyện khác trong cùng lô: hai truyện trong lô không trùng kiểu mở hoặc kiểu twist, không trùng từ 4 mục trở lên.
-- Tổng nhắm ≥ 9.100 chữ, 8–12 chương, 900–1.400 chữ mỗi chương. Truyện mỏng thì thêm cảnh điều tra, điềm lạ, một lần phạm luật; không lặp ý.
+- Số chữ, số chương tùy truyện (hay gặp: khoảng 9.000 chữ trở lên, 8–12 chương). Không thêm cảnh cho đủ chữ.
 
 **Bước 3. Viết chương** `script/chNN.tts.txt` lần lượt theo prompt `van-phong.md` mục 6:
 - Mở đúng hook, kết đúng câu treo của chương.
 - Chương 1 theo `edit-yeu-cau.md` mục Đoạn mở; không chèn câu mời đăng ký giữa truyện, lời mời chỉ ở cuối chương cuối.
 - Chương cuối kết bằng câu treo cuối, câu hỏi cho người nghe, nhắc đăng ký.
 - Chỉ văn bản thuần: không tiêu đề, markdown, ngoặc. Viết từ khung, không dịch câu bản gốc.
-- Sau mỗi chương đếm chữ và soát theo `van-phong.md` mục 7.
+- Sau mỗi chương soát theo `van-phong.md` mục 7.
 
 **Bước 4. Soát**: `node scripts/normalize-vi.mjs <mã> --fix`, chạy lại không `--fix`, xử lý tay cảnh báo còn lại. `node scripts/status.mjs <mã>` phải báo bước 5.
 

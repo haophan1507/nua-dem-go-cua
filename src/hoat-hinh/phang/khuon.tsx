@@ -14,6 +14,7 @@ import {chuTay} from '../GiayViet';
 import {clamp, ease, theoMoc, type Moc} from '../dong';
 import {Den, Tro, Vat, rungVat} from '../hieu-ung';
 import {NguoiPhang, gocToi, type DoCam} from './NguoiPhang';
+import {AnhSangCanh} from './anh-sang';
 import {BanTayCan, HaiTayNam, type PropsBanTay} from './ban-tay';
 import {DAO_CU} from './dao-cu';
 import {DoCodeC, DcCodeC} from './do-code';
@@ -216,7 +217,7 @@ export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may, locThem = '', a
         quay={dau * h * 0.75} nhin={ct.liec ? moc(ct.liec.map(([t, g]) => [t, g * dau] as [Tg, number]), 0) : dau * h} nhinY={moc(ct.nhinY, 0)}
         tayT={tayMan[mapTay(lat, 'T')]} tayP={tayMan[mapTay(lat, 'P')]} anTay={anTay} tayMat={tayMat}
         cui={moc(ct.cui, 0)} noi={(ct.noi ?? []).map(noi)} run={khoang(ct.run)} moHoi={khoang(ct.moHoi)} ngui={khoang(ct.ngui)} giat={(ct.giat ?? []).map(at)}
-        bieu={bieu} cam={cam} hien={hien} chay={ct.di?.chay ? [[f0, f1]] : []} vienSang={st.vienSang ?? dan.vienSang} />
+        bieu={bieu} cam={cam} hien={hien} chay={ct.di?.chay ? [[f0, f1]] : []} vienSang={st.vienSang ?? dan.vienSang} anhSang={st.anhSang} />
     );
     return ct.tan ? <TanChay key={k} x={st.x} y={y} s={s} tu={at(ct.tan[0])} den={at(ct.tan[1])} nang={ct.tan[2]}>{nguoi}</TanChay> : nguoi;
   };
@@ -493,7 +494,7 @@ export const HoiUc: React.FC<NhipProps> = (q) => {
   const bx = dau[0] + (p.dx ?? 250), by = dau[1] + (p.dy ?? -330);
   const bong = (
     <BongHoiUc tu={p.tuBong === undefined ? 6 : at(p.tuBong)} den={p.denBong === undefined ? dur : at(p.denBong)} x={bx} y={by} tuDau={[dau[0] + 40, dau[1] - 100 * s]} r={r} anh={p.anh}>
-      {p.noi}
+      <AnhSangCanh.Provider value={null}>{p.noi}</AnhSangCanh.Provider>
     </BongHoiUc>
   );
   return <DungNoi {...q} nhip={{...nhip, giua: <>{p.giua}{bong}</>} as Nhip} />;

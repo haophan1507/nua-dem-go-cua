@@ -443,7 +443,7 @@ const VongTayXuong: React.FC = () => {
 
 // ---------------------------------------------------------------- hũ tro cốt nhỏ
 // Gốc: giữa hũ. Hũ sứ trắng có nắp, dán nhãn trắng ở giữa, hai vòng đỏ. Cao 134.
-const HuTroCot: React.FC = () => (
+export const HuTroCot: React.FC = () => (
   <g>
     <Cn d="M -34 48 L 34 48 L 36 58 L -36 58 Z" f="#c9c3b4" w={4.5} />
     <Cn d="M -30 -44 Q -52 0 -34 48 L 34 48 Q 52 0 30 -44 Z" f="#dcd6c6" />

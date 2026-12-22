@@ -57,17 +57,9 @@ for (const {f, text} of chapters) {
   });
 }
 
-// 3. Cấu trúc mở và kết (theo edit-yeu-cau.md mục Đoạn mở): ch01 mở bằng văn án, kết bằng câu tên kênh,
-// không đọc lý lịch trong 250 chữ đầu; chương cuối nhắc đăng ký/bình luận.
+// 3. Mở và kết: cách mở tùy từng tập nên không soát; chỉ báo câu mời đăng ký giữa truyện và lời nhắc ở cuối tập.
 if (chapters.length) {
   const first = chapters[0];
-  const firstText = first.text.split('\n').filter(Boolean).join(' ');
-  const firstWords = firstText.split(/\s+/).filter(Boolean);
-  const opening = firstWords.slice(0, 250).join(' ');
-  if (/^(chào|xin chào|chào mừng)\b/iu.test(firstText)) note(first.f, 'mở bằng lời chào; vào thẳng văn án/xung đột');
-  if (/(tôi tên là|tên tôi là|năm nay .{0,20}tuổi|\b\d{1,2} tuổi\b|làm nghề|gia cảnh)/iu.test(opening)) {
-    note(first.f, 'lý lịch (tên, tuổi, nghề, gia cảnh) trong 250 chữ đầu; rải dần theo cảnh');
-  }
   const paras = first.text.split('\n').map((l) => l.trim()).filter(Boolean);
   const name = channelName().toLowerCase();
   const isCall = (l) => l.toLowerCase().includes(name) || l.toLowerCase().includes('đăng ký kênh');

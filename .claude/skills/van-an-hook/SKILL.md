@@ -5,6 +5,10 @@ description: Viết văn án (30 giây đầu), hook chương và hook phần Ti
 
 # Viết văn án và hook
 
+> **Chỉ để tham khảo.** Truyện hay là thước đo; lệch khỏi file này mà truyện hấp dẫn hơn thì cứ lệch. Xem "Truyện hay là chính" ở `SKILL.md`.
+
+Hỏi trước: truyện này có cần văn án không? Ld003 bỏ văn án vì tóm tắt trước làm mất bí ẩn.
+
 Quy tắc nền (hai khuôn, nhịp 0–6 phút, hai tầng hook) nằm ở `references/truyen.md` mục 4; skill này là **cách làm từng bước** và kho mẫu. Văn án phải do kênh viết mới, không dịch câu mở của bản gốc, và không cùng kiểu mở hay dáng câu với văn án các tập gần đây (skill `nguyen-ban`).
 
 ## Mục tiêu

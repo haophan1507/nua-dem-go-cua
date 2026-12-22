@@ -1,5 +1,7 @@
 # Viết kịch bản cho bản hoạt hình
 
+> **Chỉ để tham khảo.** Truyện hay là thước đo; lệch khỏi file này mà truyện hấp dẫn hơn thì cứ lệch. Xem "Truyện hay là chính" ở `SKILL.md`.
+
 Rút ra từ ld001 (2026-12-08, 2026-12-09). Kịch bản ld001 viết cho audio, sau đó đổi sang hoạt hình nên phải soát và sửa hai lần. Đọc file này **trước bước 2 (dàn ý)** và **trước bước 3 (viết chương)**.
 
 ## 1. Thứ tự làm

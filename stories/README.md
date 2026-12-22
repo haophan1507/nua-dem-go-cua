@@ -36,6 +36,7 @@ Series = nhiều truyện cùng nhân vật chính (cùng thiên sư, cùng ti�
 
 | Series | Thể loại | Nhân vật chính (tên, nghề, nét riêng) | Các tập | Ghi chú |
 |---|---|---|---|---|
+| Tiếng Gõ Nửa Đêm | `pa` | Khương Dực, cảnh sát hình sự mới vào nghề, nửa đêm nghe được âm thanh cuối cùng của người đã khuất. Sư phụ: Nghiêm Bách, cảnh sát già, cũng nghe được | pa001–pa010 | 10 tập, có điểm dừng sau tập 3 và tập 6 (chốt 2026-12-20). Luật, bí mật xuyên series, bảng 10 tập: `stories/pha-an/series-tieng-go-nua-dem.md`, đọc trước khi lập dàn ý |
 
 ## Kho nguyên liệu
 

@@ -5,6 +5,10 @@ description: Thiết kế luật cấm (hoặc nghi lễ trung tâm), cú đảo
 
 # Luật cấm và twist
 
+> **Chỉ để tham khảo.** Truyện hay là thước đo; lệch khỏi file này mà truyện hấp dẫn hơn thì cứ lệch. Xem "Truyện hay là chính" ở `SKILL.md`.
+
+Hỏi trước: truyện này có cần luật cấm không? Luật và twist chỉ dùng khi làm truyện hay hơn.
+
 Quy tắc nền ở `references/truyen.md` (chấm điểm mục 2, nhịp mục 4) và `references/van-phong.md` (luật nhắc lại nguyên văn). Skill này là cách thiết kế, dùng cùng skill `nguyen-ban` để kiểu twist, kiểu luật, kiểu kết không lặp các tập trước và khác bản kênh khác đã kể.
 
 ## 1. Luật cấm hoặc nghi lễ trung tâm

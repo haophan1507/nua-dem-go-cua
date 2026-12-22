@@ -43,6 +43,7 @@ Sổ đăng ký 26 vai gốc dùng chung cho mọi tập hoạt hình. Mỗi vai
 | `dv-dan-lang-nam` | Dân làng nam trung niên và lớn tuổi, áo nâu hoặc áo sơ mi bạc, nón lá; dùng cho đám đông. | ld001 (khách dự lễ) |
 | `dv-dan-lang-nu` | Dân làng nữ trung niên, áo bà ba, khăn mỏ quạ hoặc nón lá. | ld001 (khách dự lễ, người hầu) |
 | `dv-co-gai-lang` | Cô gái làng khoảng 18–19, mặt tròn, mắt cong, tóc búi gọn, áo vải thô bạc màu, chân trần. Hiền, không ma. | ld001 (Kiều Hạnh sau khi được giải thoát) |
+- Series Tiếng Gõ Nửa Đêm, pa001–pa010 (2026-12-21, người dùng đã duyệt): chín vai riêng ở `vai-them/pha-an.ts`, dùng suốt mười tập, xem bằng `npx remotion still BangDoanPhang --props='{"nhom":"pha-an"}'`: Khương Dực `dv-khuong-duc`, Nghiêm Bách `dv-nghiem-bach`, chú Hứa `dv-chu-hua`, bà ngoại `dv-ba-ngoai`, mẹ Khương Tĩnh `dv-khuong-tinh`, đội trưởng Lôi `dv-doi-truong-loi`, anh Phùng `dv-anh-phung`, chị Ôn `dv-chi-on`, Dực sáu tuổi `dv-duc-sau-tuoi`.
 
 ### Phân vai ld001
 

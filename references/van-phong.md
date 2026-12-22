@@ -1,5 +1,7 @@
 # Văn phong (bước 3)
 
+> **Chỉ để tham khảo.** Truyện hay là thước đo; lệch khỏi file này mà truyện hấp dẫn hơn thì cứ lệch. Xem "Truyện hay là chính" ở `SKILL.md`.
+
 Nơi duy nhất quy định văn phong, tên nhân vật, xưng hô, từ huyền môn. Rút từ lời kể mở đầu của các video nhiều lượt xem nhất ở 3 kênh audio linh dị (phụ đề, 2026-12-01, `research/phan-tich-kenh.md`); phần còn lại là kinh nghiệm từ kênh audio truyện cùng quy trình.
 
 ## 1. Nguyên tắc
@@ -105,6 +107,18 @@ Chuẩn: lối câu văn xuôi Việt Nam như Thạch Lam, Nam Cao, Tô Hoài (
 - Mỗi chi tiết đồ vật giữ nhất quán giữa các chương (ld001: bát thuốc của cô Hà, không phải bát cháo).
 - Số luôn viết bằng chữ, kể cả "một lúc", "một góc".
 
+### Vì sao các tập đã duyệt hay
+
+Ghi 2026-12-21 từ ld001, ld002, ld003. Đọc để hiểu cách làm, **không chép giọng**: mỗi tập đã hay theo một kiểu khác nhau, và tập mới cũng cần kiểu của riêng nó.
+
+| Tập | Người kể | Hay ở đâu |
+|---|---|---|
+| ld001 | Con gái nhà làm hàng mã, nói bằng con mắt nghề | Chi tiết nghề rất thật ("Thợ hàng mã nhìn tay nhau như thầy thuốc bắt mạch") |
+| ld002 | Chị cả giả ngốc, tỉnh táo và cay | Nụ cười ngây ngô bên ngoài đi ngược với ý nghĩ lạnh bên trong |
+| ld003 | Người lớn nhớ lại năm mười tuổi | Chuyện nhà rất thường, manh mối nói lướt, người nghe biết cùng lúc với đứa trẻ |
+
+Điểm chung chỉ có một: người kể là một con người cụ thể, để ý những thứ chỉ người ấy mới để ý.
+
 ### Từ nhạy cảm: nói giảm, nói tránh
 
 Không dùng các từ dưới đây trong lời kể, thoại, tiêu đề, mô tả, hook. `normalize-vi.mjs` báo khi gặp. Tiêu đề, mô tả, ảnh bìa là chỗ quan trọng nhất; việc YouTube quét lời đọc là **ước đoán**, chưa kiểm chứng.
@@ -125,14 +139,15 @@ Thành ngữ không nói về người thì giữ được nhưng nên đổi n�
 Lặp cho chương 1 → N. Lưu `episodes/<thể-loại>/<mã>-*/script/chNN.tts.txt` (chữ gửi thẳng cho giọng đọc, viết sẵn dạng đọc được).
 
 ```
-Viết chương [n]/[N] theo dàn ý dưới đây, ~[900–1.400] chữ. Thể loại [ld: linh dị nghiêm / hm: huyền môn hài / pa: phá án tâm linh].
+Viết chương [n]/[N] theo dàn ý dưới đây, dài vừa đủ cho chuyện của chương. Mục tiêu duy nhất là hay và cuốn; các dòng dưới chỉ là gợi ý, bỏ dòng nào làm truyện kém đi. Thể loại [ld: linh dị nghiêm / hm: huyền môn hài / pa: phá án tâm linh].
 Chương 2 trở đi: câu đầu đi tiếp ngay cảnh hoặc thời gian cuối chương trước, như truyện dài không chia chương; không mở bằng câu tóm tắt hay câu móc; không tóm tắt chương trước. Kết đúng bằng câu treo của chương.
-Riêng chương 1: văn án 80–150 chữ kết bằng câu chốt; rồi cảnh nguy giữa chừng có thoại; rồi mới lùi lại kể bối cảnh; câu tên kênh là đoạn cuối chương, sau câu treo; không đọc tuổi, nghề, gia cảnh trong ~250 chữ đầu.
+Giọng người kể của tập này: [họ là ai, để ý thứ gì, hay nói kiểu gì, khác người kể các tập trước chỗ nào].
+Riêng chương 1: mở theo cách đã chọn trong dàn ý.
 
 VĂN PHONG:
 - Bối cảnh Trung Quốc giữ nguyên. Tên, địa danh, pháp khí, nghi lễ theo âm Hán Việt. Không pinyin, không tên Việt. Tiền là tệ.
 - Ngôi thứ nhất "tôi". Kẻ ác gọi "hắn", "cô ta", "bà ta". Ma chưa rõ là ai gọi "nó".
-- Mỗi đoạn đan ba lớp: giác quan cụ thể (ít nhất hai giác quan ở cảnh rợn); nội tâm của tôi (ld: sợ kìm lại, suy luận nghề; hm: châm biếm, tham tiền; pa: quan sát và suy luận từ chứng cứ); luật hoặc kiến thức huyền môn giải thích gọn trong một câu.
+- Khi hợp cảnh thì đan ba lớp: giác quan cụ thể (ít nhất hai giác quan ở cảnh rợn); nội tâm của tôi (ld: sợ kìm lại, suy luận nghề; hm: châm biếm, tham tiền; pa: quan sát và suy luận từ chứng cứ); luật hoặc kiến thức huyền môn giải thích gọn trong một câu.
 - Luật cấm trung tâm nhắc lại nguyên văn mỗi lần xuất hiện: "[câu luật]".
 - Khi căng: câu ngắn dần; tiếng động một chữ; dừng đoạn ở chi tiết rợn nhất.
 - Rợn bằng gợi: cảnh xác, máu, trẻ nhỏ bị hại kể một câu ngắn rồi chuyển cảnh. Không tả cách làm nghi lễ từng bước.
@@ -149,18 +164,17 @@ Không đưa các dòng "Lưu ý" trong file nguồn vào `chNN.tts.txt`.
 
 ## 7. Soát mỗi chương
 
-- [ ] 900–1.400 chữ.
-- [ ] Chương 1: câu đầu vào thẳng điềm lạ hoặc xung đột. Chương sau: câu đầu nối liền chương trước, không câu tóm tắt.
-- [ ] Không câu cụt rải rác, không phẩy thừa, không từ ghép bị rút; đọc to nghe như văn xuôi Việt.
-- [ ] Không còn chết, giết, tự tử, xác chết, máu (`normalize-vi` sạch mục từ nhạy cảm).
-- [ ] Không còn tên, địa danh, tiền kiểu Việt; không pinyin. Mỗi nhân vật một cách gọi.
-- [ ] Cảnh rợn có ít nhất hai giác quan; luật cấm nhắc đúng nguyên văn.
-- [ ] `hm`: ít nhất 2 câu châm biếm của "tôi".
-- [ ] `pa`: chương có chứng cứ hoặc suy luận mới; kết luận không dựa riêng vào lời ma.
-- [ ] Mọi câu thoại rõ ai nói.
-- [ ] Kết bằng câu treo.
-- [ ] Có 1–2 câu góc nhìn của người kể, đặt sau nút vừa gỡ.
-- [ ] Chương cuối: có góc bình 120–200 chữ sau câu kết truyện.
-- [ ] Chương 1: văn án kết bằng câu chốt, cảnh nguy, rồi bối cảnh; không câu mời đăng ký; không lý lịch trong ~250 chữ đầu.
-- [ ] Cảnh nặng đã làm nhẹ.
+**Hỏi trước hết**, đọc như người nghe chứ không như người viết:
+- Chỗ nào mình muốn tua? Cắt hoặc viết lại chỗ ấy.
+- Hết chương có muốn nghe tiếp không, và vì điều gì?
+- Có chi tiết nào chỉ truyện này mới có không?
+- Che tên nhân vật đi, có nhận ra đây là tập nào không, hay giống giọng các tập trước?
+
+**Bắt buộc**, vì sai là hỏng việc:
+- [ ] Mọi câu thoại rõ ai nói; số viết bằng chữ, không ngoặc (`normalize-vi` sạch).
+- [ ] Tên, xưng hô, ngày giờ, đồ vật không mâu thuẫn với chương trước và với bối cảnh của tập.
+- [ ] Cảnh nặng đã làm nhẹ; không còn từ nhạy cảm ở mục 5.
 - [ ] So với bản gốc, không còn câu chữ trùng.
+- [ ] `pa`: kết luận không dựa riêng vào lời ma.
+
+**Gợi ý khi chương chưa cuốn** (không cần đủ): thêm giác quan, đổi câu mở, dừng sớm hơn, để người kể nhận xét một câu, nhắc lại luật đúng nguyên văn, xen một câu cười.

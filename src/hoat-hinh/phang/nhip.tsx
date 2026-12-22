@@ -13,6 +13,7 @@ import {CanhCtx, timCau, type Cau} from '../cau';
 import {type Gio, type MocMay} from '../Canh';
 import {theoMoc, type Moc} from '../dong';
 import {tinhHinh, type TuThe} from './ao';
+import {AnhSangCanh, type AnhSang} from './anh-sang';
 import type {BieuCam} from './NguoiPhang';
 import type {TenDaoCu} from './dao-cu';
 import {DOAN} from './vai';
@@ -32,6 +33,7 @@ export type Nguoi = {
   lung?: boolean; // quay lưng về phía người xem (không thấy mặt); tay trái thật nằm bên trái màn hình
   phu?: boolean; // người đứng nền (quản gia): không tính khi người khác tự nhìn sang nhau
   ma?: number; tron?: number; vet?: number; cam?: Cam; bieu?: BieuCam; seed?: string; vienSang?: string; mauTay?: string;
+  anhSang?: AnhSang | null; // ánh sáng riêng của người này; null thì không ăn theo cảnh
 };
 export type VatLon = {
   src?: string; C?: React.FC; // ảnh trong public/ (cũ) hoặc vẽ bằng code (gốc ở giữa đáy)
@@ -45,6 +47,7 @@ export type DanCanh = {
   nen: string; gio?: Gio; thoiTiet?: import('./canh/mau').ThoiTiet; loc?: string; // nen: mã bối cảnh code hoặc ảnh cũ; // loc: bộ lọc nền (LOC) để nền vẽ kỹ lùi xuống sau nhân vật phẳng
   y?: number; s?: number; // mặt đất và cỡ người mặc định
   sau?: React.ReactNode; vienSang?: string;
+  anhSang?: AnhSang; // nguồn sáng của cảnh, mọi người ăn theo (SANG trong anh-sang.tsx)
   nguoi: Record<string, Nguoi>;
   vat?: Record<string, VatLon>;
 };
@@ -92,6 +95,7 @@ export type NhipChung = {
   doi?: Record<string, Partial<Nguoi> & Partial<VatLon>>; // đổi trạng thái ngay từ đầu nhịp, kéo dài sang nhịp sau
   nguoi?: Record<string, ChiTiet>;
   them?: Them[];
+  anhSang?: AnhSang | null; // thay ánh sáng của cảnh cho riêng nhịp này; null là tắt
   cang?: boolean; // cảnh căng: máy đẩy nhanh hơn (tới 1.15)
   rung?: Tg[];
   chuyen?: {vao?: KieuChuyen; ra?: KieuChuyen; dai?: number}; // chỉ dùng ở đầu cuối cảnh
@@ -213,6 +217,14 @@ export const ketNhip = (dan: DanCanh, nhip: NhipChung): DanCanh => {
 // Trạng thái cuối của một dãy nhịp (để cảnh sau cùng chỗ đi tiếp)
 export const ketThuc = (dan: DanCanh, nhip: Nhip[]): DanCanh => nhip.reduce((d, n) => ketNhip(apDoi(d, n), n), dan);
 
+// Ánh sáng của một nhịp: khai ở nhịp thì dùng; đổi nền, đổi giờ hoặc cả khung hồi ức thì không còn theo nguồn sáng của cảnh
+const sangNhip = (dan: DanCanh, n: Nhip): AnhSang | null => {
+  if (n.anhSang !== undefined) return n.anhSang;
+  const p = n as {nen?: string; nenKy?: string; gio?: Gio; kieu?: string};
+  const khac = (p.nen && p.nen !== dan.nen) || (p.gio && p.gio !== (dan.gio ?? 'dem')) || p.kieu === 'khung';
+  return khac ? null : dan.anhSang ?? null;
+};
+
 // ---------------------------------------------------------------- bộ chạy
 const loiNeo = (n: Nhip, tu: number, e: unknown) => {
   throw new Error(`Nhịp "${n.ten ?? n.neo}" (neo "${n.neo}"): ${e instanceof Error ? e.message : String(e)}`);
@@ -239,7 +251,9 @@ export const CanhNhip: React.FC<{dan: DanCanh; nhip: Nhip[]; mo?: [boolean, bool
         return (
           <Sequence key={`${k}-${n.neo}`} from={khung[k]} durationInFrames={dur} name={n.ten ?? n.neo}>
             <CanhCtx.Provider value={{cau: c.cau as Cau[], i0: i0[k], tu: c.tu + khung[k], dur, fps: c.fps ?? FPS}}>
-              <n.C dan={d0} nhip={n} mo={[k === 0 ? mo[0] : false, k === nhip.length - 1 ? mo[1] : false]} />
+              <AnhSangCanh.Provider value={sangNhip(d0, n)}>
+                <n.C dan={d0} nhip={n} mo={[k === 0 ? mo[0] : false, k === nhip.length - 1 ? mo[1] : false]} />
+              </AnhSangCanh.Provider>
             </CanhCtx.Provider>
           </Sequence>
         );

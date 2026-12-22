@@ -1,0 +1,77 @@
+{
+  "title": "Bảy nhát búa",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Tiếng búa ngoài cửa"
+    },
+    {
+      "title": "Người nhặt ve chai"
+    },
+    {
+      "title": "Đêm thứ hai"
+    },
+    {
+      "title": "Cái giá"
+    },
+    {
+      "title": "Bên trong"
+    },
+    {
+      "title": "Lò số ba"
+    },
+    {
+      "title": "Người bán thi thể"
+    },
+    {
+      "title": "Đinh con cháu"
+    },
+    {
+      "title": "Bốn mươi giây"
+    },
+    {
+      "title": "Mở cửa"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Nửa đêm có tiếng đóng đinh, sáu nhát chắc, *một nhát run*"
+    },
+    {
+      "chapters": [
+        4,
+        7
+      ],
+      "hook": "Giấy ghi một ông cụ, trong tro lại có thứ *không phải của ông*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Đĩa phim đám tang bị cắt mất *bốn mươi giây*"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 1
+  },
+  "thumbText": "BẢY *NHÁT BÚA*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0,
+  "thumbVat": "buaSat",
+  "thumbMau": "#F5A030"
+}

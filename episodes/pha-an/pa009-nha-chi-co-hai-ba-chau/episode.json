@@ -1,0 +1,75 @@
+{
+  "title": "Nhà chỉ có hai bà cháu",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Canh mặn"
+    },
+    {
+      "title": "Khoai luộc"
+    },
+    {
+      "title": "Cơm khách"
+    },
+    {
+      "title": "Nước gừng"
+    },
+    {
+      "title": "Ba quả trứng"
+    },
+    {
+      "title": "Cá nướng không muối"
+    },
+    {
+      "title": "Canh nhạt"
+    },
+    {
+      "title": "Cháo trắng"
+    },
+    {
+      "title": "Bành Thục Nữ"
+    },
+    {
+      "title": "Hai nhát gõ"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Bộ xương nằm ngay *sau bếp* nhà bà ngoại"
+    },
+    {
+      "chapters": [
+        4,
+        7
+      ],
+      "hook": "Cả làng không nhớ, rồi cả làng cùng nhớ *một cái tên*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Bà mặc áo đẹp, *ngồi chờ* người ta đến bắt"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 9
+  },
+  "thumbText": "NHÀ CHỈ CÓ *HAI BÀ CHÁU*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

@@ -210,7 +210,8 @@ const GIAN_THO: BoiCanh = {
 };
 
 // ---------------------------------------------------------------- 6. đồn công an
-const DON_CONG_AN: BoiCanh = {
+// co: treo cờ và ảnh. Truyện ở Trung Quốc (series pa) dùng bản không cờ, mã 'don-khong-co'.
+const DON_CONG_AN = (co: boolean): BoiCanh => ({
   ten: 'Phòng làm việc đồn công an: bàn, tủ hồ sơ, cờ, quạt trần, đèn tuýp',
   trong: true, san: SAN0,
   diem: {ban: [1250, 1030], giua: [900, 1030], tu: [1650, 1030]},
@@ -221,8 +222,9 @@ const DON_CONG_AN: BoiCanh = {
       <Hcn x={-100} y={-60} w={2120} h={130} f="#d8d2c0" />
       <San y={SAN0} kieu="gach" mau="#a09a88" />
       <CuaSo x={330} y={520} w={240} h={200} ma="dca" song={3}><Troi y={0} h={700} trang={[300, 200]} /></CuaSo>
-      <Dat x={800} y={400} s={1}><CoQuoc w={220} /></Dat>
-      <Dat x={1020} y={360}><KhungAnh w={100} h={130} /></Dat>
+      {co ? <g><Dat x={800} y={400} s={1}><CoQuoc w={220} /></Dat><Dat x={1020} y={360}><KhungAnh w={100} h={130} /></Dat></g> : (
+        <g><Hcn x={690} y={200} w={330} h={190} f="#e6dcc0" /><Ke d="M 800 200 V 390 M 910 200 V 390 M 690 262 H 1020 M 690 326 H 1020" f={M.goToi} w={2.5} o={0.45} /><Ke d="M 716 300 Q 780 240 850 300 T 1000 270" f="#6f8fa0" w={6} o={0.8} /><Tron cx={846} cy={298} r={8} f={M.do} net={2} /></g>
+      )}
       <Hcn x={1130} y={210} w={170} h={120} f="#cfc4a2" /><Ke d="M 1150 240 h 130 M 1150 266 h 100 M 1150 292 h 120" f={M.goToi} w={3} o={0.5} />
       <Dat x={1700} y={SAN0 + 10}><TuHoSo h={440} /></Dat>
       <Dat x={1520} y={SAN0 + 10}><TuHoSo w={190} h={360} ngan={3} /></Dat>
@@ -240,7 +242,7 @@ const DON_CONG_AN: BoiCanh = {
       <QuangSang x={1190} y={SAN0 - 300} r={300} muc={0.8} />
     </g>
   ),
-};
+});
 
 // ---------------------------------------------------------------- 7. bếp
 const BEP: BoiCanh = {
@@ -444,7 +446,8 @@ export const BO_TRONG_NHA: Record<string, BoiCanh> = {
   'phong-ngu': PHONG_NGU,
   'nha-ong': NHA_ONG,
   'gian-tho': GIAN_THO,
-  'don-cong-an': DON_CONG_AN,
+  'don-cong-an': DON_CONG_AN(true),
+  'don-khong-co': {...DON_CONG_AN(false), ten: 'Phòng làm việc của đồn, không cờ không ảnh: bản đồ huyện, bàn, tủ hồ sơ, quạt trần'},
   bep: BEP,
   'benh-vien': BENH_VIEN,
   'lop-hoc': LOP_HOC,

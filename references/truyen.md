@@ -1,5 +1,7 @@
 # Truyện: chọn, chấm điểm, dàn ý (bước 1–2)
 
+> **Chỉ để tham khảo.** Truyện hay là thước đo; lệch khỏi file này mà truyện hấp dẫn hơn thì cứ lệch. Xem "Truyện hay là chính" ở `SKILL.md`.
+
 Người nghe linh dị bị cuốn bởi ba cảm giác, mạnh dần: **rợn** (một điềm lạ, một luật cấm, một cái giá) → **tò mò** (con quỷ là ai, ai đứng sau, luật sẽ ứng nghiệm thế nào) → **giải tỏa** (phá trận, kẻ ác trả giá, bí mật lộ ra). Với `hm`, thêm lớp **cười**: nhân vật chính bình thản, tham tiền, mỏ hỗn giữa cảnh rợn. Mọi lựa chọn dưới đây phục vụ: gieo rợn sớm, giữ tò mò, trả giải tỏa đúng lúc.
 
 Số liệu trong file này lấy từ phân tích 7 kênh linh dị và trinh thám (60 video gần nhất mỗi kênh, phụ đề 20 video), 2026-12-01 và 2026-12-02, chi tiết ở `research/phan-tich-kenh.md`.
@@ -20,7 +22,7 @@ Số liệu trong file này lấy từ phân tích 7 kênh linh dị và trinh t
 
 ## 2. Chấm điểm và nguồn truyện
 
-Mỗi mục 1–5, **dưới 15/25 thì bỏ**:
+Mỗi mục 1–5, dưới 15/25 thì xem lại, trừ khi có một ý tưởng thật mạnh:
 
 | Mục | 5 điểm khi |
 |---|---|
@@ -59,7 +61,7 @@ Mỗi mục 1–5, **dưới 15/25 thì bỏ**:
 
 **Mở bản YouTube** (cấu trúc ở `edit-yeu-cau.md` mục Đoạn mở): văn án 80–150 chữ, rồi **thả thẳng vào cảnh nguy giữa chừng** (bị trói, kiệu hoa đang đi, xác đang nằm trước mặt), rồi mới lùi lại kể vì sao. Câu tên kênh đặt ở cuối chương 1. Không đọc lý lịch nhân vật trong phút đầu.
 
-**Nhịp một tập**:
+**Nhịp một tập** (một cách chia hay gặp, không phải khuôn):
 
 | Vị trí | Việc |
 |---|---|
@@ -88,13 +90,13 @@ Mỗi mục 1–5, **dưới 15/25 thì bỏ**:
 Viết bằng LLM theo hai bước (dàn ý, rồi từng chương ở `van-phong.md` mục 6).
 
 ```
-Lập dàn ý truyện audio linh dị ngôi thứ nhất, thể loại [ld: linh dị nghiêm, rùng rợn / hm: huyền môn hài / pa: phá án tâm linh], tổng ~[số] phút (≈[số] chữ), [8–12] chương, mỗi chương 900–1.400 chữ, tổng nhắm ≥ 7.300 chữ.
+Lập dàn ý truyện audio linh dị ngôi thứ nhất, thể loại [ld: linh dị nghiêm, rùng rợn / hm: huyền môn hài / pa: phá án tâm linh], tổng ~[số] phút (≈[số] chữ), số chương và độ dài từng chương tùy truyện, chương căng có thể ngắn, chương lớn có thể dài. Trước dàn ý, trả lời: truyện này có gì truyện khác không có; vì sao người nghe không tắt được; ai kể và giọng người ấy khác các tập trước chỗ nào.
 Bối cảnh: Trung Quốc hiện đại [thành phố, làng, nghề]. Tên người, địa danh theo âm Hán Việt; tiền là tệ.
 Nhân vật (mỗi người một họ, một âm đầu): [bảng tên].
 Series (nếu có): [tên series, tập số, sợi chỉ xuyên series, điều người nghe đã biết từ tập trước].
 Khung: [tôi là ai / vụ / luật cấm hoặc nghi lễ trung tâm / ngoặt 1-2-3 / kẻ đứng sau / kết].
-Nhịp: văn án ở đầu chương 1, kết bằng câu chốt; cảnh nguy giữa chừng ngay sau văn án; trả một phần câu móc ở phút 4–6 (cuối chương 1 hoặc đầu chương 2); ngoặt lớn ở chương giữa; phá trận ở chương áp chót; câu treo cuối.
-Mỗi chương là một vòng ca tà. pa: ghi thêm hung thủ, động cơ, 3–5 chứng cứ và chương gieo từng chứng cứ. Mỗi chương ghi: tiêu đề ngắn, câu mở nối liền chương trước, điềm lạ hoặc manh mối mới, luật hoặc kiến thức huyền môn dùng trong chương, cách tôi xử lý, ai phản ứng, câu treo kết.
+Nhịp (gợi ý, đổi nếu truyện cần): văn án ở đầu chương 1, kết bằng câu chốt; cảnh nguy giữa chừng ngay sau văn án; trả một phần câu móc ở phút 4–6 (cuối chương 1 hoặc đầu chương 2); ngoặt lớn ở chương giữa; phá trận ở chương áp chót; câu treo cuối.
+pa: ghi thêm hung thủ, động cơ, 3–5 chứng cứ và chương gieo từng chứng cứ. Mỗi chương ghi: tiêu đề ngắn, câu mở nối liền chương trước, điềm lạ hoặc manh mối mới, luật hoặc kiến thức huyền môn dùng trong chương, cách tôi xử lý, ai phản ứng, câu treo kết.
 Cuối dàn ý: chia toàn bộ chương thành các phần TikTok (mỗi phần khoảng 15 phút, 3–4 chương liền nhau, đăng full truyện), mỗi phần một câu hook cho caption và bìa.
 Thêm mục "## Khác biệt" theo mẫu skill `nguyen-ban`: "### Dấu vân tay" (9 mục, mỗi mục một nhãn), "### So với tập trước", "### So với kênh khác", "### So với bản gốc" (khác gốc ít nhất 3 trong 5 chỗ, ít nhất 2 cảnh mới, kèm dòng "Người đọc gốc thấy là truyện khác: có, vì ..."). Dấu vân tay 5 tập gần nhất: [dán]. Không trùng từ 4 mục trở lên với tập nào; không dùng kiểu mở hoặc kiểu twist đã có ở 2 trong 5 tập gần nhất. Bản kênh khác (nếu có): [tóm tắt]; khác họ ít nhất 3 trong 5 chỗ.
 ```

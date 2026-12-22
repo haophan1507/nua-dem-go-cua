@@ -6,6 +6,7 @@
 //   > VOICE_ID trong .env và mặc định (minimax, speech-2.8-hd, tốc độ 1.0).
 // Tập (ld001): đọc episodes/<tập>/script/chNN.tts.txt, ghi episodes/<tập>/audio/chNN.mp3.
 // Tập: gen thêm lời chuyển phần TikTok (part-in-NN, part-out-NN, part-end) theo số phần trong episode.json, chữ ở channel.json.
+// Tập có script/loi-dan.tts.txt thì gen thêm audio/loi-dan.mp3 (lời dẫn đầu bản YouTube).
 // channel: tự viết intro.tts.txt từ tên trong channel/channel.json, rồi đọc channel/*.tts.txt, ghi channel/*.mp3.
 // Ghi nhớ chữ + cài đặt của từng file trong voice-meta.json: chạy lại chỉ gen chương đã đổi (--force: gen lại hết,
 // --dry-run: chỉ liệt kê việc sẽ làm). File đã có mà chưa có meta (gen từ bản cũ) thì giữ nguyên.
@@ -15,6 +16,7 @@ import path from "node:path";
 import {epPaths, ROOT, CHANNEL, introText, bridgeLines} from "./lib/paths.mjs";
 import {voiceHash, readVoiceMeta, writeVoiceMeta} from "./lib/voice.mjs";
 import {boMoc} from "./lib/moc-am.mjs";
+import {LOI_DAN} from "./lib/loi-dan.mjs";
 
 const API = "https://api.genmax.io";
 const POLL_EVERY_MS = 4000;
@@ -123,6 +125,10 @@ for (const f of files) {
   if (only && !only.includes(n)) continue;
   // mốc hiệu ứng [tên giây] không đọc (scripts/lib/moc-am.mjs)
   jobs.push({name: f.replace(".tts.txt", ".mp3"), text: boMoc(await readFile(path.join(dir, f), "utf8"))});
+}
+if (!isChannel) {
+  const loiDan = await readFile(path.join(dir, `${LOI_DAN}.tts.txt`), "utf8").catch(() => null);
+  if (loiDan) jobs.push({name: `${LOI_DAN}.mp3`, text: boMoc(loiDan)});
 }
 // Lời chuyển phần: vài giây mỗi câu, cùng giọng và tốc độ với tập. --only chỉ lọc chương, lời chuyển vẫn theo hash.
 if (!isChannel) for (const b of bridgeLines(savedJson.parts?.length ?? 0)) jobs.push({name: `${b.name}.mp3`, text: b.text});

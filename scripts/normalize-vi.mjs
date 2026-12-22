@@ -220,7 +220,7 @@ const main = (argv) => {
   let files = args;
   if (args.length === 1 && ID_RE.test(args[0])) {
     const {script} = epPaths(args[0]);
-    files = fs.readdirSync(script).filter((f) => /^ch\d+\.tts\.txt$/.test(f)).sort().map((f) => path.join(script, f));
+    files = fs.readdirSync(script).filter((f) => /^(ch\d+|loi-dan)\.tts\.txt$/.test(f)).sort().map((f) => path.join(script, f));
     if (!files.length) { console.error(`Không có chNN.tts.txt trong ${script}`); process.exit(1); }
   }
   let chars = 0, minutes = 0;

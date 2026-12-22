@@ -1,0 +1,75 @@
+{
+  "title": "Chương mười ba",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Hai cái kim nghe lời"
+    },
+    {
+      "title": "Thừa bốn chữ"
+    },
+    {
+      "title": "Thế này thì hay hơn"
+    },
+    {
+      "title": "Mực tím"
+    },
+    {
+      "title": "Lời khai viết rất hay"
+    },
+    {
+      "title": "Chữ xấu"
+    },
+    {
+      "title": "Sang tuần hỏi đài"
+    },
+    {
+      "title": "Nơi ngày nào cũng có người đứng nhìn"
+    },
+    {
+      "title": "Mười bảy chỗ sửa"
+    },
+    {
+      "title": "Bên kia có người thưa"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Cuốn tiểu thuyết tả đúng chi tiết *chưa ai từng công bố*"
+    },
+    {
+      "chapters": [
+        4,
+        7
+      ],
+      "hook": "Nhà văn khai rằng *vợ mình* mới là người viết"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Ông ta sửa văn cho tôi, sửa trúng *một chữ không được sửa*"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 5
+  },
+  "thumbText": "CHƯƠNG *MƯỜI BA*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Người về dự giỗ mình",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Họ tên"
+    },
+    {
+      "title": "Người phụ trách"
+    },
+    {
+      "title": "Ba hào tiền công"
+    },
+    {
+      "title": "Cái áo bông xanh"
+    },
+    {
+      "title": "Người mài dao"
+    },
+    {
+      "title": "Giấy thuê ghế"
+    },
+    {
+      "title": "Số bốn"
+    },
+    {
+      "title": "Câu hỏi bỏ sót"
+    },
+    {
+      "title": "Một trăm ba mươi hai phong bì"
+    },
+    {
+      "title": "Mài dao, mài kéo"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        2,
+        3
+      ],
+      "hook": "Cả làng đang cúng giỗ thì *người được cúng* bước vào"
+    },
+    {
+      "chapters": [
+        4,
+        5,
+        6
+      ],
+      "hook": "Mở mộ ra, người nằm dưới *đủ mười ngón chân*"
+    },
+    {
+      "chapters": [
+        7,
+        8
+      ],
+      "hook": "Đếm to đến mười, trong bao *chỉ có chín*"
+    },
+    {
+      "chapters": [
+        9,
+        10
+      ],
+      "hook": "*Một trăm ba mươi hai phong bì* chưa bóc"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 3
+  },
+  "thumbText": "Người về *dự giỗ mình*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

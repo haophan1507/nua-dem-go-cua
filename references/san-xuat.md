@@ -44,6 +44,8 @@ node scripts/gen-voice.mjs ld001              # gen phần còn lại (chỉ ch�
 
 **Chọn giọng mới**: gen cùng một đoạn 60 giây (có thoại, cảnh căng, vài từ Hán Việt như Tạ Miên, quỷ sai, sinh thần bát tự, Phong Đô) trên 2–3 giọng, nghe ở tốc độ thật. Chọn theo: tự nhiên → đọc đúng thanh điệu và tên → giá. Giọng hợp thể loại: trầm, rõ, hạ giọng được ở cảnh căng. Nam hay nữ theo ngôi "tôi" của truyện; giữ một giọng cho cả series. Truyện `ld` nặng không khí nghe vội thì thử `tempo` 1,0.
 
+**Lời dẫn đầu video** (series `pa`, quy định ở `edit-yeu-cau.md` mục Đoạn mở): có `script/loi-dan.tts.txt` thì `gen-voice` gen luôn `audio/loi-dan.mp3` (kể cả khi dùng `--only`), `render-canh` cả tập chèn sau màn hình miễn trừ và cộng vào mốc chương. Cần render bìa (`--only=thumb`) trước, hoặc đặt hình riêng ở `public/<mã>/loi-dan.mp4`. Bỏ một lần: `--khong-loi-dan`.
+
 **Câu chào kênh** (chỉ dùng khi `episode.json` có `"intro": true`; mặc định không chào ở giây 0):
 ```bash
 node scripts/gen-voice.mjs channel    # đọc name, introText trong channel/channel.json → channel/intro.mp3
@@ -88,6 +90,7 @@ Render lâu thì chạy nền. Cách vẽ (`--gl`) và số luồng (`--concurre
 Soát ảnh tĩnh cũng vậy (kiểm 2026-12-18): `xem-nhip` chạy `vulkan` hay vỡ ô vuông và lặp bóng người dù bản vẽ không sai. Thêm `--gl=angle` trước khi kết luận là lỗi hình.
 
 - Thêm luồng không nhanh hơn khi card đồ họa đã chạy hết sức. Trên Windows, chạy 4–10 luồng cho tốc độ như nhau, 20 luồng còn chậm đi một nửa.
+- Cảnh có `anhSang` render chậm hơn: cảnh mười người trong khung mất gấp khoảng 1,6 lần (đo 2026-12-21, ld002 cảnh 31, Mac, 90 khung từ 4,4 lên 7,1 giây). Cảnh ít người chưa đo.
 - Nén hình mặc định là x264 crf 18. `--encoder=hw` dùng bộ nén của card (NVENC hoặc VideoToolbox), chỉ nhanh hơn khoảng 8% nhưng file nặng gấp đôi ở `--bitrate=10M`.
 - TikTok (`tiktok-hoat-hinh.mjs`) nén bằng phần cứng: VideoToolbox trên Mac, NVENC trên Windows. `--encoder=sw` dùng x264, cả 3 phần ld001 mất khoảng 15 phút.
 - NVENC của ffmpeg 9.1 (bản winget) cần driver NVIDIA từ 610 trở lên. Driver cũ hơn thì báo "Driver does not support the required nvenc API version", khi đó dùng `--encoder=sw`. ffmpeg kèm Remotion vẫn chạy NVENC với driver cũ, nhưng thiếu bộ lọc `overlay`, `tpad` nên không dùng cho TikTok được (kiểm 2026-12-12, driver 596.71).

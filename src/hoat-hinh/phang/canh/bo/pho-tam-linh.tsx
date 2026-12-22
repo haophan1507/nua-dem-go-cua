@@ -431,7 +431,7 @@ const SanTruong: BoiCanh = {
 
 // ---------------------------------------------------------------- 10. bến xe khách
 const BEN_SAN = 830;
-const BenXe: BoiCanh = {
+const BenXe = (tuyen: [string, string], xeX = 1330): BoiCanh => ({
   ten: 'Bến xe khách tỉnh: mái tôn dài, xe khách đậu, ghế chờ, cột đèn, nền xi măng vạch vàng',
   trong: false, san: BEN_SAN,
   diem: {giua: [960, 1030], ghe: [350, 1000], xe: [1500, 1010]},
@@ -442,8 +442,8 @@ const BenXe: BoiCanh = {
       <Hcn x={-100} y={BEN_SAN} w={2120} h={320} f="#76736c" khongVien />
       <Ke d={`M -100 ${BEN_SAN} H 2020`} w={4} o={0.7} />
       {Array.from({length: 5}, (_, i) => <Hcn key={i} x={-60 + i * 420} y={BEN_SAN + 150} w={300} h={12} f={M.vang} khongVien o={0.8} />)}
-      <Dat x={1330} y={BEN_SAN + 100} s={1.4}><XeKhach mau={M.xanh} tuyen="HÀ NỘI" den /></Dat>
-      <Dat x={230} y={BEN_SAN + 50} s={1.0}><XeKhach mau={M.doToi} tuyen="NAM ĐỊNH" /></Dat>
+      <Dat x={xeX} y={BEN_SAN + 100} s={1.4}><XeKhach mau={M.xanh} tuyen={tuyen[0]} den /></Dat>
+      <Dat x={230} y={BEN_SAN + 50} s={1.0}><XeKhach mau={M.doToi} tuyen={tuyen[1]} /></Dat>
       <MaiBen x0={-100} x1={1250} y={BEN_SAN + 40} cao={640} />
       <Hcn x={500} y={BEN_SAN - 690} w={440} h={64} r={4} f={M.xanh} />
       <text x={720} y={BEN_SAN - 645} textAnchor="middle" fontFamily='"Helvetica Neue", Helvetica, Arial, sans-serif' fontWeight={800} fontSize={40} fill="#f4ead0" letterSpacing={3}>BẾN XE</text>
@@ -464,7 +464,7 @@ const BenXe: BoiCanh = {
       <Dat x={1860} y={1134} s={1.2}><GheNhua mau="#2f6a74" lat /></Dat>
     </g>
   ),
-};
+});
 
 export const BO_PHO_TAM_LINH: Record<string, BoiCanh> = {
   'pho-tran': PhoTran,
@@ -476,5 +476,6 @@ export const BO_PHO_TAM_LINH: Record<string, BoiCanh> = {
   'quan-nuoc': QuanNuoc,
   'hanh-lang-chung-cu': HanhLangChungCu,
   'san-truong': SanTruong,
-  'ben-xe': BenXe,
+  'ben-xe': BenXe(['HÀ NỘI', 'NAM ĐỊNH']),
+  'ben-xe-huyen': BenXe(['TỈNH', 'HUYỆN'], 1240),
 };

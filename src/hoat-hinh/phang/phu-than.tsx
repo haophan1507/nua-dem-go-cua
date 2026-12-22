@@ -7,13 +7,14 @@ import type {HinhHoc} from './ao';
 import type {KieuPhuThan, VaiPhang} from './vai';
 import {VIEN} from './toc';
 
-export const PHU_THAN: KieuPhuThan[] = ['tuiCheo', 'balo', 'dongHo', 'vongTay', 'khanQuang', 'thatLung', 'dayChuyen', 'theDeo', 'bangTang', 'huyHieu'];
+export const PHU_THAN: KieuPhuThan[] = ['tuiCheo', 'balo', 'dongHo', 'vongTay', 'khanQuang', 'thatLung', 'dayChuyen', 'theDeo', 'bangTang', 'huyHieu', 'ongTay', 'chumChia', 'chumChiaBoc', 'vaKhuyu', 'chiaDeoCo', 'congTay', 'chuTho', 'butTui'];
 
 export type LopPhu = {sau?: React.ReactNode; trong?: React.ReactNode; tren?: React.ReactNode};
 
 const MAC_DINH: Record<KieuPhuThan, string> = {
   tuiCheo: '#6b4a2f', balo: '#3f5a7a', dongHo: '#d6d6dc', vongTay: '#d9b43a', khanQuang: '#b83a3a',
   thatLung: '#3a2a20', dayChuyen: '#d9b43a', theDeo: '#2f6fa8', bangTang: '#161616', huyHieu: '#d9b43a',
+  ongTay: '#4f78a8', chumChia: '#b9a05a', chumChiaBoc: '#4f78a8', vaKhuyu: '#c98a4a', chiaDeoCo: '#c9923a', congTay: '#b9bcc2', chuTho: '#d9b43a', butTui: '#b9bcc2',
 };
 
 export const phuThanLop = (vai: VaiPhang, g: HinhHoc): LopPhu => {
@@ -70,6 +71,30 @@ export const phuThanLop = (vai: VaiPhang, g: HinhHoc): LopPhu => {
         );
         break;
       }
+      case 'chumChia':
+      case 'chumChiaBoc': {
+        // vòng sắt móc ở hông phải màn hình, bốn chiếc chìa xòe; bản bọc: túm vải che thân, chỉ thò đầu chìa
+        const x0 = hw - 12, y0 = bY - 20;
+        tren.push(
+          <g key={k} transform={`translate(${x0} ${y0})`}>
+            {[-34, -12, 12, 34].map((goc, i) => (
+              <g key={goc} transform={`translate(0 14) rotate(${goc})`}>
+                <path d="M 0 6 V 40 M 0 32 H 8 M 0 40 H 8" stroke={VIEN} strokeWidth={9} strokeLinecap="round" fill="none" />
+                <path d="M 0 6 V 40 M 0 32 H 8 M 0 40 H 8" stroke={i % 2 ? '#c9a24a' : '#b9bcc2'} strokeWidth={4.5} strokeLinecap="round" fill="none" />
+              </g>
+            ))}
+            {k === 'chumChiaBoc' ? (
+              <g>
+                <path d="M -13 8 Q 0 0 13 8 L 24 34 Q 0 46 -24 34 Z" fill={MAC_DINH.chumChiaBoc} stroke={VIEN} strokeWidth={4.5} strokeLinejoin="round" />
+                <path d="M -17 30 Q 0 38 17 30" fill="none" stroke="#dfe7ef" strokeWidth={2.2} strokeDasharray="5 4" />
+              </g>
+            ) : null}
+            <circle cx={0} cy={6} r={11} fill="none" stroke={VIEN} strokeWidth={8} />
+            <circle cx={0} cy={6} r={11} fill="none" stroke="#b9bcc2" strokeWidth={3.5} />
+          </g>,
+        );
+        break;
+      }
       case 'thatLung': {
         trong.push(
           <g key={k}>
@@ -86,6 +111,36 @@ export const phuThanLop = (vai: VaiPhang, g: HinhHoc): LopPhu => {
             <path d={`M -26 ${sY + 8} Q 0 ${sY + 58} 26 ${sY + 8}`} fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" />
             <path d={`M -26 ${sY + 8} Q 0 ${sY + 58} 26 ${sY + 8}`} fill="none" stroke={m} strokeWidth={2.5} strokeLinecap="round" />
             <circle cx={0} cy={sY + 44} r={7} fill={m} stroke={VIEN} strokeWidth={3} />
+          </g>,
+        );
+        break;
+      }
+      case 'chuTho': {
+        // hoa văn tròn thêu vàng trên áo thọ, thấy cả trước lẫn sau lưng
+        const c = MAC_DINH.chuTho;
+        trong.push(
+          <g key={k} fill="none" stroke={c} strokeLinecap="round">
+            {[[0, sY + 34], [-22, sY + 74], [22, sY + 74], [0, sY + 114]].map(([x, y]) => (
+              <g key={`${x}${y}`}><circle cx={x} cy={y} r={13} strokeWidth={2.6} /><path d={`M ${x - 7} ${y - 5} h 14 M ${x} ${y - 9} v 18 M ${x - 7} ${y} h 14 M ${x - 5} ${y + 5} h 10`} strokeWidth={2} /></g>
+            ))}
+          </g>,
+        );
+        break;
+      }
+      case 'butTui': {
+        trong.push(<g key={k}><path d={`M 14 ${sY + 40} H 34 V ${sY + 58} H 14 Z`} fill="none" stroke={VIEN} strokeWidth={2.5} /><path d={`M 24 ${sY + 30} V ${sY + 48}`} stroke={VIEN} strokeWidth={8} strokeLinecap="round" /><path d={`M 24 ${sY + 30} V ${sY + 48}`} stroke={MAC_DINH.butTui} strokeWidth={4} strokeLinecap="round" /></g>);
+        break;
+      }
+      case 'chiaDeoCo': {
+        const d = `M -24 ${sY + 6} Q -14 ${sY + 30} 0 ${sY + 36} Q 14 ${sY + 30} 24 ${sY + 6}`;
+        tren.push(
+          <g key={k}>
+            <path d={d} fill="none" stroke="#7a2d2d" strokeWidth={3} strokeLinecap="round" />
+            {[[VIEN, 11], [MAC_DINH.chiaDeoCo, 5.5]].map(([c, w]) => (
+              <g key={c} transform={`translate(0 ${sY + 43})`} fill="none" stroke={c as string} strokeWidth={w as number} strokeLinecap="round">
+                <circle cx={0} cy={0} r={7} /><path d="M 0 8 V 30 M 0 22 H 8 M 0 30 H 8" />
+              </g>
+            ))}
           </g>,
         );
         break;
@@ -138,6 +193,24 @@ export const PhuTay: React.FC<{vai: VaiPhang; ben: 1 | -1; La: number; rong: boo
           <rect x={-14} y={wy} width={28} height={9} rx={3} fill="#3a2f28" stroke={VIEN} strokeWidth={3} />
           <circle cx={0} cy={wy + 4.5} r={9} fill="#e8e6dc" stroke={VIEN} strokeWidth={3} />
           <path d={`M 0 ${wy + 4.5} L 0 ${wy - 0.5} M 0 ${wy + 4.5} L 4 ${wy + 6.5}`} stroke={VIEN} strokeWidth={2} strokeLinecap="round" />
+        </g>
+      ) : null}
+      {ds.includes('ongTay') && !rong ? (
+        <g>
+          <path d={`M -17 ${wy - 34} L 17 ${wy - 34} L 15 ${wy + 12} L -15 ${wy + 12} Z`} fill={MAC_DINH.ongTay} stroke={VIEN} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M -11 ${wy - 27} H 11 M -10 ${wy + 5} H 10`} stroke={VIEN} strokeWidth={2} opacity={0.5} strokeLinecap="round" />
+        </g>
+      ) : null}
+      {ds.includes('congTay') ? (
+        <g>
+          {[[VIEN, 11], [MAC_DINH.congTay, 5.5]].map(([c, w]) => <path key={c} d={`M -14 ${wy + 6} H 14`} stroke={c as string} strokeWidth={w as number} strokeLinecap="round" />)}
+          {[0, 1, 2].map((i) => <ellipse key={i} cx={-ben * (18 + i * 9)} cy={wy + 9 + i * 5} rx={6} ry={4} fill="none" stroke={i % 2 ? '#8a8d94' : VIEN} strokeWidth={3} />)}
+        </g>
+      ) : null}
+      {ben === -1 && ds.includes('vaKhuyu') ? (
+        <g>
+          <rect x={-10} y={La * 0.42} width={20} height={20} rx={4} fill={MAC_DINH.vaKhuyu} stroke={VIEN} strokeWidth={2.5} />
+          <rect x={-7} y={La * 0.42 + 3} width={14} height={14} rx={2} fill="none" stroke="#f3e4c8" strokeWidth={1.8} strokeDasharray="3 3" />
         </g>
       ) : null}
       {ben === 1 && ds.includes('vongTay') && !rong ? (

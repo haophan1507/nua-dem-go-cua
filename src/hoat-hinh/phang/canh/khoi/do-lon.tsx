@@ -12,6 +12,8 @@ import {LuHuong} from './le';
 import {CotDien} from './lang';
 import {Gieng, Rom} from './lang';
 import {DO_LON_2, type DoLon2} from './do-lon-2';
+import {CauDoi, GachLat, HangVoChai, LoKhoai, TiViCu, TuGuiDo} from './pha-an-2';
+import {AoThoTreo, CuaThen, NapTrenNgua, QuanTaiMo, XeHomDen} from './pha-an';
 
 // Một nan tre có viền: nét tối dày dưới, nét sáng mảnh trên
 const Nan: React.FC<{d: string; w?: number}> = ({d, w = 7}) => (
@@ -369,6 +371,20 @@ const DO_LON_BOC = {
   cotDienGo: {C: () => <CotDien h={640} den={false} />, nhan: 'cột điện gỗ', rong: 150, cao: 640, nhom: 'ngoai'},
   giengKhoi: {C: () => <Gieng gau={false} />, nhan: 'giếng khơi (không gàu)', rong: 250, cao: 320, nhom: 'ngoai'},
   dongRom: {C: () => <Rom w={340} />, nhan: 'đống rơm', rong: 340, cao: 330, nhom: 'ngoai'},
-} satisfies Record<string, DoLon>;
+  // series Tiếng Gõ Nửa Đêm
+  xeHomDen: {C: () => <XeHomDen />, nhan: 'xe hòm đen đuôi dài (đầu xe sang phải)', rong: 910, cao: 226, nhom: 'pha-an'},
+  quanTaiMo: {C: () => <QuanTaiMo />, nhan: 'quan tài chưa đậy nắp', rong: 630, cao: 196, nhom: 'pha-an'},
+  napTrenNgua: {C: () => <NapTrenNgua />, nhan: 'nắp quan tài trên ngựa gỗ, sáu đinh mồi', rong: 620, cao: 200, nhom: 'pha-an'},
+  aoThoTreo: {C: () => <AoThoTreo />, nhan: 'áo thọ gấm đen treo móc', rong: 190, cao: 330, treo: true, nhom: 'pha-an'},
+  cuaThen: {C: () => <CuaThen />, nhan: 'cửa cài then, khe sáng liền', rong: 300, cao: 524, nhom: 'pha-an'},
+  cuaThenChuaNap: {C: () => <CuaThen napChai={false} />, nhan: 'cửa cài then, chưa treo nắp chai', rong: 300, cao: 524, nhom: 'pha-an'},
+  tiViCu: {C: () => <TiViCu />, nhan: 'ti vi cũ trên xe đẩy (đang bật)', rong: 330, cao: 560, nhom: 'pha-an-2'},
+  tuGuiDo: {C: () => <TuGuiDo />, nhan: 'dãy tủ gửi đồ bến xe', rong: 620, cao: 450, nhom: 'pha-an-2'},
+  hangVoChai: {C: () => <HangVoChai />, nhan: 'hàng vỏ chai xếp theo màu', rong: 560, cao: 130, nhom: 'pha-an-2'},
+  loKhoai: {C: () => <LoKhoai />, nhan: 'lò khoai nướng', rong: 230, cao: 330, nhom: 'pha-an-2'},
+  gachLat: {C: () => <GachLat />, nhan: 'viên gạch nền nhấc lên', rong: 340, cao: 130, nhom: 'pha-an-2'},
+  cauDoi: {C: () => <CauDoi />, nhan: 'đôi câu đối chữ hiếu', rong: 560, cao: 400, treo: true, nhom: 'pha-an-2'},
+  cuaThenBong: {C: () => <CuaThen bong />, nhan: 'cửa cài then, khe sáng đứt ba khúc', rong: 300, cao: 524, nhom: 'pha-an'},
+} satisfies Record<string, DoLon & {nhom?: string}>;
 export const DO_LON_TAT_CA = {...DO_LON, ...DO_LON_BOC, ...DO_LON_2} as Record<string, DoLon | DoLon2>;
 export type TenDoLon = keyof typeof DO_LON | keyof typeof DO_LON_BOC | keyof typeof DO_LON_2;

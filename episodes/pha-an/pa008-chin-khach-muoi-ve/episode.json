@@ -1,0 +1,75 @@
+{
+  "title": "Chín khách, mười vé",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Bến Thạch Kiều"
+    },
+    {
+      "title": "Cửa Chợ"
+    },
+    {
+      "title": "Bệnh Viện"
+    },
+    {
+      "title": "Cầu Đôi"
+    },
+    {
+      "title": "Cây Gạo"
+    },
+    {
+      "title": "Trạm Bơm"
+    },
+    {
+      "title": "Đồi Chè"
+    },
+    {
+      "title": "Xưởng Sứ"
+    },
+    {
+      "title": "Về Thạch Kiều"
+    },
+    {
+      "title": "Hành lang tầng một"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Chuyến xe cuối chở chín khách, tập vé lại bị xé *đủ mười*"
+    },
+    {
+      "chapters": [
+        4,
+        7
+      ],
+      "hook": "Tấm vé thứ mười bấm vào *một bến không còn nữa*"
+    },
+    {
+      "chapters": [
+        8,
+        10
+      ],
+      "hook": "Xe đã trống, vậy mà *có người kéo chuông* xin xuống"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 8
+  },
+  "thumbText": "CHÍN KHÁCH, *MƯỜI VÉ*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

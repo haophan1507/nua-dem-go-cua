@@ -1,0 +1,85 @@
+{
+  "title": "Người khóc thuê",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.2
+  },
+  "chapters": [
+    {
+      "title": "Mười hai quả trứng"
+    },
+    {
+      "title": "Tiếng gõ ống"
+    },
+    {
+      "title": "Tên gì, quê đâu"
+    },
+    {
+      "title": "Nằm xuống trước"
+    },
+    {
+      "title": "Tên cho mượn"
+    },
+    {
+      "title": "Ba bát mì chịu"
+    },
+    {
+      "title": "Đêm rằm"
+    },
+    {
+      "title": "Cái túi vải"
+    },
+    {
+      "title": "Gõ đến khi nào cậu lên"
+    },
+    {
+      "title": "Dạ"
+    },
+    {
+      "title": "Đúng một cái tên"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        3
+      ],
+      "hook": "Mẹ khóc con ở miệng lò, mà gọi con bằng *bảy cái tên*"
+    },
+    {
+      "chapters": [
+        4,
+        6
+      ],
+      "hook": "Người vừa nằm xuống ở mỏ *đã mất từ mười lăm năm trước*"
+    },
+    {
+      "chapters": [
+        7,
+        9
+      ],
+      "hook": "Hai cái mỏ, hai người con, *cùng một bà mẹ khóc*"
+    },
+    {
+      "chapters": [
+        10,
+        11
+      ],
+      "hook": "Trong lò tối, chỉ còn *một người gọi và một người dạ*"
+    }
+  ],
+  "series": {
+    "name": "Tiếng Gõ Nửa Đêm",
+    "no": 2
+  },
+  "thumbText": "NGƯỜI *KHÓC THUÊ*",
+  "thumbTag": "Phá án",
+  "thumbCode": "",
+  "introSec": 0
+}

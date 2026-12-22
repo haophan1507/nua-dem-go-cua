@@ -7,6 +7,7 @@ import {NguoiPhang} from '../hoat-hinh/phang/NguoiPhang';
 import {DoCode} from '../hoat-hinh/phang/do-code';
 import {NenCode} from '../hoat-hinh/phang/canh/NenCode';
 import {BangMau} from '../hoat-hinh/phang/canh/mau';
+import './pa001/phang/vai-pa001'; // khai vai pa001-* vào DOAN
 import './ld002/phang/vai-ld002'; // khai vai ld002-* vào DOAN
 import './ld003/phang/vai-ld003'; // khai vai ld003-* vào DOAN
 import {viTriTay} from '../hoat-hinh/phang/NguoiPhang';

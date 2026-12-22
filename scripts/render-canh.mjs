@@ -4,7 +4,8 @@
 // và ghép audio cắt đúng đoạn, ra out/<mã>/hoat-hinh[-<từ>-<đến>].mp4. Cảnh đã có clip thì bỏ qua (--lai: render lại).
 // Render cả tập (không --canh) thì chèn màn hình miễn trừ ở đầu: file cố định public/brand/mien-tru.mp4 (scripts/mien-tru.mjs, thiếu thì tự xuất)
 // và ghi lại chapters.txt cộng thêm độ dài màn hình đó; tắt bằng "mienTru": false trong episode.json hoặc --khong-mien-tru.
-// Bản từng đoạn (--canh, nguồn của TikTok) không có màn hình này.
+// Tập có script/loi-dan.tts.txt thì chèn thêm lời dẫn sau màn hình miễn trừ (scripts/lib/loi-dan.mjs); bỏ bằng --khong-loi-dan.
+// Bản từng đoạn (--canh, nguồn của TikTok) không có hai phần này.
 // Mốc cảnh lấy từ public/<mã>/cau.json (scripts/moc-cau.mjs). Audio mặc định: public/<mã>/tron.wav (tron-am), rồi giong.wav (moc-cau --giong-that), rồi giong-tam.wav.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,6 +14,7 @@ import {spawnSync} from 'node:child_process';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
 import {epPaths, CHANNEL} from './lib/paths.mjs';
+import {timLoiDan, dungLoiDan} from './lib/loi-dan.mjs';
 import {GL_MAC_DINH, LUONG_MAC_DINH} from './lib/may.mjs';
 
 const args = process.argv.slice(2);
@@ -21,6 +23,7 @@ const opt = Object.fromEntries(args.filter((a) => a.startsWith('--')).map((a) =>
 if (!ma) { console.error('Cách dùng: node scripts/render-canh.mjs <mã> [--canh=1-7] [--giong=ld001/giong-tam.wav] [--lai]'); process.exit(1); }
 // audio: bản đã trộn hiệu ứng (tron-am) > giọng thật (moc-cau --giong-that) > giọng tạm
 const giong = opt.giong ?? [`${ma}/tron.wav`, `${ma}/giong.wav`, `${ma}/giong-tam.wav`].find((f) => fs.existsSync(path.join('public', f)));
+const loiDan = opt.canh || 'khong-loi-dan' in opt ? null : timLoiDan(epPaths(ma));
 const ra = path.join('out', ma, 'canh');
 fs.mkdirSync(ra, {recursive: true});
 
@@ -84,30 +87,39 @@ if (coMienTru) {
   console.log(`màn hình miễn trừ: ${mienTru.toFixed(2)} giây`);
 }
 
+// lời dẫn: clip có tiếng, đứng giữa màn hình miễn trừ và truyện
+const fileLoiDan = path.join(ra, 'loi-dan.mp4');
+const daiLoiDan = loiDan ? dungLoiDan(loiDan, {ra: fileLoiDan, fps, tempo: ep.voice?.tempo ?? 1}) : 0;
+if (loiDan) console.log(`lời dẫn: ${daiLoiDan.toFixed(2)} giây, hình ${loiDan.hinh}`);
+const dauPhim = mienTru + daiLoiDan;
+
 // nối và ghép audio
 const danhSach = path.join(ra, 'noi.txt');
-fs.writeFileSync(danhSach, [...(coMienTru ? ['mien-tru.mp4'] : []), ...ds.map(({id}) => `canh-${String(id).padStart(2, '0')}.mp4`)].map((f) => `file '${f}'`).join('\n'));
+fs.writeFileSync(danhSach, [...(coMienTru ? ['mien-tru.mp4'] : []), ...(loiDan ? ['loi-dan.mp4'] : []), ...ds.map(({id}) => `canh-${String(id).padStart(2, '0')}.mp4`)].map((f) => `file '${f}'`).join('\n'));
 const dai = ds.reduce((a, d) => a + d.comp.durationInFrames, 0) / fps;
 const ten = opt.canh ? `hoat-hinh-${ds[0].id}-${ds.at(-1).id}.mp4` : 'hoat-hinh.mp4';
 const out = path.join('out', ma, ten);
-// có màn hình miễn trừ: audio = tiếng gõ (đệm im lặng cho đủ độ dài màn hình) nối với giọng kể
-const am = coMienTru
-  ? ['-i', fileMienTru, '-filter_complex',
-    `[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${mienTru},apad=whole_dur=${mienTru}[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];[a0][a1]concat=n=2:v=0:a=1[a]`,
+// audio = tiếng gõ của màn hình miễn trừ, lời dẫn (mỗi đoạn đệm im lặng cho đủ độ dài hình), rồi giọng kể
+const doanDau = [...(coMienTru ? [[fileMienTru, mienTru]] : []), ...(loiDan ? [[fileLoiDan, daiLoiDan]] : [])];
+const chuan = 'aresample=48000,aformat=channel_layouts=stereo';
+const am = doanDau.length
+  ? [...doanDau.flatMap(([f]) => ['-i', f]), '-filter_complex',
+    [...doanDau.map(([, d], i) => `[${i + 2}:a]${chuan},atrim=0:${d},apad=whole_dur=${d}[d${i}]`), `[1:a]${chuan}[k]`,
+      `${doanDau.map((_, i) => `[d${i}]`).join('')}[k]concat=n=${doanDau.length + 1}:v=0:a=1[a]`].join(';'),
     '-map', '0:v', '-map', '[a]']
   : ['-map', '0:v', '-map', '1:a'];
 const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', danhSach, '-ss', String(batDau / fps), '-t', String(dai), '-i', path.join('public', giong),
   ...am, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], {stdio: 'inherit'});
 if (r.status !== 0) process.exit(r.status ?? 1);
-console.log(`đã ghi ${out} (${((dai + mienTru) / 60).toFixed(1)} phút, ${cau.length} câu trong cau.json)`);
+console.log(`đã ghi ${out} (${((dai + dauPhim) / 60).toFixed(1)} phút, ${cau.length} câu trong cau.json)`);
 // mốc chương cho mô tả YouTube: giây câu đầu mỗi chương trong cau.json (đúng dòng thời gian của bản hoạt hình),
-// cộng độ dài màn hình miễn trừ; tên chương lấy từ episode.json. Ghi đè chapters.txt của build-audio (mốc audio cũ).
-if (coMienTru && ep.chapters?.length) {
+// cộng độ dài màn hình miễn trừ và lời dẫn; tên chương lấy từ episode.json. Ghi đè chapters.txt của build-audio (mốc audio cũ).
+if ((coMienTru || loiDan) && ep.chapters?.length) {
   const dau = {};
   for (const c of cau) if (!(c.ch in dau)) dau[c.ch] = c.start;
   const ts = (s) => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = String(s % 60).padStart(2, '0');
     return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${String(m).padStart(2, '0')}:${x}`; };
   fs.mkdirSync(E.out, {recursive: true});
-  fs.writeFileSync(path.join(E.out, 'chapters.txt'), ep.chapters.map((c, i) => `${ts(i === 0 ? 0 : (dau[i + 1] ?? c.startSec) + mienTru)} ${c.title}`).join('\n') + '\n');
-  console.log(`mốc chương (đã cộng ${mienTru.toFixed(1)} giây miễn trừ): ${path.join(E.out, 'chapters.txt')}`);
+  fs.writeFileSync(path.join(E.out, 'chapters.txt'), [...(loiDan ? ['00:00 Lời dẫn'] : []), ...ep.chapters.map((c, i) => `${ts(i === 0 && !loiDan ? 0 : (dau[i + 1] ?? c.startSec) + dauPhim)} ${c.title}`)].join('\n') + '\n');
+  console.log(`mốc chương (đã cộng ${dauPhim.toFixed(1)} giây đầu phim): ${path.join(E.out, 'chapters.txt')}`);
 }

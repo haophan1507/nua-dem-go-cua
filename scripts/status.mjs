@@ -8,6 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {ROOT, GENRES, ID_RE, epPaths, channelConfig, channelName, bridgeLines} from './lib/paths.mjs';
 import {kiemTieuDe, tachTieuDe} from './lib/tieu-de.mjs';
+import {tinhTrangSoat} from './lib/cho-gen.mjs';
 import {report, WORDS_PER_MIN} from './normalize-vi.mjs';
 
 const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
@@ -137,8 +138,11 @@ export function status(arg) {
 
   // 4. Soát TTS: không còn chữ số hay ngoặc (normalize-vi báo thêm tên ngoại, câu dài để người xem)
   const dirty = [...chs, ...loiDan].filter((f) => { const r = report(read(path.join(E.script, f)) ?? ''); return r.digits.length || r.brackets.length || r.sensitive.length; });
-  step('Soát TTS', chs.length ? pct(chs.length + loiDan.length - dirty.length, chs.length + loiDan.length) : 'todo',
-    chs.length ? (dirty.length ? `còn chữ số, ngoặc hoặc từ nhạy cảm: ${dirty.join(', ')} (chạy normalize-vi.mjs)` : 'không còn chữ số, ngoặc; tên ngoại và câu dài do bạn soát') : 'chưa có chương');
+  // Bước 4 chỉ xong khi chữ đã sạch và soát trước giọng là "miễn" hoặc "sạch".
+  const soat = chs.length ? tinhTrangSoat(E, ep) : null;
+  const chuSach = chs.length ? pct(chs.length + loiDan.length - dirty.length, chs.length + loiDan.length) : 'todo';
+  const chuNote = dirty.length ? `còn chữ số, ngoặc hoặc từ nhạy cảm: ${dirty.join(', ')} (chạy normalize-vi.mjs)` : 'không còn chữ số, ngoặc; tên ngoại và câu dài do bạn soát';
+  step('Soát TTS', chuSach === 'done' && !soat.duoc ? 'partial' : chuSach, soat ? `${chuNote}; ${soat.ghiChu}` : 'chưa có chương');
 
   // 5. Giọng: mỗi chNN.tts.txt có chNN.mp3 mới hơn
   const ttsFiles = chs;
@@ -212,7 +216,7 @@ export function status(arg) {
   }
   const syncNote = syncNotes.length ? `lệch đồng bộ: ${syncNotes.join(', ')}` : '';
   const detail7 = [missing7.length ? `thiếu: ${missing7.join(', ')}` : '', lengthNote, coverNote, syncNote].filter(Boolean).join('; ');
-  step('Dựng, render', missing7.length === 0 ? 'done' : ep || tiktoks || audioBuilt ? 'partial' : 'todo', detail7);
+  step('Dựng, render', missing7.length === 0 ? 'done' : ep || tiktoks ? 'partial' : 'todo', detail7);
 
   const next = steps.find((s) => s.state !== 'done');
   return {id: E.id, name: E.name, current: next ? next.n : null, currentName: next?.name ?? 'đã xong cả 6 bước', posted: /đã đăng YouTube/.test(tap ?? ''), steps};

@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {ROOT, CHANNEL, GENRES, epPaths, tepKichBan, channelName} from './lib/paths.mjs';
+import {ROOT, CHANNEL, GENRES, epPaths, tepSoat, channelName} from './lib/paths.mjs';
 import {vanTay, bangTen, bangSo, timTuRuiRo, tuTieuDeTrongChuong, docSoat} from './lib/soat.mjs';
 import {kiemTieuDe, tachTieuDe} from './lib/tieu-de.mjs';
 
@@ -136,7 +136,7 @@ const main = (args) => {
   const chot = args.includes('--chot');
   const E = epPaths(args.find((a) => !a.startsWith('--')));
 
-  const tep = tepKichBan(E.script).map(({ten, noiDung}) => ({f: ten, text: noiDung}));
+  const tep = tepSoat(E.script);
   const chuong = tep.filter((t) => t.f.startsWith('ch'));
   if (!chuong.length) throw new Error(`${E.name}: chưa có chương nào trong script/, chưa soát được`);
   const tenDanY = docBangTen(doc(path.join(E.dir, 'outline.md')) ?? '');

@@ -2,6 +2,9 @@
 // Gen giọng hàng loạt qua API GenMax (https://genmax.io/docs).
 // Dùng: node scripts/gen-voice.mjs ld001|channel [--only 1,3] [--force] [--dry-run]
 //        [--speed 1.2] [--voice <voice_id>] [--provider minimax|elevenlabs|capcut] [--model <model_id>] [--lang Vietnamese]
+//        [--bo-qua-soat]
+// Chốt chặn: tập chưa soát sạch (soat.md, references/soat-truoc-giong.md) thì không gen, để khỏi tốn credit cho kịch bản
+// còn lỗi. Bỏ qua khi: "channel", episode.json có "soat": "mien", hoặc --bo-qua-soat. --dry-run chỉ cảnh báo rồi liệt kê tiếp.
 // Cài đặt giọng lấy theo thứ tự: tham số dòng lệnh > "voice" trong episode.json (với "channel": trong channel/channel.json)
 //   > VOICE_ID trong .env và mặc định (minimax, speech-2.8-hd, tốc độ 1.0).
 // Tập (ld001): đọc episodes/<tập>/script/chNN.tts.txt, ghi episodes/<tập>/audio/chNN.mp3.
@@ -17,6 +20,7 @@ import {epPaths, ROOT, CHANNEL, introText, bridgeLines} from "./lib/paths.mjs";
 import {voiceHash, readVoiceMeta, writeVoiceMeta} from "./lib/voice.mjs";
 import {boMoc} from "./lib/moc-am.mjs";
 import {LOI_DAN} from "./lib/loi-dan.mjs";
+import {tinhTrangSoat} from "./lib/cho-gen.mjs";
 
 const API = "https://api.genmax.io";
 const POLL_EVERY_MS = 4000;
@@ -30,11 +34,19 @@ const opt = (name) => { const i = args.indexOf(`--${name}`); return i >= 0 ? arg
 const force = args.includes("--force");
 const dryRun = args.includes("--dry-run");
 const only = opt("only")?.split(",").map(Number);
-if (!tap) { console.error("Dùng: node scripts/gen-voice.mjs <ld001|channel> [--speed 1.2] [--only 1,3] [--force] [--dry-run]"); process.exit(1); }
+if (!tap) { console.error("Dùng: node scripts/gen-voice.mjs <ld001|channel> [--speed 1.2] [--only 1,3] [--force] [--dry-run] [--bo-qua-soat]"); process.exit(1); }
 
 const isChannel = tap === "channel";
 const E = isChannel ? null : epPaths(tap);
 const savedJson = JSON.parse(await readFile(isChannel ? path.join(CHANNEL, "channel.json") : E.json, "utf8").catch(() => "{}"));
+// Chốt chặn phải đứng trước mọi lời gọi API.
+if (!isChannel && !args.includes("--bo-qua-soat")) {
+  const {duoc, lyDo} = tinhTrangSoat(E, savedJson);
+  if (!duoc) {
+    console.error(`Chưa gen giọng: ${lyDo}. Chạy bước soát (references/soat-truoc-giong.md) hoặc thêm --bo-qua-soat.`);
+    if (!dryRun) process.exit(1);
+  }
+}
 const saved = savedJson.voice ?? {};
 
 const provider = opt("provider") ?? saved.provider ?? "minimax";

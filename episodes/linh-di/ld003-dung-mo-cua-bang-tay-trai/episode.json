@@ -1,6 +1,7 @@
 {
   "title": "Đừng mở cửa bằng tay trái",
   "kieu": "hoat-hinh",
+  "soat": "mien",
   "voice": {
     "provider": "minimax",
     "model": "speech-2.8-hd",

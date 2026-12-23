@@ -51,6 +51,9 @@ export const tepKichBan = (scriptDir) => {
   return [...dan, ...chuong].map((ten) => ({ten, noiDung: fs.readFileSync(path.join(scriptDir, ten), 'utf8')}));
 };
 
+// Cùng danh sách ấy ở dạng {f, text} mà lib/soat.mjs nhận. Đây là chỗ đổi khuôn duy nhất.
+export const tepSoat = (scriptDir) => tepKichBan(scriptDir).map(({ten, noiDung}) => ({f: ten, text: noiDung}));
+
 export function epPaths(arg) {
   const id = arg?.match(ID_RE)?.[0];
   if (!id) throw new Error(`Cần mã tập dạng ld001 (2 chữ thể loại + số), nhận được: ${arg ?? '(trống)'}`);

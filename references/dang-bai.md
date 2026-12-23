@@ -4,23 +4,25 @@ Người dùng tự tải file video lên; Claude cài đặt và lên lịch tr
 
 ## 1. Tiêu đề YouTube
 
-Công thức (chốt 2026-12-09):
-- Truyện lẻ: `<TÊN TRUYỆN>: <câu móc> | <từ khóa thể loại>`
-- Series: `<TÊN TRUYỆN>: <câu móc> | <Tên Series> <n> | <từ khóa thể loại>`
+Khuôn (chốt 2026-12-23):
+- Truyện lẻ: `[<nhãn>] <TÊN TRUYỆN>: <câu móc>`
+- Series, từ tập 2: `[<nhãn>] <TÊN TRUYỆN>: <câu móc> | <Tên Series> <n>`
 
-Ví dụ: `NỬA CHIẾC KIỆU HOA: đơn đặt cô dâu giấy ghi đúng ngón út cong của tôi | Truyện linh dị` (86 ký tự).
+Ví dụ: `[Truyện linh dị] ĐỪNG MỞ CỬA BẰNG TAY TRÁI: mở tay trái là ra quán phở của người đã khuất` (89 ký tự).
 
 - `<TÊN TRUYỆN>` in hoa, 2–6 từ, trùng chữ bìa. Ưu tiên **nghịch lý hoặc đảo vai**: `ĐẠO SĨ GIẢ, ĐẠI SƯ THẬT`, `QUỶ GIẢ DẠNG THẦN TÀI`, `MA CÓ BẰNG TIẾN SĨ`. Quan sát 2026-12-01 trên cùng một kênh: tên nghịch lý 63–73k lượt, tên danh từ trơn 2 chữ (`GHÉP XÁC`, `TRẠI QUỶ`) 2–5k.
 - `<câu móc>` viết thường kiểu câu, ngôi "tôi", nêu luật cấm hoặc điềm lạ, không nêu kết: `hai vị thần tài cùng gõ cửa, ông nội dặn thế là mạng vong`.
-- `<từ khóa thể loại>` lấy từ `titleTag` trong `stories/genres.json`: `ld` "Truyện linh dị", `hm` "Truyện huyền môn", `pa` "Truyện phá án tâm linh". Đây là cụm người xem gõ khi tìm; các kênh cùng thể loại đều đặt cụm thể loại trong tiêu đề (`research/phan-tich-kenh.md`). Lượng tìm kiếm thật chưa đo (ước đoán).
-- **Không ghi tên kênh và số tập trong tiêu đề**: YouTube đã hiện tên kênh dưới mỗi video, thứ tự tập nằm ở danh sách phát. Tên kênh có mặt qua hashtag `#nuademgocua` (mục 3).
+- `<nhãn>` lấy từ `titleTag` trong `stories/genres.json`: `ld` "Truyện linh dị", `hm` "Truyện huyền môn", `pa` "Truyện phá án". Nhãn đứng đầu vì ở cột video đề xuất tiêu đề bị cắt sau khoảng 50 ký tự (ước đoán), đặt ở cuối thì người lướt không thấy. Sáu kênh cùng ngách đều đặt thể loại ở đầu, trong ngoặc vuông (quan sát 2026-12-23).
+- **Không ghi tên kênh trong tiêu đề**: YouTube đã hiện tên kênh dưới mỗi video. Tên kênh có mặt qua hashtag `#nuademgocua` (mục 3).
 - **Series**: tên series 2–4 chữ tiếng Việt dễ nhớ (series tên Hán Việt khó nhớ 25–39k lượt, quan sát 2026-12-01). Tập 1 không ghi series; từ tập 2 ghi `<Tên Series> <n>`. Mỗi tập vẫn có tên truyện riêng đứng đầu: tập series đánh số trung vị 29k, truyện lẻ 62k (cùng nguồn), nên mỗi tập phải tự đứng như một truyện lẻ.
-- Cả tiêu đề ≤ 100 ký tự (NFC). Phần trước `|` đầu tiên (tên + câu móc) ≤ 78 ký tự. Xung đột nằm trong ~45 ký tự đầu (điện thoại cắt tiêu đề).
+- **Độ dài** (đếm theo NFC): câu móc tối đa 45 ký tự, đích cả tiêu đề 90 ký tự, giới hạn cứng 100. Xung đột nằm ngay trong tên truyện và đầu câu móc, vì điện thoại cắt tiêu đề.
+- **Tập series vượt 100 ký tự** thì bỏ đuôi `| <Tên Series> <n>` khỏi tiêu đề; tên series và số tập đã có trên bìa và trong danh sách phát.
+- **Tập phá án**: tên truyện hoặc câu móc phải nói ra nghề hay năng lực lạ của nhân vật (ví dụ Khương Dực nghe được âm thanh cuối cùng của người đã khuất).
 - Từ khóa motif trong câu móc khi tự nhiên (âm hôn, quỷ, đạo sĩ, thiên sư, xem bói, bát tự).
 - **Đúng với truyện**: chữ trong tiêu đề phải có thật ở chương 1–2.
 - Không viết né từ khóa bằng dấu chấm (`Kinh D.ị`) trừ khi đăng bị hạn chế thật; chưa kiểm chứng tác dụng.
 
-**Mỗi tập một tiêu đề**, không A/B test. Ghi vào `dang-bai.md` của tập, mục "Tiêu đề YouTube" (đầu file, trong khối ```).
+**Mỗi tập một tiêu đề khi đăng**; được thử tiêu đề và bìa khác trên video đã đăng theo mục 8. Ghi vào `dang-bai.md` của tập, mục "Tiêu đề YouTube" (đầu file, trong khối ```).
 
 Khuôn tên truyện:
 - `<Vai giả>, <vai thật>`: Đạo sĩ giả, đại sư thật.
@@ -36,9 +38,9 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 |---|---|
 | Nền | Gần đen `#07070B`, hai ánh nền theo thể loại, vật trung tâm của truyện (`thumbVat`) thành bóng tối viền sáng màu nhấn sau cột chữ (`edit-yeu-cau.md` mục Ảnh bìa) |
 | Phải ~60% | Ảnh nhân vật (vẽ bằng code qua `thumbCode`) tràn mép phải, trên, dưới, nằm quanh (1.000, 300) |
-| Trái: nhãn | `thumbTag` (mặc định "Truyện linh dị" cho `ld`, "Huyền môn" cho `hm`, "Phá án" cho `pa`), chữ nhỏ giãn, chấm đỏ và xanh hai bên |
-| Trái: tên truyện | `thumbText`: in hoa, Oswald đậm, trắng, bóng đen; `*cụm*` tô màu nhấn của truyện (`thumbMau`, mặc định theo thể loại) (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 4 dòng) |
-| Trái: đáy | Logo + tên kênh |
+| Trái: nhãn | Thẻ nền màu đặc ngay trên tên truyện, chữ lấy từ `thumbTag`: "TRUYỆN AUDIO LINH DỊ" cho `ld`, "TRUYỆN AUDIO HUYỀN MÔN" cho `hm`, "TRUYỆN AUDIO PHÁ ÁN" cho `pa`. Tập series có thêm tên series và số tập cạnh nhãn |
+| Trái: tên truyện | `thumbText`: in hoa, Freeman, trắng, bóng đen; `*cụm*` tô màu nhấn của truyện (`thumbMau`, mặc định theo thể loại) (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 2 dòng) |
+| Góc trái trên | Logo + tên kênh, cỡ nhỏ |
 | Góc dưới phải | Thuộc ảnh; YouTube đặt nhãn thời lượng ở đây, không đặt chi tiết quan trọng |
 
 ### Ảnh nhân vật (vẽ bằng code)
@@ -49,6 +51,8 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 3. **Rõ ở cỡ nhỏ**: mặt nhân vật chính to, nằm quanh giữa phần ảnh; vật trung tâm thấy được trọn hình dạng.
 4. Bản YouTube chỉ thấy khoảng 560 px bên phải của khung (phần trái mờ dần dưới mép mực); đừng đặt thứ quan trọng sát mép trái.
 5. Không chữ trên ảnh.
+6. **Đáng sợ hơn dễ thương**: thứ ma quái hoặc vật trung tâm chiếm diện tích ít nhất bằng nhân vật chính (ước đoán, chưa có số).
+7. Không dùng má hồng, giọt mồ hôi, miệng gợn sóng cho nhân vật trên bìa; nỗi sợ thể hiện bằng mắt, bóng đổ và ánh sáng.
 
 
 ### Kiểm tra trước khi tải lên
@@ -102,7 +106,9 @@ Caption ghi vào `dang-bai.md` của tập, mục "Caption TikTok", mỗi phần
 
 **Short (chốt 2026-12-21)**: mỗi video đăng tối đa 2 Short, đăng sau khi bản đầy đủ đã công khai.
 
-Chưa chốt. Gợi ý ban đầu: mỗi ngày 1 tập YouTube cùng giờ (kênh trong mẫu đăng 1 tập/ngày), TikTok mỗi ngày một phần. Chọn nhịp giữ được ≥ 12 tuần; chỉnh giờ theo analytics. Truyện linh dị được nghe nhiều buổi tối (ước đoán): thử khung 19:00–22:00.
+**YouTube (chốt 2026-12-23)**: hai tập mỗi tuần, đăng thứ Tư và thứ Bảy, 19:00 giờ Việt Nam.
+
+**TikTok**: chặng này không đăng TikTok. Khi đăng lại, gợi ý ban đầu là mỗi ngày một phần.
 
 ## 6. Khai báo AI và nội dung hàng loạt (YouTube)
 
@@ -111,16 +117,29 @@ Chưa chốt. Gợi ý ban đầu: mỗi ngày 1 tập YouTube cùng giờ (kên
 
 ## 7. Trước khi bấm đăng
 
-- [ ] Tiêu đề dạng `<TÊN TRUYỆN>: <câu móc> | [<Tên Series> <n> | ]<từ khóa thể loại>`, ≤ 100 ký tự, khớp chương 1–2.
+- [ ] Tiêu đề dạng `[<nhãn>] <TÊN TRUYỆN>: <câu móc>`, series từ tập 2 thêm ` | <Tên Series> <n>`; câu móc tối đa 45 ký tự, cả tiêu đề tối đa 100 ký tự; khớp chương 1–2.
 - [ ] Bìa qua checklist mục 2, tên truyện trùng tiêu đề.
 - [ ] `status.mjs` không báo lệch tên truyện, câu móc giữa YouTube, bìa và TikTok.
 - [ ] Mô tả riêng cho tập, hashtag cuối.
 - [ ] Mục "AI use" trong Studio đúng với nội dung.
-- [ ] Lịch đăng TikTok các phần và ghim bình luận dẫn về YouTube.
+- [ ] Lịch đăng TikTok các phần và ghim bình luận dẫn về YouTube (chặng này không đăng TikTok).
 
 ## 8. Đo và sửa
 
-- **CTR hiển thị**: phần lớn kênh nằm trong 2–10%; chỉ sửa tiêu đề hoặc bìa khi CTR dưới ~2% kéo dài.
+- **CTR hiển thị**: phần lớn kênh nằm trong 2–10%.
+- **Thử bìa, tiêu đề trên video đã đăng**: hỏi người dùng trước, từng video. Trước khi đổi, ghi vào `tap.md` lượt hiển thị và tỉ lệ nhấp theo ngày, tách theo nguồn.
+- **Mốc đọc**: 7 ngày sau khi đổi, và video đã có ít nhất 3.000 lượt hiển thị kể từ lúc đổi; chưa đủ thì chờ, tối đa 14 ngày. Hết 14 ngày vẫn chưa đủ thì ghi "không đủ số để kết luận" và giữ chuẩn mới.
+- **So trong cùng một nguồn lưu lượng** (video đề xuất với video đề xuất), vì tỉ lệ các nguồn thay đổi theo thời gian.
+- Nếu dùng nút "Thử nghiệm và so sánh" của Studio thì ghi nguyên kết luận của YouTube vào `tap.md`; bảng ngưỡng dưới đây không dùng cho phép thử đó.
+
+Ngưỡng để tham khảo, không phải luật:
+
+| Tỉ lệ nhấp sau khi đổi | Việc làm |
+|---|---|
+| Từ 2,5% trở lên | Giữ. Chuẩn mới áp dụng cho mọi tập |
+| Từ 1,3% đến dưới 2,5% | Chưa rõ. Vẫn dùng chuẩn mới cho tập sau, và thử mẫu bìa còn lại |
+| Dưới 1,3% | Xem lại giả thuyết. Hỏi người dùng có đổi lại bìa cũ không |
+
 - **Chẩn đoán**: hiển thị nhiều mà CTR thấp → sửa bìa và tên truyện; CTR cao mà giữ chân thấp → tiêu đề hứa quá lời hoặc văn án yếu; giữ chân tụt mạnh trong 30 giây đầu → văn án hỏng; lõm ở giữa → thiếu điểm ngoặt hoặc trả câu móc quá muộn (đích là phút 4–6).
 - Series: so lượt xem 7 ngày mỗi tập với tập 1 (`truyen.md` mục 6).
 - Mỗi tập ghi vào `tap.md`: lượt xem sau 7 ngày, CTR, giữ chân. Sau 10 tập, so `ld`, `hm`, `pa` để chọn hướng.

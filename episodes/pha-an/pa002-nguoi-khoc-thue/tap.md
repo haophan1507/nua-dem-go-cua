@@ -17,7 +17,7 @@
 | Kênh khác đã kể (ngày dò, nơi dò, bản tìm được) | chưa dò (tự sáng tác) |
 | Luật cấm hoặc nghi lễ trung tâm (một câu, nguyên văn) | "Nghe thì nghe, đừng mở cửa." (luật chung của series) |
 | Văn án (câu chốt) | chưa duyệt: không dùng văn án, mở bằng mười hai quả trứng luộc của sư phụ |
-| Tiêu đề YouTube (một câu) | chưa duyệt: NGƯỜI KHÓC THUÊ: khóc một đứa con, gọi bảy cái tên |
+| Tiêu đề YouTube (một câu) | chưa duyệt (đề xuất 2026-12-23 theo khuôn mới): [Truyện phá án] NGƯỜI KHÓC THUÊ: nửa đêm, anh nghe tiếng gõ dưới hầm lò \| Tiếng Gõ Nửa Đêm 2. Bản cũ: NGƯỜI KHÓC THUÊ: khóc một đứa con, gọi bảy cái tên |
 | Nhân vật: tên → cách gọi cố định | chưa duyệt: Khương Dực (tôi), Nghiêm Bách (sư phụ), bà Tiết, Viên Hữu, Ngụy Ba, Thang Thủy Sinh, Kha Tiểu Mạch |
 | Bối cảnh | Mỏ Ô Lĩnh, thôn Hòe Hạ, bến Long Khẩu, mỏ Thanh Nham, mỏ Bạch Nhai (hư cấu), Trung Quốc; giữa đông |
 | Độ dài: số chương, phút; cách đủ độ dài | chưa duyệt: 11 chương, khoảng 15.000 chữ, khoảng 57 phút |
@@ -52,3 +52,4 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 | Mốc | Lượt xem | CTR hiển thị | Giữ chân trung bình | Ghi chú |
 |---|---|---|---|---|
 | 7 ngày | | | | |
+- 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 1 mục Cao còn mở (S1), 5 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.

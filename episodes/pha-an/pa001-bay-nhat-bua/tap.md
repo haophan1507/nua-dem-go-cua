@@ -17,7 +17,7 @@
 | Kênh khác đã kể (ngày dò, nơi dò, bản tìm được) | Chưa thấy (dò 2026-12-20, YouTube; còn bỏ ngỏ TikTok vì bắt đăng nhập) |
 | Luật cấm hoặc nghi lễ trung tâm (một câu, nguyên văn) | "Nghe thì nghe, đừng mở cửa." |
 | Văn án (câu chốt) | không dùng văn án, kể theo thứ tự thời gian, xem `outline.md` |
-| Tiêu đề YouTube (một câu) | gợi ý, chưa duyệt: BẢY NHÁT BÚA: sáu nhát chắc, một nhát run |
+| Tiêu đề YouTube (một câu) | chưa duyệt (đề xuất 2026-12-23 theo khuôn mới): [Truyện phá án] BẢY NHÁT BÚA: cảnh sát nghe được tiếng cuối của người chết. Bản cũ: BẢY NHÁT BÚA: sáu nhát chắc, một nhát run |
 | Nhân vật: tên → cách gọi cố định | chưa duyệt: Khương Dực (tôi), Nghiêm Bách (sư phụ), chú Hứa, Đậu Bình An, Tôn Gia Vinh, Quách Hưng |
 | Bối cảnh | Huyện Thạch Kiều (hư cấu), Trung Quốc; dùng "cảnh sát" |
 | Độ dài: số chương, phút; cách đủ độ dài | 10 chương, khoảng 13.700 chữ, khoảng 51 phút (đã viết, chưa duyệt) |
@@ -64,3 +64,4 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 | Mốc | Lượt xem | CTR hiển thị | Giữ chân trung bình | Ghi chú |
 |---|---|---|---|---|
 | 7 ngày | | | | |
+- 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 0 mục Cao, 3 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.

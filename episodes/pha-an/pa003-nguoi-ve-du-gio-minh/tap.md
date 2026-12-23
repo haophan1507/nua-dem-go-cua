@@ -17,7 +17,7 @@
 | Kênh khác đã kể (ngày dò, nơi dò, bản tìm được) | chưa dò |
 | Luật cấm hoặc nghi lễ trung tâm (một câu, nguyên văn) | "Nghe thì nghe, đừng mở cửa." |
 | Văn án (câu chốt) | Không dùng văn án; mở bằng câu hỏi cung đầu tiên (chưa duyệt) |
-| Tiêu đề YouTube (một câu) | NGƯỜI VỀ DỰ GIỖ MÌNH: vậy ai nằm dưới mộ? (chưa duyệt) |
+| Tiêu đề YouTube (một câu) | chưa duyệt (đề xuất 2026-12-23 theo khuôn mới): [Truyện phá án] NGƯỜI VỀ DỰ GIỖ MÌNH: vậy ai nằm dưới mộ? \| Tiếng Gõ Nửa Đêm 3. Câu móc giữ nguyên bản cũ, chưa nói ra năng lực của Khương Dực |
 | Nhân vật: tên → cách gọi cố định | Vi Đại Sơn; Thiệu Căn; Trịnh Tú Lan → thím Trịnh; Cát Phúc → trưởng thôn; Khâu Thường → ông mài dao, ông Khâu; con gái ông là Khâu Miên (tên Trịnh Tú Lan, Khâu Thường, Khâu Miên chưa duyệt) |
 | Bối cảnh | Làng Thượng Oa, huyện Thạch Kiều (hư cấu), cuối xuân |
 | Độ dài: số chương, phút; cách đủ độ dài | 10 chương, khoảng 15.800 chữ, ước 59 phút |
@@ -51,3 +51,4 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 | Mốc | Lượt xem | CTR hiển thị | Giữ chân trung bình | Ghi chú |
 |---|---|---|---|---|
 | 7 ngày | | | | |
+- 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 0 mục Cao, 9 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.

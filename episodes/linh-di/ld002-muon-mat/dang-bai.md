@@ -3,7 +3,7 @@
 ## Tiêu đề YouTube
 
 ```
-MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Truyện linh dị
+[Truyện linh dị] MƯỢN MẶT: em tôi không còn mặt, mẹ vẫn bình thản ăn cơm
 ```
 
 ## Mô tả YouTube

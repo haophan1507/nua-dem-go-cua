@@ -3,7 +3,7 @@
 ## Tiêu đề YouTube
 
 ```
-ĐỪNG MỞ CỬA BẰNG TAY TRÁI: cửa kho nhà tôi mở tay trái thì ra quán phở năm ghế | Truyện linh dị
+[Truyện linh dị] ĐỪNG MỞ CỬA BẰNG TAY TRÁI: mở cửa kho tay trái thì ra quán phở năm ghế
 ```
 
 ## Mô tả YouTube

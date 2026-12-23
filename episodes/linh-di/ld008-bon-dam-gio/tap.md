@@ -51,6 +51,7 @@
 - 2026-12-23: dựng hình chương 1 (7 cảnh, 84 nhịp, 3:45) ở `src/tap/ld008/phang/`: 5 vai riêng, 3 bối cảnh riêng (hiên nhìn từ sông, hiên nhìn ra, buồng bà), thêm biểu cảm `liet`, `lietKhoc` vào kho. Bản xem thử `out/ld008/hoat-hinh-1-7.mp4`, chờ người dùng duyệt trước khi dựng chương 2–8.
 - 2026-12-23: người dùng duyệt hình chương 1, không góp ý thêm. Dựng chương 2–8 (cảnh 8–64) theo cùng cách làm, soát ảnh tĩnh từng nhịp và sửa. Thêm biểu cảm `lietCuoi` vào kho cho đoạn bà cười ở chương 8. Render cả tập, chờ người dùng xem.
 - 2026-12-23: người dùng duyệt hình cả tập. Vẽ bìa YouTube và hai bìa phần TikTok (`BiaLd008`), chờ duyệt. Sửa `parts[].chapters` trong `episode.json` về dạng [đầu, cuối], cách chia phần không đổi.
+- 2026-12-23: xuất lại `out/thumb.png` theo mẫu bìa B (thêm thẻ nhãn thể loại, bỏ nút SUBSCRIBE). Tranh bìa còn theo lối cũ (Ngần còn má hồng, giọt mồ hôi, miệng gợn sóng), chưa vẽ lại.
 
 ## Hiệu suất
 

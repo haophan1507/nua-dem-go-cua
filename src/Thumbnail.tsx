@@ -1,7 +1,8 @@
 // Ảnh bìa và nền khung: nền gần đen, ánh đỏ (dương) và xanh (âm); logo là avatar cô gái (src/AvatarKenh.tsx).
 // Quy tắc nội dung và cách chọn ảnh: references/dang-bai.md mục 2 (YouTube) và mục 4 (TikTok).
-//   Thumbnail   1280×720: ảnh nhân vật dưới cùng, phủ nền trái tối ánh xanh đỏ theo khuôn mép mực của
-//               brand/bia-nen.webp (bên phải trong suốt), logo + tên kênh, thẻ nhãn thể loại, tên truyện in hoa trắng to (cụm *nhấn* tô màu nhấn).
+//   Thumbnail   1280×720 (mẫu B, edit-yeu-cau.md mục Ảnh bìa): tranh nhân vật bên phải, phủ nền trái tối ánh xanh đỏ theo khuôn mép mực
+//               của brand/bia-nen.webp (bên phải trong suốt). Cột chữ bên trái: logo + tên kênh ở trên; dưới đó là một khối canh giữa gồm
+//               hàng series (nếu có), thẻ nhãn thể loại và tên truyện in hoa trắng hai dòng (cụm *nhấn* tô màu nhấn).
 //   TikTokCover 1080×1920: nền tối ánh xanh, ánh đỏ; logo, tên truyện (như bìa YouTube), nhãn "PHẦN n/N" ở nửa trên, không câu móc;
 //               ảnh tràn nửa dưới, mờ dần lên trên.
 //   Logo        avatar cô gái cắt tròn, nền trong. Ảnh đại diện kênh dùng Avatar (vuông, đủ nền), xem README.
@@ -218,29 +219,23 @@ const seriesLabel = (p: EpisodeProps) => (p.series ? {label: p.series.name, no: 
 
 // Cột chữ của bìa YouTube.
 const COT = {cx: 330, rong: 620, tren: 130, day: 684, maxFont: 170, kenh: 68, kenhTop: 40};
-// tạm (biaMau C, dọn khi đã chọn mẫu): tên truyện tự ngắt dòng lại (bỏ dấu "|") để chữ to hết cỡ trong khung rộng hơn.
-const COT_C = {cx: 362, rong: 680, tren: 84, day: 696, maxFont: 220, kenh: 45, kenhTop: 26};
 const NHAN_H = 70, NHAN_HO = 28; // cao thẻ nhãn, khe giữa thẻ và tên truyện
 
 export const Thumbnail = (p: EpisodeProps) => {
   const mau = boMau(p.theLoai, p.thumbMau);
-  // tạm: ba nhánh biaMau (cot, code, chu) để chọn mẫu bìa, dọn khi đã chọn
-  const cot = p.biaMau === 'C' ? COT_C : COT;
-  const code = p.thumbCode && (p.biaMau === 'B' || p.biaMau === 'C') ? `${p.thumbCode}b` : p.thumbCode;
   const nhan = p.thumbTag || (genres as Record<string, {thumbTag: string}>)[p.theLoai ?? 'ld'].thumbTag;
-  const chu = p.biaMau === 'C' ? p.thumbText.replace(/\s*\|\s*/g, ' ') : p.thumbText;
   // thẻ nhãn và tên truyện là một khối, canh giữa phần cột dưới tên kênh
   const tren = caoNhan(NHAN_H, p.series) + NHAN_HO;
-  const khung = {left: cot.cx - cot.rong / 2, width: cot.rong, top: 0, height: cot.day - cot.tren - tren};
-  const dong = fitLines(chu, khung, cot.maxFont);
-  const caoChu = dong.length * LINE_H * fontFor(dong, khung, cot.maxFont);
-  const dau = (cot.tren + cot.day - tren - caoChu) / 2;
+  const khung = {left: COT.cx - COT.rong / 2, width: COT.rong, top: 0, height: COT.day - COT.tren - tren};
+  const dong = fitLines(p.thumbText, khung, COT.maxFont);
+  const caoChu = dong.length * LINE_H * fontFor(dong, khung, COT.maxFont);
+  const dau = (COT.tren + COT.day - tren - caoChu) / 2;
   const photo = {left: 520, top: 0, width: 760, height: 720};
   return (
     <AbsoluteFill style={{background: INK}}>
       {/* ảnh nhân vật nằm dưới; phần nhìn rõ: x ~700–1280 → mặt đặt ở (1000, 300) trên khung hình */}
-      {code
-        ? <FadeCode code={code} box={photo} fade="none" />
+      {p.thumbCode
+        ? <FadeCode code={p.thumbCode} box={photo} fade="none" />
         : <FadePhoto src={p.thumbBg ?? ""} focus={p.thumbFocus || '50% 30%'} box={photo} fade="none" face={p.thumbFace} zoom={p.thumbZoom ?? 1}
           at={[1000 - photo.left, 300 - photo.top]} />}
       {/* nửa trái: ảnh mẫu bia-nen.webp chỉ làm khuôn mép mực rách (lấy độ trong suốt), bên trong tô nền tối ánh xanh, ánh đỏ;
@@ -258,9 +253,9 @@ export const Thumbnail = (p: EpisodeProps) => {
       <div style={{position: 'absolute', left: 0, top: 130, width: 680, height: 440,
         background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(5,5,9,0.3) 0%, rgba(5,5,9,0.12) 60%, transparent 100%)'}} />
       {/* logo avatar tròn viền đỏ + tên kênh chữ trắng đậm; ảnh mẫu đã xóa bản logo nhỏ in sẵn */}
-      <Brand cx={cot.cx} top={cot.kenhTop} h={cot.kenh} />
-      <NhanTheLoai text={nhan} cx={cot.cx} top={dau} h={NHAN_H} mau={boMau(p.theLoai).nhan} series={p.series} />
-      <Title text={chu} box={{...khung, top: dau + tren - (khung.height - caoChu) / 2}} maxFont={cot.maxFont} mau={mau} />
+      <Brand cx={COT.cx} top={COT.kenhTop} h={COT.kenh} />
+      <NhanTheLoai text={nhan} cx={COT.cx} top={dau} h={NHAN_H} mau={boMau(p.theLoai).nhan} series={p.series} />
+      <Title text={p.thumbText} box={{...khung, top: dau + tren - (khung.height - caoChu) / 2}} maxFont={COT.maxFont} mau={mau} />
     </AbsoluteFill>
   );
 };

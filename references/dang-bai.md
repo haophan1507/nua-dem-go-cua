@@ -38,14 +38,14 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 |---|---|
 | Nền | Gần đen `#07070B`, hai ánh nền theo thể loại, vật trung tâm của truyện (`thumbVat`) thành bóng tối viền sáng màu nhấn sau cột chữ (`edit-yeu-cau.md` mục Ảnh bìa) |
 | Phải ~60% | Ảnh nhân vật (vẽ bằng code qua `thumbCode`) tràn mép phải, trên, dưới, nằm quanh (1.000, 300) |
-| Trái: nhãn | Thẻ nền màu đặc ngay trên tên truyện, chữ lấy từ `thumbTag`: "TRUYỆN AUDIO LINH DỊ" cho `ld`, "TRUYỆN AUDIO HUYỀN MÔN" cho `hm`, "TRUYỆN AUDIO PHÁ ÁN" cho `pa`. Tập series có thêm tên series và số tập cạnh nhãn |
+| Trái: nhãn | Thẻ nền màu đặc ngay trên tên truyện, chữ lấy từ `thumbTag`: "TRUYỆN AUDIO LINH DỊ" cho `ld`, "TRUYỆN AUDIO HUYỀN MÔN" cho `hm`, "TRUYỆN AUDIO PHÁ ÁN" cho `pa`. Tập series có thêm một hàng tên series và số tập nằm ngay trên nhãn |
 | Trái: tên truyện | `thumbText`: in hoa, Freeman, trắng, bóng đen; `*cụm*` tô màu nhấn của truyện (`thumbMau`, mặc định theo thể loại) (0–1 cụm); tự ngắt dòng cho chữ to nhất. Quy tắc khi viết: tối đa 2 dòng, giữ bằng cách tự ngắt với `\|` vì mã không chặn số dòng |
 | Góc trái trên | Logo + tên kênh, cỡ nhỏ |
 | Góc dưới phải | Thuộc ảnh; YouTube đặt nhãn thời lượng ở đây, không đặt chi tiết quan trọng |
 
 ### Ảnh nhân vật (vẽ bằng code)
 
-Ảnh nhân vật trên bìa vẽ bằng code: `"thumbCode": "<mã>"` trong `episode.json`, bìa là một component trong `src/tap/bia-code.tsx` (nhận `doc` để vẽ bản dọc TikTok; khung 760×720 cho YouTube, 1080×960 cho TikTok). Mẫu: bìa ld001. Tập mới vẽ thêm một component và đặt `thumbCode` (chưa đặt thì chưa render được bìa). Tiêu chí:
+Ảnh nhân vật trên bìa vẽ bằng code: `"thumbCode": "<mã>"` trong `episode.json`, bìa là một component trong `src/tap/bia-code.tsx` (nhận `doc` để vẽ bản dọc TikTok; khung 760×720 cho YouTube, 1080×960 cho TikTok). Mẫu: bìa ld003. Tập mới vẽ thêm một component và đặt `thumbCode` (chưa đặt thì chưa render được bìa). Tiêu chí:
 1. **Một khoảnh khắc chính của truyện, ban đêm**: nhân vật chính lo sợ, thứ ma quái phía sau (hồn ma xanh lạnh, vật trung tâm như kiệu hoa), có điểm đỏ hoặc lửa hợp tông kênh.
 2. **Đúng truyện**: vai, trang phục, đồ vật đúng như trong các cảnh.
 3. **Rõ ở cỡ nhỏ**: mặt nhân vật chính to, nằm quanh giữa phần ảnh; vật trung tâm thấy được trọn hình dạng.

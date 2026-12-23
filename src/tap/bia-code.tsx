@@ -15,7 +15,6 @@ import {DO_LON_TAT_CA} from '../hoat-hinh/phang/canh/khoi/do-lon';
 import {DOAN} from '../hoat-hinh/phang/vai';
 import type {AnhSang} from '../hoat-hinh/phang/anh-sang';
 import {CanhCuaReu} from './ld003/phang/nen-ld003';
-import {DauBep} from './ld003/phang/do-quan';
 import './ld008/phang/vai-ld008'; // khai vai ld008-* vào DOAN
 import {HIEN, HOC} from './ld008/phang/nen-ld008'; // khai nền ld008-hien
 
@@ -88,58 +87,16 @@ const BiaLd002: React.FC<{doc?: boolean}> = ({doc}) => {
 };
 
 
-// ld003 Đừng mở cửa bằng tay trái: Thư nhìn thẳng ra người xem, sợ, tay trái của Thư (bên phải màn hình) đặt trên nắm cửa;
-// cửa xanh rêu hé mở, trong là ánh vàng của quán phở và bóng người đứng bếp không rõ mặt.
+// ld003 Đừng mở cửa bằng tay trái (vẽ lại 2026-12-23, nghiêng về thứ đáng sợ): tay trái của Thư (bên phải màn hình) đặt trên nắm cửa
+// xanh rêu hé mở; bóng người đứng bếp to choán gần kín ô cửa, trùm lên Thư; ánh vàng chỉ lọt qua khe quanh bóng. Mặt Thư khuất sáng,
+// mắt trợn; không má hồng, mồ hôi, miệng gợn sóng.
 // Cửa được đặt theo bàn tay: nắm cửa luôn nằm đúng trong tay Thư. Cánh vẽ lật gương: bản lề bên phải, nắm bên trái.
-type Bo3 = {k: number; nenX: number; nenY: number; thu: [number, number, number]; goc: number; w: number; h: number; mo: number; bep: [number, number, number]}; // bep: gốc người đứng bếp tính từ góc trái trên ô cửa, cỡ (BO3B: giữa mặt bóng, tính từ góc khung)
-const BO3_YT: Bo3 = {k: 0.8, nenX: -560, nenY: 0, thu: [372, 775, 1.2], goc: 62, w: 490, h: 1120, mo: 0.93, bep: [160, 405, 0.78]};
-const BO3_DOC: Bo3 = {k: 1.05, nenX: -700, nenY: -40, thu: [440, 1000, 1.55], goc: 62, w: 640, h: 1330, mo: 0.93, bep: [205, 470, 0.97]};
+type Bo3 = {k: number; nenX: number; nenY: number; thu: [number, number, number]; goc: number; w: number; h: number; mo: number; bep: [number, number, number]}; // bep: giữa mặt bóng người đứng bếp (tính từ góc khung) và cỡ
 // cùng phép phối cảnh với CanhCuaReu: tìm gốc cửa (cx, cy) để nắm cửa trùng điểm (hx, hy)
 const gocCua = (hx: number, hy: number, {w, h, mo}: {w: number; h: number; mo: number}): [number, number] => {
   const a = mo * 1.22, c = Math.cos(a), lo = Math.sin(a) * 0.16, v = (w - 22) / w;
   return [hx + (-w / 2 + (w - 22) * c), hy + h * 0.47 * (1 + lo * v) - Math.sin(a) * 34 * v];
 };
-const BiaLd003: React.FC<{doc?: boolean}> = ({doc}) => {
-  const b = doc ? BO3_DOC : BO3_YT;
-  const [tx, ty, ts] = b.thu, {w, h} = b;
-  const tay = viTriTay({x: tx, y: ty, s: ts, vai: 'ld003-thu'}, 'P', b.goc);
-  const hx = tay[0] + 8 * ts, hy = tay[1] - 12 * ts; // nắm cửa nhích lên để còn lộ ra trên bàn tay
-  const [cx, cy] = gocCua(hx, hy, b);
-  const x0 = cx - w / 2, y0 = cy - h;
-  const id = doc ? 'bia3-doc' : 'bia3-yt';
-  const svg = (n: React.ReactNode, style?: React.CSSProperties) => (
-    <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, overflow: 'visible', ...style}}>{n}</svg>
-  );
-  return (
-    <AbsoluteFill style={{overflow: 'hidden', background: '#05060c'}}>
-      <div style={{position: 'absolute', left: b.nenX, top: b.nenY, width: 1920, height: 1080, transformOrigin: '0 0', transform: `scale(${b.k})`}}>
-        <NenCode ma="kho" gio="dem" />
-      </div>
-      <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(4,6,16,0.6) 0%, rgba(4,6,16,0.25) 50%, rgba(4,6,16,0.45) 100%)'}} />
-      {/* ô cửa: ánh vàng, hơi nước, bóng người đứng bếp */}
-      <div style={{position: 'absolute', left: x0, top: y0, width: w, height: h, overflow: 'hidden', background: 'radial-gradient(ellipse 75% 60% at 35% 45%, #fff0b8 0%, #ffd061 45%, #d98a1e 100%)'}}>
-        <div style={{position: 'absolute', inset: 0, filter: 'brightness(0.13) sepia(0.6) saturate(1.4)'}}>
-          <DauBep x={b.bep[0]} y={b.bep[1]} s={b.bep[2]} tayT={10} tayP={10} />
-        </div>
-        <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(255,226,150,0.6) 0%, rgba(255,214,120,0.12) 70%, transparent 100%)'}} />
-      </div>
-      <BangMau gio="ngay">
-        {svg(<g transform={`translate(${cx} ${cy})`}>
-          <path d={`M ${-w / 2 - 30} 0 V ${-h - 30} H ${w / 2 + 30} V 0 H ${w / 2} V ${-h} H ${-w / 2} V 0 Z`} fill="#7a4e2c" stroke="#1a1412" strokeWidth={6} />
-          <g transform="scale(-1 1)"><CanhCuaReu w={w} h={h} mo={b.mo} /></g>
-        </g>, {filter: 'brightness(0.8)'})}
-      </BangMau>
-      {/* ánh vàng tràn ra ngoài, hắt lên mép cánh cửa và sau lưng Thư */}
-      {svg(<g><defs><radialGradient id={id}><stop offset="0" stopColor="#ffc24a" stopOpacity="0.75" /><stop offset="1" stopColor="#ffc24a" stopOpacity="0" /></radialGradient></defs>
-        <ellipse cx={x0 + w * 0.22} cy={cy - h * 0.55} rx={w * 0.95} ry={h * 0.6} fill={`url(#${id})`} /></g>, {mixBlendMode: 'screen', opacity: 0.55})}
-      <NguoiPhang x={tx} y={ty} s={ts} vai="ld003-thu" seed="bia3-thu" quay={0.2} nhin={0.9} bieu={[[0, 'hoangSo']]} tayT={10} tayP={b.goc} vienSang="rgba(255,200,90,0.9)" />
-    </AbsoluteFill>
-  );
-};
-
-// tạm (mẫu bìa B, C; khóa ld003b): gộp vào ld003 hoặc xóa khi đã chọn mẫu.
-// ld003, tranh nghiêng về thứ đáng sợ (2026-12-23): cùng khoảnh khắc, nhưng bóng người đứng bếp to choán gần kín ô cửa, trùm lên Thư;
-// ánh vàng chỉ lọt qua khe quanh bóng. Mặt Thư khuất sáng, mắt trợn; không má hồng, mồ hôi, miệng gợn sóng.
 const THU_BIA = {...DOAN['ld003-thu'], maHong: false, dang: {...DOAN['ld003-thu'].dang, dauTo: 0.92}};
 const SANG_BIA3: AnhSang = {nen: '#d2c5c2', mau: '#ffb84a', huong: [-0.75, -0.65], vien: 7, manh: 0.9, khuat: 0.58, phan: 0.36};
 // Bóng người đứng bếp, gốc ở giữa mặt, vai rộng 350: mũ kéo thấp, tóc mái che mắt, chỉ hở cằm và miệng mím
@@ -157,15 +114,15 @@ const BongBep: React.FC<{id: string}> = ({id}) => (
     <path d="M -84 -74 Q 0 -92 84 -74 M -38 -92 Q -46 -124 -38 -146 M 2 -96 V -152 M 42 -92 Q 52 -122 44 -146" fill="none" stroke="#050303" strokeWidth={5} opacity={0.8} />
   </g>
 );
-const BO3B_YT: Bo3 = {k: 0.8, nenX: -560, nenY: 0, thu: [402, 778, 1.13], goc: 62, w: 560, h: 1180, mo: 0.93, bep: [386, 202, 1]};
-const BO3B_DOC: Bo3 = {k: 1.05, nenX: -700, nenY: -40, thu: [495, 1040, 1.5], goc: 62, w: 740, h: 1500, mo: 0.93, bep: [470, 270, 1.33]};
-const BiaLd003B: React.FC<{doc?: boolean}> = ({doc}) => {
-  const b = doc ? BO3B_DOC : BO3B_YT, {w, h} = b;
+const BO3_YT: Bo3 = {k: 0.8, nenX: -560, nenY: 0, thu: [402, 778, 1.13], goc: 62, w: 560, h: 1180, mo: 0.93, bep: [386, 202, 1]};
+const BO3_DOC: Bo3 = {k: 1.05, nenX: -700, nenY: -40, thu: [495, 1040, 1.5], goc: 62, w: 740, h: 1500, mo: 0.93, bep: [470, 270, 1.33]};
+const BiaLd003: React.FC<{doc?: boolean}> = ({doc}) => {
+  const b = doc ? BO3_DOC : BO3_YT, {w, h} = b;
   const [tx, ty, ts] = b.thu, [bx, by, bs] = b.bep;
   const tay = viTriTay({x: tx, y: ty, s: ts, vai: THU_BIA}, 'P', b.goc);
   const hx = tay[0] + 8 * ts, hy = tay[1] - 12 * ts;
   const [cx, cy] = gocCua(hx, hy, b);
-  const x0 = cx - w / 2, y0 = cy - h, id = doc ? 'bia3b-doc' : 'bia3b-yt';
+  const x0 = cx - w / 2, y0 = cy - h, id = doc ? 'bia3-doc' : 'bia3-yt';
   const svg = (n: React.ReactNode, style?: React.CSSProperties) => (
     <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, overflow: 'visible', ...style}}>{n}</svg>
   );
@@ -261,4 +218,4 @@ const BiaLd008: React.FC<{doc?: boolean}> = ({doc}) => {
   );
 };
 
-export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001, ld002: BiaLd002, ld003: BiaLd003, ld003b: BiaLd003B, ld008: BiaLd008};
+export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001, ld002: BiaLd002, ld003: BiaLd003, ld008: BiaLd008};

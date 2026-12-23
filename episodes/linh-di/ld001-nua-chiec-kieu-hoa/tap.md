@@ -43,6 +43,7 @@
 - 2026-12-02: chọn truyện (điểm gốc ghi dưới), lên dàn ý và bảng Khác bản gốc; người dùng đã duyệt dàn ý, tên, tiêu đề (2026-12-02).
 - 2026-12-06: người dùng tự sửa văn phong chương 2–9 (quy tắc rút ra ghi ở `van-phong.md` mục 5); sửa lỗi gõ; bỏ câu móc đầu chương 3, 4, 9 cho mạch liền; thay chết, giết, tự tử bằng lối nói tránh. Giữ tên "Nửa chiếc kiệu hoa", đổi câu móc tiêu đề (bỏ chữ "chết cháy"). Phần TikTok cần chia lại theo chuẩn đăng full.
 - 2026-12-08: thử giọng (CapCut 7102…, Cộng đồng 65df0a3c Tú Anh, 50d17796, 19725c22 Ngọc Huyền, 22c9410f Huyền Anh, giọng trong .env 65e6cc52; tempo 1.1 và 1.2 bằng ffmpeg); người dùng chốt Huyền Anh, gen 1.0, tempo 1.1. Bản thử ở `raw/thu-giong-*.mp3`.
+- 2026-12-23: xuất lại `out/thumb.png` theo mẫu bìa B (thêm thẻ nhãn thể loại, bỏ nút SUBSCRIBE). Tranh bìa còn theo lối cũ (nhân vật còn má hồng), chưa vẽ lại.
 
 ## Hiệu suất
 

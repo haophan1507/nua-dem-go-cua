@@ -42,6 +42,7 @@
 - 2026-12-02: mở tập.
 - 2026-12-02: chọn truyện (điểm gốc ghi dưới), lên dàn ý và bảng Khác bản gốc; người dùng đã duyệt dàn ý, tên, tiêu đề (2026-12-02).
 - 2026-12-06: bỏ câu móc đầu chương 2–8 cho mạch liền (sửa câu nối ở chương 2, 3, 5, 6); thay chết, giết, máu bằng lối nói tránh. Phần TikTok cần chia lại theo chuẩn đăng full.
+- 2026-12-23: xuất lại `out/thumb.png` theo mẫu bìa B (thêm thẻ nhãn thể loại, bỏ nút SUBSCRIBE). Tranh bìa còn theo lối cũ (Nha còn má hồng), chưa vẽ lại.
 
 ## Hiệu suất
 

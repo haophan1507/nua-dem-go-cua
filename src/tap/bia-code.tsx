@@ -152,6 +152,7 @@ const BiaLd003: React.FC<{doc?: boolean}> = ({doc}) => {
       {/* ánh vàng lọt qua khe, hắt lên mép cánh cửa rồi tắt dần */}
       {svg(<g><defs><linearGradient id={`${id}-m`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#ffb040" stopOpacity="0.75" /><stop offset="1" stopColor="#ffb040" stopOpacity="0" /></linearGradient></defs>
         <rect x={hx - 22 * Math.cos(b.mo * 1.22)} y={0} width={120 * bs} height="100%" fill={`url(#${id}-m)`} /></g>, {mixBlendMode: 'screen', opacity: 0.42})}
+      {/* seed giữ tên cũ "bia3b-thu": đổi seed là đổi nét vẽ của bìa đã duyệt */}
       <NguoiPhang x={tx} y={ty} s={ts} vai={THU_BIA} seed="bia3b-thu" quay={-0.15} nhin={-0.7} nhinY={-0.5} bieu={[[0, 'soLang']]} tayT={10} tayP={b.goc} anhSang={SANG_BIA3} vienSang="rgba(255,170,60,0.55)" />
       {/* bàn tay trái trên nắm cửa: ánh từ khe rọi đúng chỗ này, vì đó là ý của tên truyện */}
       {svg(<g><defs><radialGradient id={`${id}-tay`}><stop offset="0" stopColor="#ffc060" stopOpacity="0.85" /><stop offset="1" stopColor="#ffc060" stopOpacity="0" /></radialGradient></defs>

@@ -39,7 +39,7 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 | Nền | Gần đen `#07070B`, hai ánh nền theo thể loại, vật trung tâm của truyện (`thumbVat`) thành bóng tối viền sáng màu nhấn sau cột chữ (`edit-yeu-cau.md` mục Ảnh bìa) |
 | Phải ~60% | Ảnh nhân vật (vẽ bằng code qua `thumbCode`) tràn mép phải, trên, dưới, nằm quanh (1.000, 300) |
 | Trái: nhãn | Thẻ nền màu đặc ngay trên tên truyện, chữ lấy từ `thumbTag`: "TRUYỆN AUDIO LINH DỊ" cho `ld`, "TRUYỆN AUDIO HUYỀN MÔN" cho `hm`, "TRUYỆN AUDIO PHÁ ÁN" cho `pa`. Tập series có thêm tên series và số tập cạnh nhãn |
-| Trái: tên truyện | `thumbText`: in hoa, Freeman, trắng, bóng đen; `*cụm*` tô màu nhấn của truyện (`thumbMau`, mặc định theo thể loại) (0–1 cụm); tự ngắt dòng cho chữ to nhất, `\|` để ngắt tay (tối đa 2 dòng) |
+| Trái: tên truyện | `thumbText`: in hoa, Freeman, trắng, bóng đen; `*cụm*` tô màu nhấn của truyện (`thumbMau`, mặc định theo thể loại) (0–1 cụm); tự ngắt dòng cho chữ to nhất. Quy tắc khi viết: tối đa 2 dòng, giữ bằng cách tự ngắt với `\|` vì mã không chặn số dòng |
 | Góc trái trên | Logo + tên kênh, cỡ nhỏ |
 | Góc dưới phải | Thuộc ảnh; YouTube đặt nhãn thời lượng ở đây, không đặt chi tiết quan trọng |
 
@@ -58,7 +58,7 @@ Composition `Thumbnail` (`src/Thumbnail.tsx`), mẫu tối âm dương cố đ�
 ### Kiểm tra trước khi tải lên
 
 - [ ] Thu nhỏ còn ~160 px ngang vẫn đọc được tên truyện và nhận ra mặt nhân vật.
-- [ ] Tên truyện trùng phần đầu tiêu đề; ảnh có trong truyện.
+- [ ] Tên truyện trùng phần tên đứng ngay sau nhãn trong ngoặc vuông của tiêu đề; ảnh có trong truyện.
 - [ ] Mặt không bị cắt, không bị chữ đè; góc dưới phải không che mặt.
 - [ ] Đặt cạnh bìa các tập trước vẫn cùng một mẫu.
 
@@ -95,11 +95,11 @@ Ghi vào `dang-bai.md` trong thư mục tập, hai mục "Mô tả YouTube" và 
 Caption ghi vào `dang-bai.md` của tập, mục "Caption TikTok", mỗi phần một khối ```:
 
 ```
-<TÊN TRUYỆN> (Phần n/N): <câu móc phần> | [<Tên Series> <n> | ]<từ khóa thể loại>
+[<nhãn>] <TÊN TRUYỆN> (Phần n/N): <câu móc phần>[ | <Tên Series> <n>]
 #truyenaudio #truyenlinhdi #nuademgocua #<motif>
 ```
 
-- Câu đầu caption là tên truyện + câu móc phần, đuôi giống tiêu đề YouTube (series nếu có, rồi từ khóa thể loại); không ghi tên kênh vì tài khoản đã hiện. 3–5 hashtag cụ thể, có `#nuademgocua`. Một lời kêu gọi mỗi phần; link YouTube ở bio.
+- Câu đầu caption theo khuôn tiêu đề ở mục 1: nhãn trong ngoặc vuông, tên truyện, số phần, câu móc phần; series từ tập 2 thêm ` | <Tên Series> <n>` ở cuối; không ghi tên kênh vì tài khoản đã hiện. 3–5 hashtag cụ thể, có `#nuademgocua`. Một lời kêu gọi mỗi phần; link YouTube ở bio.
 - Đăng full truyện, nhiều phần nối liền (`edit-yeu-cau.md` mục TikTok). Gom các phần một truyện vào một danh sách phát TikTok; caption phần n ghi rõ "(Phần n/N)".
 
 ## 5. Lịch

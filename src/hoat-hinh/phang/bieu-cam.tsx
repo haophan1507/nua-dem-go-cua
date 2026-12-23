@@ -5,7 +5,7 @@ import {theoMoc, type Moc} from '../dong';
 import {VIEN} from './toc';
 
 export type BieuCam = 'thuong' | 'lo' | 'so' | 'dutKhoat' | 'buon' | 'ngui' | 'nham'
-  | 'nghiNgo' | 'nheNhom' | 'gian' | 'coNen' | 'cuoiGuong' | 'met' | 'khoc' | 'haHoc' | 'matTrang' | 'cuoiGan' | 'vui' | 'dai' | 'hoangSo' | 'kinhHai' | 'rungRung' | 'cuoiTuoi' | 'cuoiToe' | 'liet' | 'lietKhoc' | 'lietCuoi';
+  | 'nghiNgo' | 'nheNhom' | 'gian' | 'coNen' | 'cuoiGuong' | 'met' | 'khoc' | 'haHoc' | 'matTrang' | 'cuoiGan' | 'vui' | 'dai' | 'hoangSo' | 'kinhHai' | 'rungRung' | 'cuoiTuoi' | 'cuoiToe' | 'liet' | 'lietKhoc' | 'lietCuoi' | 'soLang';
 
 export type ThongSo = {
   may: number; mayY: number; to: number; w: number; c: number; o: number; nham: number; // gốc
@@ -49,6 +49,7 @@ export const BC: Record<BieuCam, ThongSo> = {
   dai: {may: 0, mayY: -5, to: 0.5, w: 12, c: 0, o: 0, nham: 0, ...Z, trang: 0.5}, // mắt dại: mở to, con ngươi đục, không chớp, mặt không cảm xúc
   hoangSo: {may: 1.5, mayY: -9, to: 0.75, w: 44, c: 0, o: 0, nham: 0, ...Z, vach: 0.7, giot: 1, meo: 1}, // hoảng: mắt trợn, con ngươi nhỏ, miệng méo run, trán tái
   kinhHai: {may: 1.6, mayY: -14, to: 1.2, w: 42, c: 0, o: 1, nham: 0, ...Z, vach: 1, giot: 1, ha: 1}, // kinh hãi: mắt trắng to, con ngươi chấm, miệng há hết cỡ, mặt tái
+  soLang: {may: 1.3, mayY: -9, to: 1.35, w: 16, c: -1, o: 0, nham: 0, ...Z}, // sợ mà nín thinh: mắt trợn trắng, con ngươi chấm, miệng mím nhỏ; không mồ hôi, không miệng méo (bìa)
   rungRung: {may: 1.35, mayY: -8, to: 0, w: 15, c: 0, o: 0.22, nham: 0, ...Z, run: 0.6, long: 1}, // xúc động, bất ngờ: mày nhướn, mắt long lanh ngấn nước, môi hé
   cuoiGan: {may: -0.4, mayY: -6, to: 0.65, w: 104, c: 0, o: 0, nham: 0, ...Z, cuoi: 1}, // cười rợn: trợn mắt, miệng lưỡi liềm ngoác rộng
   cuoiTuoi: {may: 0.35, mayY: -9, to: 0, w: 82, c: 0, o: 0, nham: 0, ...Z, cuoi: 0.8, cong: 1, hong: 1}, // cười tươi: mắt cong vòm, miệng lưỡi liềm, má hồng

@@ -13,7 +13,7 @@ export type EpisodeProps = {
   title: string; // tiêu đề tập, dùng cho đăng bài (không hiện trên hình)
   chapters: Chapter[]; parts: Part[];
   // Ảnh bìa: thumbText dùng "|" ngắt dòng, *chữ* tô màu nhấn; thumbFocus = object-position của ảnh ("50% 30%");
-  // thumbTag = nhãn thể loại nhỏ trên tên truyện ("Truyện linh dị"), bỏ trống thì ẩn
+  // thumbTag = chữ trên thẻ nhãn thể loại ngay trên tên truyện, bỏ trống thì lấy theo thể loại trong stories/genres.json
   thumbText: string; thumbCode?: string; thumbBg?: string; // thumbCode: khóa trong BIA_CODE (src/tap/bia-code.tsx), cách làm bìa chuẩn; thumbBg: ảnh nền bìa kiểu cũ
   thumbFocus?: string; thumbTag?: string;
   coverFocus?: string; // khung ảnh ở bìa TikTok dọc (mặc định theo thumbFocus)
@@ -21,6 +21,7 @@ export type EpisodeProps = {
   thumbFace?: string; thumbZoom?: number; coverFace?: string; coverZoom?: number;
   // Màu bìa (edit-yeu-cau.md mục Ảnh bìa): theLoai do script điền từ mã tập; thumbMau = màu nhấn của truyện; thumbVat = đồ trong kho code
   theLoai?: string; thumbMau?: string; thumbVat?: string;
+  biaMau?: 'A' | 'B' | 'C'; // tạm, để chọn mẫu bìa YouTube (2026-12-23): A tranh cũ; B tranh <thumbCode>b; C như B, tên truyện to hơn, tên kênh nhỏ hơn
   series?: Series | null; // có thì bìa hiện nhãn "<TÊN SERIES> <số>"
   intro?: boolean; // chèn channel/intro.mp3 trước chương 1 (build-audio); mặc định không chào ở giây 0
   part: number;

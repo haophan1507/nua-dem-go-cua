@@ -1,7 +1,7 @@
 // Ảnh bìa và nền khung: nền gần đen, ánh đỏ (dương) và xanh (âm); logo là avatar cô gái (src/AvatarKenh.tsx).
 // Quy tắc nội dung và cách chọn ảnh: references/dang-bai.md mục 2 (YouTube) và mục 4 (TikTok).
 //   Thumbnail   1280×720: ảnh nhân vật dưới cùng, phủ nền trái tối ánh xanh đỏ theo khuôn mép mực của
-//               brand/bia-nen.webp (bên phải trong suốt), logo + tên kênh, tên truyện in hoa trắng to (cụm *nhấn* đỏ), nút SUBSCRIBE ở đáy cột trái.
+//               brand/bia-nen.webp (bên phải trong suốt), logo + tên kênh, thẻ nhãn thể loại, tên truyện in hoa trắng to (cụm *nhấn* tô màu nhấn).
 //   TikTokCover 1080×1920: nền tối ánh xanh, ánh đỏ; logo, tên truyện (như bìa YouTube), nhãn "PHẦN n/N" ở nửa trên, không câu móc;
 //               ảnh tràn nửa dưới, mờ dần lên trên.
 //   Logo        avatar cô gái cắt tròn, nền trong. Ảnh đại diện kênh dùng Avatar (vuông, đủ nền), xem README.
@@ -11,6 +11,7 @@ import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {brand} from './brand';
 import {AvatarKenh} from './AvatarKenh';
 import type {EpisodeProps} from './types';
+import genres from '../stories/genres.json';
 import {BIA_CODE} from './tap/bia-code';
 import {AnhNen, VatBia, boMau, type BoMau} from './bia-mau';
 
@@ -18,7 +19,7 @@ import {AnhNen, VatBia, boMau, type BoMau} from './bia-mau';
 // trình duyệt sẽ tự làm đậm giả.
 const {fontFamily: titleFont} = loadFreeman('normal', {weights: ['400'], subsets: ['vietnamese', 'latin']});
 const FONT = {fontFamily: titleFont, fontWeight: 400} as const;
-// Chữ trên nút đăng ký: Oswald đậm (không chân, khổ hẹp) như nút YouTube.
+// Chữ trên thẻ nhãn thể loại: Oswald đậm (không chân, khổ hẹp).
 const {fontFamily: btnFont} = loadOswald('normal', {weights: ['700'], subsets: ['vietnamese', 'latin']});
 
 const INK = '#07070B';          // nền
@@ -142,37 +143,29 @@ const Brand = ({cx, top, h}: {cx: number; top: number; h: number}) => (
   </div>
 );
 
-// Nút đăng ký kiểu nút YouTube: khối đỏ bo góc, ô trắng có chuông đỏ rung, chữ trắng đậm khổ hẹp, bàn tay bấm ở góc phải dưới.
-const Subscribe = ({cx, top, h, text = 'SUBSCRIBE'}: {cx: number; top: number; h: number; text?: string}) => {
-  const box = h * 0.72;
+// Chữ trên thẻ nhãn: tối trên nền sáng (vàng, cam), trắng trên nền sẫm (đỏ). Độ sáng tính theo công thức độ chói tương đối gần đúng.
+const chuTren = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 140 ? '#140C08' : '#FFFFFF';
+};
+
+// Thẻ nhãn thể loại ngay trên tên truyện, nền màu đặc. Tập series: thêm một hàng nhỏ hơn ngay trên thẻ, gồm tên series và ô số
+// (xếp cùng hàng thì chữ phải thu nhỏ quá, không đọc được ở cỡ 160 px). `top` là mép trên của cả khối, chiều cao khối: caoNhan.
+const SERIES_H = 0.62, SERIES_HO = 0.12; // cao hàng series và khe hở, tính theo h
+const caoNhan = (h: number, series?: EpisodeProps['series']) => h * (series ? 1 + SERIES_H + SERIES_HO : 1);
+const NhanTheLoai = ({text, cx, top, h, mau, series}: {text: string; cx: number; top: number; h: number; mau: string; series?: EpisodeProps['series']}) => {
+  const hs = h * SERIES_H;
+  const chu = (cao: number) => ({fontFamily: btnFont, fontWeight: 700, fontSize: cao * 0.68, lineHeight: 1, letterSpacing: cao * 0.015, whiteSpace: 'nowrap'} as const);
+  const o = (cao: number) => ({height: cao, padding: `0 ${cao * 0.3}px`, display: 'flex', alignItems: 'center'} as const);
   return (
-    <div style={{position: 'absolute', left: cx - 400, width: 800, top, height: h, display: 'flex', justifyContent: 'center'}}>
-      <div style={{position: 'relative', display: 'flex', alignItems: 'center', gap: h * 0.2, height: h,
-        padding: `0 ${h * 0.34}px 0 ${h * 0.14}px`, borderRadius: h * 0.12,
-        background: 'linear-gradient(to bottom, #FF2B2B 0%, #E50914 55%, #B80000 100%)',
-        boxShadow: '0 5px 0 #7A0000, 0 10px 18px rgba(0,0,0,0.6)'}}>
-        <div style={{width: box, height: box, borderRadius: box * 0.16, background: '#fff', display: 'flex', alignItems: 'center',
-          justifyContent: 'center'}}>
-          <svg width={box * 0.86} height={box * 0.86} viewBox="0 0 32 32">
-            <path fill="#E50914" d="M16 28a3 3 0 0 0 2.9-2.3h-5.8A3 3 0 0 0 16 28Zm8-7.5V15a8 8 0 0 0-6.3-7.8V6.2a1.7 1.7 0 0 0-3.4 0v1A8 8 0 0 0 8 15v5.5l-2.3 2.3v1.3h20.6v-1.3L24 20.5Z" />
-            <g fill="none" stroke="#E50914" strokeWidth={1.8} strokeLinecap="round">
-              <path d="M5.2 10.5a11 11 0 0 0 0 9" /><path d="M2.3 8.5a15 15 0 0 0 0 13" />
-              <path d="M26.8 10.5a11 11 0 0 1 0 9" /><path d="M29.7 8.5a15 15 0 0 1 0 13" />
-            </g>
-          </svg>
+    <div style={{position: 'absolute', left: cx - 600, width: 1200, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: h * SERIES_HO}}>
+      {series ? (
+        <div style={{display: 'flex', borderRadius: hs * 0.14, overflow: 'hidden', boxShadow: '0 4px 12px rgba(0,0,0,0.7)', ...chu(hs)}}>
+          <div style={{...o(hs), background: '#F2F2F6', color: '#140C08'}}>{series.name.toUpperCase()}</div>
+          <div style={{...o(hs), background: '#140C08', color: '#FFFFFF'}}>{series.no}</div>
         </div>
-        <div style={{fontFamily: btnFont, fontWeight: 700, fontSize: h * 0.64, lineHeight: 1, letterSpacing: h * 0.02, color: '#fff',
-          textShadow: '0 2px 2px rgba(0,0,0,0.35)', paddingTop: h * 0.02}}>{text}</div>
-        {/* bàn tay bấm */}
-        <svg width={h * 0.95} height={h * 0.95} viewBox="0 0 24 24" style={{position: 'absolute', right: -h * 0.42, bottom: -h * 0.62,
-          filter: 'drop-shadow(0 3px 3px rgba(0,0,0,0.6))'}}>
-          <path fill="#fff" stroke="#000" strokeWidth={1.1} strokeLinejoin="round"
-            d="M10 7.5c0-.83.67-1.5 1.5-1.5S13 6.67 13 7.5v6h1.2c.19 0 .37.04.54.11l4.54 2.26c.53.22.91.76.91 1.38 0 .06-.01.13-.02.2l-.75 5.27c-.11.73-.69 1.28-1.44 1.28h-6.79c-.41 0-.79-.17-1.06-.44L5.2 18.62l.79-.8c.2-.2.48-.33.79-.33.09 0 .16.02.24.03L10 18.24V7.5Z" />
-          <g fill="none" stroke="#fff" strokeWidth={1.3} strokeLinecap="round" style={{filter: 'drop-shadow(0 0 1px #000)'}}>
-            <path d="M8 4.2l-1-1.4" /><path d="M11.5 3V1.3" /><path d="M15 4.2l1-1.4" />
-          </g>
-        </svg>
-      </div>
+      ) : null}
+      <div style={{...o(h), borderRadius: h * 0.14, background: mau, color: chuTren(mau), boxShadow: '0 4px 14px rgba(0,0,0,0.75)', ...chu(h)}}>{text.toUpperCase()}</div>
     </div>
   );
 };
@@ -219,14 +212,29 @@ const seriesLabel = (p: EpisodeProps) => (p.series ? {label: p.series.name, no: 
 
 // ---------- Bố cục ----------
 
+// Cột chữ của bìa YouTube. Mẫu C: tên truyện tự ngắt dòng lại (bỏ dấu "|") để chữ to hết cỡ trong khung rộng hơn.
+const COT = {cx: 330, rong: 620, tren: 130, day: 684, maxFont: 170, kenh: 68, kenhTop: 40};
+const COT_C = {cx: 362, rong: 680, tren: 84, day: 696, maxFont: 220, kenh: 45, kenhTop: 26};
+const NHAN_H = 70, NHAN_HO = 28; // cao thẻ nhãn, khe giữa thẻ và tên truyện
+
 export const Thumbnail = (p: EpisodeProps) => {
   const mau = boMau(p.theLoai, p.thumbMau);
+  const cot = p.biaMau === 'C' ? COT_C : COT;
+  const code = p.thumbCode && (p.biaMau === 'B' || p.biaMau === 'C') ? `${p.thumbCode}b` : p.thumbCode;
+  const nhan = p.thumbTag || (genres as Record<string, {thumbTag: string}>)[p.theLoai ?? 'ld'].thumbTag;
+  const chu = p.biaMau === 'C' ? p.thumbText.replace(/\s*\|\s*/g, ' ') : p.thumbText;
+  // thẻ nhãn và tên truyện là một khối, canh giữa phần cột dưới tên kênh
+  const tren = caoNhan(NHAN_H, p.series) + NHAN_HO;
+  const khung = {left: cot.cx - cot.rong / 2, width: cot.rong, top: 0, height: cot.day - cot.tren - tren};
+  const dong = fitLines(chu, khung, cot.maxFont);
+  const caoChu = dong.length * LINE_H * fontFor(dong, khung, cot.maxFont);
+  const dau = (cot.tren + cot.day - tren - caoChu) / 2;
   const photo = {left: 520, top: 0, width: 760, height: 720};
   return (
     <AbsoluteFill style={{background: INK}}>
       {/* ảnh nhân vật nằm dưới; phần nhìn rõ: x ~700–1280 → mặt đặt ở (1000, 300) trên khung hình */}
-      {p.thumbCode
-        ? <FadeCode code={p.thumbCode} box={photo} fade="none" />
+      {code
+        ? <FadeCode code={code} box={photo} fade="none" />
         : <FadePhoto src={p.thumbBg ?? ""} focus={p.thumbFocus || '50% 30%'} box={photo} fade="none" face={p.thumbFace} zoom={p.thumbZoom ?? 1}
           at={[1000 - photo.left, 300 - photo.top]} />}
       {/* nửa trái: ảnh mẫu bia-nen.webp chỉ làm khuôn mép mực rách (lấy độ trong suốt), bên trong tô nền tối ánh xanh, ánh đỏ;
@@ -244,9 +252,9 @@ export const Thumbnail = (p: EpisodeProps) => {
       <div style={{position: 'absolute', left: 0, top: 130, width: 680, height: 440,
         background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(5,5,9,0.3) 0%, rgba(5,5,9,0.12) 60%, transparent 100%)'}} />
       {/* logo avatar tròn viền đỏ + tên kênh chữ trắng đậm; ảnh mẫu đã xóa bản logo nhỏ in sẵn */}
-      <Brand cx={330} top={40} h={68} />
-      <Title text={p.thumbText} box={{left: 20, width: 620, top: 160, height: 380}} maxFont={170} mau={mau} />
-      <Subscribe cx={330} top={590} h={62} />
+      <Brand cx={cot.cx} top={cot.kenhTop} h={cot.kenh} />
+      <NhanTheLoai text={nhan} cx={cot.cx} top={dau} h={NHAN_H} mau={boMau(p.theLoai).nhan} series={p.series} />
+      <Title text={chu} box={{...khung, top: dau + tren - (khung.height - caoChu) / 2}} maxFont={cot.maxFont} mau={mau} />
     </AbsoluteFill>
   );
 };

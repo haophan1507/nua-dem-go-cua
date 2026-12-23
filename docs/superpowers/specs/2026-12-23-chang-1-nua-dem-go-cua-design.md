@@ -54,7 +54,7 @@ Với sức duyệt 2 đến 3 kịch bản mỗi tuần, riêng mười tập p
 **Ngoài phạm vi**
 
 - Đổi nét vẽ của phần hoạt hình trong video. Chỉ bìa thay đổi.
-- Tối ưu TikTok. Các phần TikTok vẫn được render như cũ, nhưng chặng này chỉ đo YouTube (điểm bỏ ngỏ số 4).
+- TikTok. Bạn chốt ngày 2026-12-23: chặng này chỉ làm YouTube. Không render, không đăng, không đo các phần TikTok; mã và quy định về TikTok giữ nguyên để dùng lại sau.
 - Gộp mã dùng chung của hai repo truyện thành một gói. Bước soát chỉ cần chép sang được.
 - Sửa lệnh `status` để nó biết tập đã đăng. Đáng làm, nhưng không cản việc ra tập; ghi lại làm việc tiếp theo.
 
@@ -171,7 +171,7 @@ Nguyên tắc: tập nào không cần bạn duyệt kịch bản nữa thì ra 
 
 | Tuần (ước lượng) | Tập đăng | Việc cần trước khi đăng |
 |---|---|---|
-| 1 (24/12 đến 30/12) | ld008, ld001 | ld008: mốc chương, bản TikTok, `dang-bai.md`, bìa theo chuẩn mới. ld001: kiểm hai chương thiếu giọng mới và file video, bìa theo chuẩn mới |
+| 1 (24/12 đến 30/12) | ld008, ld001 | ld008: mốc chương, `dang-bai.md`, bìa theo chuẩn mới. ld001: kiểm hai chương thiếu giọng mới và file video, bìa theo chuẩn mới |
 | 2 | pa001, pa002 | Bạn duyệt kịch bản ở tuần 1; gen giọng; dựng (pa001 đã có mã dựng) |
 | 3 | pa003, hm003 | Bạn duyệt ở tuần 2. hm003 được viết và soát trong tuần 1 và 2 |
 | 4 | một truyện `ld` mới (ld004), và một tập tùy kết quả series | Đọc số ba tập phá án rồi quyết: dựng pa004 hay ra thêm truyện lẻ |
@@ -276,9 +276,9 @@ Lấy một kịch bản đã duyệt, chép ra thư mục tạm, cài vào năm
 
 ## 8. Nhịp ra tập
 
-**Hai tập mỗi tuần**, đăng 19:00 thứ Ba và thứ Sáu (ngày và giờ là quyết định của tôi, lấy theo khung giờ bạn đã dùng cho ld002 và ld003; bạn đổi được). Giọng đọc không giới hạn nên nhịp do sức duyệt và thời gian dựng quyết định.
+**Hai tập mỗi tuần**, đăng thứ Tư và thứ Bảy (bạn chốt ngày 2026-12-23). Giờ đăng 19:00 là quyết định của tôi, lấy theo khung giờ bạn đã dùng cho ld002 và ld003; bạn đổi được. Giọng đọc không giới hạn nên nhịp do sức duyệt và thời gian dựng quyết định.
 
-Mỗi tập cần tay bạn ở năm chỗ:
+Mỗi tập cần tay bạn ở bốn chỗ:
 
 | # | Việc của bạn | Khi nào | Ước lượng |
 |---|---|---|---|
@@ -286,7 +286,6 @@ Mỗi tập cần tay bạn ở năm chỗ:
 | 2 | Nghe chương 1 đã gen | Sau khi gen chương 1 | 5 phút |
 | 3 | Xem chương 1 đã dựng và bìa | Trước khi dựng tiếp | 10 phút |
 | 4 | Tải file video lên YouTube, cho ngày giờ, đồng ý cho cài đặt và lên lịch | Khi tập render xong | 10 phút |
-| 5 | Đăng các phần TikTok (nếu vẫn đăng) | Sau khi YouTube công khai | 10 phút |
 
 Mọi việc khác do Claude làm: soát, sửa lỗi nhỏ, gen giọng, mốc câu, dựng cảnh, render, viết `dang-bai.md`, cài đặt trong Studio sau khi bạn đồng ý.
 
@@ -318,6 +317,6 @@ Cuối chặng (khoảng bốn tuần): chạy lại script đo của chặng 0,
 1. **ld003 đang được đề xuất cạnh những video nào?** Chưa đọc được. Câu trả lời có thể đổi trọng tâm của mục 5 (đọc ở bước đầu của plan).
 2. **Kênh có nút "Thử nghiệm và so sánh" không?** Xem trong Studio.
 3. **ld001** có phải gen lại hai chương và render lại cả tập trước khi đăng không? Kiểm ở bước đầu của plan.
-4. **TikTok**: các phần TikTok của ld003 và ld002 chưa đăng. Chặng này có tính TikTok không, hay chỉ YouTube? Mặc định của tôi: vẫn render, việc đăng tùy bạn, không đo.
-5. **Ngày đăng cố định**: thứ Ba và thứ Sáu 19:00 có hợp với bạn không?
-6. **Giọng của series phá án**: ô Giọng trong `tap.md` của pa001 còn trống, dù đã có thư mục nghe thử `out/nghe-thu-pa001`. Cần bạn chốt giọng trước tuần 2, và giữ một giọng cho cả series.
+4. ~~TikTok.~~ Đã có (2026-12-23): chỉ YouTube.
+5. ~~Ngày đăng cố định.~~ Đã có (2026-12-23): thứ Tư và thứ Bảy.
+6. **Giọng của series phá án**: ô Giọng trong `tap.md` của pa001 còn trống, dù đã có thư mục nghe thử `out/nghe-thu-pa001`. Bạn đang nghiên cứu (2026-12-23). Giữ một giọng cho cả series. Nếu tới đầu tuần 2 chưa chốt thì các tập phá án lùi lại, và chỗ của chúng trong lịch do truyện lẻ `ld` và `hm` đã duyệt lấp vào (quyết định của tôi).

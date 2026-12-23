@@ -100,3 +100,44 @@ test('--chot thay được dòng đầu file viết thụt, và vân tay gồm c
   assert.notEqual(vanTay(), cu);
   assert.doesNotMatch(fs.readFileSync(k.soat, 'utf8'), /2000-01-01/);
 });
+
+test('ba ô tiêu đề thật của pa001 đến pa003', () => {
+  const o = {
+    'chưa duyệt: [Truyện phá án] BẢY NHÁT BÚA: tôi nghe được tiếng cuối của người đã khuất':
+      '[Truyện phá án] BẢY NHÁT BÚA: tôi nghe được tiếng cuối của người đã khuất',
+    'chưa duyệt: [Truyện phá án] NGƯỜI KHÓC THUÊ: nửa đêm, tôi nghe tiếng gõ dưới hầm lò \\| Tiếng Gõ Nửa Đêm 2':
+      '[Truyện phá án] NGƯỜI KHÓC THUÊ: nửa đêm, tôi nghe tiếng gõ dưới hầm lò | Tiếng Gõ Nửa Đêm 2',
+    'chưa duyệt: [Truyện phá án] NGƯỜI VỀ DỰ GIỖ MÌNH: vậy ai nằm dưới mộ? \\| Tiếng Gõ Nửa Đêm 3':
+      '[Truyện phá án] NGƯỜI VỀ DỰ GIỖ MÌNH: vậy ai nằm dưới mộ? | Tiếng Gõ Nửa Đêm 3',
+  };
+  for (const [vao, ra] of Object.entries(o)) assert.equal(tieuDeTuTap(tap(vao)), ra);
+});
+test('ô tiêu đề lẫn ghi chú không tách được thì coi là chưa có', () => {
+  for (const o of [
+    'chưa duyệt (đề xuất 2026-12-23 theo khuôn mới): [Truyện phá án] X: y. Bản cũ: Z',
+    'chưa duyệt: [Truyện phá án] X: y. Bản cũ: Z',
+    'gợi ý: `X: y` hoặc `X: z`',
+    'gợi ý: `X: y`, câu móc còn yếu',
+  ]) assert.equal(tieuDeTuTap(tap(o)), null, o);
+});
+test('dấu | chưa thoát trong ô tiêu đề không làm mất đuôi', () => {
+  assert.equal(tieuDeTuTap(tap('MƯỢN MẶT: em tôi | Truyện linh dị')), 'MƯỢN MẶT: em tôi | Truyện linh dị');
+});
+
+test('bảng tiêu đề nêu từ rủi ro trong tiêu đề và chữ bìa', (t) => {
+  const k = khoTam(t, {
+    'outline.md': OUTLINE,
+    'script/ch01.tts.txt': 'Tôi đi.',
+    'dang-bai.md': '```\n[Truyện linh dị] XÁC CHẾT: ai giết\n```\n',
+    'episode.json': JSON.stringify({thumbText: 'Vũng *máu*|đầu ngõ'}),
+  });
+  const kq = k.chay();
+  assert.equal(kq.status, 0, kq.stderr);
+  assert.match(kq.stdout, /\| tiêu đề \| xác chết \|/);
+  assert.match(kq.stdout, /\| tiêu đề \| giết \|/);
+  assert.match(kq.stdout, /\| chữ bìa \| máu \|/);
+});
+test('tiêu đề và chữ bìa sạch thì ghi rõ là không có từ rủi ro', (t) => {
+  const k = khoTam(t, {'outline.md': OUTLINE, 'script/ch01.tts.txt': 'Tôi đi.', 'dang-bai.md': '```\nMƯỢN MẶT: em tôi\n```\n'});
+  assert.match(k.chay().stdout, /Không có từ rủi ro trong tiêu đề và chữ bìa\./);
+});

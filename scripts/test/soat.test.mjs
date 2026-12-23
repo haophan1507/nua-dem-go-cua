@@ -243,3 +243,18 @@ test('tepMoDau chỉ định file nghe đầu tiên khi nó không đứng đầ
   assert.deepEqual(moDau('loi-dan.tts.txt'), [['ch01.tts.txt', false], ['loi-dan.tts.txt', true]]);
   assert.deepEqual(moDau(undefined), [['ch01.tts.txt', true], ['loi-dan.tts.txt', false]]);
 });
+
+test('lớp đọc bắt đầu bằng "chưa chạy" thì vẫn là chưa chạy', () => {
+  for (const g of ['chưa chạy.', 'Chưa chạy (đợi)', '  chưa chạy, mai làm']) khongDuoc(lopDoc(g), VT, 'lớp đọc chưa chạy');
+});
+test('docSoat từ chối dòng phát hiện lạc viết chữ thường hoặc in đậm', () => {
+  biTuChoi(`${MAU}\n| s2 | cao |\n`, 'chữ thường');
+  biTuChoi(`${MAU}\n| **S2** | **Cao** |\n`, 'in đậm');
+  biTuChoi(`${MAU}\n| 2 | **VỪA** | x |\n`, 'mức in đậm, không có mã');
+  biTuChoi(voiDong(dong('S1', 'Cao', 'đã sửa'), '', '**s2** chưa sửa chỗ này'), 'dòng chữ in đậm');
+});
+test('bảng tên bỏ qua cả cụm nhiều chữ trong danh sách bỏ qua', () => {
+  const text = 'Kênh Nửa Đêm Gõ Cửa kể tập Tiếng Gõ Nửa Đêm. Khương Dực nghe.';
+  const kq = bangTen([ch(1, text)], [], ['Kênh', 'Tiếng', 'Nửa Đêm Gõ Cửa', 'Tiếng Gõ Nửa Đêm']);
+  assert.deepEqual(kq.map((x) => x.ten), ['Khương Dực']);
+});

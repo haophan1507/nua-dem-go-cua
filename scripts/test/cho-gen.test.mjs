@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {tepSoat} from '../lib/paths.mjs';
-import {vanTay} from '../lib/soat.mjs';
+import {tepSoat, vanTayTap} from '../lib/paths.mjs';
 import {tinhTrangSoat} from '../lib/cho-gen.mjs';
 
 // Tập giả trong thư mục tạm, không đụng tới thư mục tập thật.
@@ -34,7 +33,7 @@ ${hang.join('\n')}
 const cao = (ma, trangThai) => `| ${ma} | Cao | tên | ch01:1 | câu | lỗi | sửa | ${trangThai} |`;
 
 // Ghi soat.md khớp vân tay của chính tập giả.
-const chot = (E, tuyChon) => fs.writeFileSync(path.join(E.dir, 'soat.md'), soatMd(vanTay(tepSoat(E.script)), tuyChon));
+const chot = (E, tuyChon) => fs.writeFileSync(path.join(E.dir, 'soat.md'), soatMd(vanTayTap(E.script), tuyChon));
 
 test('tepSoat gồm cả lời dẫn, đúng khuôn {f, text}', (t) => {
   const E = tapGia(t);
@@ -80,4 +79,22 @@ test('lớp đọc chưa chạy hoặc soat.md sai khuôn thì ghi đúng lý do
   const kq = tinhTrangSoat(E, {});
   assert.equal(kq.duoc, false);
   assert.match(kq.ghiChu, /^soát: soat\.md thiếu dòng/);
+});
+
+test('thêm mốc hiệu ứng không làm đổi vân tay, đổi chữ đọc thì đổi', (t) => {
+  const E = tapGia(t);
+  const ch01 = path.join(E.script, 'ch01.tts.txt');
+  fs.writeFileSync(ch01, 'Đêm ấy trời mưa.\nTôi đi. Rồi tôi về.\n\nHết.\n');
+  const cu = vanTayTap(E.script);
+  // cuối câu, giữa dòng, đứng riêng một dòng (có và không có dòng trống)
+  fs.writeFileSync(ch01, '[go-cua]\nĐêm ấy trời mưa. [mua 2]\n[sam]\nTôi đi. [ho-khan 1.2] Rồi tôi về.\n\n[go-cua]\n\nHết.\n[het]\n');
+  assert.equal(vanTayTap(E.script), cu);
+  fs.writeFileSync(ch01, 'Đêm ấy trời mưa.\nTôi đi. [ho-khan] Rồi tôi ở.\n\nHết.\n');
+  assert.notEqual(vanTayTap(E.script), cu);
+});
+
+test('soat.md không đọc được thì từ chối, không ném lỗi', (t) => {
+  const E = tapGia(t);
+  fs.mkdirSync(path.join(E.dir, 'soat.md'));
+  assert.deepEqual(tinhTrangSoat(E, {}), {duoc: false, lyDo: 'không đọc được soat.md', ghiChu: 'soát: không đọc được soat.md'});
 });

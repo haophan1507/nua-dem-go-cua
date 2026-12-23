@@ -18,7 +18,7 @@ test('đạt khuôn truyện lẻ', () => {
   assert.deepEqual(kiemTieuDe('[Truyện linh dị] MƯỢN MẶT: sáng ra em tôi không còn mặt', le), []);
 });
 test('thiếu nhãn đầu', () => {
-  motLoi('MƯỢN MẶT: sáng ra em tôi không còn mặt | Truyện linh dị', le, 'phải mở đầu bằng "[Truyện linh dị]"');
+  motLoi('MƯỢN MẶT: sáng ra em tôi không còn mặt', le, 'phải mở đầu bằng "[Truyện linh dị]"');
 });
 test('câu móc dài', () => {
   const moc = 'a'.repeat(46);
@@ -55,4 +55,12 @@ test('tách tiêu đề thành bốn phần', () => {
   assert.deepEqual(tachTieuDe(`${PA} | Tiếng Gõ Nửa Đêm 2`),
     {nhan: 'Truyện phá án', ten: 'NGƯỜI KHÓC THUÊ', moc: 'tôi nghe tiếng cuối của người đã khuất', duoi: 'Tiếng Gõ Nửa Đêm 2'});
   assert.deepEqual(tachTieuDe('MƯỢN MẶT'), {nhan: '', ten: 'MƯỢN MẶT', moc: '', duoi: ''});
+});
+test('truyện lẻ không có đuôi', () => {
+  motLoi('[Truyện linh dị] MƯỢN MẶT: em tôi | Truyện linh dị', le, 'truyện lẻ không có đuôi');
+  motLoi('[Truyện linh dị] MƯỢN MẶT: em tôi | Truyện linh dị', {...le, series: null}, 'truyện lẻ không có đuôi');
+});
+test('thiếu tên truyện', () => {
+  motLoi('[Truyện linh dị] : sáng ra em tôi', le, 'thiếu tên truyện');
+  motLoi('[Truyện linh dị]: sáng ra em tôi', le, 'thiếu tên truyện');
 });

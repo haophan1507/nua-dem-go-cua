@@ -1,6 +1,8 @@
 // Đường dẫn của một tập. Dùng: const E = epPaths(process.argv[2]);  // "ld001" hoặc "ld001-slug"
 import fs from 'node:fs';
 import path from 'node:path';
+import {vanTay} from './soat.mjs';
+import {boMoc} from './moc-am.mjs';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 export const CHANNEL = path.join(ROOT, 'channel'); // tài sản dùng chung cả kênh (intro.tts.txt, intro.mp3)
@@ -53,6 +55,12 @@ export const tepKichBan = (scriptDir) => {
 
 // Cùng danh sách ấy ở dạng {f, text} mà lib/soat.mjs nhận. Đây là chỗ đổi khuôn duy nhất.
 export const tepSoat = (scriptDir) => tepKichBan(scriptDir).map(({ten, noiDung}) => ({f: ten, text: noiDung}));
+
+// Vân tay của kịch bản một tập, dùng chung cho lệnh soát và chốt chặn gen giọng. Chỉ tính chữ giọng đọc:
+// mốc hiệu ứng [tên giây] được bỏ như gen-voice bỏ, khoảng trắng và dòng trống còn lại gộp làm một,
+// nên thêm hay dời mốc khi dựng không bắt soát lại.
+export const vanTayTap = (scriptDir) =>
+  vanTay(tepSoat(scriptDir).map(({f, text}) => ({f, text: boMoc(text).replace(/\s+/g, ' ')})));
 
 export function epPaths(arg) {
   const id = arg?.match(ID_RE)?.[0];

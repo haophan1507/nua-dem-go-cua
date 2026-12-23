@@ -34,12 +34,15 @@ export const vanTay = (chuong) => {
 };
 
 // Tên riêng: hai, ba chữ viết hoa liền nhau. Các từ thường đứng đầu chuỗi ("Rồi", "Bà") được cắt bỏ
-// để không mất tên đi ngay sau chúng.
+// để không mất tên đi ngay sau chúng. Mục bỏ qua có dấu cách là cả một cụm (tên kênh, tên series):
+// cụm ấy được xóa khỏi chữ trước khi dò.
 export const bangTen = (chuong, tenDanY, tuThuong) => {
   const boQua = new Set(tuThuong.map((t) => t.normalize('NFC')));
   const danY = tenDanY.map((t) => ` ${t.normalize('NFC')} `);
   const ten = new Map();
-  for (const {f, text} of xep(chuong)) {
+  const cumBoQua = [...boQua].filter((t) => t.includes(' '));
+  for (const {f, text: goc} of xep(chuong)) {
+    const text = cumBoQua.reduce((s, c) => s.replaceAll(c, '.'), goc);
     for (const [chuoi] of text.matchAll(/(?<!\p{L})\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)+(?!\p{L})/gu)) {
       const chu = chuoi.split(' ');
       while (chu.length && boQua.has(chu[0])) chu.shift();
@@ -118,11 +121,12 @@ const oCuaDong = (dong) =>
     ? dong.slice(1, -1).split(/(?<!\\)\|/).map((o) => o.trim())
     : null;
 
-// Một dòng trông như một phát hiện: ô đầu là mã S<số> hoặc ô thứ hai là mức. Nhận cả dòng mất dấu |.
+// Một dòng trông như một phát hiện: ô đầu là mã S<số> hoặc ô thứ hai là mức. Nhận cả dòng mất dấu |,
+// chữ thường và chữ in đậm.
 const giongPhatHien = (dong) => {
   if (!dong.includes('|')) return false;
-  const [dau, hai] = dong.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((o) => o.trim());
-  return /^S\d+$/.test(dau) || hai === 'Cao' || hai === 'Vừa';
+  const [dau, hai] = dong.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((o) => o.replaceAll('*', '').trim());
+  return /^s\d+$/i.test(dau) || /^(cao|vừa)$/i.test(hai ?? '');
 };
 
 // Đọc soat.md. Sai khuôn ở đâu cũng trả hopLe: false kèm lý do, không bỏ qua lặng lẽ.
@@ -146,7 +150,7 @@ export const docSoat = (md) => {
   // Phát hiện nằm lạc ngoài bảng sẽ không được đọc, nên phải từ chối cả file.
   const lac =
     [...dongs.slice(0, dau), ...dongs.slice(cuoiMuc)].find(giongPhatHien) ??
-    trongMuc.find((l) => !l.includes('|') && /^S\d+(?!\d)/.test(l));
+    trongMuc.find((l) => !l.includes('|') && /^\**s\d+(?!\d)/i.test(l));
   if (lac !== undefined) return saiBang(`dòng phát hiện nằm ngoài bảng: ${lac.trim()}`);
   const bang = trongMuc.filter((l) => l.includes('|'));
 
@@ -176,7 +180,7 @@ export const duocGenGiong = (soat, vanTayHienTai) => {
   if (!soat.hopLe) return tuChoi(soat.loi);
   if (soat.vanTay !== vanTayHienTai) return tuChoi('kịch bản đã đổi sau lần soát');
   // Bảng Phát hiện rỗng chỉ có nghĩa khi trợ lý đã đọc kịch bản.
-  if (soat.lopDoc.toLowerCase() === 'chưa chạy') return tuChoi('lớp đọc chưa chạy');
+  if (soat.lopDoc.trim().toLowerCase().startsWith('chưa chạy')) return tuChoi('lớp đọc chưa chạy');
   const mo = soat.muc.filter((m) => m.muc === 'Cao' && m.trangThai === 'mở');
   if (mo.length) return tuChoi(`còn ${mo.length} mục Cao chưa xử lý: ${mo.map((m) => m.ma).join(', ')}`);
   return {duoc: true, lyDo: 'đã soát'};

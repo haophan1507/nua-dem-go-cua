@@ -8,8 +8,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {ROOT, CHANNEL, GENRES, epPaths, tepSoat, channelName} from './lib/paths.mjs';
-import {vanTay, bangTen, bangSo, timTuRuiRo, tuTieuDeTrongChuong, docSoat} from './lib/soat.mjs';
+import {ROOT, CHANNEL, GENRES, epPaths, tepSoat, vanTayTap, channelName} from './lib/paths.mjs';
+import {bangTen, bangSo, timTuRuiRo, tuTieuDeTrongChuong, docSoat} from './lib/soat.mjs';
 import {kiemTieuDe, tachTieuDe} from './lib/tieu-de.mjs';
 
 const MUC_MAY = '## Bảng của lớp máy';
@@ -35,18 +35,23 @@ export const docBangTen = (outline) => {
     .filter(Boolean);
 };
 
-// Tiêu đề trong ô "Tiêu đề YouTube" của tap.md, bỏ các ghi chú duyệt. Không thấy thì trả null.
+// Tiêu đề trong ô "Tiêu đề YouTube" của tap.md, bỏ các ghi chú duyệt. Ô trống, không thấy, hoặc còn lẫn
+// ghi chú không tách chắc chắn được thì trả null, coi như chưa có tiêu đề.
 export const tieuDeTuTap = (tap) => {
   const dong = tap.normalize('NFC').split(/\r?\n/).find((l) => /^\|\s*Tiêu đề YouTube/.test(l));
-  let o = dong?.split(/(?<!\\)\|/)[2]?.trim() ?? '';
-  o = o.match(/`([^`]+)`/)?.[1] ?? o;
+  // Bảng có hai cột, nên dấu | chưa thoát bên trong ô giá trị vẫn là một phần của tiêu đề.
+  let o = (dong?.trim().split(/(?<!\\)\|/).slice(2, -1).join('|') ?? '')
+    .trim()
+    .replace(/^(?:(?:gợi ý|chưa duyệt|chốt \d{4}-\d{2}-\d{2})\s*[,:]?\s*)+/i, '');
+  // Tiêu đề đặt trong dấu `...` thì phía sau chỉ được có ghi chú trong ngoặc.
+  if (o.includes('`')) o = o.match(/^`([^`]+)`(?:\s*\([^()]*\))*$/)?.[1] ?? '';
   o = o
     .replace(/\\\|/g, '|')
-    .replace(/^(?:(?:gợi ý|chưa duyệt|chốt \d{4}-\d{2}-\d{2})\s*[,:]?\s*)+/i, '')
     .replace(/(?:\s*\([^()]*(?:chưa duyệt|ký tự|đổi tên)[^()]*\))+\s*$/i, '')
     .replace(/ \/ /g, ' | ') // vài tập ghi đuôi bằng dấu gạch chéo
     .trim();
-  return o || null;
+  const conGhiChu = /gợi ý:|chưa duyệt|đề xuất \d{4}|theo khuôn|bản cũ|tiêu đề cũ/i.test(o);
+  return o && !conGhiChu ? o : null;
 };
 
 // Thay phần "Bảng của lớp máy" trong soat.md, hoặc nối vào cuối nếu chưa có. Phần khác giữ nguyên.
@@ -108,7 +113,16 @@ const bangRuiRo = (chuong, tu, tepMoDau) => {
   return `### Từ rủi ro\n\nSố lần theo file: ${dem}.\n\n${bang(['Chỗ', 'Từ', 'Trong 150 chữ đầu', 'Câu'], hang)}`;
 };
 
-const bangCuaTieuDe = (chuong, tieuDe, luat) => {
+// Từ rủi ro nằm ngay trong tiêu đề hoặc chữ bìa (bản giao việc xếp mức Cao).
+const ruiRoTrenBia = (tieuDe, chuBia, tu) => {
+  const cho = [['tiêu đề', tieuDe], ['chữ bìa', chuBia?.replace(/\*/g, '').replace(/\|/g, ' ')]];
+  const hang = cho.flatMap(([ten, text]) => (text ? timTuRuiRo([{f: ten, text}], tu).map((e) => [ten, e.tu]) : []));
+  return hang.length
+    ? bang(['Chỗ', 'Từ rủi ro'], hang)
+    : 'Không có từ rủi ro trong tiêu đề và chữ bìa.';
+};
+
+const bangCuaTieuDe = (chuong, tieuDe, luat, {chuBia, tuRuiRo}) => {
   const moDau = chuong[0].text.trim().split(/\s+/).slice(0, 150).join(' ');
   const phan = ['### Tiêu đề với chương 1 và 2'];
   if (!tieuDe) phan.push('Chưa có tiêu đề trong dang-bai.md và tap.md, bỏ qua bảng từ của tiêu đề.');
@@ -125,6 +139,7 @@ const bangCuaTieuDe = (chuong, tieuDe, luat) => {
       ),
     );
   }
+  phan.push(ruiRoTrenBia(tieuDe?.ten, chuBia, tuRuiRo));
   phan.push(`150 chữ mở đầu chương 1:\n\n> ${moDau}`);
   return phan.join('\n\n');
 };
@@ -146,17 +161,18 @@ const main = (args) => {
   const tuDangBai = doc(path.join(E.dir, 'dang-bai.md'))?.match(/```\n([^\n]+)\n```/)?.[1].trim();
   const tuTap = tuDangBai ? null : tieuDeTuTap(doc(path.join(E.dir, 'tap.md')) ?? '');
   const tieuDe = tuDangBai ? {ten: tuDangBai, nguon: 'dang-bai.md'} : tuTap && {ten: tuTap, nguon: 'tap.md'};
+  const epJson = JSON.parse(doc(E.json) ?? '{}');
   const luat = {
     nhan: GENRES[E.id.slice(0, 2)]?.titleTag,
     tenKenh: channelName(),
-    series: JSON.parse(doc(E.json) ?? '{}').series,
+    series: epJson.series,
   };
 
   const bonBang = [
     bangCacTen(tep, tenDanY, cauHinh.tuThuong),
     bangCacSo(tep, cauHinh.donVi),
     bangRuiRo(tep, cauHinh.tuRuiRo, tep[0].f),
-    bangCuaTieuDe(chuong, tieuDe, luat),
+    bangCuaTieuDe(chuong, tieuDe, luat, {chuBia: epJson.thumbText, tuRuiRo: cauHinh.tuRuiRo}),
   ].join('\n\n');
 
   if (!ghi && !chot) return console.log(`\n== ${E.name}: ${chuong.length} chương ==\n\n${bonBang}`);
@@ -164,7 +180,7 @@ const main = (args) => {
   const file = path.join(E.dir, 'soat.md');
   const noi = path.relative(ROOT, file);
   const homNay = new Date().toLocaleDateString('sv'); // yyyy-mm-dd theo giờ máy
-  const vt = vanTay(tep);
+  const vt = vanTayTap(E.script);
   let md = doc(file)?.normalize('NFC') ?? null;
 
   if (ghi) {

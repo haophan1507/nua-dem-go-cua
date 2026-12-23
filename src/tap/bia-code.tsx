@@ -1,7 +1,7 @@
 // Ảnh nhân vật của bìa vẽ bằng code (thay ảnh thumbBg). Khóa trong episode.json: "thumbCode".
 // Mỗi bìa là một component vẽ kín khung ảnh của Thumbnail (760×720) hoặc TikTokCover (doc: 1080×960), tọa độ là tọa độ trong khung đó.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, random} from 'remotion';
 import {Den, Lua, Tro} from '../hoat-hinh/hieu-ung';
 import {NguoiPhang} from '../hoat-hinh/phang/NguoiPhang';
 import {DoCode} from '../hoat-hinh/phang/do-code';
@@ -14,6 +14,8 @@ import {viTriTay} from '../hoat-hinh/phang/NguoiPhang';
 import {DO_LON_TAT_CA} from '../hoat-hinh/phang/canh/khoi/do-lon';
 import {CanhCuaReu} from './ld003/phang/nen-ld003';
 import {DauBep} from './ld003/phang/do-quan';
+import './ld008/phang/vai-ld008'; // khai vai ld008-* vào DOAN
+import {HIEN, HOC} from './ld008/phang/nen-ld008'; // khai nền ld008-hien
 
 // Vật sau tên truyện của ld003 (thumbVat "cuaXanhReu"): cánh cửa xanh rêu trong khung gỗ, khai vào kho đồ lớn để VatBia dùng
 DO_LON_TAT_CA.cuaXanhReu = {nhan: 'cửa xanh rêu tróc sơn (ld003)', rong: 250, cao: 524, nhom: 'nha',
@@ -130,4 +132,61 @@ const BiaLd003: React.FC<{doc?: boolean}> = ({doc}) => {
   );
 };
 
-export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001, ld002: BiaLd002, ld003: BiaLd003};
+// ld008 Bốn đám giỗ: đêm mưa, Ngần đứng trên hiên cầm bài vị vừa gỡ khăn đỏ, liếc xuống; trong hốc ngay dưới chân có hai bàn chân trẻ con ướt.
+// Nền là hiên nhà trong phim, đặt sao cho mép hiên ở y `san` và miệng hốc ở x `hoc`.
+const BaiViKhanDo: React.FC = () => (
+  <g stroke="#1b1414" strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round">
+    <path d="M -30 4 Q -44 40 -30 84 Q -16 74 -8 88 Q 4 72 16 80 Q 34 40 30 4 Z" fill="#8e1a20" />
+    <path d="M -29 14 V -76 Q 0 -100 29 -76 V 14 Z" fill="#c8925a" />
+    <path d="M -21 8 V -70 Q 0 -87 21 -70 V 8" fill="none" stroke="#6e4526" strokeWidth={2} />
+    <path d="M -9 -66 V -18 M 1 -70 V -14 M 11 -66 V -24" stroke="#2a1c18" strokeWidth={3.4} strokeDasharray="8 5" />
+    <path d="M -38 -8 Q -20 6 0 -2 Q 22 6 38 -10 Q 44 22 26 34 Q 0 44 -28 34 Q -44 20 -38 -8 Z" fill="#d3262e" />
+    <path d="M -22 8 Q -16 22 -20 32 M 14 6 Q 10 22 16 32 M -14 46 V 72 M 12 44 V 68" fill="none" stroke="#5e1216" strokeWidth={2.6} />
+  </g>
+);
+// Bàn chân trẻ con nhìn từ trước: ống chân chìm vào bóng tối, năm ngón tròn, đọng nước
+const ChanTre: React.FC<{id: string}> = ({id}) => (
+  <g strokeLinejoin="round">
+    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#8fb4c8" stopOpacity="0" /><stop offset="0.85" stopColor="#b9d6e2" /></linearGradient></defs>
+    <path d="M -15 -84 V -18 H 15 V -84 Z" fill={`url(#${id})`} />
+    <path d="M -17 -34 Q -32 -14 -30 -2 H 30 Q 32 -14 17 -34 Z" fill="#b9d6e2" />
+    {[[-24, 9], [-10, 7.5], [2, 7], [13, 6.5], [23, 6]].map(([x, r]) => <circle key={x} cx={x} cy={0} r={r} fill="#cfe6ee" stroke="#1b1414" strokeWidth={2.4} />)}
+    <path d="M -8 -26 q -5 9 0 12 q 5 -3 0 -12 Z M 9 -60 q -4 8 0 11 q 4 -3 0 -11 Z" fill="#eefaff" />
+  </g>
+);
+type Bo8 = {k: number; san: number; hoc: number; ngan: [number, number]; vi: number; chan: [number, number, number]};
+const BO8_YT: Bo8 = {k: 1, san: 490, hoc: 505, ngan: [530, 1.12], vi: 1.5, chan: [505, 686, 1.12]};
+const BO8_DOC: Bo8 = {k: 1.3, san: 655, hoc: 540, ngan: [570, 1.32], vi: 1.85, chan: [540, 895, 1.5]};
+const BiaLd008: React.FC<{doc?: boolean}> = ({doc}) => {
+  const b = doc ? BO8_DOC : BO8_YT, [nx, ns] = b.ngan, [cx, cy, cs] = b.chan;
+  const goc = 62, tay = viTriTay({x: nx, y: b.san, s: ns, vai: 'ld008-ngan'}, 'T', goc);
+  const svg = (n: React.ReactNode, style?: React.CSSProperties) => (
+    <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, overflow: 'visible', ...style}}>{n}</svg>
+  );
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', background: '#05060c'}}>
+      <div style={{position: 'absolute', left: b.hoc - HOC.x * b.k, top: b.san - HIEN * b.k, width: 1920, height: 1080, transformOrigin: '0 0', transform: `scale(${b.k})`}}>
+        <NenCode ma="ld008-hien" gio="dem" />
+      </div>
+      <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(4,6,16,0.45) 0%, rgba(4,6,16,0.1) 50%, rgba(4,6,16,0.25) 100%)'}} />
+      {/* ánh xanh lạnh trong hốc, hai bàn chân ướt và vũng nước */}
+      <Den x={cx} y={cy - 20 * cs} r={150 * cs} mau="rgba(110,190,230,0.6)" muc={0.5} seed="bia8-hoc" />
+      {svg(<g transform={`translate(${cx} ${cy}) scale(${cs})`}>
+        <ellipse cx={0} cy={8} rx={92} ry={11} fill="#9cc6da" opacity={0.45} />
+        <g transform="translate(-37 0)"><ChanTre id={doc ? 'b8d1' : 'b8y1'} /></g>
+        <g transform="translate(37 0) scale(-1 1)"><ChanTre id={doc ? 'b8d2' : 'b8y2'} /></g>
+      </g>)}
+      <NguoiPhang x={nx} y={b.san} s={ns} vai="ld008-ngan" seed="bia8-ngan" quay={-0.15} nhin={-0.35} nhinY={1} bieu={[[0, 'hoangSo']]} tayT={goc} tayP={12} vienSang="rgba(255,205,110,0.85)" />
+      {svg(<g transform={`translate(${tay[0]} ${tay[1]}) rotate(-6) scale(${b.vi})`}><BaiViKhanDo /></g>)}
+      {/* bàn tay nắm ngoài khăn */}
+      {svg(<circle cx={tay[0] + 6 * ns} cy={tay[1] + 22 * ns} r={19 * ns} fill="#f5d5b8" stroke="#1b1414" strokeWidth={5} />)}
+      {/* mưa xiên */}
+      {svg(<g stroke="#cfe0ee" strokeLinecap="round">{Array.from({length: doc ? 46 : 30}, (_, i) => {
+        const x = random(`b8x-${i}`) * 1150 - 20, y = random(`b8y-${i}`) * 960, l = 22 + random(`b8l-${i}`) * 26;
+        return <path key={i} d={`M ${x} ${y} l ${-l * 0.35} ${l}`} strokeWidth={2.4} opacity={0.2 + random(`b8o-${i}`) * 0.25} />;
+      })}</g>)}
+    </AbsoluteFill>
+  );
+};
+
+export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001, ld002: BiaLd002, ld003: BiaLd003, ld008: BiaLd008};

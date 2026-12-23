@@ -169,6 +169,7 @@ export const ThanCay: React.FC<{h?: number; w?: number; f?: string; seed?: strin
 
 // Một tàu chuối: cuống dài cong lên rồi bản lá to rủ xuống, mép rách từng dải. dir: -1 trái, 1 phải. Gốc (0,0) là ngọn thân.
 const TauChuoi: React.FC<{dir: number; reach: number; cuong: number; roi: number; rong: number; seed: string; f: string; ft: string}> = ({dir, reach, cuong, roi, rong, seed, f, ft}) => {
+  const m = useMau();
   const P: [number, number][] = [[0, 0], [dir * reach * 0.04, -cuong], [dir * reach * 0.55, -cuong - reach * 0.32], [dir * reach, -cuong * 0.55 + roi * reach]];
   const bez = (t: number): [number, number] => {
     const u = 1 - t;
@@ -197,7 +198,7 @@ const TauChuoi: React.FC<{dir: number; reach: number; cuong: number; roi: number
   const gan = giua.filter((_, i) => i % 3 === 1 && i > 2 && i < n - 2);
   return (
     <g>
-      <path d={cuongD} fill="none" stroke={ft} strokeWidth={9} strokeLinecap="round" />
+      <path d={cuongD} fill="none" stroke={m(ft)} strokeWidth={9} strokeLinecap="round" />
       <K d={poly(tren, duoi)} f={f} net={2.5} />
       <Mang d={poly(giua, duoi)} o={0.12} />
       <K d={'M ' + giua.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L ')} f="none" net={3} o={0.7} />

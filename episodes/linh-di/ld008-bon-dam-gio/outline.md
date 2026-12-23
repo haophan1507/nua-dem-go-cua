@@ -1,7 +1,7 @@
 # ld008. Bốn đám giỗ: dàn ý (duyệt 2026-12-22)
 
 - **Thể loại**: `ld`, truyện lẻ, tự sáng tác.
-- **Tổng**: 8 chương, khoảng 7.200 chữ. Ước khoảng 32 phút nếu giữ nhịp đọc gốc (tempo 1,0, khoảng 223 chữ/phút, suy từ 268 chữ/phút ở tempo 1,2). Số chữ chỉ để tham khảo.
+- **Tổng**: 8 chương, khoảng 7.900 chữ, 30 phút ở tempo 1,2, tính cả khoảng lặng cho hiệu ứng (đo trên giọng thật). Số chữ chỉ để tham khảo.
 - **Bối cảnh**: Việt Nam, làng ven sông đồng bằng Bắc Bộ, tên đặt. Không nói năm. Nhà ngói ba gian, hiên gạch nhìn ra vườn chuối, sau vườn là đê.
 - **Thời gian**: bốn đêm liền, từ hai mươi hai đến hai mươi lăm tháng Tám âm lịch, mùa nước lên.
 
@@ -38,6 +38,7 @@
 - **Mẹ đi ăn cưới bên ngoại tối hai mươi hai**, nên không ai ngăn Ngần mở khăn.
 - **Quả trứng có vết răng thiếu một răng cửa** (chương 2), khớp với Hòa sún răng trên đò (chương 6).
 - **Tên cậu, người vót đũa, cảnh bố thưa "cháu là Bền"** ở chương 8 là chỗ trả lại lần bố nín thinh sau cánh cửa.
+- **Bốn chỗ thêm cho gay cấn**: đứa bé hỏi "Cô ơi, cô có thấy mẹ cháu đâu không?" ở chương 3, bố hỏi lại đúng câu ấy cuối chương 6; Ngần đứng bên làng Vực nhìn thấy bố dưới nước ở bờ bên kia (chương 6); ông Chắt nói hạn chót trước khi trời tối (chương 6); nước trùm qua đầu bố, bà phải gọi tên Bền hai lần (chương 7).
 
 ## Bảng tên và phân vai
 
@@ -62,7 +63,7 @@ Tên chưa trùng tập nào (`names.mjs`, 2026-12-22). Tiếng "bên" của bà
 | Tối 22 tháng Tám âm | Tôi bày mâm thay bà, đọc tên trên bài vị. **Đêm một**: vết chân ở hiên. |
 | 23 | Bố khựng lại khi có người gọi tên. **Đêm hai**: vết chân vào gian giữa. Tôi trả bài vị về chỗ cũ, không ăn thua. |
 | 24 | Bố không ký được tên. **Đêm ba**: vết chân tới giường, bố ngồi trong bếp ăn cơm cháy. |
-| 25 | Sáng tôi đi vòng cầu sang làng Vực gặp ông Chắt. Chiều về gặp bố. **Đêm bốn**: bến đò. |
+| 25 | Quá trưa, bố hạ sốt, tôi đi vòng cầu sang làng Vực gặp ông Chắt. Chiều về gặp bố. **Đêm bốn**: bến đò. |
 | Giỗ năm sau | Chương 8. |
 
 Cuối tháng âm trăng mọc muộn, nên đầu đêm trời tối hẳn. Quãng đường vòng cầu: mười hai cây số.
@@ -142,7 +143,7 @@ Nền có sẵn trong kho trừ chỗ ghi **(cần mới)**.
 
 ### Chương 5. Bến Vực (khoảng 950 chữ) · đỉnh mồi nhử
 
-- Mở nối: sáng hai mươi lăm, tôi đi xe máy vòng cầu sang làng Vực, nước đã mấp mé chân đê.
+- Mở nối: hai mươi lăm, bố sốt tới quá trưa mới hạ, tôi đi xe máy vòng cầu sang làng Vực, nước đã mấp mé chân đê.
 - Ông Chắt nặng tai, bắt tôi nói to tên người cần hỏi. Tôi đưa mảnh giấy chép từ bài vị. Ông đọc rồi bỏ mũ xuống.
 - Ông kể đêm đắm đò, ngắn, không tả. Ông nói: "Thằng Hòa mất rồi. Ba hôm sau, tay tôi vớt nó lên."
 - Tôi nói bố tôi năm mươi tuổi, đang ở nhà. Ông không cãi, chỉ dẫn tôi ra chân đê. Một nấm đất nhỏ, cỏ tỉa gọn, không bia. Trên mộ có hai cụm chân nhang, một cụm nhang đỏ, một cụm nhang nâu, cắm cách nhau một gang tay.
@@ -187,8 +188,8 @@ Nền có sẵn trong kho trừ chỗ ghi **(cần mới)**.
 
 | Phần | Chương | Thời lượng ước | Hook caption và bìa |
 |---|---|---|---|
-| 1/2 | 1–4 | khoảng 16 phút | Nhà tôi bốn đám giỗ, nhưng chỉ có ba người mất. |
-| 2/2 | 5–8 | khoảng 16 phút | Ông lái đò nói đã vớt được bố tôi từ bốn mươi mốt năm trước. |
+| 1/2 | 1–4 | 13 phút 15 giây | Nhà tôi bốn đám giỗ, nhưng chỉ có ba người mất. |
+| 2/2 | 5–8 | 16 phút 43 giây | Ông lái đò nói đã vớt được bố tôi từ bốn mươi mốt năm trước. |
 
 ## Tiêu đề YouTube
 

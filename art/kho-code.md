@@ -10,7 +10,7 @@ Nhân vật, bối cảnh, đạo cụ và ảnh bìa đều vẽ bằng code SV
 | Kiểu tóc, mũ, râu, phụ kiện đầu | 40, 20, 8, 12 | `toc.tsx`, `toc-co-so.tsx`, `toc-them.tsx`, `mu.tsx`, `rau-them.tsx`, `phu-dau.tsx` | `BangToc` |
 | Kiểu áo, phụ kiện thân | 30, 10 | `ao.tsx`, `ao-them.tsx`, `phu-than.tsx` | `BangAo` |
 | Tư thế | 16 | `ao.tsx`, `tu-the.tsx`, `NguoiPhang.tsx` | `BangTuThePhang` |
-| Biểu cảm | 24 | bảng `BC` trong `bieu-cam.tsx` | `BangBieuCam` |
+| Biểu cảm | 26 | bảng `BC` trong `bieu-cam.tsx` | `BangBieuCam` |
 | Bối cảnh | 82 | `canh/bo/*.tsx`, ghép từ khối trong `canh/khoi/` | `BangCanh` (mỗi cảnh ở bốn giờ) |
 | Đạo cụ cầm tay | 221 | `dao-cu.tsx`, `kho-do/*.tsx` | `BangDaoCu` |
 | Đồ lớn (xe, giường, quan tài, bàn thờ, kiệu) | 68 | `canh/khoi/do-lon.tsx`, `do-lon-2.tsx` | `BangDoLon` (lọc theo `nhom`, `ten`) |
@@ -33,6 +33,7 @@ Mọi đường dẫn ở bảng tính từ `src/hoat-hinh/phang/`, trừ dòng 
 - Nền và đồ riêng của ld003 (nhà ống, buồng, kho, quán phở đồ chơi, khung nóc tủ, cận tay nắm cửa): `src/tap/ld003/phang/nen-ld003.tsx`, `do-ld003.tsx`.
 - Biểu cảm `rungRung` (thêm 2026-12-19): xúc động, bất ngờ, mắt long lanh ngấn nước mà chưa khóc. Mắt đục một bên: `matDuc: -1 | 1` trong vai.
 - Cười lộ răng (vẽ lại 2026-12-19, người dùng duyệt): miệng lưỡi liềm, răng một dải trắng không kẻ sọc. `cuoiTuoi`: mắt cong vòm, má hồng, miệng vừa, dùng cho cười vui. `cuoiToe`: như trên, miệng rộng hơn (bà Bạch ld002). `cuoiGan`: mắt mở trừng, miệng ngoác, chỉ dùng cho cười rợn.
+- Liệt nửa mặt (2026-12-23, ld008, đã duyệt qua chương 1): `liet`, `lietKhoc`, một bên mép xệ xuống, nói thì miệng lệch. `lietCuoi` (chờ duyệt): cười, một bên mép kéo lên.
 - Người tan chảy (thêm 2026-12-19): `tan: [đầu, cuối, nâng]` trong chi tiết người, thân chìm và sẫm thành bùn đen. Nhịp sau đặt `doi: {<người>: {an: true}}`. `nâng` là số px đưa vũng bùn lên khi mạn đò che chân (ld002: 62).
 - Biểu cảm `dai` (thêm 2026-12-17 cho ld003): mắt mở to, dại, không chớp. Dùng cho người bị dẫn vào quán.
 - Biểu cảm sợ (thêm 2026-12-17): `hoangSo` (mắt trợn, miệng méo run, trán tái, mồ hôi lạnh) cho lúc rợn; `kinhHai` (mắt trắng to, miệng há hết cỡ) cho cao trào. `lo` và `so` giữ cho mức nhẹ.

@@ -4,10 +4,10 @@
   "voice": {
     "provider": "minimax",
     "model": "speech-2.8-hd",
-    "voiceId": "",
+    "voiceId": "22c9410f-1a4d-4530-9611-d9d427a8f0c7",
     "language": "Vietnamese",
     "speed": 1,
-    "tempo": 1.0
+    "tempo": 1.2
   },
   "chapters": [
     {
@@ -37,27 +37,19 @@
   ],
   "parts": [
     {
-      "chapters": [
-        1,
-        2,
-        3,
-        4
-      ],
+      "chapters": [1, 4],
       "hook": "Nhà tôi bốn đám giỗ, nhưng chỉ có ba người mất."
     },
     {
-      "chapters": [
-        5,
-        6,
-        7,
-        8
-      ],
+      "chapters": [5, 8],
       "hook": "Ông lái đò nói đã vớt được bố tôi từ bốn mươi mốt năm trước."
     }
   ],
   "series": null,
-  "thumbText": "BỐN *ĐÁM GIỖ*",
+  "thumbText": "BỐN | *ĐÁM GIỖ*",
   "thumbTag": "Truyện linh dị",
-  "thumbCode": "",
+  "thumbCode": "ld008",
+  "thumbMau": "#E3242F",
+  "thumbVat": "batHuong",
   "introSec": 0
 }

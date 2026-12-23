@@ -5,7 +5,7 @@ import {theoMoc, type Moc} from '../dong';
 import {VIEN} from './toc';
 
 export type BieuCam = 'thuong' | 'lo' | 'so' | 'dutKhoat' | 'buon' | 'ngui' | 'nham'
-  | 'nghiNgo' | 'nheNhom' | 'gian' | 'coNen' | 'cuoiGuong' | 'met' | 'khoc' | 'haHoc' | 'matTrang' | 'cuoiGan' | 'vui' | 'dai' | 'hoangSo' | 'kinhHai' | 'rungRung' | 'cuoiTuoi' | 'cuoiToe';
+  | 'nghiNgo' | 'nheNhom' | 'gian' | 'coNen' | 'cuoiGuong' | 'met' | 'khoc' | 'haHoc' | 'matTrang' | 'cuoiGan' | 'vui' | 'dai' | 'hoangSo' | 'kinhHai' | 'rungRung' | 'cuoiTuoi' | 'cuoiToe' | 'liet' | 'lietKhoc' | 'lietCuoi';
 
 export type ThongSo = {
   may: number; mayY: number; to: number; w: number; c: number; o: number; nham: number; // gốc
@@ -53,6 +53,9 @@ export const BC: Record<BieuCam, ThongSo> = {
   cuoiGan: {may: -0.4, mayY: -6, to: 0.65, w: 104, c: 0, o: 0, nham: 0, ...Z, cuoi: 1}, // cười rợn: trợn mắt, miệng lưỡi liềm ngoác rộng
   cuoiTuoi: {may: 0.35, mayY: -9, to: 0, w: 82, c: 0, o: 0, nham: 0, ...Z, cuoi: 0.8, cong: 1, hong: 1}, // cười tươi: mắt cong vòm, miệng lưỡi liềm, má hồng
   cuoiToe: {may: 0.35, mayY: -9, to: 0, w: 100, c: 0, o: 0, nham: 0, ...Z, cuoi: 1, cong: 1, hong: 1}, // như cuoiTuoi, miệng rộng hơn (bà Bạch ld002)
+  liet: {may: 0.9, mayY: -2, to: 0, w: 34, c: 6, o: 0, nham: 0.12, ...Z, dy2: 6, lech: 10, bong: 0.6}, // sau tai biến: miệng méo hẳn một bên, mày một bên sụp (bà nội ld008)
+  lietCuoi: {may: 0.2, mayY: -3, to: 0, w: 34, c: 8, o: 0, nham: 0.25, ...Z, dy2: 5, lech: 11, hong: 0.6}, // như liet nhưng cười: một bên mép kéo lên, bên kia vẫn trễ
+  lietKhoc: {may: 1.5, mayY: -4, to: 0, w: 34, c: 5, o: 0, nham: 0.2, ...Z, dy2: 6, lech: 10, khoc: 1}, // như liet, nước mắt chảy từ hai mắt
 };
 
 export const BIEU_CAM_MA = Object.keys(BC) as BieuCam[];
@@ -157,7 +160,10 @@ export const Mieng: React.FC<{fx: number; w: number; c: number; mo: number; lech
       </g>
     );
   }
+  if (mo > 0.05 && lech > 8) return <ellipse cx={fx - w * 0.12} cy={55} rx={w * 0.45} ry={3 + 13 * mo} transform={`rotate(-20 ${fx - w * 0.12} 55)`} fill="#5d1c1f" stroke={VIEN} strokeWidth={4} />; // miệng méo khi nói (liet)
   if (mo > 0.05) return <ellipse cx={fx} cy={52 + c * 0.2} rx={w * 0.45} ry={3 + 14 * mo} fill="#5d1c1f" stroke={VIEN} strokeWidth={4} />;
+  if (lech > 10.5) return <path d={`M ${fx - w * 0.56} 58 Q ${fx + w * 0.1} 68 ${fx + w * 0.62} 40`} fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" />; // lietCuoi
+  if (lech > 8) return <path d={`M ${fx - w * 0.52} ${50 + lech * 1.5} Q ${fx - w * 0.34} 51 ${fx} 51 L ${fx + w * 0.46} 53`} fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />; // liet: một bên mép xệ hẳn xuống
   const rr = run > 0 ? Math.sin(frame * 1.9) * 1.8 * run : 0;
   const xr = run > 0 ? Math.sin(frame * 2.3 + 1) * 0.8 * run : 0;
   return <path d={`M ${fx - w / 2} ${52 + lech * 0.3} Q ${fx + xr} ${52 + c * 1.6 + rr} ${fx + w / 2} ${52 - lech}`} fill="none" stroke={VIEN} strokeWidth={5} strokeLinecap="round" />;

@@ -1,0 +1,11 @@
+{
+  "moc": {},
+  "cues": [
+    {"am":"mua-nang-hat","ch":1,"tu":"Trời đổ mưa từ chập tối","lech":0.2,"dai":4,"db":0,"ghi":"mưa bắt đầu"},
+    {"am":"gio-rit-cua-so","ch":1,"tu":"Tôi còn đang nghĩ thì gió","lech":0.3,"dai":3.5,"db":0,"ghi":"gió đổi chiều"},
+    {"am":"ga-gay-xa","ch":2,"tu":"Bốn giờ sáng","lech":0.6,"dai":3.5,"db":-2,"ghi":"gà gáy xa"},
+    {"am":"nuoc-nho-giot","ch":4,"tu":"Lúc mở mắt ra","lech":0.8,"dai":3.2,"db":2,"ghi":"nước nhỏ trong buồng"},
+    {"am":"mua-nang-hat","ch":7,"tu":"Trời lại đổ mưa","lech":0.1,"dai":4,"db":0,"ghi":"mưa đêm cuối"},
+    {"am":"hat-nuoc","ch":7,"tu":"Mặt nước vỡ ra","lech":0.1,"dai":1.3,"db":4,"ghi":"bàn tay nhô lên khỏi nước","bo":5.4}
+  ]
+}

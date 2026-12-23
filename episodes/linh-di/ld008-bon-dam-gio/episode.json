@@ -1,0 +1,63 @@
+{
+  "title": "Bốn đám giỗ",
+  "kieu": "hoat-hinh",
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-2.8-hd",
+    "voiceId": "",
+    "language": "Vietnamese",
+    "speed": 1,
+    "tempo": 1.0
+  },
+  "chapters": [
+    {
+      "title": "Mâm thứ tư"
+    },
+    {
+      "title": "Cúng người còn sống"
+    },
+    {
+      "title": "Chú tên gì ấy nhỉ"
+    },
+    {
+      "title": "Người ngồi trong bếp"
+    },
+    {
+      "title": "Bến Vực"
+    },
+    {
+      "title": "Tiếng dạ"
+    },
+    {
+      "title": "Gọi"
+    },
+    {
+      "title": "Năm người"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "hook": "Nhà tôi bốn đám giỗ, nhưng chỉ có ba người mất."
+    },
+    {
+      "chapters": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "hook": "Ông lái đò nói đã vớt được bố tôi từ bốn mươi mốt năm trước."
+    }
+  ],
+  "series": null,
+  "thumbText": "BỐN *ĐÁM GIỖ*",
+  "thumbTag": "Truyện linh dị",
+  "thumbCode": "",
+  "introSec": 0
+}

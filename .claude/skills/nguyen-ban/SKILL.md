@@ -32,13 +32,13 @@ Mỗi tập ghi 9 mục, mỗi mục **một nhãn ngắn**. Dùng nhãn có s�
 
 | Mục | Nhãn có sẵn |
 |---|---|
-| Kiểu mở | `4 nhịp`, `luật cấm`, `cảnh lạ trong nhà`, `cảnh nguy ngoài đường`, `lời trăng trối`, `câu hỏi người nghe`, `người đến nhờ` |
+| Kiểu mở | `4 nhịp`, `luật cấm`, `cảnh lạ trong nhà`, `cảnh nguy ngoài đường`, `lời trăng trối`, `câu hỏi người nghe`, `người đến nhờ`, `câu đố đếm` |
 | Vai người kể | `người trong nhà`, `thầy pháp`, `người làm nghề âm`, `người điều tra`, `người ngoài bị kéo vào` |
 | Bối cảnh | `làng`, `trấn`, `thành phố`, `trường học`, `bệnh viện`, `công trường`, `trên đường` |
 | Loại luật | `kiêng kỵ`, `nghi lễ`, `giao kèo`, `điềm báo`, `luật nhà nghề` |
 | Thứ đáng sợ nhất | `ma`, `người`, `cả hai` |
 | Kiểu twist | `người thân là kẻ ác`, `người thân tự hy sinh`, `nạn nhân là thủ phạm`, `ma không phải ma`, `người không phải người`, `người kể giấu sự thật`, `kẻ giúp là kẻ hại`, `người thân đã chết`, `người biết mà im lặng` |
-| Cách phá | `luật nhà nghề`, `trả lại thứ đã lấy`, `đối đầu trực diện`, `vạch trần trước đám đông`, `người chết tự đòi`, `chịu cái giá`, `thế mạng`, `đám đông phá trận`, `chứng cứ lật lời khai` |
+| Cách phá | `luật nhà nghề`, `trả lại thứ đã lấy`, `đối đầu trực diện`, `vạch trần trước đám đông`, `người chết tự đòi`, `chịu cái giá`, `thế mạng`, `đám đông phá trận`, `chứng cứ lật lời khai`, `gọi đúng tên` |
 | Kiểu kết | `trọn vẹn`, `cay đắng`, `treo rợn`, `mở` |
 | Cảm xúc chủ đạo | `sợ`, `thương`, `giận`, `cười` |
 

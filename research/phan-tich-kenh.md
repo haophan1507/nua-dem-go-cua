@@ -131,3 +131,24 @@ Kênh @anhchangit, 21,4 nghìn người đăng ký, 56 video (xem 2026-12-08). T
 - Nhân vật nét phẳng rất đơn giản: đầu tròn, mắt chấm, thân ngắn, viền đậm. Nền vẽ kỹ hơn nhiều (phố cổ đêm trăng, vườn có hòn non bộ).
 - Cứ vài giây có một thay đổi: nhân vật ló ra sau tảng đá, bóng lén đi ngang, số "10" bật lên, mắt hóa đồng xu, cổ dài ra.
 - Phụ đề cứng ở dưới. Giọng kể vui, cà khịa.
+
+## Dạ Hành Dị Tạp: dân gian Việt Nam, hình nét phẳng (thêm 2026-12-22)
+
+Kênh @DạHànhDịTạp, 12,5 nghìn đăng ký, 32 video dài từ 2026-11-03 đến 2026-12-18. Mẫu: số liệu cả 32 video; phụ đề 6 video (đọc trọn một, còn lại đọc đoạn mở hoặc kết); bìa cả 32; khung hình 75 giây đầu của 3 video.
+
+**Số liệu**
+- Tổng 4,83 triệu lượt; riêng *Thần Trùng - Chiếc Khăn Tang Thứ Ba Mươi Hai* 2,97 triệu (62%). Trung vị cả kênh 35 nghìn.
+- Trung vị theo ngày đăng: 10–26/11 (13 video ngay sau video lớn) 88 nghìn; 28/11–10/12 (10 video) 32 nghìn; từ 11/12 (4 video, còn mới) 14,5 nghìn.
+- Tên gắn với tín ngưỡng quen thuộc có video cao: *Bùa Lỗ Ban* 234 nghìn, *Thiên Linh Cái* 233 nghìn, *Heo Năm Móng* 166 nghìn; nhưng *Duyên Âm* chỉ 17 nghìn. Năm video tên không gắn với tín ngưỡng quen thuộc: 11–19 nghìn.
+- Truyện nối tập tụt: *Ma Giấu Tây Bắc* 22, 11, 9 nghìn.
+- Khoảng 155 chữ/phút, 4.600–5.100 chữ mỗi video hơn 30 phút.
+- Theo bình luận của chính kênh (khoảng tháng 11/2026): chưa bật được kiếm tiền; video đầu có mã QR xin ủng hộ.
+
+**Cách kể của video 2,97 triệu lượt**
+- Câu đố đếm được: phát 31 khăn, đếm ra 32 đầu. Luật gọn: có khăn, có mặt, có tên là thành người ấy; mỗi lần mất một thứ là một nấc sợ.
+- Đoạn xem lại nhiều nhất ở 12:53, khi người bố lỡ gọi tên con (phạm luật vì hoàn cảnh ép).
+- Cú đảo ở khoảng 25 phút làm đổi nghĩa mọi cảnh trước: người kể là con trùng. Câu cuối kéo nỗi sợ ra màn hình điện thoại của người nghe.
+
+**Hình, bìa**: nhân vật nét phẳng, nền tối, phụ đề cứng. Bìa 2–4 chữ to trắng đỏ, một hình lạ.
+
+**Ước đoán**: đề tài đám tang quen thuộc và câu đố đếm được là lý do chính; chưa có tỷ lệ bấm và giữ chân để kiểm.

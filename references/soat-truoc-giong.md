@@ -17,7 +17,7 @@ Bản giao việc cho trợ lý đọc soát. Phiên điều phối giao nguyên
 2. Tên, con số, ngày giờ lệch.
 3. Ai biết gì lúc nào.
 4. Motif rủi ro (chi tiết dễ làm video bị hạn chế phân phối).
-5. Văn án với tiêu đề.
+5. Văn án với tiêu đề. Đọc tiêu đề trong `tap.md`, viết ra từng điều tiêu đề hứa, rồi tìm điều đó trong lời dẫn, chương 1 và chương 2. Điều nào tới chương 3 trở đi mới có, hoặc không có trong truyện, thì ghi một mục.
 6. Khác.
 
 ### Hai mức
@@ -79,3 +79,7 @@ Truyện có án mạng, có người khuất không phải là lỗi; truyện 
 4. Xử lý các mục mới như lần soát đầu, rồi chạy `--chot`. Chỉ sửa đúng câu được nêu, không viết lại đoạn.
 
 Vân tay và các bảng tên, con số, từ rủi ro của lớp máy tính cả lời dẫn `script/loi-dan.tts.txt`, nên đổi lời dẫn cũng là kịch bản đã đổi. Khi có lời dẫn, "150 chữ mở đầu" ở bảng từ rủi ro là của lời dẫn, vì người nghe nghe nó đầu tiên. Bảng tiêu đề chỉ xét chương 1 và 2.
+
+## Đã kiểm
+
+- **2026-12-23, một bản chép ld002 cài sẵn năm lỗi, trợ lý đọc không được báo trước.** Bắt được bốn trên năm: tên nhân vật bị đổi ở chương 8, nhân vật biết sớm một điều tới chương 7 mới lộ, đoạn ba câu tả vết thương, và con số lệch giữa chương 5 và chương 6 (xếp mức Vừa). Sót một: tiêu đề hứa một việc tới chương 6 mới xảy ra. Không có mục Cao nào là báo động giả. Bảng của lớp máy tự nó chỉ làm lộ lỗi con số. Sau lần kiểm này, loại lỗi 5 ở trên được viết rõ thành từng bước; chưa kiểm lại sau khi sửa.

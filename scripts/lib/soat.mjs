@@ -59,11 +59,13 @@ export const bangTen = (chuong, tenDanY, tuThuong) => {
     .sort((a, b) => b.soLan - a.soLan);
 };
 
-const SO = 'một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|trăm|nghìn|ngàn|vạn|triệu|vài|mấy|nửa';
+const SO = 'một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|trăm|nghìn|ngàn|vạn|triệu|vài|mấy|nửa|chục|dăm';
 // Những chữ chỉ là số khi nằm giữa hay cuối một số ghép ("ngày mốt" thì không phải).
-const SO_NOI = 'mốt|linh|lẻ|nhăm|tỷ';
+// "không" chỉ tính khi đứng ngay trước "trăm" ("một nghìn không trăm năm mươi").
+const SO_NOI = 'mốt|linh|lẻ|nhăm|tỷ|không\\s+trăm';
 
 export const bangSo = (chuong, donVi) => {
+  donVi = donVi.filter((d) => d.trim()); // chuỗi rỗng sẽ tạo một nhánh mẫu khớp mọi chỗ
   if (!donVi.length) return [];
   const goc = new Map(donVi.map((d) => [thuong(d), d]));
   const mau = new RegExp(
@@ -80,6 +82,7 @@ export const bangSo = (chuong, donVi) => {
 const demChu = (s) => s.split(/\s+/).filter((c) => /[\p{L}\p{N}]/u.test(c)).length;
 
 export const timTuRuiRo = (chuong, tu, soChuMoDau = 150) => {
+  tu = tu.filter((t) => t.trim());
   if (!tu.length) return [];
   const goc = new Map(tu.map((t) => [thuong(t), t]));
   const mau = new RegExp(`(?<![\\p{L}\\p{N}])(?:${nhomTu(tu)})(?![\\p{L}\\p{N}])`, 'giu');
@@ -114,24 +117,37 @@ const oCuaDong = (dong) =>
     ? dong.slice(1, -1).split(/(?<!\\)\|/).map((o) => o.trim())
     : null;
 
+// Một dòng trông như một phát hiện: ô đầu là mã S<số> hoặc ô thứ hai là mức. Nhận cả dòng mất dấu |.
+const giongPhatHien = (dong) => {
+  if (!dong.includes('|')) return false;
+  const [dau, hai] = dong.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((o) => o.trim());
+  return /^S\d+$/.test(dau) || hai === 'Cao' || hai === 'Vừa';
+};
+
 // Đọc soat.md. Sai khuôn ở đâu cũng trả hopLe: false kèm lý do, không bỏ qua lặng lẽ.
 export const docSoat = (md) => {
   const text = chuanHoa(md.replace(/^\uFEFF/, ''));
   const sai = (loi) => ({hopLe: false, loi, muc: []});
-  const vt = text.match(/^- Vân tay kịch bản:[ \t]*([0-9a-f]{16})$/m);
-  if (!vt) return sai('soat.md thiếu dòng "Vân tay kịch bản" (16 ký tự hex)');
-  const lopDoc = text.match(/^- Lớp đọc:[ \t]*(\S.*)$/m)?.[1].trim();
+  const vt = text.match(/^[ \t]*- Vân tay kịch bản:(.*)$/m)?.[1].trim();
+  if (vt === undefined) return sai('soat.md thiếu dòng "Vân tay kịch bản" (16 ký tự hex)');
+  if (!/^[0-9a-f]{16}$/.test(vt)) return sai('soat.md: dòng "Vân tay kịch bản" sai khuôn (cần đúng 16 ký tự hex viết thường)');
+  const lopDoc = text.match(/^[ \t]*- Lớp đọc:[ \t]*(\S.*)$/m)?.[1].trim();
   if (!lopDoc) return sai('soat.md thiếu dòng "Lớp đọc"');
 
   const saiBang = (ly) => sai(`soat.md: bảng Phát hiện sai khuôn, ${ly}`);
   const dongs = text.split('\n');
   const dau = dongs.indexOf('## Phát hiện');
   if (dau < 0) return saiBang('không thấy mục "## Phát hiện"');
+  if (dongs.filter((l) => /^#{2,}\s*Phát hiện/.test(l)).length > 1) return saiBang('có hơn một mục "Phát hiện"');
   const sau = dongs.findIndex((l, i) => i > dau && l.startsWith('## '));
-  const bang = dongs
-    .slice(dau + 1, sau < 0 ? undefined : sau)
-    .map((l) => l.trim())
-    .filter((l) => l.includes('|'));
+  const cuoiMuc = sau < 0 ? dongs.length : sau;
+  const trongMuc = dongs.slice(dau + 1, cuoiMuc).map((l) => l.trim());
+  // Phát hiện nằm lạc ngoài bảng sẽ không được đọc, nên phải từ chối cả file.
+  const lac =
+    [...dongs.slice(0, dau), ...dongs.slice(cuoiMuc)].find(giongPhatHien) ??
+    trongMuc.find((l) => !l.includes('|') && /^S\d+(?!\d)/.test(l));
+  if (lac !== undefined) return saiBang(`dòng phát hiện nằm ngoài bảng: ${lac.trim()}`);
+  const bang = trongMuc.filter((l) => l.includes('|'));
 
   const [tieuDe, gach, ...hang] = bang;
   if (oCuaDong(tieuDe ?? '')?.join('|') !== COT.join('|')) return saiBang(`dòng tiêu đề phải đủ các cột: ${COT.join(', ')}`);
@@ -150,7 +166,7 @@ export const docSoat = (md) => {
       return saiBang(`mục ${ma} có Trạng thái "${o[7]}", chỉ nhận mở, đã sửa hoặc bỏ qua`);
     muc.push({ma, muc: mucDo, trangThai});
   }
-  return {hopLe: true, vanTay: vt[1], lopDoc, muc};
+  return {hopLe: true, vanTay: vt, lopDoc, muc};
 };
 
 export const duocGenGiong = (soat, vanTayHienTai) => {

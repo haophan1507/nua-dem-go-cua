@@ -67,6 +67,7 @@ node scripts/normalize-vi.mjs ld001 [--fix]    # 4: soát chữ cho giọng đ�
 node scripts/soat-doc.mjs ld001                # 4: hỗ trợ đọc lướt
 node scripts/soat-kich-ban.mjs ld001 [--ghi] [--chot]   # 4: bảng của lớp máy, ghi và chốt soat.md
 node scripts/gen-voice.mjs ld001 [--dry-run]   # 5: gen giọng, chỉ gen chương đã đổi
+#    gen-voice không chạy khi soát chưa sạch; bỏ qua một lần bằng --bo-qua-soat; "soat": "mien" trong episode.json chỉ dùng khi chữ kịch bản không đổi (lệnh không tự kiểm)
 node scripts/build-audio.mjs ld001             # 6: mốc chương, lời chuyển phần TikTok
 node scripts/moc-cau.mjs ld001 [--chuong=1-2] [--giong-tam|--giong-that]   # 6: mốc từng câu kể; --giong-that khớp giọng gen-voice, ghi giong.wav
 node scripts/tron-am.mjs ld001 [--liet-ke] [--do]   # 6: trộn hiệu ứng (sfx-moc.json, mốc [tên] trong kịch bản) vào giọng, ghi tron.wav

@@ -17,7 +17,7 @@ Bản giao việc cho trợ lý đọc soát. Phiên điều phối giao nguyên
 2. Tên, con số, ngày giờ lệch.
 3. Ai biết gì lúc nào.
 4. Motif rủi ro (chi tiết dễ làm video bị hạn chế phân phối).
-5. Văn án với tiêu đề. Đọc tiêu đề trong `tap.md`, viết ra từng điều tiêu đề hứa, rồi tìm điều đó trong lời dẫn, chương 1 và chương 2. Điều nào tới chương 3 trở đi mới có, hoặc không có trong truyện, thì ghi một mục.
+5. Văn án với tiêu đề. Lấy tiêu đề ở bảng tiêu đề của lớp máy trong `soat.md` (dòng "Tiêu đề (lấy từ …)" ghi rõ nguồn), viết ra từng điều tiêu đề hứa, rồi tìm điều đó trong lời dẫn, chương 1 và chương 2. Điều nào tới chương 3 trở đi mới có, hoặc không có trong truyện, thì ghi một mục.
 6. Khác.
 
 ### Hai mức
@@ -68,7 +68,7 @@ Truyện có án mạng, có người khuất không phải là lỗi; truyện 
 4. Sửa dòng `- Lớp đọc:` thành phạm vi đã đọc, ví dụ `cả tập`. Lệnh không tự sửa dòng này.
 5. Đọc lại đoạn gốc của mọi mục Cao và bỏ báo động giả.
 6. Lỗi sửa bằng tối đa một câu và không đổi việc ai làm gì thì sửa thẳng vào kịch bản, ghi câu trước và câu sau vào cột Cách sửa, đổi trạng thái thành `đã sửa`. Chỉ sửa đúng câu được nêu, không viết lại đoạn.
-7. Lỗi phải thêm, bỏ cảnh hoặc đổi tình tiết thì để `mở` và nêu hai cách sửa cho người dùng chọn. Mục người dùng quyết định giữ nguyên thì ghi `bỏ qua` kèm lý do.
+7. Lỗi phải thêm, bỏ cảnh hoặc đổi tình tiết thì để `mở` và nêu hai cách sửa cho người dùng chọn. Mục người dùng quyết định giữ nguyên thì ghi ở cột Trạng thái đúng dạng `bỏ qua: <lý do>`.
 8. Chạy `--ghi` rồi `--chot` để bảng của lớp máy và vân tay khớp với kịch bản đã sửa.
 
 ### Khi kịch bản đổi về sau

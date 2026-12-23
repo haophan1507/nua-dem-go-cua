@@ -30,15 +30,16 @@ Rồi đọc lướt chương 1 đến hết, sửa thẳng ở `chNN.tts.txt`:
 
 Lỗi mạch truyện lớn (thiếu cả cảnh) thì quay lại bước 3. Ghi một dòng nhật ký vào `tap.md`.
 
-Sau đó soát trước giọng đọc theo `soat-truoc-giong.md`:
+Sau đó soát trước giọng đọc. Làm đúng tám bước ở `soat-truoc-giong.md` mục "Lần soát đầu": chạy lớp máy bằng `--ghi`, giao trợ lý đọc, xử lý các phát hiện, rồi mới chốt vân tay bằng `--chot`. Không chốt trước khi trợ lý đọc xong. Chỉ sang bước 5 khi `soat.md` không còn mục Cao mở.
 ```bash
 node scripts/soat-kich-ban.mjs ld001           # in bốn bảng: tên, con số, từ rủi ro, tiêu đề với chương 1 và 2
-node scripts/soat-kich-ban.mjs ld001 --ghi     # ghi bảng vào soat.md, giữ nguyên bảng Phát hiện
-node scripts/soat-kich-ban.mjs ld001 --chot    # ghi vân tay kịch bản sau khi đã sửa xong
 ```
-Giao trợ lý đọc theo bản giao việc ấy. Chỉ sang bước 5 khi `soat.md` không còn mục Cao mở.
 
 ## 2. Giọng (bước 5)
+
+`gen-voice` không chạy khi soát chưa sạch (thiếu `soat.md`, kịch bản đã đổi, lớp đọc chưa chạy, còn mục Cao mở). Với `--dry-run` lệnh chỉ cảnh báo rồi liệt kê tiếp.
+- Bỏ qua một lần: thêm cờ `--bo-qua-soat`.
+- Tập đã có giọng trước khi có bước soát: ghi `"soat": "mien"` trong `episode.json`. Tập chỉ được miễn khi chữ kịch bản không đổi. Lệnh không tự kiểm điều này: sửa chữ kịch bản thì tự bỏ khóa này và soát lại.
 
 ```bash
 node scripts/gen-voice.mjs ld001 --dry-run    # xem việc sẽ làm và số ký tự, không gọi API
@@ -69,6 +70,7 @@ Kho hình, khuôn nhịp và cách viết cảnh: `art/kho-code.md`. Chuẩn hì
 |---|---|
 | `title` | Tên tập nội bộ (tiêu đề YouTube nằm ở `dang-bai.md` của tập) |
 | `voice` | Cài đặt giọng cho `gen-voice` |
+| `soat` | Bình thường không ghi: `gen-voice` không chạy khi soát chưa sạch (bỏ qua một lần bằng cờ `--bo-qua-soat`). `"mien"` miễn soát, chỉ dùng khi chữ kịch bản không đổi (lệnh không tự kiểm) |
 | `chapters[].title` | Tên chương (thành mốc chương YouTube); `startSec` do `build-audio` điền |
 | `parts[]` | Các phần TikTok phủ toàn bộ chương (đăng full): `{"chapters": [đầu, cuối], "hook": "..."}` |
 | `series` | `null` hoặc `{"name": "Mệnh Thiên Sát", "no": 2}` (`new-episode` điền từ dòng `Series:` của truyện) |

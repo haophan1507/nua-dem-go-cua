@@ -31,7 +31,7 @@
 - [ ] 1. Chọn truyện
 - [ ] 2. Dàn ý: `outline.md`, có mục "Khác biệt"
 - [ ] 3. Viết chương: `script/chNN.tts.txt`
-- [ ] 4. Soát TTS: báo cáo `normalize-vi.mjs` sạch; đã đọc lướt bắt lỗi theo mục 4B (`san-xuat.md` 1), ghi nhật ký
+- [ ] 4. Soát TTS: báo cáo `normalize-vi.mjs` sạch; đã đọc lướt bắt lỗi theo mục 4B (`san-xuat.md` 1); đã soát trước giọng, `soat.md` không còn mục Cao mở; ghi nhật ký
 - [ ] 5. Giọng: `audio/chNN.mp3`
 - [ ] 6. Dựng, render: `src/tap/<mã>/`, `out/`
 

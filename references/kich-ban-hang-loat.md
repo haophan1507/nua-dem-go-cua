@@ -4,13 +4,13 @@
 
 Làm hàng loạt dễ ra truyện giống nhau nhất: mỗi agent phải ghi cách kể riêng của truyện mình ở đầu `outline.md`, phiên chính đọc cạnh nhau rồi mới cho viết.
 
-Làm trước bước 1–4 cho nhiều truyện, mỗi truyện một agent riêng. Agent không dừng chờ duyệt dàn ý và chương 1: tự soát theo bảng soát, ghi "chưa duyệt" vào `tap.md`; người dùng duyệt khi tới lượt làm video.
+Làm trước bước 1–4 cho nhiều truyện, mỗi truyện một agent riêng. Agent không dừng chờ duyệt dàn ý và chương 1: tự soát theo bảng soát, ghi "chưa duyệt" vào `tap.md`; người dùng duyệt khi tới lượt làm video. Agent dừng ở bước 4, ngay trước bước soát trước giọng: agent không tạo và không sửa `soat.md`, phiên điều phối chạy bước soát theo `soat-truoc-giong.md`.
 
 ## Điều phối (phiên chính)
 
 1. Mở tập: `node scripts/new-episode.mjs <mã> [...]`.
 2. Mỗi đợt 4–5 agent song song, mỗi agent một mã. Phát trước họ riêng cho từng agent (các agent không thấy nhau nên dễ đặt trùng tên), lấy họ chưa có trong `node scripts/names.mjs --surnames`. Prompt: "Làm theo `references/kich-ban-hang-loat.md` mục Brief cho tập `<mã>`. Họ dành cho tập này: nhân vật "tôi" `<họ>`, kẻ ác `<họ>`." Tập thuộc series thì giữ tên nhân vật chính của series, chỉ phát họ cho nhân vật mới.
-3. Hết đợt: `node scripts/status.mjs` (mỗi tập ở bước 5), `node scripts/names.mjs` (không trùng tên giữa các tập), đọc lướt văn án và chương 1 của vài tập, commit.
+3. Hết đợt: `node scripts/status.mjs` (mỗi tập dừng ở "bước 4, soát: chưa có soat.md"), soát từng tập theo `soat-truoc-giong.md`, `node scripts/names.mjs` (không trùng tên giữa các tập), đọc lướt văn án và chương 1 của vài tập, commit.
 
 ## Brief cho agent (một tập)
 
@@ -37,11 +37,11 @@ Chỉ ghi trong thư mục tập `episodes/<thể-loại>/<mã>-*/`. Không comm
 - Chỉ văn bản thuần: không tiêu đề, markdown, ngoặc. Viết từ khung, không dịch câu bản gốc.
 - Sau mỗi chương soát theo `van-phong.md` mục 7.
 
-**Bước 4. Soát**: `node scripts/normalize-vi.mjs <mã> --fix`, chạy lại không `--fix`, xử lý tay cảnh báo còn lại. `node scripts/status.mjs <mã>` phải báo bước 5.
+**Bước 4. Soát**: `node scripts/normalize-vi.mjs <mã> --fix`, chạy lại không `--fix`, xử lý tay cảnh báo còn lại. `node scripts/status.mjs <mã>` phải dừng ở "bước 4, soát: chưa có soat.md". Không tạo, không sửa `soat.md`: phiên điều phối chạy bước soát theo `references/soat-truoc-giong.md`.
 
 **Ghi kết quả**:
 - `episode.json`: `title`, `chapters[].title`, `parts[]` (khớp bảng TikTok), `thumbText` (tên truyện in hoa, thêm `*cụm*`), `series` nếu có. Giữ nguyên các khóa khác.
 - `dang-bai.md`: mục "Tiêu đề YouTube" gồm một dòng trong khối ```, theo khuôn ở `dang-bai.md` mục 1.
-- `tap.md`: điền bảng Quyết định (trừ giọng, bìa); tick bước 1–4; bước hiện tại 5; nhật ký: "<ngày>: sinh sẵn bước 1–4; N chương, ~X chữ, ~Y phút; chưa duyệt."
+- `tap.md`: điền bảng Quyết định (trừ giọng, bìa); tick bước 1–3; bước hiện tại 4 (chờ soát); nhật ký: "<ngày>: sinh sẵn đến trước lớp soát của bước 4; N chương, ~X chữ, ~Y phút; chưa duyệt."
 
 **Báo lại** (dưới 150 chữ): điểm, số chương, tổng chữ và phút, văn án, chỗ lệch khỏi khung hoặc còn băn khoăn.

@@ -1,0 +1,202 @@
+#!/usr/bin/env node
+// Lớp máy của bước soát kịch bản trước giọng đọc (references/soat-truoc-giong.md). Không sửa kịch bản.
+// Cách dùng:  node scripts/soat-kich-ban.mjs pa001 [--ghi] [--chot]
+//   không cờ: in bốn bảng (tên, con số, từ rủi ro, tiêu đề với hai chương đầu)
+//   --ghi:    tạo soat.md, hoặc thay phần "Bảng của lớp máy"; không đụng bảng Phát hiện
+//   --chot:   ghi vân tay kịch bản hiện tại và ngày soát vào soat.md
+
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {ROOT, CHANNEL, GENRES, epPaths, channelName} from './lib/paths.mjs';
+import {vanTay, bangTen, bangSo, timTuRuiRo, tuTieuDeTrongChuong, docSoat} from './lib/soat.mjs';
+import {kiemTieuDe, tachTieuDe} from './lib/tieu-de.mjs';
+
+const MUC_MAY = '## Bảng của lớp máy';
+
+// Mọi ô của bảng tên trong outline.md (mục "Bảng tên", "Tên và xưng hô", "Người và xưng hô"),
+// cắt theo dấu câu để tên và cách gọi đứng riêng. Không có bảng thì trả mảng rỗng.
+export const docBangTen = (outline) => {
+  const dongs = outline.normalize('NFC').split(/\r?\n/);
+  const hang = [];
+  let trongMuc = false;
+  for (const dong of dongs) {
+    const l = dong.trim();
+    if (l.startsWith('#')) {
+      if (hang.length) break;
+      trongMuc = /^#+.*(bảng tên|tên và |người và xưng hô)/i.test(l);
+    } else if (trongMuc && l.startsWith('|')) hang.push(l);
+    else if (hang.length) break;
+  }
+  return hang
+    .slice(2) // dòng tiêu đề và dòng gạch
+    .flatMap((l) => l.split(/[^\p{L}\p{M}\p{N} ]+/u))
+    .map((s) => s.trim())
+    .filter(Boolean);
+};
+
+// Tiêu đề trong ô "Tiêu đề YouTube" của tap.md, bỏ các ghi chú duyệt. Không thấy thì trả null.
+export const tieuDeTuTap = (tap) => {
+  const dong = tap.normalize('NFC').split(/\r?\n/).find((l) => /^\|\s*Tiêu đề YouTube/.test(l));
+  let o = dong?.split(/(?<!\\)\|/)[2]?.trim() ?? '';
+  o = o.match(/`([^`]+)`/)?.[1] ?? o;
+  o = o
+    .replace(/\\\|/g, '|')
+    .replace(/^(?:(?:gợi ý|chưa duyệt|chốt \d{4}-\d{2}-\d{2})\s*[,:]?\s*)+/i, '')
+    .replace(/(?:\s*\([^()]*(?:chưa duyệt|ký tự|đổi tên)[^()]*\))+\s*$/i, '')
+    .replace(/ \/ /g, ' | ') // vài tập ghi đuôi bằng dấu gạch chéo
+    .trim();
+  return o || null;
+};
+
+const doc = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);
+const o = (v) => String(v).replace(/\|/g, '\\|');
+const bang = (cot, hang) =>
+  hang.length
+    ? [cot, cot.map(() => '---'), ...hang].map((h) => `| ${h.map(o).join(' | ')} |`).join('\n')
+    : 'Không tìm thấy dòng nào.';
+const so = (f) => f.replace('.tts.txt', '');
+
+const bangCacTen = (chuong, tenDanY, tuThuong) => {
+  const ds = bangTen(chuong, tenDanY, tuThuong);
+  const cuoi = (t) => t.split(' ').at(-1);
+  const hang = ds.map((e) => {
+    const giong = ds.filter((k) => k.ten !== e.ten && cuoi(k.ten) === cuoi(e.ten)).map((k) => k.ten);
+    const ghiChu = [
+      !e.coTrongDanY && 'không có trong bảng tên',
+      e.soLan <= 2 && 'ít xuất hiện',
+      giong.length && `gần giống ${giong.join(', ')}`,
+    ].filter(Boolean);
+    return [e.ten, e.soLan, e.chuong.map(so).join(', '), ghiChu.join('; ')];
+  });
+  return `### Tên riêng\n\n${bang(['Tên', 'Số lần', 'Chương', 'Cần xem'], hang)}`;
+};
+
+const bangCacSo = (chuong, donVi) => {
+  const thuTu = (d) => donVi.indexOf(d);
+  // sort giữ nguyên thứ tự chương và dòng trong cùng một đơn vị
+  const hang = bangSo(chuong, donVi)
+    .sort((a, b) => thuTu(a.donVi) - thuTu(b.donVi))
+    .map((e) => [e.donVi, e.cum, `${so(e.f)}:${e.dong}`, e.cau]);
+  return `### Con số\n\n${bang(['Đơn vị', 'Cụm số', 'Chỗ', 'Câu'], hang)}`;
+};
+
+const bangRuiRo = (chuong, tu) => {
+  const ds = timTuRuiRo(chuong, tu);
+  const dem = chuong
+    .map(({f}) => `${so(f)}: ${ds.filter((e) => e.f === f).length}`)
+    .join(', ');
+  const hang = ds.map((e) => [`${so(e.f)}:${e.dong}`, e.tu, e.moDau ? 'có' : '', e.cau]);
+  return `### Từ rủi ro\n\nSố lần theo chương: ${dem}.\n\n${bang(['Chỗ', 'Từ', 'Trong 150 chữ đầu', 'Câu'], hang)}`;
+};
+
+const bangCuaTieuDe = (chuong, tieuDe, luat) => {
+  const moDau = chuong[0].text.trim().split(/\s+/).slice(0, 150).join(' ');
+  const phan = ['### Tiêu đề với chương 1 và 2'];
+  if (!tieuDe) phan.push('Chưa có tiêu đề trong dang-bai.md và tap.md, bỏ qua bảng từ của tiêu đề.');
+  else {
+    const {ten, moc} = tachTieuDe(tieuDe.ten);
+    const loi = kiemTieuDe(tieuDe.ten, luat);
+    phan.push(
+      `Tiêu đề (lấy từ ${tieuDe.nguon}): ${tieuDe.ten}`,
+      `Tên truyện: ${ten}. Câu móc: ${moc || 'chưa có'}.`,
+      ...(loi.length ? [`Chưa đúng luật tiêu đề: ${loi.join('; ')}.`] : []),
+      bang(
+        ['Từ', 'Có trong chương 1 hoặc 2'],
+        tuTieuDeTrongChuong(tieuDe.ten, chuong.slice(0, 2), []).map((e) => [e.tu, e.co ? 'có' : 'không']),
+      ),
+    );
+  }
+  phan.push(`150 chữ mở đầu chương 1:\n\n> ${moDau}`);
+  return phan.join('\n\n');
+};
+
+const main = (args) => {
+  const la = args.filter((a) => a.startsWith('--') && a !== '--ghi' && a !== '--chot');
+  if (la.length) throw new Error(`Không hiểu cờ ${la.join(', ')} (chỉ có --ghi và --chot)`);
+  const ghi = args.includes('--ghi');
+  const chot = args.includes('--chot');
+  const E = epPaths(args.find((a) => !a.startsWith('--')));
+
+  const chuong = (fs.existsSync(E.script) ? fs.readdirSync(E.script) : [])
+    .filter((f) => /^ch\d+\.tts\.txt$/.test(f))
+    .sort()
+    .map((f) => ({f, text: fs.readFileSync(path.join(E.script, f), 'utf8')}));
+  if (!chuong.length) throw new Error(`${E.name}: chưa có chương nào trong script/, chưa soát được`);
+  const tenDanY = docBangTen(doc(path.join(E.dir, 'outline.md')) ?? '');
+  if (!tenDanY.length) throw new Error(`${E.name}: chưa có bảng tên trong outline.md, chưa soát được`);
+
+  const cauHinh = JSON.parse(fs.readFileSync(path.join(CHANNEL, 'soat.json'), 'utf8'));
+  const tuDangBai = doc(path.join(E.dir, 'dang-bai.md'))?.match(/```\n([^\n]+)\n```/)?.[1].trim();
+  const tuTap = tuDangBai ? null : tieuDeTuTap(doc(path.join(E.dir, 'tap.md')) ?? '');
+  const tieuDe = tuDangBai ? {ten: tuDangBai, nguon: 'dang-bai.md'} : tuTap && {ten: tuTap, nguon: 'tap.md'};
+  const luat = {
+    nhan: GENRES[E.id.slice(0, 2)]?.titleTag,
+    tenKenh: channelName(),
+    series: JSON.parse(doc(E.json) ?? '{}').series,
+  };
+
+  const bonBang = [
+    bangCacTen(chuong, tenDanY, cauHinh.tuThuong),
+    bangCacSo(chuong, cauHinh.donVi),
+    bangRuiRo(chuong, cauHinh.tuRuiRo),
+    bangCuaTieuDe(chuong, tieuDe, luat),
+  ].join('\n\n');
+
+  if (!ghi && !chot) return console.log(`\n== ${E.name}: ${chuong.length} chương ==\n\n${bonBang}`);
+
+  const file = path.join(E.dir, 'soat.md');
+  const noi = path.relative(ROOT, file);
+  const homNay = new Date().toLocaleDateString('sv'); // yyyy-mm-dd theo giờ máy
+  const vt = vanTay(chuong);
+  let md = doc(file);
+
+  if (ghi) {
+    const phanMay = `${MUC_MAY}\n\n${bonBang}\n`;
+    if (md === null) {
+      md = `# Soát trước giọng: ${E.id}
+
+- Ngày soát: ${homNay}
+- Vân tay kịch bản: ${vt}
+- Lớp đọc: chưa chạy
+
+## Phát hiện
+
+| Mã | Mức | Loại | Chỗ | Câu gốc | Vấn đề | Cách sửa | Trạng thái |
+|---|---|---|---|---|---|---|---|
+
+${phanMay}`;
+    } else {
+      const dau = md.search(new RegExp(`^${MUC_MAY}[ \\t\\r]*$`, 'm'));
+      if (dau < 0) md = `${md.trimEnd()}\n\n${phanMay}`;
+      else {
+        const sau = md.slice(dau + MUC_MAY.length).search(/^## /m);
+        const duoi = sau < 0 ? '' : `\n${md.slice(dau + MUC_MAY.length + sau)}`;
+        md = md.slice(0, dau) + phanMay + duoi;
+      }
+    }
+  }
+
+  if (chot) {
+    if (md === null) throw new Error(`Chưa có ${noi}, chạy với --ghi trước`);
+    const soat = docSoat(md);
+    if (!soat.hopLe) throw new Error(`Chưa chốt được ${noi}: ${soat.loi}`);
+    if (!/^- Ngày soát:/m.test(md)) throw new Error(`Chưa chốt được ${noi}: thiếu dòng "Ngày soát"`);
+    md = md
+      .replace(/^(- Vân tay kịch bản:[ \t]*)[0-9a-f]{16}/m, `$1${vt}`)
+      .replace(/^- Ngày soát:.*?(\r?)$/m, `- Ngày soát: ${homNay}$1`);
+  }
+
+  fs.writeFileSync(file, md);
+  if (ghi) console.log(`Đã ghi bảng của lớp máy vào ${noi}`);
+  if (chot) console.log(`Đã chốt ${noi}: vân tay ${vt}, ngày ${homNay}`);
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    main(process.argv.slice(2));
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
+}

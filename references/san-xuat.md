@@ -30,6 +30,14 @@ Rồi đọc lướt chương 1 đến hết, sửa thẳng ở `chNN.tts.txt`:
 
 Lỗi mạch truyện lớn (thiếu cả cảnh) thì quay lại bước 3. Ghi một dòng nhật ký vào `tap.md`.
 
+Sau đó soát trước giọng đọc theo `soat-truoc-giong.md`:
+```bash
+node scripts/soat-kich-ban.mjs ld001           # in bốn bảng: tên, con số, từ rủi ro, tiêu đề với chương 1 và 2
+node scripts/soat-kich-ban.mjs ld001 --ghi     # ghi bảng vào soat.md, giữ nguyên bảng Phát hiện
+node scripts/soat-kich-ban.mjs ld001 --chot    # ghi vân tay kịch bản sau khi đã sửa xong
+```
+Giao trợ lý đọc theo bản giao việc ấy. Chỉ sang bước 5 khi `soat.md` không còn mục Cao mở.
+
 ## 2. Giọng (bước 5)
 
 ```bash

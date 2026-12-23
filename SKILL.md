@@ -48,7 +48,7 @@ Khi người dùng nói "làm truyện ld001", "tiếp tục tập ld001", "tậ
 | 1 | Chọn truyện | Bảng Quyết định trong `tap.md` | Có lý do rõ vì sao truyện này cuốn (điểm chấm để tham khảo), đã ghi thể loại, series, **đã dò kênh khác** | Truyện nào | `truyen.md` 1–2, skill `nguyen-ban` |
 | 2 | Dàn ý | `outline.md` | Trả lời được ba câu ở mục "Truyện hay là chính"; các chương nối liền; bảng tên và phân vai; chia phần TikTok (full truyện); tiêu đề; **mục "Khác biệt" đủ** (dấu vân tay, so với tập trước, so với kênh khác) | Duyệt dàn ý, tên, tiêu đề | `truyen.md` 3–5, `dang-bai.md` 1, `viet-cho-hoat-hinh.md`, skill `nguyen-ban`, `van-an-hook`, `twist-luat-cam` |
 | 3 | Viết chương | `script/chNN.tts.txt`, `bang-canh.md` | Đủ chương theo dàn ý, đọc lại thấy cuốn, không chỗ nào thừa; hình dung được cảnh để vẽ | Duyệt chương 1 trước khi viết tiếp | `van-phong.md`, `viet-cho-hoat-hinh.md` |
-| 4 | Soát chữ | Báo cáo `normalize-vi` sạch, đã đọc lướt | Hết chữ số, ngoặc, câu dài; không lẫn tên, không mâu thuẫn | | `san-xuat.md` 1 |
+| 4 | Soát chữ | Báo cáo `normalize-vi` sạch, đã đọc lướt, `soat.md` | Hết chữ số, ngoặc, câu dài; không lẫn tên, không mâu thuẫn; `soat.md` không còn mục Cao mở | | `san-xuat.md` 1, `soat-truoc-giong.md` |
 | 5 | Giọng | `audio/chNN.mp3` | Mọi chương cùng giọng, cùng tốc độ; đã nghe chương 1 | Giọng, tốc độ | `san-xuat.md` 2 |
 | 6 | Dựng, render | `src/tap/<mã>/`, `out/` | Cảnh đủ cả tập, mốc câu khớp giọng thật, `status` sạch; đã xem lướt đầu, cuối | Xem chương 1 dựng xong trước khi dựng tiếp | `san-xuat.md` 3, `art/kho-code.md`, `edit-yeu-cau.md`, `dang-bai.md` 2 |
 
@@ -65,6 +65,7 @@ node scripts/new-episode.mjs ld001 [...]       # 1: mở tập
 node scripts/names.mjs [--surnames]            # 2: tên đã dùng, tránh trùng
 node scripts/normalize-vi.mjs ld001 [--fix]    # 4: soát chữ cho giọng đọc
 node scripts/soat-doc.mjs ld001                # 4: hỗ trợ đọc lướt
+node scripts/soat-kich-ban.mjs ld001 [--ghi] [--chot]   # 4: bảng của lớp máy, ghi và chốt soat.md
 node scripts/gen-voice.mjs ld001 [--dry-run]   # 5: gen giọng, chỉ gen chương đã đổi
 node scripts/build-audio.mjs ld001             # 6: mốc chương, lời chuyển phần TikTok
 node scripts/moc-cau.mjs ld001 [--chuong=1-2] [--giong-tam|--giong-that]   # 6: mốc từng câu kể; --giong-that khớp giọng gen-voice, ghi giong.wav
@@ -90,6 +91,7 @@ Mỗi chủ đề chỉ ghi ở một nơi. Chỉ đọc khi tới bước cần
 | `references/van-phong.md` | Tên, xưng hô, từ huyền môn, giọng kể, prompt viết chương |
 | `references/viet-cho-hoat-hinh.md` | Viết kịch bản cho hoạt hình: thứ tự làm, quy tắc từng chương, bảng kiểm. Đọc trước bước 2 và 3 |
 | `references/san-xuat.md` | Lệnh và cách làm bước 4–6, quy tắc code, lỗi hay gặp |
+| `references/soat-truoc-giong.md` | Bản giao việc cho trợ lý đọc soát kịch bản trước giọng đọc |
 | `references/edit-yeu-cau.md` | Chuẩn hình, giọng, bìa, TikTok: **thắng mọi file khác** |
 | `art/kho-code.md` | Kho hình vẽ bằng code: vai, bối cảnh, đạo cụ, bảng duyệt, cách thêm, khuôn nhịp để dựng cảnh |
 | `art/doan-dien-vien.md` | Sổ 26 vai gốc, phân vai từng tập |

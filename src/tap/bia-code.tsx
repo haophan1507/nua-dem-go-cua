@@ -91,7 +91,7 @@ const BiaLd002: React.FC<{doc?: boolean}> = ({doc}) => {
 // ld003 Đừng mở cửa bằng tay trái: Thư nhìn thẳng ra người xem, sợ, tay trái của Thư (bên phải màn hình) đặt trên nắm cửa;
 // cửa xanh rêu hé mở, trong là ánh vàng của quán phở và bóng người đứng bếp không rõ mặt.
 // Cửa được đặt theo bàn tay: nắm cửa luôn nằm đúng trong tay Thư. Cánh vẽ lật gương: bản lề bên phải, nắm bên trái.
-type Bo3 = {k: number; nenX: number; nenY: number; thu: [number, number, number]; goc: number; w: number; h: number; mo: number; bep: [number, number, number]}; // bep: gốc người đứng bếp tính từ góc trái trên ô cửa, cỡ
+type Bo3 = {k: number; nenX: number; nenY: number; thu: [number, number, number]; goc: number; w: number; h: number; mo: number; bep: [number, number, number]}; // bep: gốc người đứng bếp tính từ góc trái trên ô cửa, cỡ (BO3B: giữa mặt bóng, tính từ góc khung)
 const BO3_YT: Bo3 = {k: 0.8, nenX: -560, nenY: 0, thu: [372, 775, 1.2], goc: 62, w: 490, h: 1120, mo: 0.93, bep: [160, 405, 0.78]};
 const BO3_DOC: Bo3 = {k: 1.05, nenX: -700, nenY: -40, thu: [440, 1000, 1.55], goc: 62, w: 640, h: 1330, mo: 0.93, bep: [205, 470, 0.97]};
 // cùng phép phối cảnh với CanhCuaReu: tìm gốc cửa (cx, cy) để nắm cửa trùng điểm (hx, hy)
@@ -137,6 +137,7 @@ const BiaLd003: React.FC<{doc?: boolean}> = ({doc}) => {
   );
 };
 
+// tạm (mẫu bìa B, C; khóa ld003b): gộp vào ld003 hoặc xóa khi đã chọn mẫu.
 // ld003, tranh nghiêng về thứ đáng sợ (2026-12-23): cùng khoảnh khắc, nhưng bóng người đứng bếp to choán gần kín ô cửa, trùm lên Thư;
 // ánh vàng chỉ lọt qua khe quanh bóng. Mặt Thư khuất sáng, mắt trợn; không má hồng, mồ hôi, miệng gợn sóng.
 const THU_BIA = {...DOAN['ld003-thu'], maHong: false, dang: {...DOAN['ld003-thu'].dang, dauTo: 0.92}};
@@ -156,9 +157,8 @@ const BongBep: React.FC<{id: string}> = ({id}) => (
     <path d="M -84 -74 Q 0 -92 84 -74 M -38 -92 Q -46 -124 -38 -146 M 2 -96 V -152 M 42 -92 Q 52 -122 44 -146" fill="none" stroke="#050303" strokeWidth={5} opacity={0.8} />
   </g>
 );
-type Bo3B = {k: number; nenX: number; nenY: number; thu: [number, number, number]; goc: number; w: number; h: number; mo: number; bep: [number, number, number]};
-const BO3B_YT: Bo3B = {k: 0.8, nenX: -560, nenY: 0, thu: [402, 778, 1.13], goc: 62, w: 560, h: 1180, mo: 0.93, bep: [386, 202, 1]};
-const BO3B_DOC: Bo3B = {k: 1.05, nenX: -700, nenY: -40, thu: [495, 1040, 1.5], goc: 62, w: 740, h: 1500, mo: 0.93, bep: [470, 270, 1.33]};
+const BO3B_YT: Bo3 = {k: 0.8, nenX: -560, nenY: 0, thu: [402, 778, 1.13], goc: 62, w: 560, h: 1180, mo: 0.93, bep: [386, 202, 1]};
+const BO3B_DOC: Bo3 = {k: 1.05, nenX: -700, nenY: -40, thu: [495, 1040, 1.5], goc: 62, w: 740, h: 1500, mo: 0.93, bep: [470, 270, 1.33]};
 const BiaLd003B: React.FC<{doc?: boolean}> = ({doc}) => {
   const b = doc ? BO3B_DOC : BO3B_YT, {w, h} = b;
   const [tx, ty, ts] = b.thu, [bx, by, bs] = b.bep;

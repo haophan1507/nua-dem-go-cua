@@ -20,7 +20,7 @@ export const TIKTOK = {width: 1080, height: 1920};
 const defaults: EpisodeProps = {
   title: 'Tiêu đề tập',
   chapters: [{title: 'Chương 1', startSec: 0}], parts: [{chapters: [1], hook: 'Hook phần 1'}],
-  thumbText: 'Quỷ giả dạng *thần tài*', thumbBg: 'xx000/thumb-bg.jpg', thumbTag: 'Truyện linh dị',
+  thumbText: 'Quỷ giả dạng *thần tài*', thumbBg: 'xx000/thumb-bg.jpg',
   series: {name: 'Mệnh Thiên Sát', no: 2},
   part: 0, introSec: 0,
 };

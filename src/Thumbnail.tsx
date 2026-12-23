@@ -152,9 +152,13 @@ const chuTren = (hex: string) => {
 // Thẻ nhãn thể loại ngay trên tên truyện, nền màu đặc. Tập series: thêm một hàng nhỏ hơn ngay trên thẻ, gồm tên series và ô số
 // (xếp cùng hàng thì chữ phải thu nhỏ quá, không đọc được ở cỡ 160 px). `top` là mép trên của cả khối, chiều cao khối: caoNhan.
 const SERIES_H = 0.62, SERIES_HO = 0.12; // cao hàng series và khe hở, tính theo h
+const NHAN_RONG = 610; // bề ngang tối đa của mỗi hàng (cột chữ 620)
+// Chữ Oswald ở đây rộng khoảng 0,34 chiều cao hàng mỗi ký tự, cộng lề (đo 2026-12-23); dài quá cột thì hàng thu nhỏ cho vừa.
+const vuaHang = (cao: number, soChu: number, le: number) => Math.min(cao, NHAN_RONG / (soChu * 0.35 + le));
 const caoNhan = (h: number, series?: EpisodeProps['series']) => h * (series ? 1 + SERIES_H + SERIES_HO : 1);
 const NhanTheLoai = ({text, cx, top, h, mau, series}: {text: string; cx: number; top: number; h: number; mau: string; series?: EpisodeProps['series']}) => {
-  const hs = h * SERIES_H;
+  const hs = vuaHang(h * SERIES_H, series ? series.name.length + String(series.no).length : 0, 1.2);
+  const hn = vuaHang(h, text.length, 0.6);
   const chu = (cao: number) => ({fontFamily: btnFont, fontWeight: 700, fontSize: cao * 0.68, lineHeight: 1, letterSpacing: cao * 0.015, whiteSpace: 'nowrap'} as const);
   const o = (cao: number) => ({height: cao, padding: `0 ${cao * 0.3}px`, display: 'flex', alignItems: 'center'} as const);
   return (
@@ -165,7 +169,7 @@ const NhanTheLoai = ({text, cx, top, h, mau, series}: {text: string; cx: number;
           <div style={{...o(hs), background: '#140C08', color: '#FFFFFF'}}>{series.no}</div>
         </div>
       ) : null}
-      <div style={{...o(h), borderRadius: h * 0.14, background: mau, color: chuTren(mau), boxShadow: '0 4px 14px rgba(0,0,0,0.75)', ...chu(h)}}>{text.toUpperCase()}</div>
+      <div style={{...o(hn), borderRadius: hn * 0.14, background: mau, color: chuTren(mau), boxShadow: '0 4px 14px rgba(0,0,0,0.75)', ...chu(hn)}}>{text.toUpperCase()}</div>
     </div>
   );
 };
@@ -212,13 +216,15 @@ const seriesLabel = (p: EpisodeProps) => (p.series ? {label: p.series.name, no: 
 
 // ---------- Bố cục ----------
 
-// Cột chữ của bìa YouTube. Mẫu C: tên truyện tự ngắt dòng lại (bỏ dấu "|") để chữ to hết cỡ trong khung rộng hơn.
+// Cột chữ của bìa YouTube.
 const COT = {cx: 330, rong: 620, tren: 130, day: 684, maxFont: 170, kenh: 68, kenhTop: 40};
+// tạm (biaMau C, dọn khi đã chọn mẫu): tên truyện tự ngắt dòng lại (bỏ dấu "|") để chữ to hết cỡ trong khung rộng hơn.
 const COT_C = {cx: 362, rong: 680, tren: 84, day: 696, maxFont: 220, kenh: 45, kenhTop: 26};
 const NHAN_H = 70, NHAN_HO = 28; // cao thẻ nhãn, khe giữa thẻ và tên truyện
 
 export const Thumbnail = (p: EpisodeProps) => {
   const mau = boMau(p.theLoai, p.thumbMau);
+  // tạm: ba nhánh biaMau (cot, code, chu) để chọn mẫu bìa, dọn khi đã chọn
   const cot = p.biaMau === 'C' ? COT_C : COT;
   const code = p.thumbCode && (p.biaMau === 'B' || p.biaMau === 'C') ? `${p.thumbCode}b` : p.thumbCode;
   const nhan = p.thumbTag || (genres as Record<string, {thumbTag: string}>)[p.theLoai ?? 'ld'].thumbTag;

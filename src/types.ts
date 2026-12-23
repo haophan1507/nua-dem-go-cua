@@ -13,7 +13,7 @@ export type EpisodeProps = {
   title: string; // tiêu đề tập, dùng cho đăng bài (không hiện trên hình)
   chapters: Chapter[]; parts: Part[];
   // Ảnh bìa: thumbText dùng "|" ngắt dòng, *chữ* tô màu nhấn; thumbFocus = object-position của ảnh ("50% 30%");
-  // thumbTag = chữ trên thẻ nhãn thể loại ngay trên tên truyện, bỏ trống thì lấy theo thể loại trong stories/genres.json
+  // thumbTag = chữ trên thẻ nhãn thể loại ngay trên tên truyện, bình thường không ghi: bìa lấy theo thể loại trong stories/genres.json; ghi trong episode.json thì thắng, chỉ dùng khi tập cần nhãn riêng
   thumbText: string; thumbCode?: string; thumbBg?: string; // thumbCode: khóa trong BIA_CODE (src/tap/bia-code.tsx), cách làm bìa chuẩn; thumbBg: ảnh nền bìa kiểu cũ
   thumbFocus?: string; thumbTag?: string;
   coverFocus?: string; // khung ảnh ở bìa TikTok dọc (mặc định theo thumbFocus)

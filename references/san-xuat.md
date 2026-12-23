@@ -65,7 +65,7 @@ Kho hình, khuôn nhịp và cách viết cảnh: `art/kho-code.md`. Chuẩn hì
 | `parts[]` | Các phần TikTok phủ toàn bộ chương (đăng full): `{"chapters": [đầu, cuối], "hook": "..."}` |
 | `series` | `null` hoặc `{"name": "Mệnh Thiên Sát", "no": 2}` (`new-episode` điền từ dòng `Series:` của truyện) |
 | `thumbText` | Tên truyện in hoa, `*cụm*` tô đỏ, `\|` ngắt dòng khi cần |
-| `thumbTag` | Nhãn thể loại trên bìa (`new-episode` điền theo `stories/genres.json`) |
+| `thumbTag` | Bình thường không ghi: nhãn thể loại trên bìa lấy từ `stories/genres.json`. Chỉ ghi khi tập cần nhãn riêng |
 | `thumbCode` | Khóa bìa vẽ bằng code trong `src/tap/bia-code.tsx` |
 | `intro`, `introSec` | Câu chào kênh (mặc định không), độ dài câu chào (script điền) |
 

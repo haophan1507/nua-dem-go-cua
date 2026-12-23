@@ -17,7 +17,7 @@
 | Kênh khác đã kể (ngày dò, nơi dò, bản tìm được) | chưa dò (tự sáng tác) |
 | Luật cấm hoặc nghi lễ trung tâm (một câu, nguyên văn) | "Nghe thì nghe, đừng mở cửa." (luật chung của series) |
 | Văn án (câu chốt) | chưa duyệt: không dùng văn án, mở bằng mười hai quả trứng luộc của sư phụ |
-| Tiêu đề YouTube (một câu) | chưa duyệt (đề xuất 2026-12-23 theo khuôn mới): [Truyện phá án] NGƯỜI KHÓC THUÊ: nửa đêm, anh nghe tiếng gõ dưới hầm lò \| Tiếng Gõ Nửa Đêm 2. Bản cũ: NGƯỜI KHÓC THUÊ: khóc một đứa con, gọi bảy cái tên |
+| Tiêu đề YouTube (một câu) | chưa duyệt: [Truyện phá án] NGƯỜI KHÓC THUÊ: nửa đêm, tôi nghe tiếng gõ dưới hầm lò \| Tiếng Gõ Nửa Đêm 2 |
 | Nhân vật: tên → cách gọi cố định | chưa duyệt: Khương Dực (tôi), Nghiêm Bách (sư phụ), bà Tiết, Viên Hữu, Ngụy Ba, Thang Thủy Sinh, Kha Tiểu Mạch |
 | Bối cảnh | Mỏ Ô Lĩnh, thôn Hòe Hạ, bến Long Khẩu, mỏ Thanh Nham, mỏ Bạch Nhai (hư cấu), Trung Quốc; giữa đông |
 | Độ dài: số chương, phút; cách đủ độ dài | chưa duyệt: 11 chương, khoảng 15.000 chữ, khoảng 57 phút |
@@ -45,6 +45,7 @@
 - 2026-12-22: sửa lỗi hợp lý theo `stories/pha-an/ra-soat-va-loi-dan.md` mục 2 (người dùng duyệt): ch01 thêm chú Hứa chữ đẹp nhất huyện; ch08 sửa chỗ gọi điện (Ô Lĩnh), tôi nói tên Sinh cho bà Tiết, còn ba chỗ trống; ch09 đường dây sang Bạch Nhai đứt vì tuyết.
 - 2026-12-22: người dùng duyệt lời dẫn đầu video, ghi ở `script/loi-dan.tts.txt` (chỉ bản YouTube, chưa gen giọng).
 - 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 1 mục Cao còn mở (S1), 5 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.
+- 2026-12-23: Tiêu đề cũ: NGƯỜI KHÓC THUÊ: khóc một đứa con, gọi bảy cái tên
 
 ## Hiệu suất
 

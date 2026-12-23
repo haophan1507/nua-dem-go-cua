@@ -1,7 +1,7 @@
 # Soát trước giọng: pa001
 
 - Ngày soát: 2026-12-23
-- Vân tay kịch bản: 0c16ff4cd101cb1e
+- Vân tay kịch bản: fd7b1cb62c7424cb
 - Lớp đọc: cả tập
 
 ## Phát hiện
@@ -27,7 +27,6 @@
 | Thạch Kiều | 1 | ch01 | không có trong bảng tên; ít xuất hiện |
 | Nghiêm Bách | 1 | ch01 | ít xuất hiện |
 | Thượng Oa | 1 | ch04 | không có trong bảng tên; ít xuất hiện |
-| Gõ Nửa Đêm | 1 | loi-dan | không có trong bảng tên; ít xuất hiện |
 
 ### Con số
 
@@ -205,21 +204,26 @@ Không tìm thấy dòng nào.
 
 ### Tiêu đề với chương 1 và 2
 
-Tiêu đề (lấy từ tap.md): BẢY NHÁT BÚA: sáu nhát chắc, một nhát run
+Tiêu đề (lấy từ tap.md): [Truyện phá án] BẢY NHÁT BÚA: tôi nghe được tiếng cuối của người đã khuất
 
-Tên truyện: BẢY NHÁT BÚA. Câu móc: sáu nhát chắc, một nhát run.
-
-Chưa đúng luật tiêu đề: tiêu đề phải mở đầu bằng "[Truyện phá án]".
+Tên truyện: BẢY NHÁT BÚA. Câu móc: tôi nghe được tiếng cuối của người đã khuất.
 
 | Từ | Có trong chương 1 hoặc 2 |
 | --- | --- |
 | bảy | có |
 | nhát | có |
 | búa | có |
-| sáu | có |
-| chắc | có |
-| một | có |
-| run | có |
+| tôi | có |
+| nghe | có |
+| được | có |
+| tiếng | có |
+| cuối | có |
+| của | có |
+| người | có |
+| đã | có |
+| khuất | không |
+
+Không có từ rủi ro trong tiêu đề và chữ bìa.
 
 150 chữ mở đầu chương 1:
 

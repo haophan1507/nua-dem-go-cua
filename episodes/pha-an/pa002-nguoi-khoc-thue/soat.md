@@ -1,7 +1,7 @@
 # Soát trước giọng: pa002
 
 - Ngày soát: 2026-12-23
-- Vân tay kịch bản: 3dac53f349e0e4a5
+- Vân tay kịch bản: 69c2d5f89a5b936a
 - Lớp đọc: cả tập
 
 ## Phát hiện
@@ -41,7 +41,6 @@
 | Đến Long Khẩu | 1 | ch06 | không có trong bảng tên; ít xuất hiện; gần giống Long Khẩu |
 | Kha Tiểu Mạch | 1 | ch10 | ít xuất hiện; gần giống Tiểu Mạch |
 | Thang Thủy Sinh | 1 | ch11 | ít xuất hiện |
-| Nửa Đêm Gõ | 1 | ch11 | không có trong bảng tên; ít xuất hiện |
 | Khương Dực | 1 | loi-dan | không có trong bảng tên; ít xuất hiện; gần giống Tiểu Dực |
 
 ### Con số
@@ -266,24 +265,26 @@ Không tìm thấy dòng nào.
 
 ### Tiêu đề với chương 1 và 2
 
-Tiêu đề (lấy từ tap.md): NGƯỜI KHÓC THUÊ: khóc một đứa con, gọi bảy cái tên
+Tiêu đề (lấy từ tap.md): [Truyện phá án] NGƯỜI KHÓC THUÊ: nửa đêm, tôi nghe tiếng gõ dưới hầm lò | Tiếng Gõ Nửa Đêm 2
 
-Tên truyện: NGƯỜI KHÓC THUÊ. Câu móc: khóc một đứa con, gọi bảy cái tên.
-
-Chưa đúng luật tiêu đề: tiêu đề phải mở đầu bằng "[Truyện phá án]".
+Tên truyện: NGƯỜI KHÓC THUÊ. Câu móc: nửa đêm, tôi nghe tiếng gõ dưới hầm lò.
 
 | Từ | Có trong chương 1 hoặc 2 |
 | --- | --- |
 | người | có |
 | khóc | có |
 | thuê | không |
-| một | có |
-| đứa | có |
-| con | có |
-| gọi | có |
-| bảy | có |
-| cái | có |
-| tên | có |
+| nửa | có |
+| đêm | có |
+| tôi | có |
+| nghe | có |
+| tiếng | có |
+| gõ | có |
+| dưới | có |
+| hầm | không |
+| lò | có |
+
+Không có từ rủi ro trong tiêu đề và chữ bìa.
 
 150 chữ mở đầu chương 1:
 

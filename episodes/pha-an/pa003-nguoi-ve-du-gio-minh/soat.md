@@ -1,7 +1,7 @@
 # Soát trước giọng: pa003
 
 - Ngày soát: 2026-12-23
-- Vân tay kịch bản: ef2e342c9e72a604
+- Vân tay kịch bản: fc7ff8c9050ee42e
 - Lớp đọc: cả tập
 
 ## Phát hiện
@@ -285,11 +285,9 @@ Không tìm thấy dòng nào.
 
 ### Tiêu đề với chương 1 và 2
 
-Tiêu đề (lấy từ tap.md): NGƯỜI VỀ DỰ GIỖ MÌNH: vậy ai nằm dưới mộ?
+Tiêu đề (lấy từ tap.md): [Truyện phá án] NGƯỜI VỀ DỰ GIỖ MÌNH: vậy ai nằm dưới mộ? | Tiếng Gõ Nửa Đêm 3
 
 Tên truyện: NGƯỜI VỀ DỰ GIỖ MÌNH. Câu móc: vậy ai nằm dưới mộ?.
-
-Chưa đúng luật tiêu đề: tiêu đề phải mở đầu bằng "[Truyện phá án]".
 
 | Từ | Có trong chương 1 hoặc 2 |
 | --- | --- |
@@ -303,6 +301,8 @@ Chưa đúng luật tiêu đề: tiêu đề phải mở đầu bằng "[Truyệ
 | nằm | có |
 | dưới | có |
 | mộ | không |
+
+Không có từ rủi ro trong tiêu đề và chữ bìa.
 
 150 chữ mở đầu chương 1:
 

@@ -236,3 +236,10 @@ test('docSoat báo vân tay sai khuôn khác với thiếu dòng', () => {
 test('docSoat nhận dòng đầu file có khoảng trắng trước dấu gạch', () => {
   assert.deepEqual(docSoat(MAU.replace('- Vân tay', '  - Vân tay').replace('- Lớp đọc', '\t- Lớp đọc')), docSoat(MAU));
 });
+
+test('tepMoDau chỉ định file nghe đầu tiên khi nó không đứng đầu theo tên', () => {
+  const tep = [ch(1, 'Máu chảy.'), {f: 'loi-dan.tts.txt', text: 'Có máu.'}];
+  const moDau = (ten) => timTuRuiRo(tep, ['máu'], 150, ten).map((e) => [e.f, e.moDau]);
+  assert.deepEqual(moDau('loi-dan.tts.txt'), [['ch01.tts.txt', false], ['loi-dan.tts.txt', true]]);
+  assert.deepEqual(moDau(undefined), [['ch01.tts.txt', true], ['loi-dan.tts.txt', false]]);
+});

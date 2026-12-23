@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {ROOT, CHANNEL, GENRES, epPaths, channelName} from './lib/paths.mjs';
+import {ROOT, CHANNEL, GENRES, epPaths, tepKichBan, channelName} from './lib/paths.mjs';
 import {vanTay, bangTen, bangSo, timTuRuiRo, tuTieuDeTrongChuong, docSoat} from './lib/soat.mjs';
 import {kiemTieuDe, tachTieuDe} from './lib/tieu-de.mjs';
 
@@ -49,6 +49,24 @@ export const tieuDeTuTap = (tap) => {
   return o || null;
 };
 
+// Thay phần "Bảng của lớp máy" trong soat.md, hoặc nối vào cuối nếu chưa có. Phần khác giữ nguyên.
+const ghepBangMay = (md, phanMay) => {
+  const dau = md.search(new RegExp(`^${MUC_MAY}[ \\t\\r]*$`, 'm'));
+  if (dau < 0) return `${md.trimEnd()}\n\n${phanMay}`;
+  const sau = md.slice(dau + MUC_MAY.length).search(/^## /m);
+  const duoi = sau < 0 ? '' : `\n${md.slice(dau + MUC_MAY.length + sau)}`;
+  return md.slice(0, dau) + phanMay + duoi;
+};
+
+// Ghi vân tay và ngày soát vào hai dòng đầu file. Thiếu một trong hai thì báo lỗi, không ghi nửa vời.
+const chotSoat = (md, vt, ngay) => {
+  const dongVanTay = /^([ \t]*- Vân tay kịch bản:[ \t]*)[0-9a-f]{16}/m;
+  const dongNgay = /^([ \t]*- Ngày soát:).*?(\r?)$/m;
+  if (!dongVanTay.test(md)) throw new Error('không thay được dòng "Vân tay kịch bản"');
+  if (!dongNgay.test(md)) throw new Error('thiếu dòng "Ngày soát"');
+  return md.replace(dongVanTay, `$1${vt}`).replace(dongNgay, `$1 ${ngay}$2`);
+};
+
 const doc = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);
 const o = (v) => String(v).replace(/\|/g, '\\|');
 const bang = (cot, hang) =>
@@ -81,13 +99,13 @@ const bangCacSo = (chuong, donVi) => {
   return `### Con số\n\n${bang(['Đơn vị', 'Cụm số', 'Chỗ', 'Câu'], hang)}`;
 };
 
-const bangRuiRo = (chuong, tu) => {
-  const ds = timTuRuiRo(chuong, tu);
+const bangRuiRo = (chuong, tu, tepMoDau) => {
+  const ds = timTuRuiRo(chuong, tu, 150, tepMoDau);
   const dem = chuong
     .map(({f}) => `${so(f)}: ${ds.filter((e) => e.f === f).length}`)
     .join(', ');
   const hang = ds.map((e) => [`${so(e.f)}:${e.dong}`, e.tu, e.moDau ? 'có' : '', e.cau]);
-  return `### Từ rủi ro\n\nSố lần theo chương: ${dem}.\n\n${bang(['Chỗ', 'Từ', 'Trong 150 chữ đầu', 'Câu'], hang)}`;
+  return `### Từ rủi ro\n\nSố lần theo file: ${dem}.\n\n${bang(['Chỗ', 'Từ', 'Trong 150 chữ đầu', 'Câu'], hang)}`;
 };
 
 const bangCuaTieuDe = (chuong, tieuDe, luat) => {
@@ -118,10 +136,8 @@ const main = (args) => {
   const chot = args.includes('--chot');
   const E = epPaths(args.find((a) => !a.startsWith('--')));
 
-  const chuong = (fs.existsSync(E.script) ? fs.readdirSync(E.script) : [])
-    .filter((f) => /^ch\d+\.tts\.txt$/.test(f))
-    .sort()
-    .map((f) => ({f, text: fs.readFileSync(path.join(E.script, f), 'utf8')}));
+  const tep = tepKichBan(E.script).map(({ten, noiDung}) => ({f: ten, text: noiDung}));
+  const chuong = tep.filter((t) => t.f.startsWith('ch'));
   if (!chuong.length) throw new Error(`${E.name}: chưa có chương nào trong script/, chưa soát được`);
   const tenDanY = docBangTen(doc(path.join(E.dir, 'outline.md')) ?? '');
   if (!tenDanY.length) throw new Error(`${E.name}: chưa có bảng tên trong outline.md, chưa soát được`);
@@ -137,9 +153,9 @@ const main = (args) => {
   };
 
   const bonBang = [
-    bangCacTen(chuong, tenDanY, cauHinh.tuThuong),
-    bangCacSo(chuong, cauHinh.donVi),
-    bangRuiRo(chuong, cauHinh.tuRuiRo),
+    bangCacTen(tep, tenDanY, cauHinh.tuThuong),
+    bangCacSo(tep, cauHinh.donVi),
+    bangRuiRo(tep, cauHinh.tuRuiRo, tep[0].f),
     bangCuaTieuDe(chuong, tieuDe, luat),
   ].join('\n\n');
 
@@ -148,13 +164,12 @@ const main = (args) => {
   const file = path.join(E.dir, 'soat.md');
   const noi = path.relative(ROOT, file);
   const homNay = new Date().toLocaleDateString('sv'); // yyyy-mm-dd theo giờ máy
-  const vt = vanTay(chuong);
-  let md = doc(file);
+  const vt = vanTay(tep);
+  let md = doc(file)?.normalize('NFC') ?? null;
 
   if (ghi) {
     const phanMay = `${MUC_MAY}\n\n${bonBang}\n`;
-    if (md === null) {
-      md = `# Soát trước giọng: ${E.id}
+    md = md === null ? `# Soát trước giọng: ${E.id}
 
 - Ngày soát: ${homNay}
 - Vân tay kịch bản: ${vt}
@@ -165,26 +180,18 @@ const main = (args) => {
 | Mã | Mức | Loại | Chỗ | Câu gốc | Vấn đề | Cách sửa | Trạng thái |
 |---|---|---|---|---|---|---|---|
 
-${phanMay}`;
-    } else {
-      const dau = md.search(new RegExp(`^${MUC_MAY}[ \\t\\r]*$`, 'm'));
-      if (dau < 0) md = `${md.trimEnd()}\n\n${phanMay}`;
-      else {
-        const sau = md.slice(dau + MUC_MAY.length).search(/^## /m);
-        const duoi = sau < 0 ? '' : `\n${md.slice(dau + MUC_MAY.length + sau)}`;
-        md = md.slice(0, dau) + phanMay + duoi;
-      }
-    }
+${phanMay}` : ghepBangMay(md, phanMay);
   }
 
   if (chot) {
     if (md === null) throw new Error(`Chưa có ${noi}, chạy với --ghi trước`);
     const soat = docSoat(md);
     if (!soat.hopLe) throw new Error(`Chưa chốt được ${noi}: ${soat.loi}`);
-    if (!/^- Ngày soát:/m.test(md)) throw new Error(`Chưa chốt được ${noi}: thiếu dòng "Ngày soát"`);
-    md = md
-      .replace(/^(- Vân tay kịch bản:[ \t]*)[0-9a-f]{16}/m, `$1${vt}`)
-      .replace(/^- Ngày soát:.*?(\r?)$/m, `- Ngày soát: ${homNay}$1`);
+    try {
+      md = chotSoat(md, vt, homNay);
+    } catch (e) {
+      throw new Error(`Chưa chốt được ${noi}: ${e.message}`);
+    }
   }
 
   fs.writeFileSync(file, md);

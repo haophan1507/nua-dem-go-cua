@@ -41,6 +41,16 @@ export const bridgeLines = (nParts) => {
 export const GENRES = JSON.parse(fs.readFileSync(path.join(ROOT, 'stories', 'genres.json'), 'utf8'));
 export const ID_RE = /^[a-z]{2}[0-9]{3,}/;
 
+// Các file chữ được gen-voice đọc thành giọng cho một tập, đúng thứ tự người nghe nghe:
+// lời dẫn loi-dan.tts.txt (nếu có) rồi các chNN.tts.txt. Lệnh soát và chốt chặn gen giọng
+// phải cùng dùng hàm này để tính vân tay trên đúng một danh sách.
+export const tepKichBan = (scriptDir) => {
+  const co = fs.existsSync(scriptDir) ? fs.readdirSync(scriptDir) : [];
+  const chuong = co.filter((f) => /^ch\d+\.tts\.txt$/.test(f)).sort();
+  const dan = co.includes('loi-dan.tts.txt') ? ['loi-dan.tts.txt'] : [];
+  return [...dan, ...chuong].map((ten) => ({ten, noiDung: fs.readFileSync(path.join(scriptDir, ten), 'utf8')}));
+};
+
 export function epPaths(arg) {
   const id = arg?.match(ID_RE)?.[0];
   if (!id) throw new Error(`Cần mã tập dạng ld001 (2 chữ thể loại + số), nhận được: ${arg ?? '(trống)'}`);

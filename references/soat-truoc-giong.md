@@ -5,7 +5,8 @@ Bản giao việc cho trợ lý đọc soát. Phiên điều phối giao nguyên
 ## Phần chung: việc của người đọc soát
 
 - Tìm chỗ sai. Không chấm hay dở và không đề nghị đổi cách kể.
-- Đọc trọn mọi chương trong `script/`, đọc `outline.md` và phần "Bảng của lớp máy" trong `soat.md` của tập.
+- Đầu vào nằm trong thư mục tập `episodes/<thể-loại>/<mã>-*/`: các file kịch bản trong `script/`, dàn ý `outline.md` và file `soat.md`.
+- Đọc trọn mọi chương trong `script/`, đọc `outline.md` và phần "Bảng của lớp máy" trong `soat.md`.
 - Coi bảng của lớp máy là chỗ để dò, không phải kết luận: một dòng trong bảng chưa chắc là lỗi.
 - Trước khi ghi một mục Cao, tự tìm xem kịch bản có giải thích ở chương khác không.
 - Không sửa file nào.
@@ -31,7 +32,7 @@ Trả về một bảng đúng tám cột dưới đây, mỗi mục một dòng
 ```markdown
 | Mã | Mức | Loại | Chỗ | Câu gốc | Vấn đề | Cách sửa | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| S1 | Cao | Con số lệch | ch08:47 | "Bốn chỗ còn trống." | Chương 6 đã biết tên người thứ tư, nên chỉ còn ba chỗ. | Đổi thành "Ba chỗ còn trống." | mở |
+| S1 | Cao | Tên, con số, ngày giờ lệch | ch08:47 | "Bốn chỗ còn trống." | Chương 6 đã biết tên người thứ tư, nên chỉ còn ba chỗ. | Đổi thành "Ba chỗ còn trống." | mở |
 ```
 
 - **Mã**: S1, S2, S3 theo thứ tự, không dùng lại mã đã có trong bảng.
@@ -50,7 +51,7 @@ Trả về một bảng đúng tám cột dưới đây, mỗi mục một dòng
 Truyện có án mạng, có người khuất không phải là lỗi; truyện phá án vốn xoay quanh điều đó.
 
 - **Mức Cao**: tả chi tiết quá một, hai câu về máu me, tra tấn, trẻ nhỏ bị hại, tự hại; chỉ cách làm một nghi lễ hay một cách ra tay mà người nghe làm theo được; nói truyện hư cấu là có thật; từ nhạy cảm nằm ngay trong tiêu đề, chữ bìa hoặc 150 chữ mở đầu.
-- **Mức Vừa**: từ trong bảng nói tránh của `van-phong.md` xuất hiện ở thân truyện mà chưa nói tránh.
+- **Mức Vừa**: từ trong bảng nói tránh của `references/van-phong.md` xuất hiện ở thân truyện mà chưa nói tránh.
 
 ### Phạm vi đọc thêm
 
@@ -66,7 +67,7 @@ Truyện có án mạng, có người khuất không phải là lỗi; truyện 
 3. Chép các dòng trợ lý trả về vào mục "Phát hiện" của `soat.md`.
 4. Sửa dòng `- Lớp đọc:` thành phạm vi đã đọc, ví dụ `cả tập`. Lệnh không tự sửa dòng này.
 5. Đọc lại đoạn gốc của mọi mục Cao và bỏ báo động giả.
-6. Lỗi sửa bằng tối đa một câu và không đổi việc ai làm gì thì sửa thẳng vào kịch bản, ghi câu trước và câu sau vào cột Cách sửa, đổi trạng thái thành `đã sửa`.
+6. Lỗi sửa bằng tối đa một câu và không đổi việc ai làm gì thì sửa thẳng vào kịch bản, ghi câu trước và câu sau vào cột Cách sửa, đổi trạng thái thành `đã sửa`. Chỉ sửa đúng câu được nêu, không viết lại đoạn.
 7. Lỗi phải thêm, bỏ cảnh hoặc đổi tình tiết thì để `mở` và nêu hai cách sửa cho người dùng chọn. Mục người dùng quyết định giữ nguyên thì ghi `bỏ qua` kèm lý do.
 8. Chạy `--ghi` rồi `--chot` để bảng của lớp máy và vân tay khớp với kịch bản đã sửa.
 
@@ -75,6 +76,6 @@ Truyện có án mạng, có người khuất không phải là lỗi; truyện 
 1. Chạy lại lớp máy cho cả tập bằng `--ghi`.
 2. Giao trợ lý đọc riêng những chương có thay đổi, kèm phần chữ đã đổi (`git diff`).
 3. Ghi nối kết quả vào bảng "Phát hiện".
-4. Xử lý các mục mới như lần soát đầu, rồi chạy `--chot`.
+4. Xử lý các mục mới như lần soát đầu, rồi chạy `--chot`. Chỉ sửa đúng câu được nêu, không viết lại đoạn.
 
-Vân tay và bảng của lớp máy chỉ tính các file `chNN.tts.txt`. Lời dẫn đổi thì lệnh không tự nhận ra, phiên điều phối phải tự giao đọc lại.
+Vân tay và các bảng tên, con số, từ rủi ro của lớp máy tính cả lời dẫn `script/loi-dan.tts.txt`, nên đổi lời dẫn cũng là kịch bản đã đổi. Khi có lời dẫn, "150 chữ mở đầu" ở bảng từ rủi ro là của lời dẫn, vì người nghe nghe nó đầu tiên. Bảng tiêu đề chỉ xét chương 1 và 2.

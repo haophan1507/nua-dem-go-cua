@@ -81,7 +81,8 @@ export const bangSo = (chuong, donVi) => {
 
 const demChu = (s) => s.split(/\s+/).filter((c) => /[\p{L}\p{N}]/u.test(c)).length;
 
-export const timTuRuiRo = (chuong, tu, soChuMoDau = 150) => {
+// tepMoDau: tên file người nghe nghe đầu tiên, khi nó không đứng đầu theo thứ tự tên.
+export const timTuRuiRo = (chuong, tu, soChuMoDau = 150, tepMoDau) => {
   tu = tu.filter((t) => t.trim());
   if (!tu.length) return [];
   const goc = new Map(tu.map((t) => [thuong(t), t]));
@@ -93,7 +94,7 @@ export const timTuRuiRo = (chuong, tu, soChuMoDau = 150) => {
         f,
         dong,
         cau,
-        moDau: i === 0 && demChu(text.slice(0, viTri + m.index)) < soChuMoDau,
+        moDau: (tepMoDau ? f === tepMoDau : i === 0) && demChu(text.slice(0, viTri + m.index)) < soChuMoDau,
       })),
     ),
   );

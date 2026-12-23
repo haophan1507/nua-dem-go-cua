@@ -56,6 +56,7 @@
 - 2026-12-21: rà soát rồi bổ sung chín cảnh, bảy món, tiếng gõ bàn, `sfx-moc.json`; thêm hai mốc `go-ban-qua-may` (chương 1), `go-ban-bay-nhat` (chương 4). Đã tải và cắt thêm `quet-diem`, `kim-cay-dinh`, `dong-ho-tich-tac`. Tiếng đồng hồ dùng file CC BY 4.0, **khi viết mô tả video phải chép dòng ghi công ở cuối `sfx-giay-phep.md`**. Người dùng duyệt hết hình và tiếng bổ sung cùng ngày. Dựng cảnh chờ giọng đọc.
 - 2026-12-21: người dùng duyệt nhân vật ăn theo ánh sáng của cảnh, áp dụng từ tập này. Ghi nguồn sáng từng nền đêm vào `bang-canh.md` (quy tắc 5).
 - 2026-12-22: người dùng duyệt lời dẫn đầu video, ghi ở `script/loi-dan.tts.txt` (chỉ bản YouTube, chưa gen giọng).
+- 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 0 mục Cao, 3 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.
 
 ## Hiệu suất
 
@@ -64,4 +65,3 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 | Mốc | Lượt xem | CTR hiển thị | Giữ chân trung bình | Ghi chú |
 |---|---|---|---|---|
 | 7 ngày | | | | |
-- 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 0 mục Cao, 3 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.

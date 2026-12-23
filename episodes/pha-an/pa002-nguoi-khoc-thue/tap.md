@@ -44,6 +44,7 @@
 - 2026-12-21: người dùng duyệt chú Hứa là kẻ đứng sau cả series.
 - 2026-12-22: sửa lỗi hợp lý theo `stories/pha-an/ra-soat-va-loi-dan.md` mục 2 (người dùng duyệt): ch01 thêm chú Hứa chữ đẹp nhất huyện; ch08 sửa chỗ gọi điện (Ô Lĩnh), tôi nói tên Sinh cho bà Tiết, còn ba chỗ trống; ch09 đường dây sang Bạch Nhai đứt vì tuyết.
 - 2026-12-22: người dùng duyệt lời dẫn đầu video, ghi ở `script/loi-dan.tts.txt` (chỉ bản YouTube, chưa gen giọng).
+- 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 1 mục Cao còn mở (S1), 5 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.
 
 ## Hiệu suất
 
@@ -52,4 +53,3 @@ Ghi sau 7 ngày đăng (số lấy từ YouTube Studio; dùng để chọn thể
 | Mốc | Lượt xem | CTR hiển thị | Giữ chân trung bình | Ghi chú |
 |---|---|---|---|---|
 | 7 ngày | | | | |
-- 2026-12-23: chạy bước soát trước giọng (lớp máy và trợ lý đọc cả tập): 1 mục Cao còn mở (S1), 5 mục Vừa, chi tiết ở `soat.md`; chưa sửa câu nào trong kịch bản, chờ người dùng chọn. Đề xuất lại tiêu đề theo khuôn mới, chưa duyệt.

@@ -97,6 +97,7 @@
 - 2026-12-21: đổi lịch Short 5 sang 06:00 ngày 22/12/2026 (GMT+7) để thử giờ sáng. Short 2 đăng 19:30 ngày 20/12, tới 10:17 hôm sau được 689 lượt xem; ước lượng từ biểu đồ: khoảng 460 lượt tới 23:00, thêm khoảng 100 lượt từ 5:20 đến 7:20 sáng. So hai Short sau cùng số giờ đăng rồi mới chọn giờ.
 - 2026-12-23: người dùng chọn mẫu bìa B (tranh vẽ lại: bóng người sau cửa to hơn, bé Thư bỏ má hồng và giọt mồ hôi; nhãn thể loại thay nút SUBSCRIBE). Đã xuất lại `out/thumb.png`. Bìa và tiêu đề trên YouTube chưa đổi.
 - 2026-12-23 17:02: đổi trên YouTube (người dùng đồng ý, làm bằng Claude in Chrome): bìa mới (mẫu B) và tiêu đề mới "[Truyện linh dị] ĐỪNG MỞ CỬA BẰNG TAY TRÁI: mở cửa kho tay trái thì ra quán phở năm ghế". Mô tả chưa đổi (trên YouTube vẫn là mô tả ngắn, khác `dang-bai.md`). Số nền ngay trước khi đổi, tính từ khi xuất bản tới 17:00 ngày 23/12: 36.100 lượt hiển thị, tỉ lệ nhấp 1,3%, 949 lượt xem, 546 người xem riêng biệt, thời lượng xem trung bình 12:39, 70,1% lượt xem từ video đề xuất, 23,5% từ tính năng duyệt xem. Tính năng "Thử nghiệm" bìa có trong menu nhưng đòi xác minh tài khoản một lần, nên chưa dùng. Ngày đọc kết quả: 2026-12-30, khi đã có thêm ít nhất 3.000 lượt hiển thị; chờ tối đa tới 2027-01-06.
+- 2026-12-23 17:04: thay mô tả trên YouTube bằng bản đầy đủ trong `dang-bai.md` (tóm tắt truyện, mười mốc chương), người dùng đồng ý. Khi đọc kết quả ngày 30/12, nhớ rằng mô tả đổi cùng ngày với bìa và tiêu đề; mốc chương có thể làm thời lượng xem trung bình xê dịch.
 
 ## Hiệu suất
 

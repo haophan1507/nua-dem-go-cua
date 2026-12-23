@@ -6,6 +6,7 @@
   "partIntro": "Tiếp tục với phần {n}.",
   "partOutro": "Mời bạn sang phần {n} để nghe tiếp.",
   "partEnd": "Truyện đến đây là hết. Cảm ơn bạn đã nghe, nhớ theo dõi {name} để nghe truyện mới nha.",
+  "tiktok": false,
   "accent": "#D62839",
   "accent2": "#2F7BFF",
   "voice": {

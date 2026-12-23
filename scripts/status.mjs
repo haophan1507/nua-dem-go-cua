@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {ROOT, GENRES, ID_RE, epPaths, channelName, bridgeLines} from './lib/paths.mjs';
+import {ROOT, GENRES, ID_RE, epPaths, channelConfig, channelName, bridgeLines} from './lib/paths.mjs';
+import {kiemTieuDe, tachTieuDe} from './lib/tieu-de.mjs';
 import {report, WORDS_PER_MIN} from './normalize-vi.mjs';
 
 const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
@@ -94,6 +95,7 @@ export function status(arg) {
   const steps = [];
   const step = (name, state, detail = '') => steps.push({n: steps.length + 1, name, state, detail});
   const pct = (done, total) => (done === 0 ? 'todo' : done === total ? 'done' : 'partial');
+  const coTiktok = channelConfig().tiktok !== false; // "tiktok": false trong channel.json thì bỏ mọi mục thiếu về TikTok
 
   // 1. Chọn truyện
   if (!tap) step('Chọn truyện', 'todo', 'thiếu tap.md');
@@ -114,10 +116,10 @@ export function status(arg) {
   if (!outline) step('Dàn ý', 'todo', 'thiếu outline.md');
   else {
     const nums = new Set([...outline.matchAll(/(?:^|\|)\s*(?:#{1,6}\s*)?(?:\*\*)?Chương\s+(\d{1,2})\b/gim)].map((m) => m[1]));
-    const tiktok = /tiktok/i.test(outline);
+    const tiktok = !coTiktok || /tiktok/i.test(outline);
     const orig = differenceCheck(outline, E);
     const ok = nums.size > 0 && tiktok && orig.ok;
-    step('Dàn ý', ok ? 'done' : 'partial', `${nums.size} chương, ${tiktok ? 'có' : 'thiếu'} bảng chia phần TikTok, khác biệt: ${orig.note}`);
+    step('Dàn ý', ok ? 'done' : 'partial', `${nums.size} chương, ${coTiktok ? `${tiktok ? 'có' : 'thiếu'} bảng chia phần TikTok, ` : ''}khác biệt: ${orig.note}`);
   }
 
   // 3. Viết chương: chỉ một file mỗi chương, chNN.tts.txt (viết sẵn dạng máy đọc được)
@@ -144,7 +146,7 @@ export function status(arg) {
   const hasMeta = fs.existsSync(path.join(E.audio, 'voice-meta.json'));
   // Lời chuyển phần TikTok (part-in-NN, part-out-NN, part-end) theo số phần trong episode.json
   const epJson = (() => { try { return JSON.parse(read(E.json) ?? 'null'); } catch { return null; } })();
-  const bridgeMiss = bridgeLines(epJson?.parts?.length ?? 0).filter((b) => !fs.existsSync(path.join(E.audio, `${b.name}.mp3`))).length;
+  const bridgeMiss = bridgeLines(coTiktok ? epJson?.parts?.length ?? 0 : 0).filter((b) => !fs.existsSync(path.join(E.audio, `${b.name}.mp3`))).length;
   const thieuDan = loiDan.some((f) => mtime(path.join(E.audio, 'loi-dan.mp3')) < mtime(path.join(E.script, f)));
   const voiceDone = ttsFiles.length && mp3Ok.length === ttsFiles.length && !bridgeMiss && !thieuDan;
   step('Giọng đọc', !ttsFiles.length ? 'todo' : voiceDone ? 'done' : pct(mp3Ok.length, ttsFiles.length + (bridgeMiss || thieuDan ? 1 : 0)),
@@ -159,14 +161,14 @@ export function status(arg) {
   const missing7 = [];
   if (!ep) missing7.push('episode.json');
   else if (!(ep.chapters ?? []).length || ((ep.chapters.length > 1) && ep.chapters.every((c) => !c.startSec))) missing7.push('mốc chương startSec (build-audio)');
-  const bridgeOut = bridgeLines(nParts).filter((b) => !fs.existsSync(path.join(E.pub, 'bridge', `${b.name}.mp3`))).length;
+  const bridgeOut = bridgeLines(coTiktok ? nParts : 0).filter((b) => !fs.existsSync(path.join(E.pub, 'bridge', `${b.name}.mp3`))).length;
   if (bridgeOut) missing7.push(`${bridgeOut} lời chuyển phần TikTok trong public/${E.id}/bridge (build-audio)`);
   if (!audioDur) missing7.push(`public/${E.id}/tron.wav (moc-cau --giong-that, tron-am)`);
   const posted = /đã đăng YouTube/.test(tap ?? ''); // đăng rồi thì bản video được dọn
   if (!posted && !fs.existsSync(path.join(ROOT, 'out', E.id, 'hoat-hinh.mp4'))) missing7.push(`out/${E.id}/hoat-hinh.mp4 (render-canh.mjs, cả tập)`);
-  if (!nParts || tiktoks < nParts) missing7.push(`tiktok ${tiktoks}/${nParts}`);
+  if (coTiktok && (!nParts || tiktoks < nParts)) missing7.push(`tiktok ${tiktoks}/${nParts}`);
   const covers = ls(E.out, /^tiktok-\d+-cover\.png$/).length;
-  if (!nParts || covers < nParts) missing7.push(`bìa tiktok ${covers}/${nParts}`);
+  if (coTiktok && (!nParts || covers < nParts)) missing7.push(`bìa tiktok ${covers}/${nParts}`);
   const thumbFile = path.join(E.out, 'thumb.png');
   if (!fs.existsSync(thumbFile)) missing7.push('thumb.png');
   else {
@@ -175,41 +177,37 @@ export function status(arg) {
     const mb = fs.statSync(thumbFile).size / 2 ** 20;
     if (mb > 2) missing7.push(`thumb.png ${mb.toFixed(1)} MB (tối đa 2 MB)`);
   }
-  // Tiêu đề đăng bài (chuẩn 2026-12-09, dang-bai.md mục 1): tên truyện + câu móc đứng đầu, đuôi "| <từ khóa thể loại>", không tên kênh, tổng ≤100 ký tự.
+  // Tiêu đề đăng bài: luật ở dang-bai.md mục 1, kiểm bằng lib/tieu-de.mjs.
   const dangBai = read(path.join(E.dir, 'dang-bai.md'));
   const title = dangBai?.match(/```\n([^\n]+)\n```/)?.[1]?.trim();
   if (!title) missing7.push('dang-bai.md (thiếu tiêu đề YouTube)');
-  else {
-    const hook = title.split('|')[0].trim();
-    if ([...title].length > 100) missing7.push(`tiêu đề ${[...title].length} ký tự (tối đa 100)`);
-    const tag = GENRES[E.id.slice(0, 2)]?.titleTag;
-    if (tag && !title.endsWith(`| ${tag}`)) missing7.push(`tiêu đề phải kết thúc bằng "| ${tag}"`);
-    if (title.includes(channelName())) missing7.push('tiêu đề còn tên kênh (bỏ, kênh đã hiện dưới video)');
-    if ([...hook].length > 78) missing7.push(`hook ${[...hook].length} ký tự (tối đa 78)`);
-  }
+  else missing7.push(...kiemTieuDe(title, {nhan: GENRES[E.id.slice(0, 2)]?.titleTag, tenKenh: channelName(), series: ep?.series}));
+  const td = title ? tachTieuDe(title) : null;
   const lengthNote = audioDur && audioDur < 30 * 60 ? `dài ${mmss(audioDur)}, dưới chuẩn 30 phút` : '';
   // Chuẩn 2026-11-27: chữ bìa trùng hook tiêu đề. Chỉ cảnh báo (không chặn render) vì tập cũ có bìa làm trước chuẩn.
   const norm = (s) => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const hookN = title ? norm(title.split('|')[0]) : '', coverN = ep?.thumbText ? norm(ep.thumbText) : '';
+  const hookN = td ? norm(`${td.ten} ${td.moc}`) : '', coverN = ep?.thumbText ? norm(ep.thumbText) : '';
   const coverNote = hookN && coverN && !hookN.includes(coverN) && !coverN.includes(hookN) ? 'bìa chưa trùng hook tiêu đề (chuẩn 2026-11-27)' : '';
-  // Chuẩn 2026-12-08 (dang-bai.md mục 4): tên truyện, câu móc đồng bộ giữa tiêu đề YouTube, bìa và caption TikTok.
+  // Chuẩn 2026-12-08 (dang-bai.md mục 4): tên truyện, câu móc đồng bộ giữa tiêu đề YouTube, bìa và caption TikTok (kênh tắt TikTok: chỉ còn bìa).
   const syncNotes = [];
   if (title && ep) {
-    const name = title.split('|')[0].split(':')[0], ytHook = title.split('|')[0].split(':').slice(1).join(':');
-    if (coverN && norm(name) !== coverN) syncNotes.push(`tên truyện lệch: tiêu đề "${name.trim()}", bìa "${ep.thumbText}"`);
-    const hooks = (ep.parts ?? []).map((pt) => norm(pt.hook ?? ''));
-    if (ytHook.trim() && hooks[0] && hooks[0] !== norm(ytHook)) syncNotes.push('câu móc phần 1 khác câu móc tiêu đề YouTube');
-    const caps = [...(dangBai.split(/^## Caption TikTok/m)[1] ?? '').matchAll(/```\n([^\n]+)/g)].map((m) => m[1]);
-    if (!caps.length) syncNotes.push('dang-bai.md thiếu mục "Caption TikTok"');
-    else {
-      if (caps.length !== hooks.length) syncNotes.push(`caption TikTok ${caps.length}/${hooks.length} phần`);
-      caps.forEach((c, i) => {
-        const n = norm(c);
-        if (!n.startsWith(norm(name))) syncNotes.push(`caption phần ${i + 1} không mở đầu bằng tên truyện`);
-        if (hooks[i] && !n.includes(hooks[i])) syncNotes.push(`caption phần ${i + 1} khác câu móc trong episode.json`);
-        const tail = title.split('|').slice(1).join('|').trim();
-        if (tail && !c.trim().endsWith(`| ${tail}`)) syncNotes.push(`caption phần ${i + 1} phải kết thúc bằng "| ${tail}" như tiêu đề`);
-      });
+    const name = td.ten, ytHook = td.moc;
+    if (coverN && norm(name) !== coverN) syncNotes.push(`tên truyện lệch: tiêu đề "${name}", bìa "${ep.thumbText}"`);
+    if (coTiktok) {
+      const hooks = (ep.parts ?? []).map((pt) => norm(pt.hook ?? ''));
+      if (ytHook.trim() && hooks[0] && hooks[0] !== norm(ytHook)) syncNotes.push('câu móc phần 1 khác câu móc tiêu đề YouTube');
+      const caps = [...(dangBai.split(/^## Caption TikTok/m)[1] ?? '').matchAll(/```\n([^\n]+)/g)].map((m) => m[1]);
+      if (!caps.length) syncNotes.push('dang-bai.md thiếu mục "Caption TikTok"');
+      else {
+        if (caps.length !== hooks.length) syncNotes.push(`caption TikTok ${caps.length}/${hooks.length} phần`);
+        caps.forEach((c, i) => {
+          const n = norm(c);
+          if (!n.startsWith(norm(name))) syncNotes.push(`caption phần ${i + 1} không mở đầu bằng tên truyện`);
+          if (hooks[i] && !n.includes(hooks[i])) syncNotes.push(`caption phần ${i + 1} khác câu móc trong episode.json`);
+          const tail = td.duoi;
+          if (tail && !c.trim().endsWith(`| ${tail}`)) syncNotes.push(`caption phần ${i + 1} phải kết thúc bằng "| ${tail}" như tiêu đề`);
+        });
+      }
     }
   }
   const syncNote = syncNotes.length ? `lệch đồng bộ: ${syncNotes.join(', ')}` : '';

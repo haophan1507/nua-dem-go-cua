@@ -1,0 +1,128 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {vanTay, bangTen, bangSo, timTuRuiRo, tuTieuDeTrongChuong, docSoat, duocGenGiong} from '../lib/soat.mjs';
+
+const ch = (n, text) => ({f: `ch0${n}.tts.txt`, text});
+const DON_VI = ['tuổi', 'năm', 'ngày', 'đêm', 'người', 'nhát', 'quả', 'trang'];
+
+const MAU = `# Soát trước giọng: pa001
+
+- Ngày soát: 2026-12-24
+- Vân tay kịch bản: 3f9a1c0b7d2e4a68
+- Lớp đọc: cả tập
+
+## Phát hiện
+
+| Mã | Mức | Loại | Chỗ | Câu gốc | Vấn đề | Cách sửa | Trạng thái |
+|---|---|---|---|---|---|---|---|
+| S1 | Cao | Con số lệch | ch08:47 | "Bốn chỗ còn trống." | Chương 6 đã biết tên Sinh | Đổi thành "ba chỗ" | đã sửa |
+
+## Bảng của lớp máy
+`;
+const dong = (ma, muc, trangThai) => `| ${ma} | ${muc} | Khác | ch01:1 | câu | vấn đề | cách sửa | ${trangThai} |`;
+const voiDong = (...rows) => MAU.replace(/\| S1 .*\n/, rows.map((r) => r + '\n').join(''));
+const VT = '3f9a1c0b7d2e4a68';
+
+test('vân tay không đổi khi chỉ khác khoảng trắng cuối dòng và \\r\\n', () => {
+  const a = [ch(1, 'Đêm ấy trời mưa.\nTôi đi.\n')];
+  const b = [ch(1, 'Đêm ấy trời mưa.  \r\nTôi đi.\t\r\n\r\n\r\n'.normalize('NFD'))];
+  assert.equal(vanTay(a), vanTay(b));
+  assert.match(vanTay(a), /^[0-9a-f]{16}$/);
+});
+test('vân tay đổi khi đổi một chữ', () => {
+  assert.notEqual(vanTay([ch(1, 'Tôi đi.')]), vanTay([ch(1, 'Tôi về.')]));
+});
+test('bảng số nhận "bảy nhát búa", "sáu tuổi"', () => {
+  const kq = bangSo([ch(1, 'Đầu bị bảy nhát búa.\nNăm ấy. Nó mới sáu tuổi thôi.')], DON_VI);
+  assert.deepEqual(kq, [
+    {donVi: 'nhát', cum: 'bảy nhát', f: 'ch01.tts.txt', dong: 1, cau: 'Đầu bị bảy nhát búa.'},
+    {donVi: 'tuổi', cum: 'sáu tuổi', f: 'ch01.tts.txt', dong: 2, cau: 'Nó mới sáu tuổi thôi.'},
+  ]);
+});
+test('bảng số nhận số ghép, kể cả đầu câu', () => {
+  const kq = bangSo([ch(1, 'Hai mươi ba tuổi, mười hai quả, bảy mươi mốt trang, một trăm linh năm ngày.')], DON_VI);
+  assert.deepEqual(kq.map((x) => x.cum), ['Hai mươi ba tuổi', 'mười hai quả', 'bảy mươi mốt trang', 'một trăm linh năm ngày']);
+});
+test('bảng số không nhận "ba tôi đi vắng", "năm ấy trời rét"', () => {
+  assert.deepEqual(bangSo([ch(1, 'Ba tôi đi vắng. Năm ấy trời rét. Ngày mốt người ta về.')], DON_VI), []);
+});
+test('bảng tên đánh dấu tên không có trong dàn ý', () => {
+  const kq = bangTen([ch(1, 'Hôm ấy Đậu Bình An về. Rồi Trần Văn Tư hỏi Bình An.'), ch(2, 'Đậu Bình An đi.')], ['Đậu Bình An'], ['Hôm', 'Rồi']);
+  assert.deepEqual(kq, [
+    {ten: 'Đậu Bình An', soLan: 2, chuong: ['ch01.tts.txt', 'ch02.tts.txt'], coTrongDanY: true},
+    {ten: 'Trần Văn Tư', soLan: 1, chuong: ['ch01.tts.txt'], coTrongDanY: false},
+    {ten: 'Bình An', soLan: 1, chuong: ['ch01.tts.txt'], coTrongDanY: true},
+  ]);
+});
+test('từ rủi ro: moDau chỉ đúng trong 150 chữ đầu chương 1', () => {
+  const dem = 'chữ '.repeat(150);
+  const kq = timTuRuiRo([ch(3, 'Thấy máu trên sàn.'), ch(1, `Máu chảy.\n${dem}máu`)], ['máu']);
+  assert.deepEqual(kq.map(({f, dong, moDau}) => [f, dong, moDau]), [
+    ['ch01.tts.txt', 1, true],
+    ['ch01.tts.txt', 2, false],
+    ['ch03.tts.txt', 1, false],
+  ]);
+  assert.equal(kq[0].tu, 'máu');
+  assert.equal(kq[0].cau, 'Máu chảy.');
+});
+test('từ rủi ro chỉ khớp nguyên chữ', () => {
+  assert.deepEqual(timTuRuiRo([ch(1, 'Cái xác xơ. Xác xác.')], ['xá']), []);
+});
+test('từ của tiêu đề: "KIỆU HOA" có trong chương 1, "LÒ THIÊU" không có', () => {
+  const hai = [ch(1, 'Chiếc kiệu hoa dừng trước cổng.'), ch(2, 'Trời sáng.')];
+  const kq = tuTieuDeTrongChuong('[Truyện linh dị] KIỆU HOA: cái lò thiêu | Series 2', hai, ['cái']);
+  assert.deepEqual(kq, [
+    {tu: 'kiệu', co: true},
+    {tu: 'hoa', co: true},
+    {tu: 'lò', co: false},
+    {tu: 'thiêu', co: false},
+  ]);
+});
+test('docSoat đọc khuôn mẫu', () => {
+  assert.deepEqual(docSoat(MAU), {hopLe: true, vanTay: VT, muc: [{ma: 'S1', muc: 'Cao', trangThai: 'đã sửa'}]});
+  assert.deepEqual(docSoat(MAU.replace(/\n/g, '\r\n')), docSoat(MAU));
+});
+test('docSoat nhận "bỏ qua" kèm lý do và dấu | đã thoát trong ô', () => {
+  const kq = docSoat(voiDong(dong('S1', 'Vừa', 'bỏ qua: cố ý').replace('câu', 'a \\| b')));
+  assert.deepEqual(kq.muc, [{ma: 'S1', muc: 'Vừa', trangThai: 'bỏ qua'}]);
+});
+test('docSoat với file thiếu dòng vân tay', () => {
+  const kq = docSoat(MAU.replace(/- Vân tay.*\n/, ''));
+  assert.equal(kq.hopLe, false);
+  assert.ok(kq.loi.includes('thiếu dòng "Vân tay kịch bản"'), kq.loi);
+});
+test('docSoat với bảng lệch cột hoặc sai khuôn', () => {
+  const hong = {
+    'thiếu cột Trạng thái': MAU.replace(' Trạng thái |', '').replace('|---|\n', '|\n').replace(' đã sửa |', ''),
+    'dòng thiếu một ô': voiDong('| S2 | Cao | Khác | ch01:1 | câu | vấn đề | mở |'),
+    'dòng mất dấu | đầu': voiDong(dong('S2', 'Cao', 'mở').slice(2)),
+    'mức lạ': voiDong(dong('S2', 'cao lắm', 'mở')),
+    'trạng thái lạ': voiDong(dong('S2', 'Cao', 'xong')),
+    'thiếu dòng gạch': MAU.replace('|---|---|---|---|---|---|---|---|\n', ''),
+    'thiếu mục Phát hiện': MAU.replace('## Phát hiện', '## Ghi chú'),
+  };
+  for (const [ten, md] of Object.entries(hong)) {
+    const kq = docSoat(md);
+    assert.equal(kq.hopLe, false, ten);
+    assert.ok(kq.loi.includes('bảng Phát hiện sai khuôn'), `${ten}: ${kq.loi}`);
+  }
+});
+
+const khongDuoc = (soat, vt, can) => {
+  const kq = duocGenGiong(soat, vt);
+  assert.equal(kq.duoc, false);
+  assert.ok(kq.lyDo.includes(can), kq.lyDo);
+};
+test('duocGenGiong(null)', () => khongDuoc(null, VT, 'chưa có soat.md'));
+test('duocGenGiong khi vân tay khác', () => khongDuoc(docSoat(MAU), '0000000000000000', 'kịch bản đã đổi sau lần soát'));
+test('duocGenGiong khi còn mục Cao mở', () => {
+  khongDuoc(docSoat(voiDong(dong('S1', 'Cao', 'đã sửa'), dong('S2', 'Cao', 'mở'))), VT, 'còn 1 mục Cao chưa xử lý: S2');
+});
+test('duocGenGiong khi soat.md sai khuôn', () => {
+  const soat = docSoat('# rỗng');
+  khongDuoc(soat, VT, soat.loi);
+});
+test('duocGenGiong khi mọi mục Cao đã xong, còn mục Vừa mở', () => {
+  const soat = docSoat(voiDong(dong('S1', 'Cao', 'đã sửa'), dong('S2', 'Cao', 'bỏ qua'), dong('S3', 'Vừa', 'mở')));
+  assert.equal(duocGenGiong(soat, VT).duoc, true);
+});

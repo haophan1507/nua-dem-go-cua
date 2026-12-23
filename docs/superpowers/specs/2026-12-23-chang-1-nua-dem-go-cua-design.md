@@ -1,6 +1,6 @@
 # Chặng 1: cải thiện kênh Nửa Đêm Gõ Cửa (bản thiết kế)
 
-Ngày lập: 2026-12-23. Trạng thái: chờ người dùng duyệt.
+Ngày lập: 2026-12-23. Trạng thái: người dùng đã duyệt ngày 2026-12-23, cùng plan thi công; thi công bằng trợ lý phụ trên nhánh `chang-1-nua-dem-go-cua`.
 
 Thuộc lộ trình ba dự án: `/Users/haopv/Documents/research/docs/superpowers/specs/2026-12-23-lo-trinh-cai-thien-3-du-an-design.md`. Số liệu nền: `/Users/haopv/Documents/research/chang-0/bao-cao.md`.
 

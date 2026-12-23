@@ -28,11 +28,11 @@
 
 Năm tình huống bản thiết kế không nói tới nhưng người dùng sẽ gặp. Mỗi dòng có test ở việc ghi trong ngoặc.
 
-1. `soat.md` bị sửa tay sai khuôn (thiếu dòng vân tay, bảng lệch cột): lệnh gen giọng phải từ chối kèm lý do đọc được, không văng lỗi khó hiểu và không coi như đã soát (Việc 7).
-2. Chữ "ba", "năm", "tư" vừa là số vừa là từ thường ("ba tôi", "năm ấy"): bảng con số chỉ nhận số đi liền với đơn vị, không báo "ba tôi" (Việc 7).
-3. Kịch bản chỉ đổi khoảng trắng cuối dòng hoặc kiểu xuống dòng: vân tay không đổi, không bắt soát lại (Việc 7).
-4. Tiêu đề không có câu móc (không có dấu hai chấm) hoặc tập series vượt 100 ký tự: luật kiểm báo đúng lỗi, không văng lỗi (Việc 4).
-5. Tập chưa có bảng tên trong `outline.md`, hoặc chưa có chương nào: lệnh soát báo "chưa có" rõ ràng rồi thoát với mã lỗi, không in bảng rỗng như thể đã soát (Việc 8).
+1. `soat.md` bị sửa tay sai khuôn (thiếu dòng vân tay, bảng lệch cột): lệnh gen giọng phải từ chối kèm lý do đọc được, không văng lỗi khó hiểu và không coi như đã soát (Task 7).
+2. Chữ "ba", "năm", "tư" vừa là số vừa là từ thường ("ba tôi", "năm ấy"): bảng con số chỉ nhận số đi liền với đơn vị, không báo "ba tôi" (Task 7).
+3. Kịch bản chỉ đổi khoảng trắng cuối dòng hoặc kiểu xuống dòng: vân tay không đổi, không bắt soát lại (Task 7).
+4. Tiêu đề không có câu móc (không có dấu hai chấm) hoặc tập series vượt 100 ký tự: luật kiểm báo đúng lỗi, không văng lỗi (Task 4).
+5. Tập chưa có bảng tên trong `outline.md`, hoặc chưa có chương nào: lệnh soát báo "chưa có" rõ ràng rồi thoát với mã lỗi, không in bảng rỗng như thể đã soát (Task 8).
 
 ## Sơ đồ file
 
@@ -56,7 +56,7 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 
 ## Phần A. Tiêu đề và bìa
 
-### Việc 1: Đọc số nền và ba điểm bỏ ngỏ
+### Task 1: Đọc số nền và ba điểm bỏ ngỏ
 
 **File:** sửa `episodes/linh-di/ld003-dung-mo-cua-bang-tay-trai/tap.md`, `episodes/linh-di/ld002-muon-mat/tap.md`, mục 11 của bản thiết kế.
 
@@ -65,12 +65,12 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 3.** Với ld002 (`https://youtu.be/hfdHymYD5u8`), ghi lượt hiển thị và tỉ lệ nhấp tính tới lúc đọc.
 - [ ] **Bước 4.** Mở trang chi tiết của ld003 trong Studio, xem ô hình thu nhỏ có mục "Thử nghiệm và so sánh" không. Ghi kết quả.
 - [ ] **Bước 5.** Kiểm ld001: chạy `node scripts/status.mjs ld001` và `node scripts/gen-voice.mjs ld001 --dry-run`. Ghi rõ hai chương nào thiếu giọng mới nhất, chữ của chúng có đổi sau lần gen không, và có file video cả tập ở `out/ld001/` hay không.
-- [ ] **Bước 6.** Cập nhật mục 11 của bản thiết kế: gạch ba điểm 1, 2, 3 kèm câu trả lời. Nếu phần lớn video đề xuất ld003 là nội dung thiếu nhi, **dừng lại báo người dùng** trước khi làm Việc 5, vì khi đó phải xem lại cả cài đặt đối tượng, danh mục và thẻ của video.
+- [ ] **Bước 6.** Cập nhật mục 11 của bản thiết kế: gạch ba điểm 1, 2, 3 kèm câu trả lời. Nếu phần lớn video đề xuất ld003 là nội dung thiếu nhi, **dừng lại báo người dùng** trước khi làm Task 5, vì khi đó phải xem lại cả cài đặt đối tượng, danh mục và thẻ của video.
 - [ ] **Bước 7.** Commit ba file.
 
 **Xong khi:** `tap.md` của ld003 có số theo ngày và theo nguồn; ba điểm bỏ ngỏ có câu trả lời ghi trong bản thiết kế.
 
-### Việc 2: Sửa hai file quy định cho khớp nhau
+### Task 2: Sửa hai file quy định cho khớp nhau
 
 **File:** sửa `references/edit-yeu-cau.md` (mục Ảnh bìa, Nhật ký), `references/dang-bai.md` (mục 1, 2, 5, 7, 8).
 
@@ -82,7 +82,7 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 6.** `references/kich-ban-hang-loat.md` và `.claude/skills/van-an-hook/`: chỗ nào nhắc khuôn tiêu đề cũ thì trỏ về `dang-bai.md` mục 1 thay vì chép lại khuôn.
 - [ ] **Bước 7.** Kiểm: `grep -n "SUBSCRIBE\|A/B\|không có nhãn" references/*.md` chỉ còn các dòng trong Nhật ký kể lại lịch sử. Commit.
 
-### Việc 3: Vẽ nhãn thể loại, bỏ nút, xuất ba mẫu bìa ld003
+### Task 3: Vẽ nhãn thể loại, bỏ nút, xuất ba mẫu bìa ld003
 
 **File:** sửa `stories/genres.json`, `src/types.ts`, `src/Thumbnail.tsx`, `src/tap/bia-code.tsx`. Ảnh xem thử ghi vào `.tmp/bia-mau/` (thư mục đã bị git bỏ qua).
 
@@ -95,10 +95,10 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 4.** Xuất ba ảnh 1280×720 bằng composition `Thumbnail` với props của ld003 và `biaMau` lần lượt A, B, C, ra `.tmp/bia-mau/ld003-A.png`, `-B.png`, `-C.png`. Xem từng ảnh bằng mắt; chữ không đè mặt, nhãn không chạm mép.
 - [ ] **Bước 5.** Viết một script dùng một lần trong `.tmp/bia-mau/` dùng `sharp` ghép một ảnh `so-sanh.png`: ba mẫu và bìa cũ thu còn 160 px ngang, xếp cạnh các bìa `.jpg` trong `/Users/haopv/Documents/research/chang-0/data/2026-12-23/chi-tiet/<kênh>/` của sáu kênh truyện cùng ngách. Ảnh này không đưa vào repo.
 - [ ] **Bước 6.** Chạy `npm run typecheck`, không lỗi. Xuất lại bìa TikTok của một tập (`node scripts/render-episode.mjs ld003 --only=cover`) chỉ để xem `TikTokCover` không vỡ vì thay đổi chung; không commit ảnh đó.
-- [ ] **Bước 7.** Gửi người dùng ba ảnh lớn và ảnh `so-sanh.png`, hỏi chọn mẫu nào làm chuẩn, và nếu Việc 1 thấy có "Thử nghiệm và so sánh" thì hỏi thêm hai mẫu nào đem thử. **Dừng chờ trả lời.**
-- [ ] **Bước 8.** Commit mã (chưa dọn các mẫu không được chọn; Việc 5 dọn).
+- [ ] **Bước 7.** Gửi người dùng ba ảnh lớn và ảnh `so-sanh.png`, hỏi chọn mẫu nào làm chuẩn, và nếu Task 1 thấy có "Thử nghiệm và so sánh" thì hỏi thêm hai mẫu nào đem thử. **Dừng chờ trả lời.**
+- [ ] **Bước 8.** Commit mã (chưa dọn các mẫu không được chọn; Task 5 dọn).
 
-### Việc 4: Luật kiểm tiêu đề mới và cờ tắt TikTok
+### Task 4: Luật kiểm tiêu đề mới và cờ tắt TikTok
 
 **File:** tạo `scripts/lib/tieu-de.mjs`, `scripts/test/tieu-de.test.mjs`; sửa `scripts/status.mjs`, `channel/channel.json`, `package.json`.
 
@@ -129,9 +129,9 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 7.** Chạy `node scripts/status.mjs ld008`: không còn dòng nào về TikTok; còn báo thiếu `dang-bai.md`. Chạy `node scripts/status.mjs ld003`: báo tiêu đề phải mở đầu bằng `[Truyện linh dị]` (đúng, vì chưa đổi).
 - [ ] **Bước 8.** Commit.
 
-### Việc 5: Chốt chuẩn theo mẫu người dùng chọn
+### Task 5: Chốt chuẩn theo mẫu người dùng chọn
 
-**Dùng:** câu trả lời ở Việc 3 bước 7.
+**Dùng:** câu trả lời ở Task 3 bước 7.
 
 - [ ] **Bước 1.** Giữ lại bố cục và tranh của mẫu được chọn. Xóa trường tạm `biaMau`, xóa các nhánh mẫu không dùng; nếu chọn B hoặc C thì `ld003b` thành `ld003` và xóa tranh cũ. `Subscribe` không còn nơi dùng thì xóa cùng phần nạp font chỉ nó dùng.
 - [ ] **Bước 2.** Ghi vào `edit-yeu-cau.md` (mục Ảnh bìa và Nhật ký) mẫu nào được chọn, ngày chọn, và các số đo bố cục chính (vị trí nhãn, cỡ chữ tối đa của tên truyện).
@@ -139,7 +139,7 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 4.** Xuất lại `out/thumb.png` cho ld003, ld002, ld001, ld008 (`node scripts/render-episode.mjs <mã> --only=thumb`). Xem cả bốn bằng mắt. Tranh của ld002, ld001, ld008 chưa theo điểm 3 của chuẩn thì ghi vào `tap.md` của tập đó là "tranh bìa còn theo lối cũ", không vẽ lại trong việc này.
 - [ ] **Bước 5.** Commit mã, tài liệu và bốn ảnh bìa.
 
-### Việc 6: Đổi trên ld003 và ld002, ghi mốc
+### Task 6: Đổi trên ld003 và ld002, ghi mốc
 
 **File:** sửa `dang-bai.md` và `tap.md` của hai tập.
 
@@ -148,13 +148,13 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 3.** Ngay trước khi đổi, đọc lại lượt hiển thị và tỉ lệ nhấp của video trong Studio, ghi vào `tap.md` kèm ngày giờ.
 - [ ] **Bước 4.** Đổi trong Studio theo `dang-bai.md` mục 9. Nhánh thường: thay bìa, tiêu đề, mô tả. Nhánh có "Thử nghiệm và so sánh" (chỉ ld003): tải bìa cũ và hai mẫu người dùng chọn vào phép thử, **không đổi tiêu đề** cho tới khi phép thử kết thúc.
 - [ ] **Bước 5.** Mở lại trang chi tiết để kiểm các ô. Ghi vào nhật ký `tap.md`: ngày giờ đổi, đổi những gì, và **ngày đọc kết quả** (7 ngày sau).
-- [ ] **Bước 6.** Commit. Việc đọc kết quả nằm ở Việc 14.
+- [ ] **Bước 6.** Commit. Việc đọc kết quả nằm ở Task 14.
 
 ---
 
 ## Phần B. Bước soát trước giọng đọc
 
-### Việc 7: Lõi bước soát
+### Task 7: Lõi bước soát
 
 **File:** tạo `scripts/lib/soat.mjs`, `scripts/test/soat.test.mjs`.
 
@@ -168,7 +168,7 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - `docSoat(md: string): {hopLe: boolean, loi?: string, vanTay?: string, muc: {ma: string, muc: 'Cao' | 'Vừa', trangThai: 'mở' | 'đã sửa' | 'bỏ qua'}[]}`.
 - `duocGenGiong(soat: ReturnType<typeof docSoat> | null, vanTayHienTai: string): {duoc: boolean, lyDo: string}`.
 
-**Khuôn `soat.md`** mà `docSoat` đọc và Việc 8 ghi:
+**Khuôn `soat.md`** mà `docSoat` đọc và Task 8 ghi:
 
 ```markdown
 # Soát trước giọng: pa001
@@ -211,19 +211,19 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 4.** `npm test`: tất cả đạt.
 - [ ] **Bước 5.** Commit.
 
-### Việc 8: Lệnh lớp máy, cấu hình kênh, bản giao việc cho trợ lý đọc
+### Task 8: Lệnh lớp máy, cấu hình kênh, bản giao việc cho trợ lý đọc
 
 **File:** tạo `channel/soat.json`, `scripts/soat-kich-ban.mjs`, `references/soat-truoc-giong.md`; sửa `references/san-xuat.md` (mục 1, phần 4B), `SKILL.md` (dòng bước 4 và bảng lệnh).
 
-**Dùng:** các hàm của Việc 7; `epPaths` từ `scripts/lib/paths.mjs`; `kiemTieuDe`, `tachTieuDe` của Việc 4.
+**Dùng:** các hàm của Task 7; `epPaths` từ `scripts/lib/paths.mjs`; `kiemTieuDe`, `tachTieuDe` của Task 4.
 
 - [ ] **Bước 1.** `channel/soat.json` có ba khóa: `tuRuiRo` (lấy đủ các từ trong bảng "Từ nhạy cảm" ở `references/van-phong.md` mục 5), `donVi` (`tuổi`, `năm`, `tháng`, `ngày`, `đêm`, `giờ`, `người`, `nhát`, `tiếng`, `lần`, `đồng`, `tệ`, `vạn`, `chiếc`, `cái`), `tuThuong` (chuyển danh sách `NOT_NAME` từ `soat-doc.mjs` sang).
 - [ ] **Bước 2.** `scripts/soat-kich-ban.mjs <mã> [--ghi] [--chot]`:
   - Không cờ: in bốn bảng (tên, con số xếp theo đơn vị rồi theo chương, từ rủi ro theo chương, từ của tiêu đề trong chương 1 và 2 kèm 150 chữ mở đầu). Tiêu đề lấy từ `dang-bai.md`, không có thì lấy từ ô "Tiêu đề YouTube" của `tap.md`. Bảng tên lấy tên từ bảng tên trong `outline.md`.
-  - `--ghi`: tạo `soat.md` theo khuôn ở Việc 7 nếu chưa có (bảng Phát hiện rỗng), hoặc thay phần "Bảng của lớp máy" nếu đã có; không đụng bảng Phát hiện.
+  - `--ghi`: tạo `soat.md` theo khuôn ở Task 7 nếu chưa có (bảng Phát hiện rỗng), hoặc thay phần "Bảng của lớp máy" nếu đã có; không đụng bảng Phát hiện.
   - `--chot`: tính lại vân tay và ghi vào dòng "Vân tay kịch bản", cập nhật "Ngày soát".
   - Tập chưa có chương nào, hoặc `outline.md` không có bảng tên: in lý do và thoát với mã 1, không ghi gì.
-- [ ] **Bước 3.** Chạy thử: `node scripts/soat-kich-ban.mjs pa001` in đủ bốn bảng; `node scripts/soat-kich-ban.mjs ld004` (chưa có chương) thoát mã 1 với dòng "chưa có chương nào". Chạy thử `--ghi` rồi `--chot` trên pa001, xem `soat.md` đúng khuôn, rồi xóa file thử đó (Việc 10 mới soát thật).
+- [ ] **Bước 3.** Chạy thử: `node scripts/soat-kich-ban.mjs pa001` in đủ bốn bảng; `node scripts/soat-kich-ban.mjs ld004` (chưa có chương) thoát mã 1 với dòng "chưa có chương nào". Chạy thử `--ghi` rồi `--chot` trên pa001, xem `soat.md` đúng khuôn, rồi xóa file thử đó (Task 10 mới soát thật).
 - [ ] **Bước 4.** Viết `references/soat-truoc-giong.md`, hai phần:
   - **Phần chung:** việc của người đọc soát là tìm chỗ sai, không chấm hay dở, không đề nghị đổi cách kể. Đọc trọn mọi chương, `outline.md`, bảng của lớp máy. Trả về bảng đúng tám cột của khuôn `soat.md`; cột Chỗ dạng `chNN:dòng`, cột Câu gốc chép nguyên văn. Sáu loại: mâu thuẫn tình tiết; tên, con số, ngày giờ lệch; ai biết gì lúc nào; motif rủi ro; văn án với tiêu đề; khác. Định nghĩa mức Cao và Vừa chép từ mục 7.2 của bản thiết kế. Trước khi ghi một mục Cao, tự tìm xem kịch bản có giải thích ở chương khác không. Không sửa file nào.
   - **Phần của kênh:** ngưỡng motif rủi ro ở mục 7.2 của bản thiết kế (truyện có án mạng không phải là lỗi); tập series `pa` đọc thêm `stories/pha-an/series-tieng-go-nua-dem.md` và soát cả sự khớp với các tập trước; lời dẫn `script/loi-dan.tts.txt` cũng thuộc phạm vi đọc.
@@ -231,11 +231,11 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
 - [ ] **Bước 5.** `san-xuat.md` phần 4B: thêm bước soát này sau `soat-doc`, trỏ tới `soat-truoc-giong.md`. `SKILL.md`: cột Đầu ra và "Xong khi" của bước 4 thêm `soat.md` không còn mục Cao mở; thêm dòng lệnh `node scripts/soat-kich-ban.mjs ld001 [--ghi] [--chot]` vào bảng lệnh; thêm `references/soat-truoc-giong.md` vào bảng file hướng dẫn.
 - [ ] **Bước 6.** Commit.
 
-### Việc 9: Chốt chặn ở lệnh gen giọng và dòng trạng thái
+### Task 9: Chốt chặn ở lệnh gen giọng và dòng trạng thái
 
 **File:** sửa `scripts/gen-voice.mjs`, `scripts/status.mjs`, `episode.json` của ld001, ld002, ld003, ld008.
 
-**Dùng:** `vanTay`, `docSoat`, `duocGenGiong` của Việc 7.
+**Dùng:** `vanTay`, `docSoat`, `duocGenGiong` của Task 7.
 
 - [ ] **Bước 1.** `gen-voice.mjs`, ngay sau khi có `E` và trước mọi lời gọi API, kể cả khi `--dry-run`: nếu không phải `channel`, `episode.json` không có `"soat": "mien"`, và không có cờ `--bo-qua-soat`, thì đọc `soat.md`, gọi `duocGenGiong`. Không được thì in `Chưa gen giọng: <lyDo>. Chạy bước soát (references/soat-truoc-giong.md) hoặc thêm --bo-qua-soat.` rồi thoát mã 1. Với `--dry-run` chỉ in cảnh báo đó rồi chạy tiếp.
 - [ ] **Bước 2.** Thêm `"soat": "mien"` vào `episode.json` của ld001, ld002, ld003, ld008 (các tập đã có giọng trước khi có bước soát).
@@ -247,7 +247,7 @@ Năm tình huống bản thiết kế không nói tới nhưng người dùng s�
   - `node scripts/status.mjs pa002` hiện `soát: chưa có soat.md`.
 - [ ] **Bước 5.** `npm test` vẫn đạt. Commit.
 
-### Việc 10: Phép kiểm năm lỗi cài sẵn, rồi soát thật pa001 đến pa003
+### Task 10: Phép kiểm năm lỗi cài sẵn, rồi soát thật pa001 đến pa003
 
 **File:** tạo `episodes/pha-an/pa001-*/soat.md`, `pa002-*/soat.md`, `pa003-*/soat.md`; có thể sửa kịch bản ba tập; sửa `tap.md` ba tập.
 
@@ -267,27 +267,27 @@ Lịch dự kiến (thứ Tư, thứ Bảy, 19:00). Lịch này lùi được; k
 
 | Ngày | Tập | Điều kiện |
 |---|---|---|
-| Thứ Bảy 26/12/2026 | ld008 | Việc 11 |
-| Thứ Tư 30/12/2026 | ld001 | Việc 11 |
+| Thứ Bảy 26/12/2026 | ld008 | Task 11 |
+| Thứ Tư 30/12/2026 | ld001 | Task 11 |
 | Thứ Bảy 02/01/2027 | pa001 | Đã duyệt kịch bản, đã chốt giọng series |
 | Thứ Tư 06/01/2027 | pa002 | Như trên |
 | Thứ Bảy 09/01/2027 | pa003 | Như trên |
-| Thứ Tư 13/01/2027 | hm003 | Việc 12, đã duyệt |
-| Thứ Bảy 16/01/2027 | ld004 | Việc 12, đã duyệt. Cùng ngày: đọc số series (Việc 14) |
+| Thứ Tư 13/01/2027 | hm003 | Task 12, đã duyệt |
+| Thứ Bảy 16/01/2027 | ld004 | Task 12, đã duyệt. Cùng ngày: đọc số series (Task 14) |
 
 Nếu tới 28/12/2026 giọng của series phá án chưa chốt: ba ô của pa001 đến pa003 lùi lại, hm003 và ld004 tiến lên nếu đã duyệt, và báo người dùng lịch mới.
 
-### Việc 11: Đăng ld008 và ld001
+### Task 11: Đăng ld008 và ld001
 
-- [ ] **Bước 1 (ld008).** Chạy `node scripts/build-audio.mjs ld008` để có mốc chương. Viết `dang-bai.md` theo `references/dang-bai.md` mục 1 và 3 (tiêu đề khuôn mới, mô tả, câu hỏi ghim; bỏ mục caption TikTok). Bìa đã xuất lại ở Việc 5. `node scripts/status.mjs ld008` không còn mục thiếu ngoài ghi chú độ dài 29 phút 60.
+- [ ] **Bước 1 (ld008).** Chạy `node scripts/build-audio.mjs ld008` để có mốc chương. Viết `dang-bai.md` theo `references/dang-bai.md` mục 1 và 3 (tiêu đề khuôn mới, mô tả, câu hỏi ghim; bỏ mục caption TikTok). Bìa đã xuất lại ở Task 5. `node scripts/status.mjs ld008` không còn mục thiếu ngoài ghi chú độ dài 29 phút 60.
 - [ ] **Bước 2 (ld008).** Chạy `node scripts/gom-dang.mjs ld008`. Gửi người dùng tiêu đề, mô tả, bìa để duyệt, và nhờ tải file trong `out/ld008/youtube/` lên YouTube. **Dừng chờ.**
 - [ ] **Bước 3 (ld008).** Sau khi người dùng tải lên và đồng ý: cài đặt và lên lịch 19:00 ngày 26/12/2026 theo `dang-bai.md` mục 9, kiểm lại trang chi tiết, ghi ngày giờ và địa chỉ video vào `tap.md`. Commit.
-- [ ] **Bước 4 (ld001).** Theo kết quả Việc 1 bước 5. Nếu hai chương chỉ thiếu ghi nhận mà chữ không đổi: không gen lại. Nếu chữ đã đổi: gen lại hai chương đó, chạy lại `moc-cau --giong-that`, `tron-am`, `render-canh.mjs ld001` cả tập, xem lướt đầu và cuối. Viết lại tiêu đề trong `dang-bai.md` theo khuôn mới và hỏi người dùng duyệt lại tiêu đề (bản cũ đã duyệt theo khuôn cũ).
+- [ ] **Bước 4 (ld001).** Theo kết quả Task 1 bước 5. Nếu hai chương chỉ thiếu ghi nhận mà chữ không đổi: không gen lại. Nếu chữ đã đổi: gen lại hai chương đó, chạy lại `moc-cau --giong-that`, `tron-am`, `render-canh.mjs ld001` cả tập, xem lướt đầu và cuối. Viết lại tiêu đề trong `dang-bai.md` theo khuôn mới và hỏi người dùng duyệt lại tiêu đề (bản cũ đã duyệt theo khuôn cũ).
 - [ ] **Bước 5 (ld001).** Như bước 2 và 3, lịch 19:00 ngày 30/12/2026.
 
-### Việc 12: Lô viết đầu, hm003 và ld004
+### Task 12: Lô viết đầu, hm003 và ld004
 
-Chỉ bắt đầu sau Việc 10, để kịch bản mới đi qua bước soát.
+Chỉ bắt đầu sau Task 10, để kịch bản mới đi qua bước soát.
 
 - [ ] **Bước 1.** Hỏi người dùng duyệt dàn ý của hm003 và ld004 (hai dàn ý đang ghi "chưa duyệt"). Đây là một lần duyệt ngắn, không tính vào ba kịch bản mỗi tuần. **Dừng chờ.**
 - [ ] **Bước 2.** Hai trợ lý phụ, mỗi trợ lý một truyện, viết theo `references/kich-ban-hang-loat.md` (hm003 viết tiếp từ chương đã có). Tiêu đề theo khuôn mới.
@@ -295,7 +295,7 @@ Chỉ bắt đầu sau Việc 10, để kịch bản mới đi qua bước soát
 - [ ] **Bước 4.** Commit. Đưa hai kịch bản vào hàng chờ duyệt của tuần thứ hai, cùng pa004.
 - [ ] **Bước 5.** Quy tắc cho các lô sau: mỗi thứ Hai đếm số kịch bản truyện lẻ đã soát mà chưa duyệt; dưới 3 thì mở lô hai truyện kế tiếp theo đúng các bước trên (thứ tự: ld005, hm001, ld006, hm002, ld007, hm004, hm005, hm006; hai truyện một lô khác thể loại). Tập phá án từ pa004 chỉ soát khi tới lượt người dùng duyệt nó.
 
-### Việc 13: Vòng làm một tập (lặp cho pa001, pa002, pa003, hm003, ld004 và các tập sau)
+### Task 13: Vòng làm một tập (lặp cho pa001, pa002, pa003, hm003, ld004 và các tập sau)
 
 Mỗi tập đi qua đúng các bước này. Bốn chỗ in đậm là chỗ cần tay người dùng.
 
@@ -309,17 +309,17 @@ Mỗi tập đi qua đúng các bước này. Bốn chỗ in đậm là chỗ c�
 
 Dựng cảnh là phần lâu nhất. Tập nào không kịp ô của mình trong lịch thì lùi sang ô kế tiếp và báo người dùng; không đăng tập chưa xem lướt.
 
-### Việc 14: Đọc số hằng tuần, quyết định series, đo cuối chặng
+### Task 14: Đọc số hằng tuần, quyết định series, đo cuối chặng
 
 Người dùng khởi động bằng cách mở phiên và nói "đọc số tuần này". Mỗi phiên xin phép đọc Studio một lần.
 
-- [ ] **Bước 1 (mỗi thứ Hai).** Với mỗi tập vừa đủ 7 ngày: ghi lượt xem, lượt hiển thị, tỉ lệ nhấp (cả tổng và riêng nguồn video đề xuất), thời lượng xem trung bình vào bảng Hiệu suất của `tap.md`. Đếm hàng chờ duyệt (Việc 12 bước 5). Báo người dùng ba dòng: tập nào lên, tập nào không, tuần này cần duyệt gì.
-- [ ] **Bước 2 (7 ngày sau lần đổi ở Việc 6).** Đọc ld003 và ld002. Chưa đủ 3.000 lượt hiển thị kể từ lúc đổi thì ghi số hiện có và hẹn lại, tối đa tới ngày thứ 14. Đủ thì so tỉ lệ nhấp trước và sau trong cùng nguồn, đối chiếu bảng ngưỡng, ghi kết luận vào `tap.md` của ld003 và một dòng vào Nhật ký của `edit-yeu-cau.md` (số liệu kèm ngày quan sát, ghi rõ đây là so trước với sau trên một video). Nhánh "Thử nghiệm và so sánh": ghi nguyên kết quả của YouTube, hỏi người dùng đặt bìa thắng và đổi tiêu đề, rồi tính lại mốc 7 ngày từ lúc đổi tiêu đề. Kết quả dưới 1,3%: hỏi người dùng có đổi bìa cũ trở lại không.
+- [ ] **Bước 1 (mỗi thứ Hai).** Với mỗi tập vừa đủ 7 ngày: ghi lượt xem, lượt hiển thị, tỉ lệ nhấp (cả tổng và riêng nguồn video đề xuất), thời lượng xem trung bình vào bảng Hiệu suất của `tap.md`. Đếm hàng chờ duyệt (Task 12 bước 5). Báo người dùng ba dòng: tập nào lên, tập nào không, tuần này cần duyệt gì.
+- [ ] **Bước 2 (7 ngày sau lần đổi ở Task 6).** Đọc ld003 và ld002. Chưa đủ 3.000 lượt hiển thị kể từ lúc đổi thì ghi số hiện có và hẹn lại, tối đa tới ngày thứ 14. Đủ thì so tỉ lệ nhấp trước và sau trong cùng nguồn, đối chiếu bảng ngưỡng, ghi kết luận vào `tap.md` của ld003 và một dòng vào Nhật ký của `edit-yeu-cau.md` (số liệu kèm ngày quan sát, ghi rõ đây là so trước với sau trên một video). Nhánh "Thử nghiệm và so sánh": ghi nguyên kết quả của YouTube, hỏi người dùng đặt bìa thắng và đổi tiêu đề, rồi tính lại mốc 7 ngày từ lúc đổi tiêu đề. Kết quả dưới 1,3%: hỏi người dùng có đổi bìa cũ trở lại không.
 - [ ] **Bước 3 (7 ngày sau khi pa003 công khai).** So lượt xem 7 ngày của pa002 và pa003 với pa001, kèm tỉ lệ nhấp và giữ chân. Theo `references/truyen.md` mục 6: tập mới nhất dưới khoảng 40% tập 1 thì đề nghị dừng series và xen truyện lẻ; từ mức đó trở lên thì đề nghị dựng tiếp tới tập 6. Ghi số và đề nghị vào `stories/pha-an/series-tieng-go-nua-dem.md`. **Người dùng quyết.**
 - [ ] **Bước 4 (cuối chặng, khoảng 20/01/2027).** Chạy lại script đo của chặng 0 theo mục "Cách đo lại" trong `/Users/haopv/Documents/research/chang-0/bao-cao.md`, ghi thêm kết quả vào báo cáo đó. Đối chiếu mục 9 của bản thiết kế ("Xong chặng 1 khi nào") từng dòng, báo người dùng dòng nào đạt, dòng nào chưa, và đề nghị có chuyển sang chặng 2 không.
 
 ## Việc để lại sau chặng này
 
 - Lệnh `status` chưa biết tập nào đã đăng, và báo "bước 1" cho tập chỉ thiếu điểm chấm.
-- Tranh bìa của ld001, ld002, ld008 còn theo lối cũ (Việc 5 bước 4).
+- Tranh bìa của ld001, ld002, ld008 còn theo lối cũ (Task 5 bước 4).
 - Chép bước soát sang quyt-nho-audio: ba file `scripts/lib/soat.mjs`, `scripts/soat-kich-ban.mjs`, `references/soat-truoc-giong.md`, và viết lại `channel/soat.json` cùng phần "của kênh" trong bản giao việc. Thuộc chặng 3.

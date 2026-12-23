@@ -17,7 +17,7 @@
 | Kênh khác đã kể (ngày dò, nơi dò, bản tìm được) | Chưa thấy (dò 2026-12-02, web và YouTube; còn bỏ ngỏ: TikTok, tên tiếng Trung, từ khóa bị chặn xác nhận tuổi) |
 | Luật cấm hoặc nghi lễ trung tâm (một câu, nguyên văn) | "Mặt mượn của ai, phải trả cho người ấy trước khi đứa trẻ biết gọi mẹ." |
 | Văn án (câu chốt) | "Nha, tối nay đến lượt em Tư. Con giữ gương cho mẹ." |
-| Tiêu đề YouTube (một câu) | MƯỢN MẶT: sáng ra em tôi không còn mặt, mẹ vẫn bình thản ăn cơm | Truyện linh dị |
+| Tiêu đề YouTube (một câu) | [Truyện linh dị] MƯỢN MẶT: em tôi không còn mặt, mẹ vẫn bình thản ăn cơm |
 | Nhân vật: tên → cách gọi cố định | Lâm Nha (tôi, 17 tuổi), bà Trương (mẹ), bà dì Lục, bà Bạch, Lâm Bảo; các em gọi em Hai, Ba, Tư, Út |
 | Bối cảnh | Làng Thủy Khê bên hồ sen, miền quê Việt Nam |
 | Độ dài: số chương, phút; cách đủ độ dài | 10 chương, 12.247 chữ, ~46 phút ở 268 chữ/phút (đếm lại 2026-12-12) |
@@ -43,6 +43,7 @@
 - 2026-12-02: chọn truyện (điểm gốc ghi dưới), lên dàn ý và bảng Khác bản gốc; người dùng đã duyệt dàn ý, tên, tiêu đề (2026-12-02).
 - 2026-12-06: bỏ câu móc đầu chương 2–8 cho mạch liền (sửa câu nối ở chương 2, 3, 5, 6); thay chết, giết, máu bằng lối nói tránh. Phần TikTok cần chia lại theo chuẩn đăng full.
 - 2026-12-23: xuất lại `out/thumb.png` theo mẫu bìa B (thêm thẻ nhãn thể loại, bỏ nút SUBSCRIBE). Tranh bìa còn theo lối cũ (Nha còn má hồng), chưa vẽ lại.
+- 2026-12-23 17:02: đổi trên YouTube trước giờ công khai 19:00 (người dùng đồng ý, làm bằng Claude in Chrome): bìa có nhãn thể loại, bỏ nút SUBSCRIBE (tranh còn theo lối cũ) và tiêu đề mới "[Truyện linh dị] MƯỢN MẶT: em tôi không còn mặt, mẹ vẫn bình thản ăn cơm". Video chưa công khai nên không có số nền trước khi đổi. Ngày đọc số lần đầu: 2026-12-30.
 
 ## Hiệu suất
 

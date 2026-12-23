@@ -79,7 +79,7 @@ test('từ của tiêu đề: "KIỆU HOA" có trong chương 1, "LÒ THIÊU" kh
   ]);
 });
 test('docSoat đọc khuôn mẫu', () => {
-  assert.deepEqual(docSoat(MAU), {hopLe: true, vanTay: VT, muc: [{ma: 'S1', muc: 'Cao', trangThai: 'đã sửa'}]});
+  assert.deepEqual(docSoat(MAU), {hopLe: true, vanTay: VT, lopDoc: 'cả tập', muc: [{ma: 'S1', muc: 'Cao', trangThai: 'đã sửa'}]});
   assert.deepEqual(docSoat(MAU.replace(/\n/g, '\r\n')), docSoat(MAU));
 });
 test('docSoat nhận "bỏ qua" kèm lý do và dấu | đã thoát trong ô', () => {
@@ -90,6 +90,13 @@ test('docSoat với file thiếu dòng vân tay', () => {
   const kq = docSoat(MAU.replace(/- Vân tay.*\n/, ''));
   assert.equal(kq.hopLe, false);
   assert.ok(kq.loi.includes('thiếu dòng "Vân tay kịch bản"'), kq.loi);
+});
+test('docSoat với file thiếu dòng "Lớp đọc" hoặc để trống', () => {
+  for (const md of [MAU.replace(/- Lớp đọc.*\n/, ''), MAU.replace('- Lớp đọc: cả tập', '- Lớp đọc:   ')]) {
+    const kq = docSoat(md);
+    assert.equal(kq.hopLe, false);
+    assert.ok(kq.loi.includes('thiếu dòng "Lớp đọc"'), kq.loi);
+  }
 });
 test('docSoat với bảng lệch cột hoặc sai khuôn', () => {
   const hong = {
@@ -125,4 +132,17 @@ test('duocGenGiong khi soat.md sai khuôn', () => {
 test('duocGenGiong khi mọi mục Cao đã xong, còn mục Vừa mở', () => {
   const soat = docSoat(voiDong(dong('S1', 'Cao', 'đã sửa'), dong('S2', 'Cao', 'bỏ qua'), dong('S3', 'Vừa', 'mở')));
   assert.equal(duocGenGiong(soat, VT).duoc, true);
+});
+const lopDoc = (giaTri, ...rows) => docSoat(voiDong(...rows).replace('- Lớp đọc: cả tập', `- Lớp đọc: ${giaTri}`));
+test('duocGenGiong khi lớp đọc chưa chạy, kể cả bảng Phát hiện rỗng', () => {
+  khongDuoc(lopDoc('chưa chạy'), VT, 'lớp đọc chưa chạy');
+  khongDuoc(lopDoc('Chưa Chạy'.normalize('NFD')), VT, 'lớp đọc chưa chạy');
+});
+test('duocGenGiong xét lớp đọc sau vân tay, trước mục Cao', () => {
+  const soat = lopDoc('chưa chạy', dong('S2', 'Cao', 'mở'));
+  khongDuoc(soat, '0000000000000000', 'kịch bản đã đổi sau lần soát');
+  khongDuoc(soat, VT, 'lớp đọc chưa chạy');
+});
+test('duocGenGiong khi lớp đọc chỉ đọc vài chương và không còn mục Cao mở', () => {
+  assert.equal(duocGenGiong(lopDoc('chương 3, 7', dong('S1', 'Cao', 'đã sửa')), VT).duoc, true);
 });

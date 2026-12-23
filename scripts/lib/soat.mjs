@@ -120,6 +120,8 @@ export const docSoat = (md) => {
   const sai = (loi) => ({hopLe: false, loi, muc: []});
   const vt = text.match(/^- Vân tay kịch bản:[ \t]*([0-9a-f]{16})$/m);
   if (!vt) return sai('soat.md thiếu dòng "Vân tay kịch bản" (16 ký tự hex)');
+  const lopDoc = text.match(/^- Lớp đọc:[ \t]*(\S.*)$/m)?.[1].trim();
+  if (!lopDoc) return sai('soat.md thiếu dòng "Lớp đọc"');
 
   const saiBang = (ly) => sai(`soat.md: bảng Phát hiện sai khuôn, ${ly}`);
   const dongs = text.split('\n');
@@ -148,7 +150,7 @@ export const docSoat = (md) => {
       return saiBang(`mục ${ma} có Trạng thái "${o[7]}", chỉ nhận mở, đã sửa hoặc bỏ qua`);
     muc.push({ma, muc: mucDo, trangThai});
   }
-  return {hopLe: true, vanTay: vt[1], muc};
+  return {hopLe: true, vanTay: vt[1], lopDoc, muc};
 };
 
 export const duocGenGiong = (soat, vanTayHienTai) => {
@@ -156,6 +158,8 @@ export const duocGenGiong = (soat, vanTayHienTai) => {
   if (!soat) return tuChoi('chưa có soat.md');
   if (!soat.hopLe) return tuChoi(soat.loi);
   if (soat.vanTay !== vanTayHienTai) return tuChoi('kịch bản đã đổi sau lần soát');
+  // Bảng Phát hiện rỗng chỉ có nghĩa khi trợ lý đã đọc kịch bản.
+  if (soat.lopDoc.toLowerCase() === 'chưa chạy') return tuChoi('lớp đọc chưa chạy');
   const mo = soat.muc.filter((m) => m.muc === 'Cao' && m.trangThai === 'mở');
   if (mo.length) return tuChoi(`còn ${mo.length} mục Cao chưa xử lý: ${mo.map((m) => m.ma).join(', ')}`);
   return {duoc: true, lyDo: 'đã soát'};

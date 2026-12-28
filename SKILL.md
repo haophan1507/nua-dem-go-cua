@@ -75,6 +75,7 @@ node scripts/xem-nhip.mjs ld001 1-4 [--thong-ke]    # 6: soát nhịp bằng ả
 node scripts/render-canh.mjs ld001 [--canh=1-7] [--lai]   # 6: render từng cảnh, nối, ghép audio (cả tập: chèn màn hình miễn trừ)
 node scripts/mien-tru.mjs                      # 6: xuất màn hình miễn trừ ra public/brand/mien-tru.mp4
 node scripts/tiktok-hoat-hinh.mjs ld001 [--parts=1,3]   # 6: TikTok, khung ngang giữa khung dọc
+node scripts/cat-short.mjs ld001 --ten=<tên> --doan=<từ>-<đến>,... --nguon=<mp4>   # 6: YouTube Short, giây theo cau.json
 node scripts/render-episode.mjs ld001 [--only=thumb|cover]   # 6: bìa YouTube (thumb), bìa từng phần TikTok (cover)
 node scripts/gom-dang.mjs [ld001]              # gom file đăng vào out/<mã>/youtube, tiktok
 node scripts/status.mjs [ld001]                # bước hiện tại, kiểm tra audio, tiêu đề, bìa

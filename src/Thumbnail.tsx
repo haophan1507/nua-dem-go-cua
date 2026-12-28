@@ -292,8 +292,9 @@ export const TikTokCover = (p: EpisodeProps) => {
 
 // Khung TikTok cho tập hoạt hình (khung ngang 1080×608 nằm giữa, y 656–1264): nền tối hai ánh theo thể loại, vật trung tâm, logo + tên kênh và tên truyện ở
 // dải trên, nhãn phần ở dải dưới. Render thành một ảnh nền, ffmpeg đặt hoạt hình lên giữa (scripts/tiktok-hoat-hinh.mjs).
-export const TikTokKhung = ({text, part, total, theLoai, thumbMau, thumbVat}:
-  {text: string; part: number; total: number; theLoai?: string; thumbMau?: string; thumbVat?: string}) => {
+// nhan: chữ thay cho nhãn "Phần n/N" (Short dùng, scripts/cat-short.mjs)
+export const TikTokKhung = ({text, part, total, nhan, theLoai, thumbMau, thumbVat}:
+  {text: string; part: number; total: number; nhan?: string; theLoai?: string; thumbMau?: string; thumbVat?: string}) => {
   const W = 1080;
   const mau = boMau(theLoai, thumbMau);
   return (
@@ -304,7 +305,7 @@ export const TikTokKhung = ({text, part, total, theLoai, thumbMau, thumbVat}:
       <VatBia ten={thumbVat} x={540} y={420} cao={440} rong={340} mau={mau} mo={0.6} />
       <Brand cx={W / 2} top={150} h={92} />
       <Title text={text} box={{left: 60, width: W - 120, top: 270, height: 330}} maxFont={150} mau={mau} />
-      <Pill label={brand.partLabel(part, total)} cx={W / 2} top={1340} h={84} />
+      <Pill label={nhan ?? brand.partLabel(part, total)} cx={W / 2} top={1340} h={84} />
     </AbsoluteFill>
   );
 };

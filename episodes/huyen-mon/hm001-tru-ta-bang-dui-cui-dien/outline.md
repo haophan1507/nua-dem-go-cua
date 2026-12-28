@@ -1,8 +1,8 @@
-# hm001. Trừ tà bằng dùi cui điện: dàn ý chi tiết (bản 2, 2026-12-19, chưa duyệt)
+# hm001. Trừ tà bằng dùi cui điện: dàn ý chi tiết (bản 2, 2026-12-19; người dùng cho viết đủ các chương 2026-12-23)
 
 - **Thể loại**: `hm` (huyền môn hài), truyện lẻ. Kết hé được một series nếu tập này giữ người xem.
 - **Độ dài**: 10 chương, ước khoảng 10.700 chữ, khoảng 40 phút ở 268 chữ/phút. Người dùng chốt ngày 2026-12-19: 20–50 phút đều được, đi đúng nhịp, không kéo dài và không cắt ngắn. Số chữ từng chương chỉ là ước lượng: hết việc thì dừng, không độn cho đủ; cảnh còn đang hay thì không cắt.
-- **Ngôi kể**: "tôi" là Lâm Quý, hai mươi chín tuổi, kể lại khi chuyện đã qua. Giọng bình thản, tham tiền, mỏ hỗn, **hay phóng đại như kể chuyện khoác lác, câu liền mạch** (người dùng duyệt 2026-12-21, mẫu là chương 1). Lúc cảnh rợn lên tới đỉnh thì thôi đùa. Ma và tà thần đáng sợ thật; cái hài nằm ở phản ứng của người.
+- **Ngôi kể**: "tôi" là Lâm Quý, hai mươi chín tuổi, kể lại khi chuyện đã qua. Giọng bình thản, tham tiền, mỏ hỗn, **kể như tự truyện, câu liền mạch, có chất hoạt hình; phóng đại vừa phải, câu đùa đặt ở đoạn thư giãn** (người dùng duyệt 2026-12-23, mẫu là `script/ch01.tts.txt`). Lúc cảnh rợn lên tới đỉnh thì thôi đùa. Ma và tà thần đáng sợ thật; cái hài nằm ở phản ứng của người.
 - **Bối cảnh**: Trung Quốc hiện đại, thành phố Hoài Châu (tên đặt). Hộp đêm Kim Đỉnh, biệt thự nhà Tiêu ven hồ, quảng trường Thạch Kiều ở đầu phố đi bộ, Bích Vân quán trông thẳng ra quảng trường, chợ đêm Đông Môn. Tiền là tệ.
 - Bản nháp trước nằm ở `outline-nhap-1.md`, chỉ để đối chiếu.
 
@@ -132,11 +132,11 @@ Ký hiệu: **[luật]** đọc nguyên văn luật cấm; **[Mx]** gieo hoặc 
   1. Văn án. **[luật]**
   2. Đêm mười hai, cầu thang thoát hiểm Kim Đỉnh. Khang ôm bình cứu hỏa nhảy van-xơ, thì thầm "em đẹp lắm", choàng áo khoác cho nó, hôn chụt chụt lên vòi phun, đèn tắt dần theo từng bậc cậu bước lên.
   3. Tôi đuổi theo. Cửa sập lại sau lưng, tiếng nhạc tắt ngóm. Tôi vừa chạy vừa đếm to để quanh mình không im.
-  4. Trên sân thượng, Khang đứng trên lan can, bế bình cứu hỏa như bế cô dâu, ngực không còn phập phồng. Tôi túm thắt lưng kéo cậu vào trong rồi mới chích: "Rẹt." Phát thứ nhất.
-  5. Khang tỉnh dậy, nhìn đũng quần ướt: "Đại sư, trừ tà có đúng là như vậy không?" Tôi: "Cậu đừng lo. Trừ tà kiểu công nghệ nó thế."
-  6. Lùi lại: "Chào các bạn, tôi là Lâm Quý." Ba năm trước có thứ bám theo tôi; đêm đầu, một giọng con gái bên tai bảo: "Vào chỗ ồn nhất. Đếm to lên." **[M2]** Từ đó đêm nào tôi cũng ngồi sofa rách cạnh nhà vệ sinh Kim Đỉnh với một chai bia rẻ nhất; ban ngày sang Bích Vân quán "mượn" hòm công đức, đạo trưởng Trác cầm chổi đuổi.
+  4. Trên sân thượng, Khang đứng trên lan can, bế bình cứu hỏa như bế cô dâu, ngực không còn phập phồng. Không dám gọi vì sợ cậu giật mình ngã, mà im thì phạm luật: tôi có đúng mười tiếng đếm, tới tiếng thứ chín mới túm được thắt lưng kéo cậu vào. Rồi mới chích: "Rẹt." Phát thứ nhất.
+  5. Khang tỉnh dậy, hỏi sao miệng toàn vị sơn, nhìn sang cái bình thì hiểu ra. Cậu nhìn đũng quần ướt: "Đại sư, trừ tà có đúng là như vậy không?" Tôi: "Cậu đừng lo. Trừ tà kiểu công nghệ nó thế."
+  6. Lùi lại: "Tôi tên Lâm Quý." Ba năm trước có thứ bám theo tôi; đêm đầu, một giọng con gái bên tai bảo: "Vào chỗ ồn nhất. Đếm to lên." **[M2]** Từ đó đêm nào tôi cũng ngồi sofa rách cạnh nhà vệ sinh Kim Đỉnh với một chai bia rẻ nhất; ban ngày sang Bích Vân quán "mượn" hòm công đức, đạo trưởng Trác cầm chổi đuổi.
   7. Sáng hôm ấy thi tuyển. Ông Tiêu kể các thầy đã mời như đọc thực đơn. Tôi trả lời bài thi tỉnh bơ: "Ca thành công nhất: chính tôi, ba năm." Ô ngày giờ sinh, chữ ký như con giun, phong bì đỏ. **[M1]** Mười vạn một tháng, kèm một điều kiện: "Không được hỏi con tôi chọc phải thứ gì."
-- **Câu treo**: trở lại sân thượng, tôi dìu Khang xuống. Trên tường cầu thang, bóng của cậu đi trước chúng tôi một bậc. Cái bóng ấy có sáu cánh tay. (rồi câu tên kênh)
+- **Câu treo**: trở lại sân thượng, tôi dìu Khang xuống. Trên tường cầu thang, bóng của cậu đi trước chúng tôi một bậc. Tôi đếm lại từ một, Khang hỏi anh đếm gì; tôi đang đếm tay của nó. Sáu. (rồi câu tên kênh)
 
 ### Chương 2. Cô bạn trên trần (khoảng 1.050 chữ)
 
@@ -268,7 +268,7 @@ Ký hiệu: **[luật]** đọc nguyên văn luật cấm; **[Mx]** gieo hoặc 
 - **Việc của chương**: trả phần thương, đảo nghĩa luật, mở vụ sau.
 - **Nhịp**:
   1. Hồi ức cảnh chạy trên phố, lần này đủ hai người: Diệu chạy ngay cạnh tôi, ghé tai nói. **[trả M2]** Cô từng là thu ngân Kim Đỉnh, ký tờ giấy vay nợ người ta đưa rồi "không về nhà nữa". Nói một câu, không tả.
-  2. "Sao cô không nói sớm?" "Nhắc tới nó là nó nghe thấy. Em chỉ dạy được cách đếm." Tôi hỏi sao lại giúp tôi. Cô bảo: "Hồi em, không có ai bảo em cả."
+  2. "Sao cô không nói sớm?" "Nhắc tới nó là nó nghe thấy. Em chỉ dạy được cách đếm." Tôi hỏi sao lại giúp tôi. Cô bảo: "Hồi em còn sống, không có ai bảo em cả."
   3. Khang đem phong bì đỏ, hai tờ giấy có chữ ký và cuốn sổ của Tủ Lạnh ra công an, kèm đường dây buôn lậu tượng cổ. Cậu tìm nhà Diệu, trả lại tờ giấy nợ và nói lời xin lỗi.
   4. Ông Tiêu vào trại tạm giam: mười giờ tắt đèn, cấm nói chuyện. Nghe nói đêm nào hắn cũng ngồi dậy đếm, và xin đổi sang phòng nào có người ngáy to. Trong ấy có thật tiếng gõ hay không thì chẳng ai biết.
   5. Số tiền còn lại trong ba trăm vạn bị giữ làm tang vật, tôi lại nghèo. Đạo trưởng Trác trả lại tôi đúng năm hào: "Quán không nợ ai." Hòm công đức dán thêm tờ giấy: "Hòm này đã có người."
@@ -282,17 +282,17 @@ Ký hiệu: **[luật]** đọc nguyên văn luật cấm; **[Mx]** gieo hoặc 
 
 | Phần | Chương | Ước | Hook cho caption và bìa (`parts[].hook`) |
 |---|---|---|---|
-| 1/3 | 1–3 | khoảng 3.400 chữ, 13 phút | Cậu ấm im quá mười tiếng đếm là tôi *chích điện* |
+| 1/3 | 1–3 | khoảng 3.400 chữ, 13 phút | Cậu ấm cứ đờ ra là tôi *chích điện* |
 | 2/3 | 4–6 | khoảng 3.150 chữ, 12 phút | Vệ sĩ nhà giàu không canh cậu ấm, họ canh *tôi* |
 | 3/3 | 7–10 | khoảng 4.150 chữ, 15 phút | Đêm rằm trong đạo quán, tôi đếm tới *mười* |
 
 ## Tiêu đề YouTube
 
 ```
-TRỪ TÀ BẰNG DÙI CUI ĐIỆN: cậu ấm im quá mười tiếng đếm là tôi chích điện | Truyện huyền môn
+[Truyện huyền môn] TRỪ TÀ BẰNG DÙI CUI ĐIỆN: cậu ấm cứ đờ ra là tôi chích điện
 ```
 
-Phần trước dấu `|` dài 72 ký tự, cả tiêu đề 91 ký tự. Chữ bìa: `TRỪ TÀ BẰNG *DÙI CUI ĐIỆN*`.
+Cả tiêu đề 78 ký tự, câu móc 33 ký tự (người dùng duyệt 2026-12-24). Chữ bìa: `TRỪ TÀ BẰNG *DÙI CUI ĐIỆN*`.
 
 ## Làm sạch nội dung
 

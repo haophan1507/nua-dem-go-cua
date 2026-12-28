@@ -56,6 +56,7 @@ export const Canh: React.FC<{
   thoiTiet?: ThoiTiet; // chỉ cho bối cảnh code
   locNen?: string; // filter CSS thêm cho nền (đổi đêm thành ngày...)
   moc?: MocMay[];
+  phangLop?: boolean; // máy tĩnh: mọi lớp cùng tỉ lệ, không thị sai
   rung?: number[]; // khung hình rung khung (cửa sập, va đập)
   toi?: [number, number][]; // mốc độ tối thêm [khung hình, độ tối 0..1]
   canCanh?: CanCanh[];
@@ -65,7 +66,7 @@ export const Canh: React.FC<{
   sau?: React.ReactNode; // lớp ngay trên nền, dưới nhân vật (quầng sáng, vệt nắng)
   mo?: [boolean, boolean]; // mờ dần vào, ra; false khi cảnh trước hoặc sau cùng chỗ, nối liền
   children?: React.ReactNode;
-}> = ({nen, gio = 'dem', thoiTiet = 'quang', locNen = '', moc, rung = [], toi, canCanh = [], truoc, tuong, sau, man, mo: moVR = [true, true], children}) => {
+}> = ({nen, gio = 'dem', thoiTiet = 'quang', locNen = '', moc, phangLop = false, rung = [], toi, canCanh = [], truoc, tuong, sau, man, mo: moVR = [true, true], children}) => {
   const frame = useCurrentFrame();
   const {dur} = useCanh();
   const m = may(frame, moc ?? [[0, 1, 960, 540], [dur, 1.06, 900, 520]]);
@@ -80,14 +81,14 @@ export const Canh: React.FC<{
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{opacity: mo}}>
         <AbsoluteFill style={{filter: tg.loc}}>
-          <Lop d={0.75} m={m} rung={r * 0.8}>
+          <Lop d={phangLop ? 1 : 0.75} m={m} rung={r * 0.8}>
             <div style={{position: 'absolute', inset: 0, filter: locCode(locNen)}}><NenCode ma={nen} gio={gio} tt={thoiTiet} /></div>
             {tuong ? <div style={{position: 'absolute', inset: 0, filter: locCode(locNen)}}><BangMau gio={gio} tt={thoiTiet}>{tuong}</BangMau></div> : null}
           </Lop>
-          <Lop d={0.9} m={m} rung={r * 0.9}>{sau}</Lop>
+          <Lop d={phangLop ? 1 : 0.9} m={m} rung={r * 0.9}>{sau}</Lop>
           <Lop d={1} m={m} rung={r}><BangMau gio={gio} tt={thoiTiet}>{children}</BangMau></Lop>
           {code ? <Lop d={1} m={m} rung={r}><NenCode ma={nen} gio={gio} tt={thoiTiet} lop="truoc" /></Lop> : null}
-          <Lop d={1.25} m={m} rung={r * 1.2}>{truoc}</Lop>
+          <Lop d={phangLop ? 1 : 1.25} m={m} rung={r * 1.2}>{truoc}</Lop>
           <AbsoluteFill style={{background: '#000', opacity: den}} />
           <AbsoluteFill style={{background: tg.lop, opacity: tg.mo, mixBlendMode: 'multiply'}} />
         </AbsoluteFill>

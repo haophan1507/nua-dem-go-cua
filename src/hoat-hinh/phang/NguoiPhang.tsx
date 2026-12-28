@@ -223,7 +223,7 @@ export const NguoiPhang: React.FC<{
   const neck = g.sY + 2;
   const nam = laNam(tu);
   const nang = nangNam(g);
-  const phu = phuThanLop(lung ? {...V, phuThan: V.phuThan?.filter((k) => !['huyHieu', 'chiaDeoCo', 'butTui'].includes(k))} : V, g); // đồ đeo trước ngực không hiện ở lưng
+  const phu = phuThanLop(lung ? {...V, phuThan: V.phuThan?.filter((k) => !['huyHieu', 'chiaDeoCo', 'butTui'].includes(k))} : V, g, lat); // đồ đeo trước ngực không hiện ở lưng
   const kieuDung = tu === 'dung' || tu === 'nam' || tu === 'sap' || tu === 'treo' || tu === 'nep' || tu === 'khom'; // chân thẳng
   // cúi chào nhìn thẳng: thân trên hạ xuống và co dọc quanh hông (phối cảnh gập về phía người xem), mắt nhìn xuống.
   // Không xoay trong mặt phẳng ảnh: xoay như vậy là nghiêng sang bên, trông như ngửa ra sau.
@@ -306,7 +306,7 @@ export const NguoiPhang: React.FC<{
             <ChanMoi vai={V} g={g} lop="sau" />
           )}
           <g transform={tayG}>
-            {ts.tayTruoc || !veTay.T ? null : <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} />}
+            {ts.tayTruoc || V.dang?.tayTruoc || !veTay.T ? null : <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} />}
           </g>
           <g transform={thanG}>
           {/* thân, chi tiết áo, viền thân */}
@@ -331,7 +331,7 @@ export const NguoiPhang: React.FC<{
           <VatAo vai={V} g={g} />
           </g>
           <g transform={tayG}>
-            {ts.tayTruoc && veTay.T ? <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} /> : null}
+            {(ts.tayTruoc || V.dang?.tayTruoc) && veTay.T ? <TayAo ben={-1} goc={tT} vai={V} g={g} cam={cam?.T} xoayTheoTay={cam?.xoayTheoTay} lat={lat} /> : null}
             {veTay.P ? <TayAo ben={1} goc={tP} vai={V} g={g} cam={cam?.P} xoayTheoTay={cam?.xoayTheoTay} lat={lat} /> : null}
           </g>
           <g transform={dauG}>

@@ -7,6 +7,21 @@ import {VIEN} from './toc-co-so';
 type F = (c: {fx: number; da: string; toc: string}) => React.ReactNode;
 
 export const PHU_DAU: Record<KieuPhuDau, F> = {
+  // Quầng thâm dưới mắt (hm001)
+  quangMat: ({fx}) => (
+    <g fill="none" stroke="#6b4a72" strokeWidth={7} strokeLinecap="round" opacity={0.45}>
+      <path d={`M ${-54 + fx} 22 Q ${-38 + fx} 34 ${-22 + fx} 22 M ${22 + fx} 22 Q ${38 + fx} 34 ${54 + fx} 22`} />
+    </g>
+  ),
+  // Kính gọng vàng (hm001)
+  kinhVang: ({fx}) => (
+    <g fill="rgba(255,255,255,0.16)" stroke="#d9a21f" strokeWidth={5} strokeLinejoin="round">
+      <rect x={-64 + fx} y={-16} width={52} height={38} rx={14} />
+      <rect x={12 + fx} y={-16} width={52} height={38} rx={14} />
+      <path d={`M ${-12 + fx} -2 Q ${fx} -10 ${12 + fx} -2`} fill="none" />
+      <path d={`M ${-64 + fx} -4 L ${-98 + fx * 0.4} -10 M ${64 + fx} -4 L ${98 + fx * 0.4} -10`} fill="none" />
+    </g>
+  ),
   // Kính tròn gọng mảnh
   kinhTron: ({fx}) => (
     <g fill="rgba(255,255,255,0.1)" stroke="#2c2a30" strokeWidth={2.6}>

@@ -23,7 +23,7 @@ import {DOAN} from './vai';
 import {BongHoiUc, ChuBat, VetMui} from './hieu-ung-phang';
 import {VIEN} from './toc';
 import {
-  gocDau, mapTay, mayTrong, useNhip, xTai,
+  gocDau, laMayTinh, mapTay, mayCua, mayTrong, useNhip, xTai,
   type ChiTiet, type DanCanh, type Do, type Nhip, type NhipChung, type NhipProps, type Tam, type Tg, type Them, type Toi, type VatLon,
 } from './nhip';
 
@@ -129,8 +129,9 @@ type KhungProps = {
 
 const MAC_DINH_Y = 1030, MAC_DINH_S = 1.2;
 
-export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may, locThem = '', an = [], doiMat = true, giua, nen, gio, cull = true}) => {
+export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may: mayGoc, locThem = '', an = [], doiMat = true, giua, nen, gio, cull = true}) => {
   const {at, noi, khoang, moc, dur} = useNhip();
+  const may = mayCua(dan, nhip, mayGoc);
   // Người nằm sát mép: cắt quá 25% bề ngang (tính cả đầu lẫn cuối nhịp, lề an toàn 40 px) thì ẩn, trừ người đang nói hoặc đi.
   const mid = Math.round(dur / 2);
   const nua = (k: string) => {
@@ -237,7 +238,7 @@ export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may, locThem = '', a
   const vatTheo = Object.entries(dan.vat ?? {});
   return (
     <>
-      <Canh nen={nen ?? dan.nen} gio={gio ?? dan.gio ?? 'dem'} thoiTiet={dan.thoiTiet} locNen={`${dan.loc ?? ''} ${locThem}`.trim()} moc={may} mo={mo}
+      <Canh nen={nen ?? dan.nen} gio={gio ?? dan.gio ?? 'dem'} thoiTiet={dan.thoiTiet} locNen={`${dan.loc ?? ''} ${locThem}`.trim()} moc={may} phangLop={laMayTinh(dan, nhip)} mo={mo}
         rung={(nhip.rung ?? []).map(at)} sau={dan.sau} tuong={vatTheo.some(([, v]) => v.tuong) ? vatTheo.filter(([, v]) => v.tuong).map(([k, v]) => veVat(k, v)) : undefined} man={<LopThem them={nhip.them} lop="man" />}>
         {vatTheo.filter(([, v]) => !v.truoc && !v.tuong).map(([k, v]) => veVat(k, v))}
         {sapXep.map(ve)}
@@ -451,7 +452,7 @@ export const CanVat: React.FC<NhipProps> = ({dan, nhip, mo}) => {
   }
   return (
     <>
-      <Canh nen={p.nen ?? dan.nen} gio={dan.gio ?? 'dem'} locNen={p.locNen ?? `${dan.loc ?? ''} blur(14px) brightness(0.55)`} moc={moc ?? mayTrong(dur, s, t0, t1)} mo={mo}
+      <Canh nen={p.nen ?? dan.nen} gio={dan.gio ?? 'dem'} locNen={p.locNen ?? `${dan.loc ?? ''} blur(14px) brightness(0.55)`} moc={mayCua(dan, nhip, moc ?? mayTrong(dur, s, t0, t1))} phangLop={laMayTinh(dan, nhip)} mo={mo}
         rung={[]} toi={p.toi ? [[0, p.toi]] : undefined} man={<LopThem them={nhip.them} lop="man" />}>
         {p.vat.map((v, k) => <VatCanhVe key={k} v={v} />)}
         <LopThem them={nhip.them} lop="may" />
@@ -478,7 +479,7 @@ export const HoiUc: React.FC<NhipProps> = (q) => {
     const s: [number, number] = p.phong ?? [1.0, 1.1];
     return (
       <>
-        <Canh nen={p.nenKy ?? dan.nen} gio="chieu" locNen="sepia(0.9) saturate(0.8) contrast(0.92) brightness(0.8) blur(2px)" moc={mayTrong(dur, s, p.tam ? (p.tam as [number, number]) : [960, 600])} mo={mo} man={<LopThem them={nhip.them} lop="man" />}>
+        <Canh nen={p.nenKy ?? dan.nen} gio="chieu" locNen="sepia(0.9) saturate(0.8) contrast(0.92) brightness(0.8) blur(2px)" moc={mayCua(dan, nhip, mayTrong(dur, s, p.tam ? (p.tam as [number, number]) : [960, 600]))} phangLop={laMayTinh(dan, nhip)} mo={mo} man={<LopThem them={nhip.them} lop="man" />}>
           {p.canh}
           <LopThem them={nhip.them} lop="may" />
         </Canh>

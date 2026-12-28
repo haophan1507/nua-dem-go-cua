@@ -47,6 +47,7 @@ export type DanCanh = {
   nen: string; gio?: Gio; thoiTiet?: import('./canh/mau').ThoiTiet; loc?: string; // nen: mã bối cảnh code hoặc ảnh cũ; // loc: bộ lọc nền (LOC) để nền vẽ kỹ lùi xuống sau nhân vật phẳng
   y?: number; s?: number; // mặt đất và cỡ người mặc định
   sau?: React.ReactNode; vienSang?: string;
+  mayTinh?: boolean; // máy quay đứng yên suốt nhịp, mọi lớp cùng tỉ lệ (edit-yeu-cau.md, Chuyển động); nhịp `dayMay` thì vẫn đẩy
   anhSang?: AnhSang; // nguồn sáng của cảnh, mọi người ăn theo (SANG trong anh-sang.tsx)
   nguoi: Record<string, Nguoi>;
   vat?: Record<string, VatLon>;
@@ -98,6 +99,7 @@ export type NhipChung = {
   anhSang?: AnhSang | null; // thay ánh sáng của cảnh cho riêng nhịp này; null là tắt
   cang?: boolean; // cảnh căng: máy đẩy nhanh hơn (tới 1.15)
   rung?: Tg[];
+  dayMay?: boolean; // chỉ có nghĩa khi dàn cảnh khai mayTinh: cho máy đẩy ở riêng nhịp này
   chuyen?: {vao?: KieuChuyen; ra?: KieuChuyen; dai?: number}; // chỉ dùng ở đầu cuối cảnh
 };
 export type NhipProps = {dan: DanCanh; nhip: Nhip; mo: [boolean, boolean]};
@@ -169,6 +171,10 @@ export const mayTrong = (dur: number, s: [number, number], f0: [number, number],
   const a = canTam(s[0], f0, c), b = canTam(s[1], f1, c);
   return [[0, ...a] as MocMay, [dur, ...b] as MocMay];
 };
+
+// Máy tĩnh: chỉ giữ khung hình đầu nhịp
+export const laMayTinh = (dan: DanCanh, nhip: NhipChung) => !!dan.mayTinh && !nhip.dayMay;
+export const mayCua = (dan: DanCanh, nhip: NhipChung, may: MocMay[]): MocMay[] => (laMayTinh(dan, nhip) ? [may[0]] : may);
 
 // ---------------------------------------------------------------- trạng thái giữa các nhịp
 const baoCam = (a?: Cam, b?: Cam): Cam | undefined => (b ? {...a, ...b} : a);

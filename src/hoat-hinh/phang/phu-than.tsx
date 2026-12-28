@@ -7,17 +7,33 @@ import type {HinhHoc} from './ao';
 import type {KieuPhuThan, VaiPhang} from './vai';
 import {VIEN} from './toc';
 
-export const PHU_THAN: KieuPhuThan[] = ['tuiCheo', 'balo', 'dongHo', 'vongTay', 'khanQuang', 'thatLung', 'dayChuyen', 'theDeo', 'bangTang', 'huyHieu', 'ongTay', 'chumChia', 'chumChiaBoc', 'vaKhuyu', 'chiaDeoCo', 'congTay', 'chuTho', 'butTui'];
+export const PHU_THAN: KieuPhuThan[] = ['tuiCheo', 'balo', 'dongHo', 'vongTay', 'khanQuang', 'thatLung', 'dayChuyen', 'theDeo', 'bangTang', 'huyHieu', 'ongTay', 'chumChia', 'chumChiaBoc', 'vaKhuyu', 'chiaDeoCo', 'congTay', 'chuTho', 'butTui', 'chuHieu', 'vongPhai'];
 
 export type LopPhu = {sau?: React.ReactNode; trong?: React.ReactNode; tren?: React.ReactNode};
 
 const MAC_DINH: Record<KieuPhuThan, string> = {
   tuiCheo: '#6b4a2f', balo: '#3f5a7a', dongHo: '#d6d6dc', vongTay: '#d9b43a', khanQuang: '#b83a3a',
   thatLung: '#3a2a20', dayChuyen: '#d9b43a', theDeo: '#2f6fa8', bangTang: '#161616', huyHieu: '#d9b43a',
-  ongTay: '#4f78a8', chumChia: '#b9a05a', chumChiaBoc: '#4f78a8', vaKhuyu: '#c98a4a', chiaDeoCo: '#c9923a', congTay: '#b9bcc2', chuTho: '#d9b43a', butTui: '#b9bcc2',
+  ongTay: '#4f78a8', chumChia: '#b9a05a', chumChiaBoc: '#4f78a8', vaKhuyu: '#c98a4a', chiaDeoCo: '#c9923a', congTay: '#b9bcc2', chuTho: '#d9b43a', butTui: '#b9bcc2', chuHieu: '#f4f1ea', vongPhai: '#d0262e',
 };
 
-export const phuThanLop = (vai: VaiPhang, g: HinhHoc): LopPhu => {
+// Chữ VIP to, uốn theo bụng: mỗi nét là đa giác trong hệ (u, v) với u, v thuộc [-1, 1]; chiều cao giãn theo u
+// nên giữa phồng, hai đầu thấp. Cạnh chia nhỏ để đường cong mượt.
+const NET_VIP: [number, number][][] = [
+  [[-1, -1], [-0.73, -1], [-0.6, 0.3], [-0.47, -1], [-0.2, -1], [-0.45, 1], [-0.75, 1]], // V
+  [[-0.11, -1], [0.17, -1], [0.17, 1], [-0.11, 1]], // I
+  [[0.27, -1], [0.74, -1], [0.93, -0.84], [1, -0.4], [0.92, 0.04], [0.74, 0.2], [0.54, 0.2], [0.54, 1], [0.27, 1]], // P
+  [[0.54, -0.6], [0.7, -0.6], [0.76, -0.4], [0.7, -0.2], [0.54, -0.2]], // lỗ của P
+];
+const chuVip = (rong: number, cao: number) => NET_VIP.map((net) => net.map(([u0, v0], i) => {
+  const [u1, v1] = net[(i + 1) % net.length];
+  return Array.from({length: 10}, (_, j) => {
+    const u = u0 + ((u1 - u0) * j) / 10, v = v0 + ((v1 - v0) * j) / 10;
+    return `${(u * rong).toFixed(1)} ${(v * cao * (1 - 0.46 * u * u)).toFixed(1)}`;
+  }).join(' L ');
+}).join(' L ')).map((d) => `M ${d} Z`).join(' ');
+
+export const phuThanLop = (vai: VaiPhang, g: HinhHoc, lat?: boolean): LopPhu => {
   const ds = vai.phuThan;
   if (!ds || !ds.length) return {};
   const mau = (k: KieuPhuThan) => vai.mauPhu ?? MAC_DINH[k];
@@ -127,6 +143,13 @@ export const phuThanLop = (vai: VaiPhang, g: HinhHoc): LopPhu => {
         );
         break;
       }
+      case 'chuHieu': {
+        // chữ hiệu in to giữa ngực (hm001: áo thun của Khang); lật người thì lật lại để chữ vẫn đọc xuôi
+        trong.push(
+          <path key={k} d={chuVip(58, 40)} transform={`translate(-7 ${g.sY + 60})${lat ? ' scale(-1 1)' : ''}`} fill={m} fillRule="evenodd" />,
+        );
+        break;
+      }
       case 'butTui': {
         trong.push(<g key={k}><path d={`M 14 ${sY + 40} H 34 V ${sY + 58} H 14 Z`} fill="none" stroke={VIEN} strokeWidth={2.5} /><path d={`M 24 ${sY + 30} V ${sY + 48}`} stroke={VIEN} strokeWidth={8} strokeLinecap="round" /><path d={`M 24 ${sY + 30} V ${sY + 48}`} stroke={MAC_DINH.butTui} strokeWidth={4} strokeLinecap="round" /></g>);
         break;
@@ -212,6 +235,9 @@ export const PhuTay: React.FC<{vai: VaiPhang; ben: 1 | -1; La: number; rong: boo
           <rect x={-10} y={La * 0.42} width={20} height={20} rx={4} fill={MAC_DINH.vaKhuyu} stroke={VIEN} strokeWidth={2.5} />
           <rect x={-7} y={La * 0.42 + 3} width={14} height={14} rx={2} fill="none" stroke="#f3e4c8" strokeWidth={1.8} strokeDasharray="3 3" />
         </g>
+      ) : null}
+      {ben === -1 && ds.includes('vongPhai') && !rong ? (
+        <rect x={-15} y={wy + 4} width={30} height={10} rx={5} fill={MAC_DINH.vongPhai} stroke={VIEN} strokeWidth={3} />
       ) : null}
       {ben === 1 && ds.includes('vongTay') && !rong ? (
         <g>

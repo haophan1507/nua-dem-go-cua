@@ -4,7 +4,7 @@
   "voice": {
     "provider": "minimax",
     "model": "speech-2.8-hd",
-    "voiceId": "",
+    "voiceId": "45dfd4a0-145e-471f-b95a-f3648ab6fbf7",
     "language": "Vietnamese",
     "speed": 1,
     "tempo": 1.2
@@ -47,7 +47,7 @@
         1,
         3
       ],
-      "hook": "Cậu ấm im quá mười tiếng đếm là tôi *chích điện*"
+      "hook": "Cậu ấm cứ đờ ra là tôi *chích điện*"
     },
     {
       "chapters": [

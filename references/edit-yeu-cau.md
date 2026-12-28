@@ -12,6 +12,7 @@ Thiết lập đang áp dụng cho mọi tập hoạt hình, **thắng mọi fil
 | Chữ trên hình | Chữ tiếng động, tờ giấy, thẻ ngày giờ vẽ bằng code trong cảnh. Không phụ đề | |
 | Giọng | Gen ở `speed` 1,0, tăng `tempo` 1,2 lúc ghép (268 chữ/phút, đo trên ld001) | `episode.json` |
 | Độ to | -14 LUFS, đỉnh -1,5 dBTP cho bản trộn `tron.wav` 48 kHz; lời chuyển phần TikTok nâng hạ cùng mức với giọng | `scripts/tron-am.mjs`, `scripts/build-audio.mjs` |
+| Nhạc nền TikTok | Chỉ bản TikTok, tập nào khai `nhacTiktok` trong `episode.json` thì lót (ld002: drone tối, chốt 2026-12-25). Nhạc chạy suốt phần, kể cả lời chuyển; 12 giây đầu mỗi phần to hơn (+3 dB so với file gốc), hạ dần trong 6 giây xuống -1 dB (thấp hơn giọng khoảng 9 dB). Bản YouTube không lót | `scripts/tiktok-hoat-hinh.mjs` |
 | Hiệu ứng âm thanh | **Chỉ dùng khi cần**: phát tiếng mà lời kể nói tới (tiếng ho, cửa đóng, điện thoại rung, ghế đổ) hoặc tiếng của sự kiện lớn (đám cháy, tiệc cưới). Không có nền không khí chạy dưới lời kể; phần lớn thời gian chỉ có giọng. Tiếng giật mình tối đa 2–3 lần cả tập. Nền của sự kiện (lửa, đám đông) thấp hơn giọng khoảng 14 dB, lọc dưới 150 Hz, tối đa 100 giây; tiếng nhấn thấp hơn giọng khoảng 8–10 dB (`nhanDb` mặc định -6), và tự nhỏ thêm khi chồng lên lời kể để không che chữ. Người dùng nghe ld001 ngày 2026-12-12: mức cũ 2–4 dB làm tiếng ho lấn câu kể. Tiếng động trong truyện là mốc `[tên giây]` trong kịch bản, không viết chữ tượng thanh cho giọng đọc | `scripts/tron-am.mjs`, `sfx-moc.json` của tập |
 | Mã hóa | Mỗi cảnh H.264 crf 18, nối không mã hóa lại, ghép AAC 192 kbps | `scripts/render-canh.mjs` |
 | Màn hình miễn trừ | Bản cả tập YouTube có màn hình 5 giây ở đầu (file cố định `public/brand/mien-tru.mp4`, chữ ở `channel.json` mục `mienTru`). Bản từng đoạn và TikTok không có | `scripts/mien-tru.mjs` |
@@ -98,8 +99,9 @@ Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậ
 | Mục | Quy tắc |
 |---|---|
 | Đường cong | Không dùng chuyển động tuyến tính. Mọi `interpolate()` có easing và `extrapolateLeft/Right: "clamp"`; nhân vật vào cảnh dùng `spring()` tắt dần, không nảy. |
-| Máy quay | Mọi cảnh có máy quay trôi chậm (phóng 1,00 lên 1,06 kèm trượt nhẹ) suốt thời gian cảnh. Cảnh căng: đẩy vào nhanh hơn, tối đa 1,15. |
-| Thị sai | Nền, nhân vật, hiệu ứng trước mặt trôi ở ba tốc độ khác nhau khi máy quay trượt. |
+| Máy quay | **Đứng yên** (từ hm001, người dùng chốt 2026-12-29). Trong một nhịp không phóng, không trượt, không bám theo người. Muốn đổi cỡ hình thì **cắt cứng** giữa ba cỡ: toàn (1,0), trung (1,3 đến 1,5), cận (1,8 đến 2,2). Khung nhìn ngang tầm mắt, bố cục phẳng như phim hoạt hình truyền hình; người đi vào, đi ra, đi ngang khung chứ máy không đi theo. Máy chỉ được đẩy (`dayMay: true` ở nhịp) cho cú nhấn thật sự, tối đa một lần mỗi chương. |
+| Khung tĩnh | Hình sống nhờ nhân vật: đi, vung tay, quay đầu, liếc, đổi nét mặt, đồ vật rơi, đèn tắt. Khung nào giữ quá 4 giây thì trong khung phải có một động tác. Góc máy dùng lại nhiều lần thì giữ đúng góc cũ để người xem nhận ra chỗ. |
+| Thị sai | Chỉ dùng khi máy có chuyển động (tập cũ, nhịp `dayMay`). Máy tĩnh thì mọi lớp cùng tỉ lệ, chân người khớp với bậc thang và đồ vật trên nền. |
 | Liền mạch | Cùng một địa điểm thì giữ một khung liền, không cắt sang khung khác chỉ để giới thiệu vật mới. Vật vốn có trong không gian (kiệu trong kho) có mặt từ đầu, chìm trong tối, rồi lộ ra bằng ánh sáng khi lời kể nhắc tới. Vật hoặc người mới tới thì đi vào khung hoặc hiện dần, không bật ra đột ngột. |
 | Vào, ra | Nhân vật vào cảnh gồm hai thuộc tính trở lên (mờ dần kèm trượt). Ra nhanh hơn vào. Nhiều vật cùng vào thì lệch nhau vài khung, không vào cùng lúc. |
 | Lớp phủ | Thứ tự từ dưới lên: nền, nhân vật và đạo cụ, hiệu ứng (lửa, khói, mưa, tro), chỉnh màu, hạt nhiễu và góc tối. |
@@ -114,7 +116,7 @@ Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậ
 | Cảnh | Một cảnh là một địa điểm liền khung (bảng cảnh của tập, ví dụ `bang-canh.md`). Trong cảnh chia **nhịp**, mỗi nhịp bắt đầu ở một câu kể. |
 | Neo câu | Cảnh và nhịp neo vào câu kể bằng mấy chữ đầu câu, không ghi số giây. Đổi lời kể hay đổi giọng thì mốc tự đi theo sau khi chạy lại `moc-cau`. |
 | Mốc câu | `public/<mã>/cau.json`: mỗi câu có chương, thứ tự, chữ, giây bắt đầu, giây kết thúc. Chưa có giọng thật thì dùng giọng tạm (macOS `say -v Linh`) hoặc ước theo 268 chữ/phút. |
-| Đổi tư thế giữa cảnh | Cắt thẳng ở đầu câu kể có hành động mới (đứng lên, ngồi xuống), không hòa tan. Có thể kèm máy quay đổi cỡ nhẹ. **Ước đoán**, chưa kiểm trên nhiều tập. |
+| Đổi tư thế giữa cảnh | Cắt thẳng ở đầu câu kể có hành động mới (đứng lên, ngồi xuống), không hòa tan. Có thể kèm đổi cỡ hình bằng cắt cứng. |
 | Hướng nhìn | Hai người nói chuyện thì mặt quay vào nhau; người đi thì mặt nhìn theo hướng đi; khuôn tự đổi sang nhìn người kia khi có hai người. Soát từng nhịp ở bảng `xem-nhip` (bác Lương quay lưng với Đồng là lỗi từng gặp ở ld001). |
 | Đồ trên tay | Đạo cụ cầm đi qua khe `cam` của bàn tay, không đặt tay vào tọa độ. Chụp khung phóng to để kiểm tra đồ nằm trong lòng tay. |
 | Thiếu đồ | Dùng đồ gần nhất trong kho, ghi **(cần mới)** vào bảng cảnh. Không dừng dựng chỉ vì thiếu một đạo cụ. |
@@ -174,3 +176,4 @@ Mỗi dòng một quyết định đang áp dụng.
 - 2026-12-12: bỏ ảnh cánh cửa khỏi bìa YouTube (`bia-nen.webp` chỉ còn là khuôn mép mực), bìa phần và khung TikTok, thay bằng nền ánh xanh, ánh đỏ; thêm ảnh bìa kênh `BannerKenh`.
 - 2026-12-23: người dùng chọn mẫu bìa B (tranh ld003 vẽ lại nghiêng về thứ đáng sợ, tên truyện hai dòng, cột chữ bên trái). Bỏ tranh ld003 cũ và bố cục tên truyện ba dòng của mẫu C (mục Ảnh bìa).
 - 2026-12-23: bỏ nút SUBSCRIBE trên bìa; thêm thẻ nhãn thể loại ngay trên tên truyện; tiêu đề theo khuôn mới, đưa thể loại lên đầu (`dang-bai.md` mục 1). Số nền trước khi đổi: ld003 có tỉ lệ nhấp 1,3% trên 35.900 lượt hiển thị, quan sát 2026-12-21.
+- 2026-12-29: máy quay đứng yên, đổi cỡ hình bằng cắt cứng, chỉ nhân vật chuyển động (mục Chuyển động); trong code là `mayTinh: true` ở dàn cảnh. Áp dụng từ hm001, các tập đã đăng giữ nguyên.

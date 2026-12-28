@@ -7,6 +7,8 @@
 //   khai báo   episodes/<thể-loại>/<tập>/sfx-moc.json:
 //     {
 //       "giongDb": 0,                                   // chỉnh cả giọng kể
+//       "giongTram": 90,                                // cắt trầm giọng kể dưới chừng ấy Hz (giọng nam trầm làm rung loa nhỏ)
+//       "tatGiong": [{"tu": "Cộc", "den": "Hắn quay"}],  // tắt lời kể từ đầu câu tu tới đầu câu den (để tiếng thật thay chữ tượng thanh)
 //       "moc": {"ho-khan": {"db": -2, "lech": 0.1}},    // chỉnh mốc [tên] viết trong kịch bản (mặc định phát ở đầu mốc, 0 dB)
 //       "cues": [
 //         {"am": "gio-rit-cua-so", "tu": "Giữa kho là", "den": "Sáng hôm sau", "db": -2, "vao": 2, "ra": 3},  // nền: lặp tới "den"
@@ -17,8 +19,10 @@
 //       "ch": số chương để tìm neo từ đầu chương đó; "cuoi": true thì tính từ lúc câu "tu" kết thúc.
 //     db: cộng vào mức đã chuẩn hóa. lech: giây cộng thêm. dai: cắt tiếng nhấn sau chừng ấy giây (có fade).
 //     bo: bỏ chừng ấy giây đầu file tiếng nhấn (lấy đoạn giữa file). vao, ra: giây fade của tiếng nền (mặc định 1,5 và 2). file: đường dẫn trong public/ nếu khác mặc định.
+//     giam: [giây, dB]: tiếng nhấn giữ đủ to trong chừng ấy giây đầu rồi hạ dần thêm chừng ấy dB (tiếng kéo dài nằm dưới lời kể).
 //     tram, cao: nền lọc bỏ dưới/trên chừng ấy Hz (mặc định 150 và 9000). toiDa: nền chạy tối đa chừng ấy giây rồi nhỏ dần tắt (mặc định 100).
 //     Cấp tập: nenDb (mặc định -6) hạ mọi tiếng nền, nenTram đổi mức lọc trầm, nenToiDa đổi mức tối đa.
+//     nhanTran: trần đỉnh (dB) của từng tiếng nhấn trước khi trộn, để tiếng to không làm giọng tụt theo (mặc định không chặn).
 //     nhanDb (mặc định -6) hạ mọi tiếng nhấn; nhuongGiong (mặc định bật) cho tiếng nhấn nhỏ thêm khi chồng lên lời kể.
 // Tiếng nền bị nén xuống khi có tiếng nhấn (sidechain); cả bài nâng hạ đều rồi qua limiter, đưa về -14 LUFS, đỉnh -1,5 dBTP (edit-yeu-cau.md).
 // --do: đo độ lớn (LUFS) bản trộn. --liet-ke: chỉ in danh sách hiệu ứng và thời điểm, không trộn.
@@ -78,9 +82,16 @@ for (const q of ds) console.log(`${gio(q.t).padStart(7)}${q.het != null ? `–${
 console.log(`${ds.length} hiệu ứng: ${ds.filter((q) => q.het == null).length} nhấn, ${ds.filter((q) => q.het != null).length} nền`);
 if (opt['liet-ke']) process.exit(0);
 
+// Khoảng tắt lời kể
+const tat = (khai.tatGiong ?? []).map((q) => {
+  const a = timCau(q.tu, q.ch ? dauChuong(q.ch) : 0), b = timCau(q.den, a);
+  return `,volume=0:enable='between(t,${(cau[a].start - 0.08).toFixed(3)},${(cau[b].start - 0.08).toFixed(3)})'`;
+}).join('');
+const catTram = khai.giongTram ? `,highpass=f=${khai.giongTram},highpass=f=${khai.giongTram}` : '';
+
 // Dựng filter ffmpeg
 const vao = ['-i', path.join('public', giong)];
-const loc = ['[0:a]aresample=48000,aformat=channel_layouts=stereo' + (khai.giongDb ? `,volume=${khai.giongDb}dB` : '') + '[giong]'];
+const loc = ['[0:a]aresample=48000,aformat=channel_layouts=stereo' + catTram + tat + (khai.giongDb ? `,volume=${khai.giongDb}dB` : '') + '[giong]'];
 const nen = [], nhan = [];
 ds.forEach((q, i) => {
   const n = i + 1, t = Math.max(0, q.t), ms = Math.round(t * 1000);
@@ -101,6 +112,10 @@ ds.forEach((q, i) => {
     nhan.push(`[a${n}]`);
   }
   if (q.db) chuoi.push(`volume=${q.db}dB`);
+  if (q.het == null) {
+    if (khai.nhanTran != null) chuoi.push(`alimiter=limit=${(10 ** ((khai.nhanTran - (khai.nhanDb ?? -6)) / 20)).toFixed(4)}:level=false:attack=2:release=60`);
+    if (q.giam) chuoi.push(`volume='pow(10,${q.giam[1]}/20*clip(t-${q.giam[0]},0,1))':eval=frame`);
+  }
   chuoi.push(`adelay=${ms}:all=1`);
   loc.push(`[${n}:a]${chuoi.join(',')}[a${n}]`);
 });

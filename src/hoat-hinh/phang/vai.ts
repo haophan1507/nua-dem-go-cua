@@ -16,12 +16,12 @@ export type KieuRau = 'ria' | 'riaMong' | 'de' | 'lunPhun'
   | 'quaiNon' | 'daiBac' | 'chuBat' | 'nganhTre';
 // Phụ kiện ở đầu và mặt (phu-dau.tsx); kính `kinh: true` cũ giữ nguyên
 export type KieuPhuDau = 'kinhTron' | 'kinhVuong' | 'kinhRam' | 'khauTrang' | 'hoaTai' | 'kepToc' | 'bangDo'
-  | 'hoaCai' | 'seo' | 'notRuoi' | 'bangGac' | 'mauTran' | 'taiNghe' | 'maiUot';
+  | 'hoaCai' | 'seo' | 'notRuoi' | 'bangGac' | 'mauTran' | 'taiNghe' | 'maiUot' | 'quangMat' | 'kinhVang';
 export type KieuAo = 'aoYem' | 'baBa' | 'soMi' | 'vest' | 'aoDai' | 'caSa' | 'thun' | 'dongPhuc'
   | 'aoNauSong' | 'aoTuThan' | 'aoDaiNam' | 'aoKhoacGio' | 'aoLen' | 'aoPhao' | 'aoBlouse' | 'aoBenhNhan' | 'aoBoDoi' | 'aoHocSinh'
   | 'vayLien' | 'aoCuoiTrang' | 'aoDaiCuoiDo' | 'aoTang' | 'aoMua' | 'aoHoodie' | 'aoThunBaLo' | 'aoNgu' | 'daoBao' | 'aoDa' | 'tapDe' | 'yemDao';
 export type KieuPhuThan = 'tuiCheo' | 'balo' | 'dongHo' | 'vongTay' | 'khanQuang' | 'thatLung' | 'dayChuyen' | 'theDeo' | 'bangTang' | 'huyHieu'
-  | 'ongTay' | 'chumChia' | 'chumChiaBoc' | 'vaKhuyu' | 'chiaDeoCo' | 'congTay' | 'chuTho' | 'butTui'; // ống tay áo bọc vải, chùm chìa bên hông (trần, bọc vải), miếng vá khuỷu tay phải của nhân vật, chìa đồng đeo cổ
+  | 'ongTay' | 'chumChia' | 'chumChiaBoc' | 'vaKhuyu' | 'chiaDeoCo' | 'congTay' | 'chuTho' | 'butTui' | 'chuHieu' | 'vongPhai'; // ống tay áo bọc vải, chùm chìa bên hông (trần, bọc vải), miếng vá khuỷu tay phải của nhân vật, chìa đồng đeo cổ
 
 export type VaiPhang = {
   ten: string; // mô tả ngắn, hiện dưới hình trên bảng duyệt
@@ -47,7 +47,9 @@ export type VaiPhang = {
   };
   quan: {mau: string; kieu?: 'dai' | 'sooc' | 'xanGau' | 'vayDai' | 'vayNgan' | 'loe'};
   giay: 'giay' | 'dep' | 'chanTran'; mauGiay?: string;
-  dang?: {cao?: number; rong?: number; gu?: number; dauTo?: number}; // cao: 1 người lớn, 0.62 trẻ 7 tuổi, 0.75 trẻ 12 tuổi
+  // cao: 1 người lớn, 0.62 trẻ 7 tuổi, 0.75 trẻ 12 tuổi; chan: hệ số dài chân; dauCao: nhấc đầu lên cho lộ thân;
+  // vuong: vai ngang bằng hông, không phình bụng (to mà không béo); tayTruoc: tay trái cũng vẽ trước thân
+  dang?: {cao?: number; rong?: number; gu?: number; dauTo?: number; chan?: number; dauCao?: number; vuong?: boolean; tayTruoc?: boolean};
 };
 
 // Màu dùng chung cho cả đoàn

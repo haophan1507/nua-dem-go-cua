@@ -17,6 +17,7 @@ export type HinhHoc = {
   cao: number; w: number; chan: number; lw: number; // lw: bề ngang chân
   hip: number; sY: number; bY: number; face: number; // face: tâm mặt
   sw: number; hw: number; k: number;
+  vx: number; vuong: boolean; // vx: khoảng cách từ giữa người tới gốc vai
   dai: boolean; hem: number; loe: number; // áo dài che chân: gấu áo và độ loe
   rach: boolean; // áo cưới cũ: gấu rách răng cưa, rêu bùn, viền vàng
   tu: TuThe;
@@ -34,7 +35,7 @@ const HA: Partial<Record<TuThe, (chan: number) => number>> = {
 export const tinhHinh = (vai: VaiPhang, tu: TuThe): HinhHoc => {
   const d = vai.dang ?? {};
   const cao = d.cao ?? 1, rong = d.rong ?? 1, gu = d.gu ?? 0;
-  const chan = 88 * cao;
+  const chan = 88 * cao * (d.chan ?? 1);
   const ha = HA[tu]?.(chan) ?? 0;
   const hip = -(chan + 4) + ha;
   const sY = hip - 130 * cao;
@@ -44,8 +45,8 @@ export const tinhHinh = (vai: VaiPhang, tu: TuThe): HinhHoc => {
   // ngồi ghế: gấu áo dài phủ qua đùi, xuống quá đầu gối (đầu gối ở hip + 28), chỉ chừa nửa cẳng chân
   const hem = NHU_DUNG.includes(tu) ? -(4 + 0.32 * chan) : dai && tu === 'ghe' ? hip + 28 + 0.3 * chan : -10; // nằm: chân duỗi thẳng như đứng
   return {
-    cao, w, chan, lw: 32 * (0.65 + 0.35 * Math.min(1, cao)), hip, sY, bY, face: sY - 70 + 14 * gu,
-    sw: 58 * w, hw: 70 * w, k: (dai ? hem - sY : bY - sY) / 122,
+    cao, w, chan, lw: 32 * (0.65 + 0.35 * Math.min(1, cao)), hip, sY, bY, face: sY - 70 + 14 * gu - (d.dauCao ?? 0),
+    sw: (d.vuong ? 68 : 58) * w, hw: 70 * w, vx: (d.vuong ? 74 : 56) * w, vuong: !!d.vuong, k: (dai ? hem - sY : bY - sY) / 122,
     dai, hem, loe: LOE[vai.ao.kieu] ?? 1.3, rach: !!vai.ao.cuoi || vai.ao.kieu === 'aoTang', tu,
   };
 };
@@ -54,7 +55,7 @@ export const tinhHinh = (vai: VaiPhang, tu: TuThe): HinhHoc => {
 // lac: gấu áo dài lắc ngang (hồn ma phập phồng như trong nước); áo cưới cũ có gấu rách răng cưa.
 export const thanPath = (g: HinhHoc, lac = 0) => {
   if (!g.dai) {
-    const my = (g.sY + g.bY) / 2, b = g.w > 1.2 ? g.hw * (1 + (g.w - 1.2) * 1.2) : 0; // người béo: bụng phình hai bên
+    const my = (g.sY + g.bY) / 2, b = g.w > 1.2 && !g.vuong ? g.hw * (1 + (g.w - 1.2) * 1.2) : 0; // người béo: bụng phình hai bên
     return b ? `M ${-g.sw} ${g.sY} Q 0 ${g.sY - 14} ${g.sw} ${g.sY} Q ${b} ${my} ${g.hw} ${g.bY} Q 0 ${g.bY + 16} ${-g.hw} ${g.bY} Q ${-b} ${my} ${-g.sw} ${g.sY} Z`
       : `M ${-g.sw} ${g.sY} Q 0 ${g.sY - 14} ${g.sw} ${g.sY} L ${g.hw} ${g.bY} Q 0 ${g.bY + 16} ${-g.hw} ${g.bY} Z`;
   }
@@ -318,7 +319,7 @@ export const tuTheTS = (g: HinhHoc): TS => {
   }
 };
 
-export const goiVai = (g: HinhHoc, ben: 1 | -1): [number, number] => [ben * 56 * g.w, g.sY + 10 + tuTheTS(g).dyTay];
+export const goiVai = (g: HinhHoc, ben: 1 | -1): [number, number] => [ben * g.vx, g.sY + 10 + tuTheTS(g).dyTay];
 export const doDaiTay = (g: HinhHoc) => 106 * g.cao - 2;
 export const toaDoTay = (g: HinhHoc, ben: 1 | -1, goc: number): [number, number] => {
   const [sx, sy] = goiVai(g, ben);
@@ -338,7 +339,7 @@ export const TayAo: React.FC<{ben: 1 | -1; goc: number; vai: VaiPhang; g: HinhHo
   const rong = ao.tayRong || ao.kieu === 'caSa' || ao.kieu === 'daoBao' || ao.kieu === 'aoTang';
   const tran = ao.kieu === 'aoThunBaLo' || ao.kieu === 'yemDao'; // tay trần
   return (
-    <g transform={`translate(${ben * 56 * g.w} ${g.sY + 10}) rotate(${-ben * (goc + 4)})`}>
+    <g transform={`translate(${ben * g.vx} ${g.sY + 10}) rotate(${-ben * (goc + 4)})`}>
       {tran ? (
         <rect x={-12} y={-8} width={24} height={La} rx={12} fill={da} stroke={VIEN} strokeWidth={5} />
       ) : ao.tayNgan || ao.tayCun ? (

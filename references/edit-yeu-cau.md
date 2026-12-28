@@ -99,7 +99,8 @@ Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậ
 | Mục | Quy tắc |
 |---|---|
 | Đường cong | Không dùng chuyển động tuyến tính. Mọi `interpolate()` có easing và `extrapolateLeft/Right: "clamp"`; nhân vật vào cảnh dùng `spring()` tắt dần, không nảy. |
-| Máy quay | **Đứng yên** (từ hm001, người dùng chốt 2026-12-29). Trong một nhịp không phóng, không trượt, không bám theo người. Muốn đổi cỡ hình thì **cắt cứng** giữa ba cỡ: toàn (1,0), trung (1,3 đến 1,5), cận (1,8 đến 2,2). Khung nhìn ngang tầm mắt, bố cục phẳng như phim hoạt hình truyền hình; người đi vào, đi ra, đi ngang khung chứ máy không đi theo. Máy chỉ được đẩy (`dayMay: true` ở nhịp) cho cú nhấn thật sự, tối đa một lần mỗi chương. |
+| Máy quay | **Mặc định đứng yên** (mọi tập mới, `mayTinh: true` ở dàn cảnh), chỉ nhân vật chuyển động. Muốn đổi cỡ hình thì **cắt cứng** giữa ba cỡ: toàn (1,0), trung (1,3 đến 1,5), cận (1,8 đến 2,2). Khung nhìn ngang tầm mắt, bố cục phẳng như phim hoạt hình truyền hình; người đi vào, đi ra, đi ngang khung, máy thường không bám theo. |
+| Cú máy | Điểm nhấn trên nền khung tĩnh: thường **2 đến 4 cú mỗi chương**, chương yên tĩnh có thể không có cú nào. Tránh đặt ở hai nhịp liền nhau và tránh lặp một kiểu. Mỗi cú phải có lý do trong truyện (bảng "Các cú máy" bên dưới); không có lý do thì để tĩnh. Máy bắt đầu và dừng êm, dừng rồi giữ yên ít nhất nửa giây mới cắt; riêng phóng giật và quất ngang thì nhanh. |
 | Khung tĩnh | Hình sống nhờ nhân vật: đi, vung tay, quay đầu, liếc, đổi nét mặt, đồ vật rơi, đèn tắt. Khung nào giữ quá 4 giây thì trong khung phải có một động tác. Góc máy dùng lại nhiều lần thì giữ đúng góc cũ để người xem nhận ra chỗ. |
 | Thị sai | Chỉ dùng khi máy có chuyển động (tập cũ, nhịp `dayMay`). Máy tĩnh thì mọi lớp cùng tỉ lệ, chân người khớp với bậc thang và đồ vật trên nền. |
 | Liền mạch | Cùng một địa điểm thì giữ một khung liền, không cắt sang khung khác chỉ để giới thiệu vật mới. Vật vốn có trong không gian (kiệu trong kho) có mặt từ đầu, chìm trong tối, rồi lộ ra bằng ánh sáng khi lời kể nhắc tới. Vật hoặc người mới tới thì đi vào khung hoặc hiện dần, không bật ra đột ngột. |
@@ -108,6 +109,26 @@ Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậ
 | Nghỉ | Giữ những khoảnh khắc đứng yên trước cú sợ; đứng yên rồi bật mạnh mới gây giật mình. |
 | Nhịp đổi cảnh | Đổi cảnh theo câu kể, không theo số giây cố định. Không có tiếng vút, tiếng click ở mỗi lần đổi cảnh; chỉ dùng tiếng động nhấn cho cú sợ. |
 | Kiểm tra | Sau mỗi lần dựng thử: xuất vài khung hình bằng `npx remotion still` hoặc `xem-nhip.mjs`, xem bằng mắt, sửa rồi dựng lại. Với tập dài, kiểm tra trên đoạn 30–60 giây trước khi render cả tập. |
+
+### Các cú máy
+
+Bảng này là **gợi ý, không phải danh sách đóng**: người dựng được thêm, đổi, bỏ cú máy cho hợp cảnh. Thứ phải giữ là khung tĩnh làm chính và mỗi cú có lý do trong truyện. Thời lượng là ước đoán, chỉnh theo câu kể.
+
+| Cú | Dùng khi | Thời lượng |
+|---|---|---|
+| Lướt ngang, lướt dọc | Lộ dần căn phòng, một dãy người, thứ đứng cuối phòng; cầu thang, tòa nhà, nhìn từ chân lên mặt | 1,5 đến 4 giây |
+| Bám theo người | Chạy trốn, đuổi bắt, bước đi mà không biết có thứ theo sau | theo đoạn đi |
+| Phóng chậm | Nỗi sợ hoặc bí mật lộ dần | 2 đến 5 giây |
+| Kéo lùi | Từ cận lùi ra để lộ thứ đứng cạnh nhân vật, hoặc cho thấy người ấy chỉ có một mình | 2 đến 4 giây |
+| Phóng giật | Cú sợ, câu chốt hài | khoảng 0,2 giây |
+| Quất ngang | Chuyển nhanh sang người hoặc chỗ khác trong cùng khung, hợp truyện hài | khoảng 0,3 giây |
+| Rung khung | Cửa sập, va đập, sấm; không tính vào số cú của chương | khoảng 0,2 giây |
+| Nghiêng khung | Có gì đó sai, bị nhập, mất kiểm soát; 4 đến 8 độ | 1 đến 3 giây |
+| Lật úp khung | Xoay úp ngược khung hình khi thế giới đảo lộn; để dành cho khoảnh khắc lớn, thường không quá một lần mỗi tập | khoảng 1 giây |
+
+Nền chỉ rộng bằng khung hình nên lướt và quất cần phóng từ 1,35 trở lên mới có chỗ đi. Muốn lướt dài hơn thì vẽ nền rộng riêng, chỉ làm khi cảnh đáng công.
+
+Code hiện có: `dayMay: true` ở nhịp cho máy chạy, kèm `phong` (độ phóng đầu, cuối) để phóng hoặc kéo lùi, `tam` và `tam1` (tâm đầu, tâm cuối) để lướt, `theo` để bám người. Rung khung là `rung`, không cần `dayMay`. Phóng giật và quất ngang nhanh, nghiêng, lật **(cần mới)**: viết khi có cảnh đầu tiên dùng tới.
 
 ## Dựng cảnh
 
@@ -177,3 +198,4 @@ Mỗi dòng một quyết định đang áp dụng.
 - 2026-12-23: người dùng chọn mẫu bìa B (tranh ld003 vẽ lại nghiêng về thứ đáng sợ, tên truyện hai dòng, cột chữ bên trái). Bỏ tranh ld003 cũ và bố cục tên truyện ba dòng của mẫu C (mục Ảnh bìa).
 - 2026-12-23: bỏ nút SUBSCRIBE trên bìa; thêm thẻ nhãn thể loại ngay trên tên truyện; tiêu đề theo khuôn mới, đưa thể loại lên đầu (`dang-bai.md` mục 1). Số nền trước khi đổi: ld003 có tỉ lệ nhấp 1,3% trên 35.900 lượt hiển thị, quan sát 2026-12-21.
 - 2026-12-29: máy quay đứng yên, đổi cỡ hình bằng cắt cứng, chỉ nhân vật chuyển động (mục Chuyển động); trong code là `mayTinh: true` ở dàn cảnh. Áp dụng từ hm001, các tập đã đăng giữ nguyên.
+- 2026-12-29 (cùng ngày, chốt lại): khung tĩnh vẫn là mặc định, thêm các cú máy có chủ đích ở cảnh phù hợp (mục Các cú máy, bảng gợi ý mở), thay cho giới hạn đẩy máy một lần. Áp dụng cho mọi tập dựng từ nay; các tập đã đăng giữ nguyên.

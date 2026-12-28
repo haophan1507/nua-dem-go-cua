@@ -24,6 +24,7 @@ Rút ra từ ld001 (2026-12-08, 2026-12-09). Kịch bản ld001 viết cho audio
 | Số ngày, giờ, tiền viết một lần trong dàn ý, kiểm lịch, rồi hiện thành bộ đếm trên hình. | ld001 lệch một ngày ở bốn chỗ (2026-12-09). |
 | Người không hiện mặt khi hợp lý: người trong điện thoại, hồn ma, kẻ đứng ngoài cửa. Hiện bằng bóng, tay, dấu chân, mùi, tiếng. | Giữ rợn và đỡ vẽ. |
 | Cảnh đông người: một lớp đám đông mờ chung, tối đa bốn người rõ ở tiền cảnh. Mở cảnh bằng một khung toàn cảnh chỉ vị trí. | Đoàn vai có 116 vai vẽ bằng code, nhưng đám đông vẫn tốn thời gian render. |
+| Khi lập `bang-canh.md`, ghi rõ cảnh nào có cú máy và lý do; cảnh không ghi thì để khung tĩnh. Thường 2 đến 4 cú mỗi chương, gợi ý ở `edit-yeu-cau.md` mục Các cú máy. | Người dùng chốt 2026-12-29: khung tĩnh là chính, máy chỉ động ở cảnh phù hợp. |
 | Biểu cảm `so` (mắt to, há mồm): tối đa một lần mỗi chương, chỉ cho cú giật mình thật. | Góp ý của người dùng 2026-12-09. |
 | Thời gian trôi, đổi nơi: viết thành một câu có hành động ("tôi lật lịch", "xe chạy qua chợ"), không viết "mười năm sau" trống không. | Mỗi câu phải có thứ để vẽ. |
 

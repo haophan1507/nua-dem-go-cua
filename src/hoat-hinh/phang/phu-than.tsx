@@ -7,14 +7,14 @@ import type {HinhHoc} from './ao';
 import type {KieuPhuThan, VaiPhang} from './vai';
 import {VIEN} from './toc';
 
-export const PHU_THAN: KieuPhuThan[] = ['tuiCheo', 'balo', 'dongHo', 'vongTay', 'khanQuang', 'thatLung', 'dayChuyen', 'theDeo', 'bangTang', 'huyHieu', 'ongTay', 'chumChia', 'chumChiaBoc', 'vaKhuyu', 'chiaDeoCo', 'congTay', 'chuTho', 'butTui', 'chuHieu', 'vongPhai'];
+export const PHU_THAN: KieuPhuThan[] = ['tuiCheo', 'balo', 'dongHo', 'vongTay', 'khanQuang', 'thatLung', 'dayChuyen', 'theDeo', 'bangTang', 'huyHieu', 'ongTay', 'chumChia', 'chumChiaBoc', 'vaKhuyu', 'chiaDeoCo', 'congTay', 'chuTho', 'butTui', 'chuHieu', 'vongPhai', 'khoacMo'];
 
 export type LopPhu = {sau?: React.ReactNode; trong?: React.ReactNode; tren?: React.ReactNode};
 
 const MAC_DINH: Record<KieuPhuThan, string> = {
   tuiCheo: '#6b4a2f', balo: '#3f5a7a', dongHo: '#d6d6dc', vongTay: '#d9b43a', khanQuang: '#b83a3a',
   thatLung: '#3a2a20', dayChuyen: '#d9b43a', theDeo: '#2f6fa8', bangTang: '#161616', huyHieu: '#d9b43a',
-  ongTay: '#4f78a8', chumChia: '#b9a05a', chumChiaBoc: '#4f78a8', vaKhuyu: '#c98a4a', chiaDeoCo: '#c9923a', congTay: '#b9bcc2', chuTho: '#d9b43a', butTui: '#b9bcc2', chuHieu: '#f4f1ea', vongPhai: '#d0262e',
+  ongTay: '#4f78a8', chumChia: '#b9a05a', chumChiaBoc: '#4f78a8', vaKhuyu: '#c98a4a', chiaDeoCo: '#c9923a', congTay: '#b9bcc2', chuTho: '#d9b43a', butTui: '#b9bcc2', chuHieu: '#f4f1ea', vongPhai: '#d0262e', khoacMo: '#d8413c',
 };
 
 // Chữ VIP to, uốn theo bụng: mỗi nét là đa giác trong hệ (u, v) với u, v thuộc [-1, 1]; chiều cao giãn theo u
@@ -141,6 +141,12 @@ export const phuThanLop = (vai: VaiPhang, g: HinhHoc, lat?: boolean): LopPhu => 
             ))}
           </g>,
         );
+        break;
+      }
+      case 'khoacMo': {
+        // áo khoác mở phanh, lộ áo thun bên trong (màu mauPhu); đặt trước chuHieu trong danh sách
+        const d = `M ${-46} ${sY + 3} Q 0 ${sY + 16} 46 ${sY + 3} L 62 ${bY - 3} Q 0 ${bY + 10} -62 ${bY - 3} Z`;
+        trong.push(<path key={k} d={d} fill={m} stroke={VIEN} strokeWidth={5} strokeLinejoin="round" />);
         break;
       }
       case 'chuHieu': {

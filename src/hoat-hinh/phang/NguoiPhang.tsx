@@ -223,7 +223,7 @@ export const NguoiPhang: React.FC<{
   const neck = g.sY + 2;
   const nam = laNam(tu);
   const nang = nangNam(g);
-  const phu = phuThanLop(lung ? {...V, phuThan: V.phuThan?.filter((k) => !['huyHieu', 'chiaDeoCo', 'butTui'].includes(k))} : V, g, lat); // đồ đeo trước ngực không hiện ở lưng
+  const phu = phuThanLop(lung ? {...V, phuThan: V.phuThan?.filter((k) => !['huyHieu', 'chiaDeoCo', 'butTui', 'chuHieu', 'khoacMo'].includes(k))} : V, g, lat); // đồ đeo trước ngực không hiện ở lưng
   const kieuDung = tu === 'dung' || tu === 'nam' || tu === 'sap' || tu === 'treo' || tu === 'nep' || tu === 'khom'; // chân thẳng
   // cúi chào nhìn thẳng: thân trên hạ xuống và co dọc quanh hông (phối cảnh gập về phía người xem), mắt nhìn xuống.
   // Không xoay trong mặt phẳng ảnh: xoay như vậy là nghiêng sang bên, trông như ngửa ra sau.

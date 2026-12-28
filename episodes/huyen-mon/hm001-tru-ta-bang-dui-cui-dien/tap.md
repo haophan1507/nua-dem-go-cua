@@ -32,7 +32,7 @@
 - [x] 2. Dàn ý: `outline.md`, có mục "Khác biệt" (bản 2 ngày 2026-12-19)
 - [x] 3. Viết chương: `script/chNN.tts.txt`, `bang-canh.md` (kịch bản người dùng duyệt 2026-12-24)
 - [x] 4. Soát TTS: báo cáo `normalize-vi.mjs` sạch; đã đọc lướt bắt lỗi theo mục 4B (`san-xuat.md` 1), ghi nhật ký
-- [ ] 5. Giọng: `audio/chNN.mp3`
+- [x] 5. Giọng: `audio/chNN.mp3`
 - [ ] 6. Dựng, render: `src/tap/<mã>/`, `out/`
 
 ## Nhật ký
@@ -57,6 +57,7 @@
 - 2026-12-24: vẽ kho hình riêng cho tập ở `src/tap/hm001/phang/` (13 nền, biến thể vai, ma nơ canh, Hắc Mẫu, đạo cụ), bảng duyệt ở `out/hm001/duyet/`, **chờ người dùng duyệt hình**. Chưa dựng cảnh, chưa render video; giọng người dùng gửi sau. Nền trong nhà (hộp đêm, điện chính) nên dùng giờ `ngay` hoặc `chieu`, giờ `dem` bị tối quá.
 - 2026-12-28: sửa hình theo góp ý của người dùng và bảy chỗ soát trước đó (áo VIP, dáng Khang, ma nơ canh mới da trắng, tem dùi cui, bàn tay tròn, căn cước xanh bạc hà, thùng Phi Tốc, áo trên bình, dòng son, tranh Hắc Mẫu, cửa đen, lối trần, Tủ Lạnh, Hắc Mẫu, phông chữ). Vẽ ba phương án cho Quý ở `out/hm001/duyet/Hm001Quy.png`, **chờ người dùng chọn**. Chưa dựng cảnh.
 - 2026-12-29: sửa âm thanh theo góp ý người dùng. Chương 1: bỏ câu "Đây là Nửa Đêm Gõ Cửa", nghỉ dài hơn trước "Ba năm trước", liền hơn sau câu đó. Chương 2: thêm nghỉ trước "Đừng hỏi". Chương 10: "Hồi em còn sống, không có ai bảo em cả" (gen riêng một câu, 111 credit, ghép tay). Chương 3: bỏ tiếng gà gáy. Chương 6 (4:40): đổi sang tiền xu bản A. Hiệu ứng nâng lên ngang giọng, giữ nguyên nhạc, chuông đồng hồ, chuông điện thoại. **Chương 1, 2, 10 có chỗ sửa tay (`suaTay` trong `voice-meta.json`): không gen lại**; bản trước khi sửa ở `audio/truoc-sua-1229/`. Đã xuất lại mười file ở `audio/co-hieu-ung/`, chờ người dùng nghe.
+- 2026-12-29: người dùng duyệt âm thanh cả mười chương, chọn tóc kiểu 5 cho Quý (tỉa tầng, đuôi vểnh) và yêu cầu máy quay đứng yên, chỉ nhân vật chuyển động. Đã dựng hình chương 1 (cảnh 1–12, `src/tap/hm001/phang/chuong-1.tsx`): máy tĩnh ở mọi nhịp, đổi cỡ hình bằng cắt cứng; thêm nền cầu thang, chiếu nghỉ, tường bóng, sân thượng (`nen-ch01.tsx`) và vai bảo vệ siêu thị, cương thi, linh mục, pháp sư. **Chờ người dùng xem chương 1 rồi mới dựng chương 2.** Khung dùng lại sau này: bữa trưa (chương 4), chiếc dép và cái bóng (chương 10), chữ ký (6.4), phong bì (7.2).
 
 ## Hiệu suất
 

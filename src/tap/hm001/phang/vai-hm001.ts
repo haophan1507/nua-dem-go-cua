@@ -61,7 +61,7 @@ const VAI: Record<string, VaiPhang> = {
   'hm001-quy-ao-thun': {...quy, ten: 'Quý mặc áo thun, không áo khoác', ao: {kieu: 'thun', mau: '#8b93a3', phu: '#8b93a3', tayNgan: true}},
   'hm001-khang': khang,
   // chương 1: áo khoác navy trước khi cởi choàng cho bình
-  'hm001-khang-ao-khoac': {...khang, ten: 'Khang mặc áo khoác navy', phuThan: undefined, ao: {kieu: 'aoKhoacGio', mau: '#25365e', phu: '#d8413c'}},
+  'hm001-khang-ao-khoac': {...khang, ten: 'Khang mặc áo khoác navy', phuThan: ['khoacMo', 'chuHieu'], ao: {kieu: 'thun', mau: '#25365e'}},
   'hm001-khang-do-mat': {...khang, ten: 'Khang đỏ mặt', kieuToc: 'dungMuc', da: '#f2917f'},
   // chích điện xong: tóc dựng
   'hm001-khang-dung-toc': {...khang, ten: 'Khang tóc dựng sau khi bị chích', kieuToc: 'dungMuc'},
@@ -73,6 +73,8 @@ const VAI: Record<string, VaiPhang> = {
   'hm001-ong-tieu': ongTieu,
   'hm001-ong-tieu-khong-kinh': {...ongTieu, ten: 'Ông Tiêu tháo kính', phuDau: undefined},
   'hm001-linh-muc': {...DOAN['dv-ong-cu'], ten: 'Linh mục', ao: {kieu: 'aoDaiNam', mau: '#1b1b22', phu: '#f4f1ea'}, quan: {mau: '#1b1b22'}},
+  'hm001-bao-ve': {...DOAN['dv-chang-trai-tre'], ten: 'Bảo vệ siêu thị: mũ lưỡi trai, sơ mi xanh', phuDau: undefined, mu: 'luoiTrai', mauMu: '#25365e', ao: {kieu: 'soMi', mau: '#7fa6cf'}, phuThan: ['theDeo'], quan: {mau: '#25304a'}, giay: 'giay', mauGiay: GIAY_DEN},
+  'hm001-cuong-thi': {...DOAN['dv-dao-si'], ten: 'Cương thi trong lời đồn', da: '#9fb59a', toc: '#1d1b24', rau: undefined, tuoi: undefined, mu: 'nonQuaiThao', mauMu: '#23304f', ao: {kieu: 'aoDaiNam', mau: '#23304f', phu: '#c22a22'}, quan: {mau: '#1b2036'}, phuThan: undefined, giay: 'giay', mauGiay: GIAY_DEN},
   'hm001-phap-su': {...DOAN['dv-su-thay'], ten: 'Pháp sư Nam Dương', da: '#c98f62', ao: {kieu: 'caSa', mau: '#d9822b', phu: '#7a2f1a'}},
   'hm001-dieu': dieu,
   // ma nơ canh: da nhựa, không tóc; dùng kèm `tron: 1` và `anTay` (xem ManoCanh trong do-hm001)

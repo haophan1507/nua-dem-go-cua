@@ -151,7 +151,7 @@ export const CuaThoat: React.FC<{mo: Moc; nhac?: boolean}> = ({mo, nhac = true})
     </Svg>
   );
 };
-export const SoTang: React.FC<{n: number}> = ({n}) => <g><rect x={-170} y={-70} width={340} height={140} rx={14} fill="#f1eee6" {...V} /><ChuT x={0} y={30} s={84} f="#c2362e">{`TẦNG ${n}`}</ChuT></g>;
+export const SoTang: React.FC<{n: number}> = ({n}) => <g><rect x={-215} y={-70} width={430} height={140} rx={14} fill="#f1eee6" {...V} /><ChuT x={0} y={30} s={84} f="#c2362e">{`TẦNG ${n}`}</ChuT></g>;
 // bóng tối dâng từ mép trái dưới lên theo bậc thang; k: 0..1
 export const ToiDang: React.FC<{k: Moc}> = ({k}) => {
   const f = useCurrentFrame(), t = theoMoc(f, k), song = (i: number) => Math.sin(f / 13 + i * 1.7) * 16;
@@ -231,9 +231,10 @@ export const KhangBe: React.FC<{x: number; y: number; s?: number; im?: boolean; 
   const f = useCurrentFrame(), k = nhac ? theoMoc(f, nhac) : 0;
   const hinh = (
     <div style={{position: 'absolute', inset: 0, transformOrigin: `${x}px ${y}px`, rotate: `${k * 7}deg`}}>
-      <NguoiPhang x={x} y={y} s={s} vai="hm001-khang" seed="khang" quay={quay} nhin={0} nhinY={-0.6} bieu={[[0, bieu]]} tayT={52} tayP={52} />
-      <Dat x={x - 122 * s} y={y - 138 * s} s={0.9 * s} xoay={84}><BinhCuuHoa mac="ao" /></Dat>
-      {[-1, 1].map((b) => <Svg key={b}><circle cx={x + b * 74 * s} cy={y - 122 * s} r={17 * s} fill="#fbe0c8" {...V} /></Svg>)}
+      <NguoiPhang x={x} y={y} s={s} vai="hm001-khang" seed="khang" quay={quay} nhin={0} nhinY={-0.6} bieu={[[0, bieu]]} anTay={{T: 0, P: 0}} />
+      {[-1, 1].map((b) => <Svg key={b}>{[[42, VIEN], [32, '#d8413c']].map(([w, c]) => <path key={c} d={`M ${x + b * 84 * s} ${y - 158 * s} Q ${x + b * 140 * s} ${y - 108 * s} ${x + b * 80 * s} ${y - 62 * s}`} fill="none" stroke={String(c)} strokeWidth={Number(w) * s} strokeLinecap="round" />)}</Svg>)}
+      <Dat x={x - 104 * s} y={y - 50 * s} s={0.72 * s} xoay={88}><BinhCuuHoa mac="ao" /></Dat>
+      {[-1, 1].map((b) => <Svg key={b}><circle cx={x + b * 74 * s} cy={y - 40 * s} r={17 * s} fill="#fbe0c8" {...V} /></Svg>)}
     </div>
   );
   return im ? <Freeze frame={30}>{hinh}</Freeze> : hinh;
@@ -386,7 +387,7 @@ export const Bong: React.FC<{gay?: boolean; tay?: number[]; quay?: number}> = ({
   return (
     <g fill="#14121c" stroke="#14121c" strokeLinecap="round" strokeLinejoin="round">
       <ellipse cx={0} cy={-396} rx={gay ? 94 : 100} ry={92} stroke="none" />
-      <path d={gay ? 'M -90 -440 L -112 -500 L -60 -478 L -40 -520 L 0 -484 L 44 -516 L 70 -470 Z' : 'M -96 -430 L -92 -520 L -52 -476 L -28 -540 L 4 -480 L 40 -536 L 58 -472 L 98 -510 L 96 -430 Z'} strokeWidth={6} />
+      <path d={gay ? 'M -92 -420 Q -86 -500 0 -504 Q 86 -500 92 -420 Q 100 -370 132 -340 L 102 -342 Q 104 -318 122 -298 Q 80 -300 60 -326 L -60 -326 Q -80 -300 -122 -298 Q -104 -318 -102 -342 L -132 -340 Q -100 -370 -92 -420 Z' : 'M -96 -430 L -92 -520 L -52 -476 L -28 -540 L 4 -480 L 40 -536 L 58 -472 L 98 -510 L 96 -430 Z'} strokeWidth={6} />
       {quay ? <path d={`M ${quay * 80} -420 L ${quay * 124} -384 L ${quay * 86} -366 Z`} strokeWidth={10} /> : null}
       <path d={`M ${-92 * w} -308 Q 0 -336 ${92 * w} -308 L ${116 * w} -90 Q 0 -60 ${-116 * w} -90 Z`} stroke="none" />
       {[-1, 1].map((b) => <path key={b} d={`M ${b * 42 * w} -100 V 0`} strokeWidth={44} />)}

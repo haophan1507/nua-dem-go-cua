@@ -21,7 +21,7 @@ export type KieuAo = 'aoYem' | 'baBa' | 'soMi' | 'vest' | 'aoDai' | 'caSa' | 'th
   | 'aoNauSong' | 'aoTuThan' | 'aoDaiNam' | 'aoKhoacGio' | 'aoLen' | 'aoPhao' | 'aoBlouse' | 'aoBenhNhan' | 'aoBoDoi' | 'aoHocSinh'
   | 'vayLien' | 'aoCuoiTrang' | 'aoDaiCuoiDo' | 'aoTang' | 'aoMua' | 'aoHoodie' | 'aoThunBaLo' | 'aoNgu' | 'daoBao' | 'aoDa' | 'tapDe' | 'yemDao';
 export type KieuPhuThan = 'tuiCheo' | 'balo' | 'dongHo' | 'vongTay' | 'khanQuang' | 'thatLung' | 'dayChuyen' | 'theDeo' | 'bangTang' | 'huyHieu'
-  | 'ongTay' | 'chumChia' | 'chumChiaBoc' | 'vaKhuyu' | 'chiaDeoCo' | 'congTay' | 'chuTho' | 'butTui' | 'chuHieu' | 'vongPhai'; // ống tay áo bọc vải, chùm chìa bên hông (trần, bọc vải), miếng vá khuỷu tay phải của nhân vật, chìa đồng đeo cổ
+  | 'ongTay' | 'chumChia' | 'chumChiaBoc' | 'vaKhuyu' | 'chiaDeoCo' | 'congTay' | 'chuTho' | 'butTui' | 'chuHieu' | 'vongPhai' | 'khoacMo'; // ống tay áo bọc vải, chùm chìa bên hông (trần, bọc vải), miếng vá khuỷu tay phải của nhân vật, chìa đồng đeo cổ
 
 export type VaiPhang = {
   ten: string; // mô tả ngắn, hiện dưới hình trên bảng duyệt

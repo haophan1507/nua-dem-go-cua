@@ -12,37 +12,51 @@
   },
   "chapters": [
     {
-      "title": "Mâm thứ tư"
+      "title": "Mâm thứ tư",
+      "startSec": 0
     },
     {
-      "title": "Cúng người còn sống"
+      "title": "Cúng người còn sống",
+      "startSec": 222.12
     },
     {
-      "title": "Chú tên gì ấy nhỉ"
+      "title": "Chú tên gì ấy nhỉ",
+      "startSec": 392.54
     },
     {
-      "title": "Người ngồi trong bếp"
+      "title": "Người ngồi trong bếp",
+      "startSec": 593.3
     },
     {
-      "title": "Bến Vực"
+      "title": "Bến Vực",
+      "startSec": 781.26
     },
     {
-      "title": "Tiếng dạ"
+      "title": "Tiếng dạ",
+      "startSec": 964.95
     },
     {
-      "title": "Gọi"
+      "title": "Gọi",
+      "startSec": 1293.28
     },
     {
-      "title": "Năm người"
+      "title": "Năm người",
+      "startSec": 1570.51
     }
   ],
   "parts": [
     {
-      "chapters": [1, 4],
-      "hook": "Nhà tôi bốn đám giỗ, nhưng chỉ có ba người mất."
+      "chapters": [
+        1,
+        4
+      ],
+      "hook": "Mâm thứ tư ghi tên bố tôi, bố vẫn còn sống."
     },
     {
-      "chapters": [5, 8],
+      "chapters": [
+        5,
+        8
+      ],
       "hook": "Ông lái đò nói đã vớt được bố tôi từ bốn mươi mốt năm trước."
     }
   ],

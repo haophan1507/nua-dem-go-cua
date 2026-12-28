@@ -185,11 +185,12 @@ const ChanTre: React.FC<{id: string}> = ({id}) => (
   </g>
 );
 type Bo8 = {k: number; san: number; hoc: number; ngan: [number, number]; vi: number; chan: [number, number, number]};
-const BO8_YT: Bo8 = {k: 1, san: 490, hoc: 505, ngan: [530, 1.12], vi: 1.5, chan: [505, 686, 1.12]};
-const BO8_DOC: Bo8 = {k: 1.3, san: 655, hoc: 540, ngan: [570, 1.32], vi: 1.85, chan: [540, 895, 1.5]};
+const NGAN_BIA = {...DOAN['ld008-ngan'], maHong: false};
+const BO8_YT: Bo8 = {k: 1.35, san: 402, hoc: 500, ngan: [530, 0.95], vi: 1.35, chan: [500, 682, 1.85]};
+const BO8_DOC: Bo8 = {k: 1.55, san: 590, hoc: 540, ngan: [570, 1.2], vi: 1.7, chan: [540, 905, 2.1]};
 const BiaLd008: React.FC<{doc?: boolean}> = ({doc}) => {
   const b = doc ? BO8_DOC : BO8_YT, [nx, ns] = b.ngan, [cx, cy, cs] = b.chan;
-  const goc = 62, tay = viTriTay({x: nx, y: b.san, s: ns, vai: 'ld008-ngan'}, 'T', goc);
+  const goc = 62, tay = viTriTay({x: nx, y: b.san, s: ns, vai: NGAN_BIA}, 'T', goc);
   const svg = (n: React.ReactNode, style?: React.CSSProperties) => (
     <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, overflow: 'visible', ...style}}>{n}</svg>
   );
@@ -200,13 +201,13 @@ const BiaLd008: React.FC<{doc?: boolean}> = ({doc}) => {
       </div>
       <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(4,6,16,0.45) 0%, rgba(4,6,16,0.1) 50%, rgba(4,6,16,0.25) 100%)'}} />
       {/* ánh xanh lạnh trong hốc, hai bàn chân ướt và vũng nước */}
-      <Den x={cx} y={cy - 20 * cs} r={150 * cs} mau="rgba(110,190,230,0.6)" muc={0.5} seed="bia8-hoc" />
+      <Den x={cx} y={cy - 20 * cs} r={150 * cs} mau="rgba(110,190,230,0.6)" muc={0.62} seed="bia8-hoc" />
       {svg(<g transform={`translate(${cx} ${cy}) scale(${cs})`}>
         <ellipse cx={0} cy={8} rx={92} ry={11} fill="#9cc6da" opacity={0.45} />
         <g transform="translate(-37 0)"><ChanTre id={doc ? 'b8d1' : 'b8y1'} /></g>
         <g transform="translate(37 0) scale(-1 1)"><ChanTre id={doc ? 'b8d2' : 'b8y2'} /></g>
       </g>)}
-      <NguoiPhang x={nx} y={b.san} s={ns} vai="ld008-ngan" seed="bia8-ngan" quay={-0.15} nhin={-0.35} nhinY={1} bieu={[[0, 'hoangSo']]} tayT={goc} tayP={12} vienSang="rgba(255,205,110,0.85)" />
+      <NguoiPhang x={nx} y={b.san} s={ns} vai={NGAN_BIA} seed="bia8-ngan" quay={-0.15} nhin={-0.35} nhinY={1} bieu={[[0, 'soLang']]} tayT={goc} tayP={12} vienSang="rgba(255,205,110,0.85)" />
       {svg(<g transform={`translate(${tay[0]} ${tay[1]}) rotate(-6) scale(${b.vi})`}><BaiViKhanDo /></g>)}
       {/* bàn tay nắm ngoài khăn */}
       {svg(<circle cx={tay[0] + 6 * ns} cy={tay[1] + 22 * ns} r={19 * ns} fill="#f5d5b8" stroke="#1b1414" strokeWidth={5} />)}

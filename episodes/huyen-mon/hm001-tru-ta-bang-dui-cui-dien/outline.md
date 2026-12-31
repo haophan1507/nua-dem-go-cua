@@ -289,10 +289,10 @@ Ký hiệu: **[luật]** đọc nguyên văn luật cấm; **[Mx]** gieo hoặc 
 ## Tiêu đề YouTube
 
 ```
-[Truyện huyền môn] TRỪ TÀ BẰNG DÙI CUI ĐIỆN: cậu ấm cứ đờ ra là tôi chích điện
+[Truyện huyền môn] GEN Z TRỪ TÀ: cậu ấm cứ đờ ra là tôi chích điện
 ```
 
-Cả tiêu đề 78 ký tự, câu móc 33 ký tự (người dùng duyệt 2026-12-24). Chữ bìa: `TRỪ TÀ BẰNG *DÙI CUI ĐIỆN*`.
+Cả tiêu đề 66 ký tự, câu móc giữ như bản duyệt 2026-12-24. Chữ bìa: `GEN Z | *TRỪ TÀ*`. Tên đăng đổi từ "TRỪ TÀ BẰNG DÙI CUI ĐIỆN" ngày 2026-12-29 (người dùng chốt); tên thư mục và mã tập giữ nguyên.
 
 ## Làm sạch nội dung
 

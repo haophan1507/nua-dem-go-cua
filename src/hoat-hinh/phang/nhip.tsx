@@ -7,6 +7,8 @@
 //  3. Trạng thái giữa các nhịp: người đi tới đâu, cầm gì, mặt hướng đâu thì nhịp sau thấy đúng như vậy (apDoi, ketNhip, ketThuc).
 //  Camera: canTam tính tâm phóng để tâm điểm hiện đúng chỗ mong muốn.
 import React, {createContext, useContext} from 'react';
+import {CuMayCtx} from '../cu-may';
+import {KhauCtx} from './mieng-noi';
 import {Sequence} from 'remotion';
 import {FPS} from '../../types';
 import {CanhCtx, timCau, type Cau} from '../cau';
@@ -99,6 +101,8 @@ export type NhipChung = {
   anhSang?: AnhSang | null; // thay ánh sáng của cảnh cho riêng nhịp này; null là tắt
   cang?: boolean; // cảnh căng: máy đẩy nhanh hơn (tới 1.15)
   rung?: Tg[];
+  // cú máy trên khung tĩnh (cu-may.tsx). di: [lúc, độ phóng, tâm x, tâm y] trên khung đang thấy; lac: [từ, đến, biên px, đều?]; nhac: nhún theo phách
+  cuMay?: {di?: [Tg, number, number, number][]; lac?: [Tg, Tg, number, boolean?][]; nhac?: number};
   dayMay?: boolean; // chỉ có nghĩa khi dàn cảnh khai mayTinh: cho máy đẩy ở riêng nhịp này
   chuyen?: {vao?: KieuChuyen; ra?: KieuChuyen; dai?: number}; // chỉ dùng ở đầu cuối cảnh
 };
@@ -236,6 +240,22 @@ const loiNeo = (n: Nhip, tu: number, e: unknown) => {
   throw new Error(`Nhịp "${n.ten ?? n.neo}" (neo "${n.neo}"): ${e instanceof Error ? e.message : String(e)}`);
 };
 
+// Cú máy nhẹ tự động cho nhịp dài mà không ai di chuyển (2026-12-29, người dùng chê nhiều khung tĩnh): luân phiên phóng chậm, kéo lùi, lướt ngang.
+// Chỉ chạy khi máy tĩnh và nhịp không khai cuMay; muốn nhịp ấy đứng yên hẳn thì khai `cuMay: {}`.
+const NHE_TU = 2.7; // giây: nhịp ngắn hơn thì để tĩnh
+export const cuMayNhe = (dan: DanCanh, n: NhipChung, k: number, dur: number, fps: number): NonNullable<NhipChung['cuMay']> | undefined => {
+  if (n.cuMay || !laMayTinh(dan, n) || dur < NHE_TU * fps || Object.values(n.nguoi ?? {}).some((c) => c.di)) return undefined;
+  const a = 0.2, b = dur / fps - 0.3;
+  return {di: [[[a, 1, 960, 540], [b, 1.09, 960, 520]], [[a, 1.09, 960, 520], [b, 1, 960, 540]], [[a, 1.09, 905, 530], [b, 1.09, 1015, 530]]][k % 3] as [number, number, number, number][]};
+};
+
+// Cú máy và khẩu hình của một nhịp
+const Goc: React.FC<{dan: DanCanh; k: number; nhip: Nhip; tu: number; children: React.ReactNode}> = ({dan, k, nhip, tu, children}) => {
+  const {at, dur, fps} = useNhip(), khau = useContext(KhauCtx), m = nhip.cuMay ?? cuMayNhe(dan, nhip, k, dur, fps);
+  const cu = m ? {di: m.di?.map(([t, s, x, y]) => [at(t), s, x, y] as [number, number, number, number]), lac: m.lac?.map(([a, b, bien, deu]) => ({tu: at(a), den: at(b), bien, deu})), nhac: m.nhac} : null;
+  return <KhauCtx.Provider value={khau && {...khau, goc: tu}}><CuMayCtx.Provider value={cu}>{children}</CuMayCtx.Provider></KhauCtx.Provider>;
+};
+
 export const CanhNhip: React.FC<{dan: DanCanh; nhip: Nhip[]; mo?: [boolean, boolean]}> = ({dan, nhip, mo = [false, false]}) => {
   const c = useContext(CanhCtx);
   if (!c) throw new Error('CanhNhip chỉ dùng trong một cảnh (CanhCtx)');
@@ -258,7 +278,9 @@ export const CanhNhip: React.FC<{dan: DanCanh; nhip: Nhip[]; mo?: [boolean, bool
           <Sequence key={`${k}-${n.neo}`} from={khung[k]} durationInFrames={dur} name={n.ten ?? n.neo}>
             <CanhCtx.Provider value={{cau: c.cau as Cau[], i0: i0[k], tu: c.tu + khung[k], dur, fps: c.fps ?? FPS}}>
               <AnhSangCanh.Provider value={sangNhip(d0, n)}>
-                <n.C dan={d0} nhip={n} mo={[k === 0 ? mo[0] : false, k === nhip.length - 1 ? mo[1] : false]} />
+                <Goc dan={d0} k={k} nhip={n} tu={c.tu + khung[k]}>
+                  <n.C dan={d0} nhip={n} mo={[k === 0 ? mo[0] : false, k === nhip.length - 1 ? mo[1] : false]} />
+                </Goc>
               </AnhSangCanh.Provider>
             </CanhCtx.Provider>
           </Sequence>

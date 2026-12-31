@@ -19,6 +19,9 @@
 | `public/sfx/xe-cua-mo-dong/xe-cua-mo-dong.mp3` | Dùng lại từ kho | xem sfx-giay-phep.md của ld001 hoặc tập đầu tiên dùng | 2026-12-27 | người dùng duyệt 2026-12-27 |
 | `public/sfx/chia-khoa-xoay/chia-khoa-xoay.mp3` | Dùng lại từ kho | xem sfx-giay-phep.md của ld001 hoặc tập đầu tiên dùng | 2026-12-27 | người dùng duyệt 2026-12-27 |
 | `public/sfx/ga-gay-xa/ga-gay-xa.mp3` | Dùng lại từ kho | xem sfx-giay-phep.md của ld001 hoặc tập đầu tiên dùng | 2026-12-27 | người dùng duyệt 2026-12-27 |
+| `public/sfx/ga-gay-ngan/ga-gay-ngan.mp3` (đã cắt, chỉnh mức âm) | https://freesound.org/people/BenjaminNelan/sounds/435508/ | CC0 (trang ghi) | 2026-12-29 | tạm dùng mẫu 1 ở 27:20; người dùng chưa chốt |
 | `public/sfx/chuong-diem/chuong-diem.mp3` | Dùng lại từ kho | xem sfx-giay-phep.md của ld001 hoặc tập đầu tiên dùng | 2026-12-27 | người dùng duyệt 2026-12-27 |
 | `public/sfx/dien-thoai-rung/dien-thoai-rung.mp3` | Dùng lại từ kho | xem sfx-giay-phep.md của ld001 hoặc tập đầu tiên dùng | 2026-12-27 | người dùng duyệt 2026-12-27 |
 | `public/sfx/nhip-tim/nhip-tim.mp3` | Dùng lại từ kho | xem sfx-giay-phep.md của ld001 hoặc tập đầu tiên dùng | 2026-12-27 | người dùng duyệt 2026-12-27 |
+| `public/sfx/don-dap-kinh-di/don-dap-kinh-di.mp3` (đã cắt) | https://freesound.org/people/SoundEffectsForAll/sounds/875654/ | CC0 (trang ghi) | 2026-12-29 | người dùng nghe chọn mẫu 1, ghép cùng mẫu 4 |
+| `public/sfx/rit-ma/rit-ma.mp3` (đã cắt) | https://freesound.org/people/J.R.Mythical/sounds/563689/ | CC0 (trang ghi) | 2026-12-29 | người dùng nghe chọn mẫu 4, ghép cùng mẫu 1 |

@@ -18,6 +18,14 @@ import {CanhCuaReu} from './ld003/phang/nen-ld003';
 import './ld008/phang/vai-ld008'; // khai vai ld008-* vào DOAN
 import {HIEN, HOC} from './ld008/phang/nen-ld008'; // khai nền ld008-hien
 
+import './hm001/phang/vai-hm001'; // khai vai hm001-* vào DOAN
+import {DuiCuiTem, TiaDien} from './hm001/phang/do-hm001';
+import {Hac} from './hm001/phang/do-ch09'; // khai nền hm001-dien-trong
+
+// Vật sau tên truyện của hm001 (thumbVat "duiCuiTem"): dùi cui điện dán tem, nghiêng, đang bật
+DO_LON_TAT_CA.duiCuiTem = {nhan: 'dùi cui điện dán tem (hm001)', rong: 170, cao: 300, nhom: 'nha',
+  C: () => <g transform="translate(-40 -56) rotate(18)"><DuiCuiTem bat /></g>} as (typeof DO_LON_TAT_CA)[string];
+
 // Vật sau tên truyện của ld003 (thumbVat "cuaXanhReu"): cánh cửa xanh rêu trong khung gỗ, khai vào kho đồ lớn để VatBia dùng
 DO_LON_TAT_CA.cuaXanhReu = {nhan: 'cửa xanh rêu tróc sơn (ld003)', rong: 250, cao: 524, nhom: 'nha',
   C: () => (
@@ -220,4 +228,92 @@ const BiaLd008: React.FC<{doc?: boolean}> = ({doc}) => {
   );
 };
 
-export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001, ld002: BiaLd002, ld003: BiaLd003, ld008: BiaLd008};
+// hm001 (tên đăng: Gen Z trừ tà): đêm trong điện chính, Hắc Mẫu bốn mắt nhe nanh trùm phía sau, Quý đứng trước giơ dùi cui đang nổ điện.
+// Bỏ vòng nhựa đỏ trên tay Hắc Mẫu: đó là manh mối của truyện, không để lộ trên bìa.
+type BoHm1 = {k: number; nenX: number; nenY: number; hac: [number, number, number]; quy: [number, number, number]; goc: number; dui: [number, number]};
+const QUY_BIA = {...DOAN['hm001-quy'], maHong: false};
+const BOH1_YT: BoHm1 = {k: 0.8, nenX: -290, nenY: 0, hac: [480, 800, 1.6], quy: [566, 876, 1.02], goc: 70, dui: [-14, 1.35]};
+const BOH1_DOC: BoHm1 = {k: 1.05, nenX: -470, nenY: 0, hac: [540, 975, 1.95], quy: [660, 965, 1.18], goc: 70, dui: [-14, 1.7]};
+// day: màu sương sáng ở đáy tranh, sau lưng Quý (r,g,b); bỏ trống thì đáy tối
+const BiaHm001: React.FC<{doc?: boolean; day?: string}> = ({doc, day}) => {
+  const b = doc ? BOH1_DOC : BOH1_YT, [hx, hy, hs] = b.hac, [qx, qy, qs] = b.quy, [dg, ds] = b.dui;
+  const tay = viTriTay({x: qx, y: qy, s: qs, vai: QUY_BIA}, 'T', b.goc), a = (dg * Math.PI) / 180;
+  const dau: [number, number] = [tay[0] + Math.sin(a) * 186 * ds, tay[1] - Math.cos(a) * 186 * ds]; // đầu dùi, chỗ nổ điện
+  const svg = (n: React.ReactNode) => <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>{n}</svg>;
+  // người dùng góp ý 2026-12-29: màu phía sau đậm, tương phản hơn; điện bớt chói; phần dưới sau lưng Quý mờ nhẹ, hòa dần lên trên để Quý tách khỏi nền mà mặt Hắc Mẫu vẫn nét
+  const hac = <Hac x={hx} y={hy} s={hs} moc={1} ha={0.15} vong={false} />;
+  const sang = `radial-gradient(circle at ${dau[0]}px ${dau[1]}px, #000 0%, rgba(0,0,0,0.6) ${110 * ds}px, rgba(0,0,0,0.2) ${200 * ds}px, transparent ${290 * ds}px)`;
+  const sau = (
+    <AbsoluteFill style={{background: '#05060c'}}>
+      {/* người dùng chốt 2026-12-30: Hắc Mẫu giữ đen tuyền, chiều sâu tạo bằng ánh sáng. Ba lớp: nền hơi mờ, Hắc Mẫu đen, rồi bản sắc độ gốc chỉ hiện ở vùng gần đầu dùi */}
+      <AbsoluteFill style={{filter: 'saturate(1.45) contrast(1.22) brightness(1.12) blur(2px)'}}>
+        <div style={{position: 'absolute', left: b.nenX, top: b.nenY, width: 1920, height: 1080, transformOrigin: '0 0', transform: `scale(${b.k})`}}>
+          <NenCode ma="hm001-dien-trong" gio="dem" />
+        </div>
+        <AbsoluteFill style={{background: 'radial-gradient(circle at 63% 38%, rgba(84,30,140,0.6) 0%, rgba(8,5,18,0.85) 75%)'}} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${hx}px ${dau[1] - 250 * ds}px, rgba(170,60,255,0.5) 0%, rgba(130,40,220,0.34) ${190 * ds}px, transparent ${310 * ds}px)`, mixBlendMode: 'screen'}} />
+      <AbsoluteFill style={{filter: 'saturate(1.45) contrast(1.22) brightness(1.12) drop-shadow(0 0 16px rgba(4,0,12,0.9))'}}>{hac}</AbsoluteFill>
+      <AbsoluteFill style={{WebkitMaskImage: sang, maskImage: sang}}>
+        <AbsoluteFill style={{filter: 'saturate(1.35) brightness(1.55)'}}>{hac}</AbsoluteFill>
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${dau[0]}px ${dau[1]}px, rgba(60,130,255,0.3) 0%, rgba(50,90,230,0.1) ${120 * ds}px, transparent ${210 * ds}px)`, mixBlendMode: 'screen'}} />
+    </AbsoluteFill>
+  );
+  const dy = qy - 340 * qs; // ngang đầu Quý: mờ hẳn từ đây xuống
+  const mo = `linear-gradient(to bottom, transparent ${dy - 90 * qs}px, #000 ${dy + 60 * qs}px)`;
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', background: '#05060c'}}>
+      {sau}
+      <AbsoluteFill style={{WebkitMaskImage: mo, maskImage: mo}}><AbsoluteFill style={{filter: `blur(7px) brightness(${day ? 1 : 0.72})`}}>{sau}</AbsoluteFill>
+        {day ? <AbsoluteFill style={{background: `linear-gradient(to bottom, rgba(${day},0) ${dy - 60 * qs}px, rgba(${day},0.5) ${dy + 110 * qs}px, rgba(${day},0.92) ${dy + 300 * qs}px)`}} /> : null}</AbsoluteFill>
+      {/* ánh điện: quầng nhỏ, nhẹ, chỉ ôm sát đầu dùi */}
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${dau[0]}px ${dau[1]}px, rgba(150,215,255,0.85) 0%, rgba(80,170,255,0.42) ${45 * ds}px, rgba(60,140,255,0.14) ${95 * ds}px, transparent ${150 * ds}px)`, mixBlendMode: 'screen'}} />
+      <AbsoluteFill style={{filter: 'brightness(1.02) saturate(1.1)'}}>
+      <NguoiPhang x={qx} y={qy} s={qs} vai={QUY_BIA} seed="biah1-quy" quay={-0.2} nhin={-0.5} nhinY={-0.6} bieu={[[0, 'soLang']]} tayT={b.goc} tayP={14} vienSang="rgba(150,205,255,0.5)" />
+      {svg(<>
+        <g transform={`translate(${tay[0]} ${tay[1]}) rotate(${dg}) scale(${ds})`}><DuiCuiTem /></g>
+        <circle cx={tay[0]} cy={tay[1]} r={20 * qs} fill={QUY_BIA.da} stroke="#1b1414" strokeWidth={5} />
+        <g opacity={0.88}><TiaDien x={dau[0]} y={dau[1]} r={82 * ds} seed="biah1" /></g>
+        <circle cx={dau[0]} cy={dau[1]} r={15 * ds} fill="#f2faff" />
+      </>)}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+// hm001, bìa thử "GEN Z TRỪ TÀ": Quý áo ba tia sét mặt tỉnh bơ chích dùi cui vào Khang đang đờ ra, sau lưng là bóng tối bốn mắt đội vương miện (chưa lộ miệng).
+type BoHm1b = {nen?: [number, number, number]; hac: [number, number, number]; quy: [number, number, number]; khang: [number, number, number]; goc: number; dui: [number, number]};
+const KHANG_BIA = {...DOAN['hm001-khang-dung-toc'], maHong: false}, QUY_THUN_BIA = {...DOAN['hm001-quy-ao-thun'], maHong: false};
+const BOH1B_YT: BoHm1b = {hac: [480, 760, 1.5], quy: [345, 800, 0.95], khang: [638, 800, 0.95], goc: 80, dui: [17, 1.12]};
+const BOH1B_DOC: BoHm1b = {hac: [540, 960, 1.9], quy: [345, 950, 1.15], khang: [735, 950, 1.15], goc: 80, dui: [17, 1.4]};
+// bản không có Hắc Mẫu: hai người to hơn, đứng trong hộp đêm. nen: [trái, trên, tỉ lệ] của bối cảnh
+const BOH1C_YT: BoHm1b = {nen: [-1360, -240, 1.15], hac: [0, 0, 0], quy: [345, 812, 1.15], khang: [630, 812, 1.12], goc: 100, dui: [10, 1.3]};
+const BOH1C_DOC: BoHm1b = {nen: [-1750, -330, 1.5], hac: [0, 0, 0], quy: [330, 960, 1.4], khang: [760, 960, 1.4], goc: 100, dui: [12, 1.6]};
+const BiaHm001c: React.FC<{doc?: boolean}> = ({doc}) => <BiaHm001b doc={doc} khongHac />;
+const BiaHm001b: React.FC<{doc?: boolean; khongHac?: boolean}> = ({doc, khongHac}) => {
+  const b = khongHac ? (doc ? BOH1C_DOC : BOH1C_YT) : doc ? BOH1B_DOC : BOH1B_YT, [hx, hy, hs] = b.hac, [qx, qy, qs] = b.quy, [kx, ky, ks] = b.khang, [dg, ds] = b.dui;
+  const tay = viTriTay({x: qx, y: qy, s: qs, vai: QUY_THUN_BIA}, 'P', b.goc), a = (dg * Math.PI) / 180;
+  const dau: [number, number] = [tay[0] + Math.sin(a) * 186 * ds, tay[1] - Math.cos(a) * 186 * ds];
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', background: 'radial-gradient(circle at 63% 35%, #43206a 0%, #170b2a 55%, #07060d 100%)'}}>
+      {b.nen
+        ? <><div style={{position: 'absolute', left: b.nen[0], top: b.nen[1], width: 1920, height: 1080, transformOrigin: '0 0', transform: `scale(${b.nen[2]})`}}><NenCode ma="hm001-hop-dem" gio="dem" /></div>
+          <AbsoluteFill style={{background: 'radial-gradient(circle at 63% 45%, rgba(20,8,40,0.15) 0%, rgba(8,4,20,0.7) 85%)'}} /></>
+        : <div style={{position: 'absolute', inset: 0, filter: 'contrast(1.7) brightness(0.85)'}}><Hac x={hx} y={hy} s={hs} vong={false} /></div>}
+      <AbsoluteFill style={{background: `radial-gradient(circle at ${dau[0]}px ${dau[1]}px, rgba(90,190,255,0.7) 0%, rgba(60,150,255,0.25) ${120 * ds}px, transparent ${260 * ds}px)`, mixBlendMode: 'screen'}} />
+      <NguoiPhang x={kx} y={ky} s={ks} vai={KHANG_BIA} seed="biah1b-khang" bieu={[[0, 'matTrang']]} tayT={16} tayP={16} vienSang="rgba(120,205,255,0.9)" />
+      <NguoiPhang x={qx} y={qy} s={qs} vai={QUY_THUN_BIA} seed="biah1b-quy" quay={0.1} bieu={[[0, 'liet']]} tayT={14} tayP={b.goc} vienSang="rgba(120,205,255,0.7)" />
+      <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+        <g transform={`translate(${tay[0]} ${tay[1]}) rotate(${dg}) scale(${ds})`}><DuiCuiTem /></g>
+        <circle cx={tay[0]} cy={tay[1]} r={20 * qs} fill={QUY_THUN_BIA.da} stroke="#1b1414" strokeWidth={5} />
+        <TiaDien x={dau[0]} y={dau[1]} r={95 * ds} seed="biah1" /><TiaDien x={dau[0]} y={dau[1]} r={55 * ds} seed="biah1b" />
+        <circle cx={dau[0]} cy={dau[1]} r={14 * ds} fill="#fff" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// bìa có đáy sáng: Thumbnail không phủ thêm lớp tối ở mép dưới
+export const BIA_DAY_SANG = new Set(['hm001']);
+export const BIA_CODE: Record<string, React.FC<{doc?: boolean}>> = {ld001: BiaLd001, ld002: BiaLd002, ld003: BiaLd003, ld008: BiaLd008, hm001: (p) => <BiaHm001 {...p} day="70,160,255" />, hm001b: BiaHm001b, hm001c: BiaHm001c};

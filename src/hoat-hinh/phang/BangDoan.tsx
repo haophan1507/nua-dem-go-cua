@@ -211,6 +211,7 @@ type MauAo = {vai: string; ao?: Partial<VaiPhang['ao']>; quan?: Partial<VaiPhang
 const MAU_AO: Record<KieuAo, MauAo> = {
   aoYem: {vai: 'dv-co-gai-tre'}, baBa: {vai: 'dv-thieu-nu'}, soMi: {vai: 'dv-co-gai-tre-2'}, vest: {vai: 'dv-quan-gia'}, aoDai: {vai: 'dv-thay-cung'},
   caSa: {vai: 'dv-su-thay'}, thun: {vai: 'dv-be-gai'}, dongPhuc: {vai: 'dv-cong-an'},
+  thunIn: {vai: 'dv-chang-trai-tre', ao: {mau: '#2b2f3f', phu: '#f4c531', caVat: '#f4c531', hinh: 'baSet', tayNgan: true}}, khoacMoAo: {vai: 'dv-chang-trai-tre', ao: {mau: '#262833', phu: '#2b2f3f', caVat: '#f4c531', hinh: 'baSet'}},
   aoNauSong: {vai: 'dv-dan-lang', ao: {mau: '#6b4a32'}},
   aoTuThan: {vai: 'dv-phu-nu-trung-nien', ao: {mau: '#6a4a3a', phu: '#d98f8f', caVat: '#c8a45a'}, quan: {mau: '#1d1c22'}},
   aoDaiNam: {vai: 'dv-ong-cu', ao: {mau: '#2b3a6a', phu: '#d9b43a'}, quan: {mau: '#ece6d6'}},

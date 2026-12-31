@@ -46,12 +46,12 @@ Tiêu đề:
 Sau giờ Tý, ai gọi tên con trong gương thì đừng đáp | Truyện linh dị
 ```
 
-Mô tả (thay `LINK` bằng địa chỉ bản đầy đủ):
+Mô tả:
 
 ```
 Bà lái đò đưa tôi một mảnh gương nhỏ. Tôi soi thử, và người nhìn lại tôi là em Ba, đứa sáng nay vừa mất mặt.
 
-🎧 Nghe trọn truyện MƯỢN MẶT: LINK
+🎧 Nghe trọn truyện MƯỢN MẶT: https://youtu.be/hfdHymYD5u8
 
 ⚠️ Truyện do kênh sáng tác. Nhân vật và sự việc đều hư cấu.
 
@@ -68,12 +68,12 @@ Tiêu đề:
 Đứa bé trong nôi mỉm cười bằng nụ cười của em gái tôi | Truyện linh dị
 ```
 
-Mô tả (thay `LINK` bằng địa chỉ bản đầy đủ):
+Mô tả:
 
 ```
 Cả làng khen đứa bé đẹp như tranh. Chỉ mình tôi nhận ra sống mũi, chiếc cằm, đôi môi ấy là của các em tôi.
 
-🎧 Nghe trọn truyện MƯỢN MẶT: LINK
+🎧 Nghe trọn truyện MƯỢN MẶT: https://youtu.be/hfdHymYD5u8
 
 ⚠️ Truyện do kênh sáng tác. Nhân vật và sự việc đều hư cấu.
 

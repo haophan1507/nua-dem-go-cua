@@ -100,14 +100,15 @@ const dai = ds.reduce((a, d) => a + d.comp.durationInFrames, 0) / fps;
 const ten = opt.canh ? `hoat-hinh-${ds[0].id}-${ds.at(-1).id}.mp4` : 'hoat-hinh.mp4';
 const out = path.join('out', ma, ten);
 // audio = tiếng gõ của màn hình miễn trừ, lời dẫn (mỗi đoạn đệm im lặng cho đủ độ dài hình), rồi giọng kể
+// giọng kể ngắn hơn hình thì cũng đệm im lặng: -shortest từng cắt mất 1,3 giây mờ dần cuối phim (hm001 2026-12-29)
 const doanDau = [...(coMienTru ? [[fileMienTru, mienTru]] : []), ...(loiDan ? [[fileLoiDan, daiLoiDan]] : [])];
 const chuan = 'aresample=48000,aformat=channel_layouts=stereo';
 const am = doanDau.length
   ? [...doanDau.flatMap(([f]) => ['-i', f]), '-filter_complex',
-    [...doanDau.map(([, d], i) => `[${i + 2}:a]${chuan},atrim=0:${d},apad=whole_dur=${d}[d${i}]`), `[1:a]${chuan}[k]`,
+    [...doanDau.map(([, d], i) => `[${i + 2}:a]${chuan},atrim=0:${d},apad=whole_dur=${d}[d${i}]`), `[1:a]${chuan},apad=whole_dur=${dai}[k]`,
       `${doanDau.map((_, i) => `[d${i}]`).join('')}[k]concat=n=${doanDau.length + 1}:v=0:a=1[a]`].join(';'),
     '-map', '0:v', '-map', '[a]']
-  : ['-map', '0:v', '-map', '1:a'];
+  : ['-map', '0:v', '-map', '1:a', '-af', `apad=whole_dur=${dai}`];
 const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', danhSach, '-ss', String(batDau / fps), '-t', String(dai), '-i', path.join('public', giong),
   ...am, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], {stdio: 'inherit'});
 if (r.status !== 0) process.exit(r.status ?? 1);

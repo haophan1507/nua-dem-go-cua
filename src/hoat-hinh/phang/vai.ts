@@ -18,7 +18,7 @@ export type KieuRau = 'ria' | 'riaMong' | 'de' | 'lunPhun'
 export type KieuPhuDau = 'kinhTron' | 'kinhVuong' | 'kinhRam' | 'khauTrang' | 'hoaTai' | 'kepToc' | 'bangDo'
   | 'hoaCai' | 'seo' | 'notRuoi' | 'bangGac' | 'mauTran' | 'taiNghe' | 'maiUot' | 'quangMat' | 'kinhVang';
 export type KieuAo = 'aoYem' | 'baBa' | 'soMi' | 'vest' | 'aoDai' | 'caSa' | 'thun' | 'dongPhuc'
-  | 'aoNauSong' | 'aoTuThan' | 'aoDaiNam' | 'aoKhoacGio' | 'aoLen' | 'aoPhao' | 'aoBlouse' | 'aoBenhNhan' | 'aoBoDoi' | 'aoHocSinh'
+  | 'thunIn' | 'khoacMoAo' | 'aoNauSong' | 'aoTuThan' | 'aoDaiNam' | 'aoKhoacGio' | 'aoLen' | 'aoPhao' | 'aoBlouse' | 'aoBenhNhan' | 'aoBoDoi' | 'aoHocSinh'
   | 'vayLien' | 'aoCuoiTrang' | 'aoDaiCuoiDo' | 'aoTang' | 'aoMua' | 'aoHoodie' | 'aoThunBaLo' | 'aoNgu' | 'daoBao' | 'aoDa' | 'tapDe' | 'yemDao';
 export type KieuPhuThan = 'tuiCheo' | 'balo' | 'dongHo' | 'vongTay' | 'khanQuang' | 'thatLung' | 'dayChuyen' | 'theDeo' | 'bangTang' | 'huyHieu'
   | 'ongTay' | 'chumChia' | 'chumChiaBoc' | 'vaKhuyu' | 'chiaDeoCo' | 'congTay' | 'chuTho' | 'butTui' | 'chuHieu' | 'vongPhai' | 'khoacMo'; // ống tay áo bọc vải, chùm chìa bên hông (trần, bọc vải), miếng vá khuỷu tay phải của nhân vật, chìa đồng đeo cổ
@@ -43,6 +43,7 @@ export type VaiPhang = {
     kieu: KieuAo; mau: string; phu?: string; // phu: yếm, sơ mi trong vest, viền, tràng hạt
     tayNgan?: boolean; tayCun?: boolean; tayRong?: boolean; // tayRong: áo thụng, cà sa tự rộng
     caVat?: string; tranhHat?: boolean;
+    hinh?: 'baSet' | 'setLon' | 'keNgang' | 'pinCan'; // hình in trên áo thun (kiểu thunIn, khoacMoAo)
     cuoi?: boolean; // áo dài cưới cũ: viền vàng, gấu rách, rêu bùn (Kiều Hạnh khi là ma)
   };
   quan: {mau: string; kieu?: 'dai' | 'sooc' | 'xanGau' | 'vayDai' | 'vayNgan' | 'loe'};

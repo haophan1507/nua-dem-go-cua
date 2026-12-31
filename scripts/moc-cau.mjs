@@ -27,7 +27,7 @@ let chuong = fs.readdirSync(dir).map((f) => f.match(/^ch(\d+)\.tts\.txt$/)).filt
 if (opt.chuong) { const [a, b = a] = opt.chuong.split('-').map(Number); chuong = chuong.filter((c) => c >= a && c <= b); }
 
 // Khoảng nghỉ sau câu, sau đoạn, sau chương (giây). Giọng thật khác, mốc chỉ dùng để dựng thử.
-const NGHI = {cau: 0.3, doan: 0.7, chuong: 1.6};
+const NGHI = {cau: 0.3, doan: 0.7, chuong: 0.7}; // chương nối liền như hết đoạn, không để khoảng trống (2026-12-29)
 const cau = [];
 for (const ch of chuong) {
   const doan = fs.readFileSync(path.join(dir, `ch${String(ch).padStart(2, '0')}.tts.txt`), 'utf8').split(/\n\s*\n/).map((d) => d.replace(/\s+/g, ' ').trim()).filter(Boolean);

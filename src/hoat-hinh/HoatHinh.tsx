@@ -6,6 +6,7 @@ import {Audio} from '@remotion/media';
 import {TAP} from '../tap';
 import {FPS} from '../types';
 import {CanhCtx, chiaCanh, type Cau} from './cau';
+import {KhauCtx, type NhipMieng} from './phang/mieng-noi';
 
 export type HoatHinhProps = {
   ma: string;
@@ -13,6 +14,7 @@ export type HoatHinhProps = {
   giong: string; // audio nghe thử trong Studio (giọng tạm hoặc giọng thật), trong public/
   amThanh: boolean; // false khi render từng cảnh (audio ghép sau)
   cau: Cau[]; // calculateMetadata điền
+  khau?: NhipMieng[]; // calculateMetadata điền từ khau.json; tập không có file thì miệng đóng mở đều như cũ
 };
 
 const chon = (p: HoatHinhProps, fps: number) => {
@@ -30,9 +32,14 @@ export const tinhHoatHinh: CalculateMetadataFunction<HoatHinhProps> = async ({pr
     if (!r.ok) throw new Error(`Thiếu public/${props.ma}/cau.json: chạy node scripts/moc-cau.mjs ${props.ma}`);
     cau = await r.json();
   }
+  let khau = props.khau ?? [];
+  if (!khau.length) {
+    const r = await fetch(staticFile(`${props.ma}/khau.json`));
+    if (r.ok) khau = await r.json();
+  }
   const ds = chon({...props, cau}, FPS);
   const dai = ds.reduce((a, k) => a + k.den - k.tu, 0);
-  return {props: {...props, cau}, durationInFrames: Math.max(1, dai)};
+  return {props: {...props, cau, khau}, durationInFrames: Math.max(1, dai)};
 };
 
 export const HoatHinh: React.FC<HoatHinhProps> = (p) => {
@@ -46,7 +53,7 @@ export const HoatHinh: React.FC<HoatHinhProps> = (p) => {
         return (
           <Sequence key={k.id} from={from} durationInFrames={k.den - k.tu} name={`Cảnh ${k.id}: ${k.def.ten}`}>
             <CanhCtx.Provider value={{cau: p.cau, i0: k.i0, tu: k.tu, dur: k.den - k.tu, fps: FPS}}>
-              <C />
+              <KhauCtx.Provider value={p.khau?.length ? {ds: p.khau, goc: k.tu} : null}><C /></KhauCtx.Provider>
             </CanhCtx.Provider>
             {p.amThanh ? <Audio src={staticFile(p.giong)} trimBefore={k.tu} trimAfter={k.den} /> : null}
           </Sequence>

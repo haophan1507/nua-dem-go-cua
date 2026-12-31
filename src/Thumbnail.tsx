@@ -13,7 +13,7 @@ import {brand} from './brand';
 import {AvatarKenh} from './AvatarKenh';
 import type {EpisodeProps} from './types';
 import genres from '../stories/genres.json';
-import {BIA_CODE} from './tap/bia-code';
+import {BIA_CODE, BIA_DAY_SANG} from './tap/bia-code';
 import {AnhNen, VatBia, boMau, type BoMau} from './bia-mau';
 
 // Font chữ bìa: Freeman (không chân, khổ hẹp, nét đậm sẵn, đủ dấu tiếng Việt). Chỉ có một nét 400: không đặt fontWeight cao hơn,
@@ -187,7 +187,7 @@ const FadeCode = ({code, box, fade, doc}: {code: string; box: Box; fade: 'left' 
   return (
     <div style={{position: 'absolute', ...box, overflow: 'hidden', WebkitMaskImage: mask, maskImage: mask}}>
       <C doc={doc} />
-      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 70%, rgba(7,7,11,0.55) 100%)'}} />
+      {BIA_DAY_SANG.has(code) ? null : <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 70%, rgba(7,7,11,0.55) 100%)'}} />}
     </div>
   );
 };
@@ -222,7 +222,7 @@ const COT = {cx: 330, rong: 620, tren: 130, day: 684, maxFont: 170, kenh: 68, ke
 const NHAN_H = 70, NHAN_HO = 28; // cao thẻ nhãn, khe giữa thẻ và tên truyện
 
 export const Thumbnail = (p: EpisodeProps) => {
-  const mau = boMau(p.theLoai, p.thumbMau);
+  const mau = boMau(p.theLoai, p.thumbMau, p.thumbDuoi);
   const nhan = p.thumbTag || (genres as Record<string, {thumbTag: string}>)[p.theLoai ?? 'ld'].thumbTag;
   // thẻ nhãn và tên truyện là một khối, canh giữa phần cột dưới tên kênh
   const tren = caoNhan(NHAN_H, p.series) + NHAN_HO;
@@ -263,7 +263,7 @@ export const Thumbnail = (p: EpisodeProps) => {
 // Bìa phần TikTok. Lưới hồ sơ TikTok cắt bìa còn khoảng 3:4 giữa khung (y ~240–1680), nên chữ và ảnh nằm trong dải đó.
 export const TikTokCover = (p: EpisodeProps) => {
   const W = 1080;
-  const mau = boMau(p.theLoai, p.thumbMau);
+  const mau = boMau(p.theLoai, p.thumbMau, p.thumbDuoi);
   const photo = {left: 0, top: 960, width: 1080, height: 960};
   const s = seriesLabel(p);
   return (
@@ -293,10 +293,10 @@ export const TikTokCover = (p: EpisodeProps) => {
 // Khung TikTok cho tập hoạt hình (khung ngang 1080×608 nằm giữa, y 656–1264): nền tối hai ánh theo thể loại, vật trung tâm, logo + tên kênh và tên truyện ở
 // dải trên, nhãn phần ở dải dưới. Render thành một ảnh nền, ffmpeg đặt hoạt hình lên giữa (scripts/tiktok-hoat-hinh.mjs).
 // nhan: chữ thay cho nhãn "Phần n/N" (Short dùng, scripts/cat-short.mjs)
-export const TikTokKhung = ({text, part, total, nhan, theLoai, thumbMau, thumbVat}:
-  {text: string; part: number; total: number; nhan?: string; theLoai?: string; thumbMau?: string; thumbVat?: string}) => {
+export const TikTokKhung = ({text, part, total, nhan, theLoai, thumbMau, thumbDuoi, thumbVat}:
+  {text: string; part: number; total: number; nhan?: string; theLoai?: string; thumbMau?: string; thumbDuoi?: string; thumbVat?: string}) => {
   const W = 1080;
-  const mau = boMau(theLoai, thumbMau);
+  const mau = boMau(theLoai, thumbMau, thumbDuoi);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{background: INK}} />

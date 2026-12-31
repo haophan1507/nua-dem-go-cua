@@ -39,11 +39,17 @@ const PAUSE = 0.5;
 // Cảnh đầu và cuối chương mờ từ màn đen, về màn đen. Bỏ đoạn mờ ở hai đầu phần (giây) và giữ đứng khung sáng thay vào,
 // để lời "Tiếp tục với phần n", "Mời bạn sang phần n" không đọc trên ô đen. Tiếng không đổi. Đo trên ld003 ngày 2026-12-19: mờ vào tối đa 0,7 giây, mờ ra tối đa 0,9 giây.
 const MO_VAO = 0.7, MO_RA = 0.9;
+// Nhạc nền (edit-yeu-cau.md): episode.json "nhacTiktok" là đường dẫn trong public/. Bỏ NHAC_BO giây đầu file và đoạn tắt dần cuối file,
+// hai bản nối chồng NHAC_CHONG giây cho đủ phần dài. Mức dB tính trên file gốc: đầu phần to hơn, rồi hạ dần.
+const NHAC_BO = 60, NHAC_HET = 715, NHAC_CHONG = 8;
+const DAU_DB = 3, NEN_DB = -1, DAU_GIAY = 12, HA_GIAY = 6;
+const nhac = ep.nhacTiktok ? path.join(ROOT, 'public', ep.nhacTiktok) : null;
+if (nhac && !fs.existsSync(nhac)) { console.error('Thiếu file nhạc:', nhac); process.exit(1); }
 for (const n of want) {
   const video = src[n - 1];
   const bd = path.join(tmp, `khung-${n}.png`);
   // gọi thẳng CLI bằng node: trên Windows npx là file .cmd, spawnSync không chạy được nếu không qua shell
-  sh(process.execPath, [path.join(ROOT, 'node_modules', '@remotion', 'cli', 'remotion-cli.js'), 'still','TikTokKhung', bd, `--props=${JSON.stringify({text: tenTruyen, part: n, total: N, theLoai: code.slice(0, 2).toLowerCase(), thumbMau: ep.thumbMau, thumbVat: ep.thumbVat})}`]);
+  sh(process.execPath, [path.join(ROOT, 'node_modules', '@remotion', 'cli', 'remotion-cli.js'), 'still','TikTokKhung', bd, `--props=${JSON.stringify({text: tenTruyen, part: n, total: N, theLoai: code.slice(0, 2).toLowerCase(), thumbMau: ep.thumbMau, thumbDuoi: ep.thumbDuoi, thumbVat: ep.thumbVat})}`]);
   const inF = n >= 2 ? path.join(ROOT, 'public', code, 'bridge', `part-in-${String(n).padStart(2, '0')}.mp3`) : null;
   const outF = limit || (khongLoiKet && n === N) ? null : path.join(ROOT, 'public', code, 'bridge', n < N ? `part-out-${String(n + 1).padStart(2, '0')}.mp3` : 'part-end.mp3');
   const lead = inF ? dur(inF) + PAUSE : 0;
@@ -63,9 +69,31 @@ for (const n of want) {
   if (inF) { fa.push(`[${inIdx}:a]aresample=48000,aformat=channel_layouts=stereo,apad=pad_dur=${PAUSE}[ai]`); seg.push('[ai]'); }
   fa.push('[1:a]aresample=48000,aformat=channel_layouts=stereo[am]'); seg.push('[am]');
   if (outF) { fa.push(`[${outIdx}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(PAUSE * 1000)}:all=1[ao]`); seg.push('[ao]'); }
-  fa.push(`${seg.join('')}concat=n=${seg.length}:v=0:a=1[a]`);
+  fa.push(`${seg.join('')}concat=n=${seg.length}:v=0:a=1[${nhac ? 'k' : 'a'}]`);
+  if (nhac) {
+    args.push('-i', nhac, '-i', nhac); // hai input nhạc đứng ngay sau các input trên, bắt đầu từ số ai
+    const cat = `atrim=${NHAC_BO}:${NHAC_HET},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo`;
+    const to = 10 ** (DAU_DB / 20), nho = 10 ** (NEN_DB / 20);
+    fa.push(`[${ai}:a]${cat}[n1]`, `[${ai + 1}:a]${cat}[n2]`,
+      `[n1][n2]acrossfade=d=${NHAC_CHONG},atrim=0:${total.toFixed(3)},highpass=f=60,` +
+      `volume=eval=frame:volume='clip(${to.toFixed(4)}-(t-${DAU_GIAY})*${((to - nho) / HA_GIAY).toFixed(5)},${nho.toFixed(4)},${to.toFixed(4)})',` +
+      `afade=t=in:d=0.5,afade=t=out:st=${(total - 2).toFixed(3)}:d=2[n]`,
+      '[k][n]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.84:level=false,aresample=48000[a]');
+  }
+  // Phần kết bằng đoạn tắt đèn hay mờ dài hơn MO_RA: episode.json "tiktokGiuKhung": {"2": 4} giữ khung cách cuối nguồn chừng ấy giây
+  // trong lúc đọc lời kết. Đoạn đang kể vẫn giữ nguyên hình.
+  const giu = !outF ? 0 : Number(ep.tiktokGiuKhung?.[n] || 0);
+  let fvGiu = '';
+  if (giu) {
+    const anh = path.join(tmp, `giu-${n}.png`);
+    sh('ffmpeg', ['-y', '-v', 'error', '-ss', String(main - giu), '-i', video, '-frames:v', '1', anh]);
+    const k = args.filter((a) => a === '-i').length;
+    args.push('-i', anh);
+    fvGiu = `;[${k}:v]scale=${BOX_W}:${BOX_H},setsar=1[g];[v1][g]overlay=0:${BOX_Y}:enable='gte(t,${(lead + main).toFixed(3)})'`;
+  }
   const fv = `[1:v]trim=start=${MO_VAO}:end=${(main - cuoi).toFixed(3)},setpts=PTS-STARTPTS,scale=${BOX_W}:${BOX_H},setsar=1,tpad=start_mode=clone:start_duration=${lead + MO_VAO}:stop_mode=clone:stop_duration=${tail + cuoi}[v0];` +
-    `[0:v]scale=1080:1920,format=yuv420p,loop=loop=-1:size=1:start=0,setpts=N/30/TB[bg];[bg][v0]overlay=0:${BOX_Y}:shortest=0,format=yuv420p[v]`;
+    `[0:v]scale=1080:1920,format=yuv420p,loop=loop=-1:size=1:start=0,setpts=N/30/TB[bg];[bg][v0]overlay=0:${BOX_Y}:shortest=0` +
+    (giu ? `[v1]${fvGiu},format=yuv420p[v]` : ',format=yuv420p[v]');
   const enc = sw ? ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-profile:v', 'high', '-level:v', '4.2']
     : process.platform === 'darwin' ? ['-c:v', 'h264_videotoolbox', '-b:v', '6M', '-profile:v', 'high', '-allow_sw', '1']
       // Windows, Linux: bộ nén phần cứng của card NVIDIA

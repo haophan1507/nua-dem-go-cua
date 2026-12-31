@@ -1,7 +1,7 @@
 # Soát trước giọng: hm001
 
 - Ngày soát: 2026-12-29
-- Vân tay kịch bản: 73dca579d1db51b5
+- Vân tay kịch bản: de85c6029ca66762
 - Lớp đọc: cả tập
 
 ## Phát hiện

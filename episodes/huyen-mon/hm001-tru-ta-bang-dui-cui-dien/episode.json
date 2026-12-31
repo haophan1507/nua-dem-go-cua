@@ -1,5 +1,5 @@
 {
-  "title": "Trừ tà bằng dùi cui điện",
+  "title": "Gen Z trừ tà",
   "kieu": "hoat-hinh",
   "voice": {
     "provider": "minimax",
@@ -11,34 +11,44 @@
   },
   "chapters": [
     {
-      "title": "Trừ tà kiểu công nghệ"
+      "title": "Trừ tà kiểu công nghệ",
+      "startSec": 0
     },
     {
-      "title": "Cô bạn trên trần"
+      "title": "Cô bạn trên trần",
+      "startSec": 401.65
     },
     {
-      "title": "Xếp hàng cầm căn cước"
+      "title": "Xếp hàng cầm căn cước",
+      "startSec": 791.75
     },
     {
-      "title": "Vệ sĩ canh nhầm người"
+      "title": "Vệ sĩ canh nhầm người",
+      "startSec": 1099.83
     },
     {
-      "title": "Đội nhảy quảng trường"
+      "title": "Đội nhảy quảng trường",
+      "startSec": 1348.62
     },
     {
-      "title": "Hòm công đức rỗng"
+      "title": "Hòm công đức rỗng",
+      "startSec": 1643.31
     },
     {
-      "title": "Giá của một chữ ký"
+      "title": "Giá của một chữ ký",
+      "startSec": 1948.26
     },
     {
-      "title": "Mười tiếng đếm"
+      "title": "Mười tiếng đếm",
+      "startSec": 2167.74
     },
     {
-      "title": "Loa kéo phá trận"
+      "title": "Loa kéo phá trận",
+      "startSec": 2371.2
     },
     {
-      "title": "Ngủ một đêm"
+      "title": "Ngủ một đêm",
+      "startSec": 2696.2
     }
   ],
   "parts": [
@@ -65,7 +75,10 @@
     }
   ],
   "series": null,
-  "thumbText": "TRỪ TÀ BẰNG *DÙI CUI ĐIỆN*",
-  "thumbCode": "",
+  "thumbText": "GEN Z | *TRỪ TÀ*",
+  "thumbCode": "hm001",
+  "thumbMau": "#4FC3FF",
+  "thumbDuoi": "#1F7BFF",
+  "thumbVat": "duiCuiTem",
   "introSec": 0
 }

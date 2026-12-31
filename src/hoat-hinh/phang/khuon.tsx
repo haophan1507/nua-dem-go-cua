@@ -122,6 +122,24 @@ const Chuyen: React.FC<{c?: NhipChung['chuyen']}> = ({c}) => {
 };
 
 // ---------------------------------------------------------------- khung: nền, đồ lớn, người, hiệu ứng
+// Cử động nhẹ tự thêm ở tập máy tĩnh (2026-12-29): người đang nói mà không khai tay thì vung một tay theo lời, người đang nghe thì gật nhẹ.
+// Nhịp đã khai tay, cúi, liếc, đi cho người ấy thì giữ nguyên.
+const LANG_YEN: (string | undefined)[] = ['nham', 'dai', 'kinhHai'];
+const dienNhe = (dan: DanCanh, nhip: NhipChung, k: string, ct: ChiTiet, giay: number): ChiTiet => {
+  const st = dan.nguoi[k], bieu = typeof ct.bieu === 'string' ? ct.bieu : ct.bieu?.[0]?.[1] ?? st.bieu;
+  if (!dan.mayTinh || giay < 1.4 || st.lung || st.phu || (st.tu && st.tu !== 'dung' && st.tu !== 'ghe') || LANG_YEN.includes(bieu)) return ct;
+  if (ct.tayT !== undefined || ct.tayP !== undefined || ct.toi || ct.tayMat || ct.anTay || ct.cui !== undefined || ct.di || ct.run || ct.cam) return ct;
+  if (ct.noi?.length) {
+    const tay = !st.cam?.P ? 'tayP' : !st.cam?.T ? 'tayT' : null;
+    if (!tay) return ct;
+    const m: [Tg, number][] = [[0, 8]]; let i = 0;
+    for (let t = 0.25; t < giay - 0.5; t += 0.55) m.push([t, i++ % 2 ? 26 : i % 4 === 1 ? 62 : 48]);
+    return {...ct, [tay]: [...m, [giay - 0.2, 10]]};
+  }
+  const coNoi = Object.entries(nhip.nguoi ?? {}).some(([j, c]) => j !== k && c.noi?.length);
+  return coNoi && giay > 1.8 ? {...ct, cui: [[0, 0], [giay * 0.45, 0], [giay * 0.45 + 0.18, 0.2], [giay * 0.45 + 0.4, 0]]} : ct;
+};
+
 type KhungProps = {
   dan: DanCanh; nhip: NhipChung; mo: [boolean, boolean]; may: MocMay[];
   locThem?: string; an?: string[]; doiMat?: boolean; cull?: boolean; giua?: React.ReactNode; nen?: string; gio?: DanCanh['gio'];
@@ -186,7 +204,7 @@ export const Khung: React.FC<KhungProps> = ({dan, nhip, mo, may: mayGoc, locThem
   };
 
   const ve = (k: string) => {
-    const st = dan.nguoi[k], ct: ChiTiet = nhip.nguoi?.[k] ?? {};
+    const st = dan.nguoi[k], ct: ChiTiet = dienNhe(dan, nhip, k, nhip.nguoi?.[k] ?? {}, dur / 30);
     const y = yK(k), s = st.s ?? dan.s ?? MAC_DINH_S, lat = !!st.lat;
     const f0 = ct.di?.tu === undefined ? 0 : at(ct.di.tu), f1 = Math.max(f0 + 1, ct.di?.den === undefined ? dur : at(ct.di.den));
     const x: number | Moc = ct.di ? [[0, st.x], [f0, st.x], [f1, ct.di.x]] : st.x;

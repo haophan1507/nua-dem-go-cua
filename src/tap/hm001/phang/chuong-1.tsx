@@ -1,4 +1,5 @@
 // Chương 1 hm001, cảnh 1–12. Máy quay đứng yên suốt mỗi nhịp (mayTinh), đổi cỡ hình bằng cắt cứng: toàn 1,0, trung 1,35, cận 1,9.
+// Cú máy (cuMay) chỉ ở hộp đêm, va đập, điện giật, rượt chạy và ba chỗ cần lộ dần; còn lại máy tĩnh.
 // Quy ước cho xem-nhip: mỗi nhịp viết `neo: '...', [lech: n,] ten: '...'`, mỗi cảnh mở bằng dòng `// @@canh N`.
 // Giấu tới cuối chương: sáu cánh tay chỉ hiện ở cảnh 12.
 import React from 'react';
@@ -16,35 +17,35 @@ import {
   Nay, NotNhac, OKyTen, PhongBiTo, SoTang, Svg, TatTieng, TiaNang, Tim, ToaNha, TocBay, ToiDang, chuTo, dem, demChich, lop, phuToi, thoai, type PropsNguoi,
 } from './do-ch01';
 
-const QUY = 'hm001-quy', KHANG = 'hm001-khang', KHOAC = 'hm001-khang-ao-khoac', DUNG = 'hm001-khang-dung-toc', TIEU = 'hm001-ong-tieu';
-const TOAN: [number, number] = [1, 1], TRUNG: [number, number] = [1.35, 1.35], CAN: [number, number] = [1.9, 1.9];
-const node = (n: React.ReactNode) => ({loai: 'node' as const, node: n});
-const o = (d: DanCanh, n: Nhip): Nhip => { const C = n.C; return {...n, anhSang: n.anhSang ?? d.anhSang ?? null, nguoi: undefined, them: undefined, rung: undefined, C: (p) => <C {...p} dan={{...d, mayTinh: true}} nhip={n} />}; };
-const dui = <DuiCuiTem />;
-const chup = <g transform="rotate(84)"><DuiCuiTem /></g>; // dùi chĩa ngang sang phải
-const chupT = <g transform="rotate(-84)"><DuiCuiTem /></g>; // chĩa sang trái
+export const QUY = 'hm001-quy', KHANG = 'hm001-khang', KHOAC = 'hm001-khang-ao-khoac', DUNG = 'hm001-khang-dung-toc', TIEU = 'hm001-ong-tieu';
+export const TOAN: [number, number] = [1, 1], TRUNG: [number, number] = [1.35, 1.35], CAN: [number, number] = [1.9, 1.9];
+export const node = (n: React.ReactNode) => ({loai: 'node' as const, node: n});
+export const o = (d: DanCanh, n: Nhip): Nhip => { const C = n.C; return {...n, anhSang: n.anhSang ?? d.anhSang ?? null, nguoi: undefined, them: undefined, rung: undefined, C: (p) => <C {...p} dan={{...d, mayTinh: true}} nhip={n} />}; };
+export const dui = <DuiCuiTem />;
+export const chup = <g transform="rotate(84)"><DuiCuiTem /></g>; // dùi chĩa ngang sang phải
+export const chupT = <g transform="rotate(-84)"><DuiCuiTem /></g>; // chĩa sang trái
 // người nhún theo nhạc
-const Nhay: React.FC<PropsNguoi & {pha?: number}> = ({pha = 0, ...p}) => {
+export const Nhay: React.FC<PropsNguoi & {pha?: number}> = ({pha = 0, ...p}) => {
   const f = useCurrentFrame() + pha * 9, k = Math.sin(f / 5);
   return <div style={{position: 'absolute', inset: 0, translate: `${Math.sin(f / 10) * 16}px ${-Math.abs(k) * 16}px`}}><NguoiPhang bieu={[[0, 'vui']]} {...p} quay={Math.sin(f / 10) * 0.6} tayT={50 + 60 * Math.sin(f / 5)} tayP={50 - 60 * Math.sin(f / 5)} /></div>;
 };
 
 // ---------------------------------------------------------------- dàn cảnh dùng lại
-const SAN_NHAY = <><Nhay x={330} y={960} s={0.9} vai="hm001-khach-1" seed="k1" /><Nhay x={1180} y={940} s={0.88} vai="hm001-khach-2" seed="k2" pha={2} /><Nhay x={1460} y={985} s={0.95} vai="hm001-khach-3" seed="k3" pha={4} /></>;
-const hopDem = (nguoi: DanCanh['nguoi'], vat?: DanCanh['vat']): DanCanh => ({nen: 'hm001-hop-dem', gio: 'ngay', y: 1010, s: 1.05, sau: SAN_NHAY, nguoi, vat});
+export const SAN_NHAY = <><Nhay x={330} y={960} s={0.9} vai="hm001-khach-1" seed="k1" /><Nhay x={1180} y={940} s={0.88} vai="hm001-khach-2" seed="k2" pha={2} /><Nhay x={1460} y={985} s={0.95} vai="hm001-khach-3" seed="k3" pha={4} /></>;
+export const hopDem = (nguoi: DanCanh['nguoi'], vat?: DanCanh['vat']): DanCanh => ({nen: 'hm001-hop-dem', gio: 'ngay', y: 1010, s: 1.05, sau: SAN_NHAY, nguoi, vat});
 
 
 // hộp đêm lúc vắng khách nhảy, cho nhịp cần chỗ trống
-const vang = (nguoi: DanCanh['nguoi'], vat?: DanCanh['vat']): DanCanh => ({...hopDem(nguoi, vat), sau: undefined});
-const GHE = 806;
-const quyGhe: Nguoi = {vai: QUY, x: 760, y: GHE, tu: 'ghe', s: 1.05, h: 0, bieu: 'met'};
-const denTuong = (bat: [boolean, boolean, boolean]): Record<string, VatLon> => Object.fromEntries(([[480, 260], [960, 170], [1450, 90]] as const).map(([x, y], i) => [`den${i}`, {C: bat[i] ? DenSang : DenTat, x, y, tuong: true}]));
-const cauThang = (nguoi: DanCanh['nguoi'], bat: [boolean, boolean, boolean] = [true, true, true], mo: [number, number][] = [[0, 0]], nhac = true): DanCanh => ({
+export const vang = (nguoi: DanCanh['nguoi'], vat?: DanCanh['vat']): DanCanh => ({...hopDem(nguoi, vat), sau: undefined});
+export const GHE = 806;
+export const quyGhe: Nguoi = {vai: QUY, x: 760, y: GHE, tu: 'ghe', s: 1.05, h: 0, bieu: 'met'};
+export const denTuong = (bat: [boolean, boolean, boolean]): Record<string, VatLon> => Object.fromEntries(([[480, 260], [960, 170], [1450, 90]] as const).map(([x, y], i) => [`den${i}`, {C: bat[i] ? DenSang : DenTat, x, y, tuong: true}]));
+export const cauThang = (nguoi: DanCanh['nguoi'], bat: [boolean, boolean, boolean] = [true, true, true], mo: [number, number][] = [[0, 0]], nhac = true): DanCanh => ({
   nen: 'hm001-cau-thang', gio: 'ngay', y: 1004, s: 1, sau: <CuaThoat mo={mo} nhac={nhac} />, nguoi, vat: denTuong(bat)});
-const chieuNghi = (tang: number, nguoi: DanCanh['nguoi'] = {}): DanCanh => ({nen: 'hm001-chieu-nghi', gio: 'ngay', y: 1010, s: 1.05, nguoi, vat: {tang: {C: () => <SoTang n={tang} />, x: 430, y: 330, tuong: true}}});
-const sanThuong = (nguoi: DanCanh['nguoi'], vat?: DanCanh['vat']): DanCanh => ({nen: 'hm001-san-thuong', gio: 'dem', y: 1010, s: 1.08, anhSang: {...SANG.trang, khuat: 0.25}, nguoi, vat});
+export const chieuNghi = (tang: number, nguoi: DanCanh['nguoi'] = {}): DanCanh => ({nen: 'hm001-chieu-nghi', gio: 'ngay', y: 1010, s: 1.05, nguoi, vat: {tang: {C: () => <SoTang n={tang} />, x: 430, y: 330, tuong: true}}});
+export const sanThuong = (nguoi: DanCanh['nguoi'], vat?: DanCanh['vat']): DanCanh => ({nen: 'hm001-san-thuong', gio: 'dem', y: 1010, s: 1.08, anhSang: {...SANG.trang, khuat: 0.25}, nguoi, vat});
 const B = (i: number) => bac(i);
-const TOI_DAN = phuToi([[0, 0.3]]);
+export const TOI_DAN = phuToi([[0, 0.3]]);
 
 // ======================================================================== cảnh 1
 const LUAT: Them = lop(({at}) => {
@@ -54,7 +55,7 @@ const LUAT: Them = lop(({at}) => {
 const DAO_SI = (x: number, h: number): Nguoi => ({vai: 'dv-thay-cung', x, h});
 // @@canh 1
 const NHIP1: Nhip[] = [
-  o(hopDem({quy: quyGhe}), dungNoi({neo: 'Ba năm nay có', ten: 'Quý ngồi giữa hộp đêm, mắt díp lại', tam: [860, 640], phong: TRUNG,
+  o(hopDem({quy: quyGhe}), dungNoi({neo: 'Ba năm nay có', ten: 'Quý ngồi giữa hộp đêm, mắt díp lại', cuMay: {di: [[0, 1, 960, 540], [0.2, 1, 960, 540], [2.5, 1.4, 800, 590]], nhac: 0.012}, tam: [860, 640], phong: TOAN,
     nguoi: {quy: {liec: [[0, -1], [1.2, -1], [1.5, 1], [2.4, 1], [2.7, 0]], bieu: [[0, 'met'], [1.4, 'lo']]}}, them: [lop(() => <NotNhac x={1330} y={420} />)]})),
   o(hopDem({}), canVat({neo: 'Ba năm nay có', lech: 3.05, ten: 'câu luật, đồng hồ đếm từ một tới mười', phong: TOAN, vat: [node(<AbsoluteFill style={{background: '#1c1430'}} />)],
     them: [LUAT, dem(Array.from({length: 10}, (_, i) => [0.2 + i * 0.42, String(i + 1)] as [Tg, string]), 1e9, 960, 290)]})),
@@ -68,14 +69,14 @@ const NHIP1: Nhip[] = [
   o({nen: 'phong-tro', gio: 'ngay', y: 1010, s: 1.2, sau: <TiaNang a="#b7c9e6" b="#cfdcf2" />, nguoi: {a: {vai: 'dv-dao-si', x: 960, h: 0.3, cam: {P: 'kiemGoDao'}}}},
     dungNoi({neo: 'Người ta trừ tà bằng', ten: 'người ta: kiếm gỗ đào', tam: ['a'], phong: TRUNG, nguoi: {a: {tayP: [[0, 40], [0.4, 120], [0.8, 70], [1.2, 130]], tayT: 60, bieu: 'dutKhoat'}}})),
   o({nen: 'phong-tro', gio: 'ngay', y: 1010, s: 1.2, sau: <TiaNang />, nguoi: {quy: {vai: QUY, x: 760, h: 0.6, cam: {P: chup}}, khang: {vai: KHANG, x: 1210, h: 0}}},
-    dungNoi({neo: 'Người ta trừ tà bằng', lech: 1.45, ten: 'còn tôi: dùi cui điện, cậu ấm đờ ra là chích', tam: [980, 640], phong: TRUNG,
+    dungNoi({neo: 'Người ta trừ tà bằng', lech: 1.45, ten: 'còn tôi: dùi cui điện, cậu ấm đờ ra là chích', cuMay: {di: [[1.98, 1, 960, 540], [2.12, 1.22, 1090, 560]], lac: [[2.0, 2.75, 16, true]]}, tam: [980, 640], phong: TRUNG,
       nguoi: {quy: {tayP: [[0, 20], [0.4, 70]], bieu: 'dutKhoat', nhin: 1}, khang: {nhin: 0, bieu: [[0, 'thuong'], [0.7, 'dai'], [2.0, 'kinhHai']], tayT: [[0, 8], [1.95, 8], [2.05, 100]], tayP: [[0, 8], [1.95, 8], [2.05, 100]], run: [[2.0, 2.7]]}},
       them: [lop(({at}) => <Chich x={1085} y={760} tu={at(2.0)} den={at(2.65)} />)]})),
 ];
 export const Canh1: React.FC = () => <CanhNhip dan={hopDem({})} nhip={NHIP1} mo={[true, false]} />;
 
 // ======================================================================== cảnh 2: khung bữa trưa (dùng lại đúng góc ở chương 4)
-const BUA_TRUA: DanCanh = {
+export const BUA_TRUA: DanCanh = {
   nen: 'biet-thu', gio: 'ngay', y: 1000, s: 1.2, nguoi: {tieu: {vai: TIEU, x: 640, h: 1}, quy: {vai: QUY, x: 1270, h: -1, cam: {P: <g><path d="M -6 -70 L 2 20 M 8 -68 L 6 20" stroke="#1b1414" strokeWidth={6} /></g>}}},
   vat: {ban: {C: BanAn, x: 960, y: 1080, truoc: true}, d1: {C: () => <><DiaCom x={-260} /><DiaCom x={-40} k="ca" /><DiaCom x={140} k="rau" /><DiaCom x={330} /></>, x: 960, y: 1080, truoc: true},
     may: {C: () => <g><path d="M -62 -120 H 62 L 74 0 H -74 Z" fill="#33363f" stroke="#1b1414" strokeWidth={5} /><circle cx={0} cy={-58} r={9} fill="#8a8f9a" /></g>, x: 800, y: 876, truoc: true}},
@@ -96,11 +97,11 @@ const DOI = (vai: string, ao: boolean, i = 2): DanCanh => { const [x, y] = B(i);
 const HON: Tg[] = [['Khang chu môi', 1.2], 'Chụt', 'Chụt#2', 'Chụt#3'];
 // @@canh 3
 const NHIP3: Nhip[] = [
-  o(hopDem({quy: {...quyGhe, x: 690}, khang: {vai: KHOAC, x: 960, y: GHE, tu: 'ghe', s: 1.05, h: 0, bieu: 'met'}}), dungNoi({neo: 'Phát đầu tiên là vào', ten: 'hộp đêm: hai người trên ghế xô pha', tam: [860, 600], phong: TOAN,
-    nguoi: {quy: {nhin: 0, liec: [[0, 1], [1.4, 1], [1.7, -1]]}, khang: {nhin: 0, cui: [[0, 0], [1, 0.3], [1.5, 0], [2.4, 0.4]]}}, them: [chuTo('ĐÊM MƯỜI HAI ÂM LỊCH', 0.3, 2.6, 960, 118, 72)]})),
+  o(hopDem({quy: {...quyGhe, x: 690}, khang: {vai: KHOAC, x: 960, y: GHE, tu: 'ghe', s: 1.05, h: 0, bieu: 'met'}}), dungNoi({neo: 'Phát đầu tiên là vào', ten: 'hộp đêm: hai người trên ghế xô pha', cuMay: {di: [[0, 1.45, 1330, 560], [0.35, 1.45, 1330, 560], [2.1, 1.35, 830, 600]], nhac: 0.012}, tam: [860, 600], phong: TOAN,
+    nguoi: {quy: {nhin: 0, liec: [[0, 1], [1.4, 1], [1.7, -1]]}, khang: {nhin: 0, cui: [[0, 0], [1, 0.3], [1.5, 0], [2.4, 0.4]]}}, them: [chuTo('ĐÊM MƯỜI HAI ÂM LỊCH', 0.3, 2.6, 960, 1000, 80)]})),
   o(hopDem({quy: {...quyGhe, x: 690}, khang: {vai: KHOAC, x: 960, y: 1000, h: 1, bieu: 'dai'}}), dungNoi({neo: 'Tôi mới rời mắt khỏi', ten: 'Quý ngoảnh đi, Khang lững thững bỏ đi', tam: [860, 600], phong: TOAN,
     nguoi: {khang: {di: {x: 2100, tu: 0.1, den: 2.5, ra: true}}, quy: {nhin: -1, bieu: 'thuong', noi: [['Tôi mới rời', 0.2, -1.5]]}}})),
-  o(hopDem({quy: {...quyGhe, x: 690}}), dungNoi({neo: 'Tôi mới rời mắt khỏi', lech: 2.5, ten: 'quay lại, ghế trống', tam: [820, 640], phong: TRUNG, nguoi: {quy: {nhin: 1, bieu: [[0, 'thuong'], [0.25, 'kinhHai']], giat: [0.25], tayP: [[0, 8], [0.4, 70]]}}})),
+  o(hopDem({quy: {...quyGhe, x: 690}}), dungNoi({neo: 'Tôi mới rời mắt khỏi', lech: 2.5, ten: 'quay lại, ghế trống', cuMay: {di: [[0.25, 1, 960, 540], [0.42, 1.28, 860, 480]]}, tam: [820, 640], phong: TRUNG, nguoi: {quy: {nhin: 1, bieu: [[0, 'thuong'], [0.25, 'kinhHai']], giat: [0.25], tayP: [[0, 8], [0.4, 70]]}}})),
   o(cauThang({quy: {vai: QUY, x: 250, h: 1}}, [true, true, true], [[0, 0], [10, 1]]), dungNoi({neo: 'Tôi đẩy cánh cửa', ten: 'mở cửa thoát hiểm, thấy Khang khiêu vũ', tam: [960, 600], phong: TOAN,
     nguoi: {quy: {di: {x: 480, tu: 0.45, den: 1.7}, bieu: [[0, 'lo'], [2.3, 'dai']]}}, giua: <KhangNhay cho={[B(1), B(2), B(3), B(4)]} vai={KHOAC} />})),
   o(cauThang({}), dungNoi({neo: 'Cậu mập trắng, mặc cái', ten: 'cái áo in chữ to', tam: [B(3)[0] + 30, B(3)[1] - 230], phong: [1.6, 1.6], giua: <KhangNhay cho={[B(3), B(3)]} vai={KHOAC} T={420} />})),
@@ -131,13 +132,13 @@ const NHIP4: Nhip[] = [
   o(cauThang({quy: {...quyChan, x: 270}}, [false, true, true], [[0, 1]]), dungNoi({neo: 'Rồi cậu bước lên thêm', ten: 'lên một bậc, một ngọn đèn tắt', tam: [960, 600], phong: TOAN, nguoi: {quy: {bieu: [[0, 'met'], [1.5, 'lo']]}}, giua: <KhangNhay cho={[B(3), B(4)]} ao dau={0.1} />, them: [lop(() => <ToiDang k={[[0, 0], [20, 0], [60, 0.17]]} />)]})),
   o(cauThang({quy: {...quyChan, x: 270}}, [false, false, true], [[0, 1]]), dungNoi({neo: 'Thêm một bậc nữa', ten: 'tắt thêm một ngọn', tam: [960, 600], phong: TOAN, nguoi: {quy: {bieu: 'lo', nhinY: -0.4}}, giua: <KhangNhay cho={[B(4), B(5)]} ao T={48} dau={0.5} />, them: [lop(() => <ToiDang k={[[0, 0.17], [40, 0.32]]} />)]})),
   o(cauThang({}, [false, false, true]), dungNoi({neo: 'Bóng tối bám theo gót', ten: 'bóng tối dâng theo gót giày', tam: [B(5)[0] - 60, B(5)[1] - 90], phong: TRUNG, giua: <KhangNhay cho={[B(4), B(5), B(6)]} ao T={52} />,
-    them: [lop(() => <ToiDang k={[[0, 0.36], [100, 0.62]]} />), {loai: 'mui', tu: 1.6, x0: 900, y0: 900, x1: 1420, y1: 520, mau: '#e8b64a', day: 7, mo: 0.55, so: 3}]})),
-  o(cauThang({quy: {vai: QUY, x: 250, h: 1}}, [false, false, false], [[0, 1], [54, 1], [58, 0]]), dungNoi({neo: 'Tôi vừa bước qua ngưỡng', ten: 'cửa sập lại sau lưng', tam: [430, 690], phong: TRUNG, rung: [1.92], nguoi: {quy: {di: {x: 470, tu: 0.1, den: 1.3}, bieu: [[0, 'lo'], [1.95, 'kinhHai']], giat: [1.92]}}, them: [chuTo('SẦM!', 1.92, 2.6, 1240, 300, 150, -8), TOI_DAN]})),
+    them: [lop(() => <ToiDang k={[[0, 0.36], [100, 0.62]]} />), {loai: 'mui', tu: 1.6, x0: 820, y0: 960, x1: 1460, y1: 500, mau: '#f0d9a0', day: 48, mo: 0.3, so: 2, giua: 90}]})),
+  o(cauThang({quy: {vai: QUY, x: 250, h: 1}}, [false, false, false], [[0, 1], [54, 1], [58, 0]]), dungNoi({neo: 'Tôi vừa bước qua ngưỡng', ten: 'cửa sập lại sau lưng', cuMay: {lac: [[1.92, 2.6, 20]]}, tam: [430, 690], phong: TRUNG, nguoi: {quy: {di: {x: 470, tu: 0.1, den: 1.3}, bieu: [[0, 'lo'], [1.95, 'kinhHai']], giat: [1.92]}}, them: [chuTo('SẦM!', 1.92, 2.6, 1240, 300, 150, -8), TOI_DAN]})),
   o(cauThang({quy: quyChan}, [false, false, false], [[0, 0]]), dungNoi({neo: 'Tiếng nhạc của Kim Đỉnh', ten: 'nhạc tắt ngóm, nốt nhạc rơi xuống', tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: -1, bieu: 'hoangSo'}},
     them: [TOI_DAN, lop(() => { const f = useCurrentFrame(); return <Svg>{[260, 380, 640, 740].map((x, i) => <text key={x} x={x} y={Math.min(1000, 560 + Math.max(0, f - 4 - i * 3) ** 2 * 1.3)} transform={`rotate(${Math.min(80, f * 3)} ${x} ${Math.min(1000, 560 + Math.max(0, f - 4 - i * 3) ** 2 * 1.3)})`} fontSize={64} fontWeight={900} fill="#9a8fb0" stroke="#1b1414" strokeWidth={5} paintOrder="stroke">{i % 2 ? '♪' : '♫'}</text>)}</Svg>; })]})),
   o(cauThang({quy: quyChan}, [false, false, false]), dungNoi({neo: 'Trong cái im lặng ấy', ten: 'chỉ còn tiếng giày xa dần', tam: [960, 600], phong: TOAN, nguoi: {quy: {bieu: 'hoangSo', nhinY: -0.7}}, giua: <KhangNhay cho={[B(5), B(6), B(7), B(8)]} ao T={36} />,
     them: [phuToi([[0, 0.5]]), dem([[0.2, '1'], [1.2, '2'], [2.2, '3'], [3.2, '4']], undefined, 960, 210), chuTo('cộp', 1.0, 1.7, 1500, 420, 60, 4, '#cfd4de'), chuTo('cộp', 2.2, 2.9, 1640, 330, 50, -4, '#cfd4de'), chuTo('cộp', 3.3, 3.9, 1740, 260, 40, 4, '#cfd4de')]})),
-  o(cauThang({}, [false, false, false]), dungNoi({neo: 'Tôi co giò chạy', ten: 'vừa chạy vừa gào một hai ba', tam: [960, 600], phong: TOAN, giua: <Di duong={[[0, 470, 1004], [14, B(0)[0], B(0)[1]], [92, B(8)[0], B(8)[1]]]} deu vai={QUY} seed="quy" quay={0.7} chay={[[0, 200]]} bieu={[[0, 'kinhHai']]} noi={[[0, 100]]} />,
+  o(cauThang({}, [false, false, false]), dungNoi({neo: 'Tôi co giò chạy', ten: 'vừa chạy vừa gào một hai ba', cuMay: {di: [[0, 1.45, 662, 700], [0.47, 1.45, 700, 700], [2.75, 1.45, 1258, 372]], lac: [[0, 3.2, 4, true]]}, tam: [960, 600], phong: TOAN, giua: <Di duong={[[0, 470, 1004], [14, B(0)[0], B(0)[1]], [92, B(8)[0], B(8)[1]]]} deu vai={QUY} seed="quy" quay={0.7} chay={[[0, 200]]} bieu={[[0, 'kinhHai']]} noi={[[50, 100]]} />,
     them: [TOI_DAN, chuTo('MỘT!', 1.75, 2.35, 720, 260, 120, -8), chuTo('HAI!', 2.25, 2.85, 1000, 220, 130, 6), chuTo('BA!', 2.75, 3.6, 1280, 180, 150, -5)]})),
   o(chieuNghi(3, {quy: {vai: QUY, x: -120, h: 1, an: true}}), dungNoi({neo: 'Khang khiêu vũ lên lầu', ten: 'Khang khiêu vũ, Quý chạy bộ không kịp', tam: [960, 600], phong: TOAN,
     giua: <KhangNhay cho={[[900, 1004], [1035, 952], [1185, 896], [1335, 840], [1700, 700]]} ao T={15} />, nguoi: {quy: {di: {x: 860, tu: 0.5, den: 2.4, chay: true, vao: true}, bieu: 'haHoc', moHoi: true}}})),
@@ -157,7 +158,7 @@ const beLanCan = (nhac?: [number, number][]) => <KhangBe x={KX} y={LAN_CAN} s={0
 const NHIP5: Nhip[] = [
   o(sanThuong({quy: {vai: QUY, x: 176, h: 1, an: true}}), dungNoi({neo: 'Trên cùng, cửa sân thượng', ten: 'Khang đứng trên lan can', tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: 480, tu: 0.9, den: 1.8, vao: true, chay: true}, bieu: [[0, 'haHoc'], [1.9, 'kinhHai']], giat: [1.9]}}, giua: beLanCan()})),
   o(sanThuong({}), dungNoi({neo: 'Cậu bế cái bình như bế', ten: 'bế bình như bế cô dâu', tam: [KX - 40, LAN_CAN - 235], phong: [1.75, 1.75], giua: <KhangBe x={KX} y={LAN_CAN} s={0.92} im={false} />, them: [lop(() => <NotNhac x={KX + 230} y={420} n={3} />)]})),
-  o(sanThuong({}), canVat({neo: 'Dưới mũi giày cậu', ten: 'mười hai tầng lầu trống không', phong: TOAN, vat: [node(<ToaNha />)]})),
+  o(sanThuong({}), canVat({neo: 'Dưới mũi giày cậu', ten: 'mười hai tầng lầu trống không', cuMay: {di: [[0, 2.1, 1080, 257], [0.35, 2.1, 1080, 257], [1.75, 2.1, 1000, 823]]}, phong: TOAN, vat: [node(<ToaNha />)]})),
   o(quyNong(), canMat({neo: 'Tôi nhìn lên ngực cậu', ten: 'Quý nheo mắt nhìn lên', ai: 'quy', phong: CAN, nguoi: {quy: {nhin: 1, nhinY: -0.7, bieu: [[0, 'lo'], [0.6, 'nghiNgo']]}}})),
   o(sanThuong({}), dungNoi({neo: 'Tôi nhìn lên ngực cậu', lech: 1.15, ten: 'chữ trên áo đứng yên phăng phắc', tam: [KX, LAN_CAN - 215], phong: [2.7, 2.7], giua: beLanCan()})),
   o(sanThuong({}), dungNoi({neo: 'Cậu đã thôi thở', ten: 'mặt vẫn cười mà không thở', tam: [KX, LAN_CAN - 320], phong: [2.3, 2.3], giua: beLanCan(), them: [phuToi([[0, 0], [1, 0.25]])]})),
@@ -165,13 +166,13 @@ const NHIP5: Nhip[] = [
   o(quyNong(), dungNoi({neo: 'Nhưng tôi ngậm miệng', ten: 'cả sân thượng im bặt', tam: [960, 600], phong: TOAN, nguoi: {quy: {bieu: 'hoangSo', liec: [[0, 1], [1.0, 1], [1.2, -1], [1.7, 1]]}}, giua: beLanCan(), them: [phuToi([[0, 0], [1.6, 0.22]])]})),
   o(quyNong(), dungNoi({neo: 'Tôi có đúng mười', ten: 'chỉ có mười tiếng đếm', tam: [960, 600], phong: TOAN, nguoi: {quy: {bieu: 'dutKhoat'}}, giua: beLanCan(), them: [phuToi([[0, 0.22]]), dem([[0.0, '1'], [0.5, '2'], [1.0, '3']])]})),
   o(quyNong(), dungNoi({neo: 'Tôi nhón chân bước tới', ten: 'nhón chân tới gần, đếm thầm', tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: 700, tu: 0.1, den: 3.6}, bieu: 'dutKhoat', tayT: 64, tayP: 64}}, giua: beLanCan(), them: [phuToi([[0, 0.22]]), dem([[0, '3'], ['Bốn', '4'], ['Năm', '5']])]})),
-  o(quyNong({x: 700}), dungNoi({neo: 'Mùi sáp ong đậm dần', ten: 'mùi sáp ong sau gáy', tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: 0, bieu: 'hoangSo', liec: [[0, 1], [0.6, 1], [0.8, -1]], ngui: [[0.2, 1.2]]}}, them: [phuToi([[0, 0.3]]), {loai: 'mui', tu: 0, x0: 380, y0: 760, x1: 600, y1: 560, mau: '#e8b64a', day: 7, mo: 0.55, so: 3, giua: 28}, dem([[0, '6'], ['Bảy', '7']])]})),
+  o(quyNong({x: 700}), dungNoi({neo: 'Mùi sáp ong đậm dần', ten: 'mùi sáp ong sau gáy', tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: 0, bieu: 'hoangSo', liec: [[0, 1], [0.6, 1], [0.8, -1]], ngui: [[0.2, 1.2]]}}, them: [phuToi([[0, 0.3]]), {loai: 'mui', tu: 0, x0: 60, y0: 690, x1: 640, y1: 600, mau: '#f0d9a0', day: 40, mo: 0.32, so: 2, giua: 76}, dem([[0, '6'], ['Bảy', '7']])]})),
   o(sanThuong({}), dungNoi({neo: 'Khang nhấc một chân lên', ten: 'Khang nghiêng người định xoay', tam: [KX, LAN_CAN - 190], phong: TRUNG, giua: <KhangBe x={KX} y={LAN_CAN} s={0.92} im={false} nhac={[[0, 0], [30, 1], [50, -0.4], [80, 1.6]]} />, them: [phuToi([[0, 0.22]]), dem([[0, '7'], [1.1, '8']])]})),
-  o(sanThuong({}), dungNoi({neo: 'Tới tiếng thứ chín', ten: 'tóm thắt lưng, ngả người mà kéo', tam: [960, 600], phong: TOAN, giua: <>
+  o(sanThuong({}), dungNoi({neo: 'Tới tiếng thứ chín', ten: 'tóm thắt lưng, ngả người mà kéo', cuMay: {di: [[0.6, 1, 960, 540], [0.8, 1.25, 1060, 620]], lac: [[1.9, 3.8, 5, true]]}, tam: [960, 600], phong: TOAN, giua: <>
     <KhangBe x={KX} y={LAN_CAN} s={0.92} im={false} nhac={[[0, 1.6], [34, 0], [60, -1.2], [100, -4]]} />
     <Di duong={[[0, 700, 1010], [22, KX - 130, 960], [60, KX - 130, 960], [100, KX - 170, 966]]} xoay={[[0, 0], [44, 0], [100, -16]]} vai={QUY} seed="quy" s={1.08} quay={0.8} chay={[[0, 22]]} tayP={[[0, 20], [20, 128]]} tayT={[[0, 20], [20, 60]]} bieu={[[0, 'kinhHai'], [50, 'coNen']]} />
   </>, them: [dem([[0, '9']])]})),
-  o(sanThuong({}), dungNoi({neo: 'Cậu đổ ập xuống', ten: 'cả hai đổ ập', tam: [960, 600], phong: TOAN, rung: [0.42], giua: <>
+  o(sanThuong({}), dungNoi({neo: 'Cậu đổ ập xuống', ten: 'cả hai đổ ập', cuMay: {lac: [[0.42, 1.2, 24]]}, tam: [960, 600], phong: TOAN, giua: <>
     <NguoiPhang x={860} y={1000} s={1.05} vai={QUY} seed="quy" tu="nam" lat bieu={[[0, 'kinhHai']]} />
     <Di duong={[[0, KX - 60, 640], [12, 900, 905]]} xoay={[[0, -30], [12, -84]]} quanh={-150} vai={KHANG} seed="khang" s={0.98} bieu={[[0, 'cuoiTuoi']]} tayT={80} tayP={80} />
     <BinhLan duong={[[0, KX - 120, 560], [13, 1360, 940], [44, 1420, 950]]} vong={0.5} tu={0} den={44} />
@@ -197,7 +198,7 @@ const NHIP6: Nhip[] = [
     them: [lop(() => { const f = useCurrentFrame(); return <AbsoluteFill style={{background: 'radial-gradient(ellipse 760px 900px at 50% 55%, rgba(7,6,12,0) 55%, rgba(7,6,12,.96) 100%)', opacity: theoMoc(f, [[0, 0], [70, 1]])}} />; }, 'man')]})),
   o(sanThuong({quy: quyQuy}), dungNoi({neo: 'Tôi rút dùi cui', ten: 'rút dùi cui dí vào bắp chân', tam: [960, 720], phong: [1.25, 1.25], nguoi: {quy: {nhin: 1, nhinY: 0.6, bieu: 'dutKhoat', cam: {P: chup}, tayP: [[0, 120], [0.7, 120], [1.3, 62]]}}, giua: <>
     <NguoiPhang x={1090} y={1010} s={1.08} vai={KHANG} seed="khang" tu="nam" lat bieu={[[0, 'vui']]} />{BINH_NAM}</>})),
-  o(sanThuong({quy: quyQuy}), dungNoi({neo: 'Rẹt', ten: 'RẸT, Khang nảy lên', tam: [960, 720], phong: [1.25, 1.25], rung: [0, 0.2, 0.4], nguoi: {quy: {nhin: 1, bieu: 'coNen', cam: {P: chup}, tayP: 62}}, giua: <>
+  o(sanThuong({quy: quyQuy}), dungNoi({neo: 'Rẹt', ten: 'RẸT, Khang nảy lên', cuMay: {di: [[0, 1, 960, 540], [0.13, 1.18, 1010, 520]], lac: [[0, 0.85, 18, true]]}, tam: [960, 720], phong: [1.25, 1.25], nguoi: {quy: {nhin: 1, bieu: 'coNen', cam: {P: chup}, tayP: 62}}, giua: <>
     <Di duong={[[0, 1090, 1010], [6, 1090, 1010], [20, 1090, 850], [28, 1090, 840], [44, 1090, 1010]]} vai={DUNG} seed="khang" s={1.08} tu="nam" lat run={[[0, 40]]} bieu={[[0, 'kinhHai']]} />{BINH_NAM}</>,
     them: [lop(({at}) => <Chich x={1095} y={935} tu={0} den={at(0.85)} />), chuTo('RẸT!', 0, 1.3, 1130, 230, 190, -7, '#bfe6ff'), demChich(1, 0.9)]})),
   o(ngoiDay(), dungNoi({neo: 'Cậu rơi xuống, hít', ten: 'hít một hơi dài, ngơ ngác', tam: ['quy', 'khang'], phong: TRUNG, nguoi: {quy: {bieu: 'haHoc', cam: {P: dui}}, khang: {bieu: [[0, 'kinhHai'], [1.3, 'nghiNgo']], nhin: 0, nhinY: [[0, 0], [1.4, 0], [1.7, -0.9], [2.3, -0.9], [2.6, 0]], liec: [[0, 0], [2.4, 0], [2.7, -1]], tayT: [[0, 60], [1.2, 8]], tayP: [[0, 60], [1.2, 8]]}}, them: [demChich(1)]})),
@@ -233,12 +234,12 @@ const NHIP7: Nhip[] = [
   o(PHO({a: {vai: 'hm001-khach-1', x: 760, h: 1}, b: {vai: 'hm001-khach-2', x: 1120, h: -1}}), dungNoi({neo: 'Xe vẫn chạy, người vẫn', ten: 'người vẫn nói mà không ra tiếng', tam: ['a', 'b'], phong: TRUNG, nguoi: {a: {noi: ['Xe vẫn chạy, người vẫn'], tayP: [[0, 20], [0.5, 80], [1, 20], [1.5, 80]], bieu: 'cuoiToe'}, b: {noi: ['Xe vẫn chạy, người vẫn'], bieu: 'vui'}}, them: [NAU, lop(() => <Nay tu={2} x={940} y={270}><TatTieng /></Nay>)]})),
   o(PHO({}, {cho}), dungNoi({neo: 'Xe vẫn chạy, người vẫn', lech: 1.7, ten: 'con chó há mồm sủa không thành tiếng', tam: [1400, 880], phong: [2.2, 2.2], them: [NAU, lop(() => <Nay tu={3} x={1190} y={760}><TatTieng /></Nay>)]})),
   o(PHO({quy: quyGH(860, 0)}), dungNoi({neo: 'Xe vẫn chạy, người vẫn', lech: 3.7, ten: 'Quý ngoáy tai, đập đập vào đầu', tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: 0, bieu: 'lo', liec: [[0, -1], [0.6, 1], [1.2, -1]], tayMat: {P: [[0, 0], [0.3, 1], [0.6, 0.6], [0.9, 1], [1.2, 0.6], [1.5, 1]]}}}, them: [NAU]})),
-  o(PHO({quy: quyGH(860, 0)}), dungNoi({neo: 'Rồi có một giọng dịu', ten: 'giọng dịu dàng gọi về ngủ', tam: [960, 600], phong: TOAN, nguoi: {quy: {nhin: 0, bieu: [[0, 'lo'], [1.3, 'dai']], tayT: 8}}, them: [NAU, {loai: 'mui', tu: 0, x0: 1900, y0: 420, x1: 980, y1: 560, mau: '#e8b64a', day: 7, mo: 0.55, so: 3, bien: 34}, thoai('Lâm Quý ơi…|về nhà ngủ đi con…', 0.5, 2.9, 1440, 270, {co: 62})]})),
-  o(PHO({quy: quyGH(860)}), dungNoi({neo: 'Rồi chân tôi cứ thế', ten: 'chân tự bước theo', tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: 1160, tu: 0, den: 1.6}, bieu: 'dai', tayT: 30, tayP: 30}}, them: [NAU, {loai: 'mui', tu: 0, x0: 1900, y0: 420, x1: 1240, y1: 560, mau: '#e8b64a', day: 7, mo: 0.55, so: 3, bien: 34}]})),
+  o(PHO({quy: quyGH(860, 0)}), dungNoi({neo: 'Rồi có một giọng dịu', ten: 'giọng dịu dàng gọi về ngủ', tam: [960, 600], phong: TOAN, nguoi: {quy: {nhin: 0, bieu: [[0, 'lo'], [1.3, 'dai']], tayT: 8}}, them: [NAU, {loai: 'mui', tu: 0, x0: 1900, y0: 420, x1: 980, y1: 560, mau: '#f0d9a0', day: 58, mo: 0.3, so: 2, giua: 120, bien: 34}, thoai('Lâm Quý ơi…|về nhà ngủ đi con…', 0.5, 2.9, 1440, 270, {co: 62})]})),
+  o(PHO({quy: quyGH(860)}), dungNoi({neo: 'Rồi chân tôi cứ thế', ten: 'chân tự bước theo', tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: 1160, tu: 0, den: 1.6}, bieu: 'dai', tayT: 30, tayP: 30}}, them: [NAU, {loai: 'mui', tu: 0, x0: 1900, y0: 420, x1: 1240, y1: 560, mau: '#f0d9a0', day: 58, mo: 0.3, so: 2, giua: 120, bien: 34}]})),
   o(PHO({quy: quyGH(1000, 0)}), dungNoi({neo: 'Đúng lúc ấy, sát bên', ten: 'lọn tóc bay sát tai', tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: 0, bieu: [[0, 'dai'], [2.6, 'nghiNgo']], liec: [[0, 0], [1.4, 0], [1.8, 1]]}}, them: [NAU, lop(() => <TocBay x={1880} y={420} vao={34} />, 'man')]})),
-  o(PHO({quy: quyGH(1000, 0)}), dungNoi({neo: 'Vào chỗ ồn nhất', ten: 'vào chỗ ồn nhất, đếm to lên', tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: -0.6, bieu: 'kinhHai', giat: [0, 'Đếm to lên']}}, them: [NAU, lop(() => <TocBay x={1880} y={420} vao={1} />, 'man'), chuTo('VÀO CHỖ ỒN NHẤT!', 0, ['Đếm to lên', -0.1], 960, 170, 112, -4), chuTo('ĐẾM TO LÊN!', 'Đếm to lên', ['Đếm to lên', 0.95], 960, 170, 140, 3)]})),
-  o(PHO({quy: quyGH(1100, -1)}, {dep: {C: Dep, x: 1010, y: 1030, an: true}}), dungNoi({neo: 'Tôi giật mình quay đầu', ten: 'quay đầu chạy, vừa chạy vừa đếm', tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: -200, tu: 0.15, den: 1.9, chay: true, ra: true}, bieu: 'kinhHai', noi: ['Tôi giật mình quay đầu']}, dep: {di: {x: 1012, tu: 0.4, den: 0.5, vao: true}}}, them: [NAU, chuTo('MỘT! HAI! BA!', 0.3, 1.9, 900, 220, 110, -4)]})),
-  o(hopDem({quy: {vai: GH, x: 1950, h: -1, an: true}}), dungNoi({neo: 'Tôi giật mình quay đầu', lech: 1.95, ten: 'lao vào Kim Đỉnh, hộp đêm ồn nhất', tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: 800, tu: 0.1, den: 1.5, chay: true, vao: true}, bieu: [[0, 'kinhHai'], [2.0, 'haHoc'], [2.9, 'rungRung']], noi: [['Tôi giật mình quay', 2, 0]], moHoi: true}}, them: [NAU, chuTo('BẢY! TÁM!', 0.4, 1.7, 1000, 200, 110, 4), lop(() => <NotNhac x={960} y={420} n={7} mau="#fff0c8" />)]})),
+  o(PHO({quy: quyGH(1000, 0)}), dungNoi({neo: 'Vào chỗ ồn nhất', ten: 'vào chỗ ồn nhất, đếm to lên', cuMay: {di: [[0, 1, 960, 540], [0.13, 1.15, 960, 540], ['Đếm to lên', 1.15, 960, 540], [['Đếm to lên', 0.13], 1.35, 960, 540]], lac: [[0, 0.5, 12], ['Đếm to lên', ['Đếm to lên', 0.6], 16]]}, tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: -0.6, bieu: 'kinhHai', giat: [0, 'Đếm to lên']}}, them: [NAU, lop(() => <TocBay x={1880} y={420} vao={1} />, 'man'), chuTo('VÀO CHỖ ỒN NHẤT!', 0, ['Đếm to lên', -0.1], 960, 170, 112, -4), chuTo('ĐẾM TO LÊN!', 'Đếm to lên', ['Đếm to lên', 0.95], 960, 170, 140, 3)]})),
+  o(PHO({quy: quyGH(1100, -1)}, {dep: {C: Dep, x: 1010, y: 1030, an: true}}), dungNoi({neo: 'Tôi giật mình quay đầu', ten: 'quay đầu chạy, vừa chạy vừa đếm', cuMay: {di: [[0, 1.4, 1100, 640], [0.15, 1.4, 1100, 640], [1.6, 1.4, 700, 640]], lac: [[0.15, 1.9, 4, true]]}, tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: -200, tu: 0.15, den: 1.9, chay: true, ra: true}, bieu: 'kinhHai', noi: ['Tôi giật mình quay đầu']}, dep: {di: {x: 1012, tu: 0.4, den: 0.5, vao: true}}}, them: [NAU, chuTo('MỘT! HAI! BA!', 0.3, 1.9, 900, 220, 110, -4)]})),
+  o(hopDem({quy: {vai: GH, x: 1950, h: -1, an: true}}), dungNoi({neo: 'Tôi giật mình quay đầu', lech: 1.95, ten: 'lao vào Kim Đỉnh, hộp đêm ồn nhất', cuMay: {di: [[0, 1.3, 1180, 580], [0.1, 1.3, 1180, 580], [1.5, 1.3, 800, 580]], nhac: 0.015}, tam: [960, 600], phong: TOAN, nguoi: {quy: {di: {x: 800, tu: 0.1, den: 1.5, chay: true, vao: true}, bieu: [[0, 'kinhHai'], [2.0, 'haHoc'], [2.9, 'rungRung']], noi: [['Tôi giật mình quay', 2, 0]], moHoi: true}}, them: [NAU, chuTo('BẢY! TÁM!', 0.4, 1.7, 1000, 985, 110, 4), lop(() => <NotNhac x={960} y={420} n={7} mau="#fff0c8" />)]})),
   o(PHO({}, {dep: {C: Dep, x: 1010, y: 1030}}), dungNoi({neo: 'Tôi chỉ mất một chiếc', ten: 'chiếc dép nằm lại giữa phố', tam: [1010, 960], phong: CAN, them: [NAU]})),
   o(hopDem({quy: quyGhe}), dungNoi({neo: 'Sau này tôi vẫn nghĩ', ten: 'chắc mình tự nói với mình', tam: ['quy'], phong: TRUNG, nguoi: {quy: {nhin: 0, bieu: 'nghiNgo', cui: [[0, 0], [0.8, 0.2], [1.3, 0], [1.8, 0.2], [2.2, 0]], noi: ['Sau này tôi vẫn nghĩ']}}})),
   o(vang({quy: quyGhe}), dungNoi({neo: 'Còn vì sao lại nói', ten: 'không nên tìm hiểu sâu', tam: ['quy'], phong: CAN, nguoi: {quy: {nhin: 0, bieu: [[0, 'nghiNgo'], [1.5, 'cuoiGuong']], liec: [[0, 0], [0.7, 0], [1.0, 1], [1.7, 1], [1.9, -0.6]]}}, them: [lop(() => <TocBay x={2010} y={420} vao={40} />, 'man')]})),
@@ -254,7 +255,7 @@ const duoi = (gio: 'ngay' | 'chieu', nen: string, lech: number, ten: string, chi
 const QUAN = (nguoi: DanCanh['nguoi']): DanCanh => ({nen: 'hm001-san-quan', gio: 'ngay', y: 1010, s: 1.15, nguoi});
 // @@canh 8
 const NHIP8: Nhip[] = [
-  o(hopDem({quy: {...quyGhe, cam: {P: chaiBia}}}), dungNoi({neo: 'Từ đó đêm nào tôi', ten: 'ghế xô pha cạnh nhà vệ sinh', tam: [860, 600], phong: TOAN, nguoi: {quy: {nhin: 0, bieu: 'met', tayP: 40, liec: [[0, -1], [1, 1], [2, -1], [2.8, 0]]}}, them: [lop(() => <NotNhac x={1330} y={400} />)]})),
+  o(hopDem({quy: {...quyGhe, cam: {P: chaiBia}}}), dungNoi({neo: 'Từ đó đêm nào tôi', ten: 'ghế xô pha cạnh nhà vệ sinh', cuMay: {di: [[0, 1.5, 640, 560], [0.3, 1.5, 640, 560], [2.4, 1, 960, 540]], nhac: 0.012}, tam: [860, 600], phong: TOAN, nguoi: {quy: {nhin: 0, bieu: 'met', tayP: 40, liec: [[0, -1], [1, 1], [2, -1], [2.8, 0]]}}, them: [lop(() => <NotNhac x={1330} y={400} />)]})),
   o(hopDem({quy: {...quyGhe, cam: {P: chaiBia}}}), dungNoi({neo: 'Từ đó đêm nào tôi', lech: 2.9, ten: 'ôm một chai bia tới lúc gà gáy', tam: ['quy'], phong: TRUNG, nguoi: {quy: {nhin: 0.4, nhinY: 0.5, bieu: [[0, 'met'], [1.4, 'nham'], [1.9, 'kinhHai'], [2.2, 'met']], tayP: 46, cui: [[0, 0], [1.3, 0.35], [1.75, 0.45], [1.9, 0]], giat: [1.9]}}, them: [chuTo('Ò Ó O…', 1.85, 2.9, 1420, 220, 84, 6, '#ffe27a')]})),
   o(vang({quy: {vai: QUY, x: 1010, h: -1}}), dungNoi({neo: 'Ngồi lâu tới mức cái', ten: 'ghế lõm đúng hình mông', tam: [860, 700], phong: TRUNG, nguoi: {quy: {nhin: -1, nhinY: 0.7, bieu: 'nghiNgo'}}, giua: <VetLom />})),
   o(vang({quy: {vai: QUY, x: 620, h: 1}}), hoiUc({neo: 'Ngồi lâu tới mức cái', lech: 2.0, ten: 'pho tượng vàng khỏi lấy số đo', kieu: 'bong', quanh: 'quy', dx: 560, dy: -200, r: 210, noi: <TuongVang />, tam: [960, 600], phong: TOAN, nguoi: {quy: {nhin: 1, nhinY: -0.4, bieu: 'vui', tayP: [[0, 8], [0.5, 60]]}}})),
@@ -287,7 +288,7 @@ const DEM12 = (chu: string): Them => lop(({at}) => <>{(chu.split('|')).map((c, i
 // @@canh 9
 const NHIP9: Nhip[] = [
   o({nen: 'van-phong', gio: 'ngay', y: 1010, s: 1.2, sau: NenTrang, nguoi: {a: {vai: 'dv-thay-cung', x: 720, h: 1}, b: {vai: 'dv-dao-si', x: 1200, h: -1}}}, dungNoi({neo: 'Vậy mà người trong giới', ten: 'hai thầy rỉ tai nhau', tam: ['a', 'b'], phong: TRUNG, nguoi: {a: {noi: ['Vậy mà người trong giới'], bieu: 'kinhHai', tayP: [[0, 20], [0.5, 90], [1.2, 40], [1.9, 90]]}, b: {bieu: [[0, 'nghiNgo'], [1.7, 'kinhHai']], giat: [1.7]}}})),
-  o({nen: 'hm001-hop-dem', gio: 'ngay', y: 1080, s: 1, sau: <TiaNang />, nguoi: {}}, dungNoi({neo: 'Lời đồn tới tai ông', ten: 'lời đồn: cao hai mét, vật ngã cương thi', tam: [960, 600], phong: TOAN, giua: <>
+  o({nen: 'hm001-hop-dem', gio: 'ngay', y: 1080, s: 1, sau: <TiaNang />, nguoi: {}}, dungNoi({neo: 'Lời đồn tới tai ông', ten: 'lời đồn: cao hai mét, vật ngã cương thi', cuMay: {lac: [[2.2, 2.95, 18]]}, tam: [960, 600], phong: TOAN, giua: <>
     <NguoiPhang x={760} y={1080} s={2.05} vai={QUY} seed="quyto" quay={0.4} bieu={[[0, 'dutKhoat']]} tayP={[[0, 40], [56, 40], [66, 96]]} tayT={70} />
     <Di duong={[[0, 1330, 1040], [66, 1330, 1040], [86, 1600, 700], [104, 1820, 1240]]} xoay={[[0, 0], [66, 0], [104, 200]]} quanh={-200} vai="hm001-cuong-thi" seed="ct" s={1.1} ma={0.3} bieu={[[0, 'gian'], [66, 'kinhHai']]} tayT={90} tayP={90} /></>,
     them: [lop(() => <Svg><path d="M 330 70 V 1060 M 300 70 H 360 M 300 1060 H 360" stroke="#1b1414" strokeWidth={10} /><ChuT x={190} y={590} s={84} f="#c22a22" vien="#fffdf4">2 mét</ChuT></Svg>, 'man'), chuTo('BỐP!', 2.2, 3.1, 1330, 420, 170, 8)]})),
@@ -307,7 +308,7 @@ const NHIP9: Nhip[] = [
   o(BenBan, canMat({neo: 'Cái này, ông hỏi', ten: 'đã được làm phép chưa', ai: 'tieu', phong: CAN, nguoi: {tieu: {nhin: -0.8, bieu: 'nghiNgo', noi: ['Cái này, ông hỏi']}}})),
   o(BenBan, canMat({neo: 'Chưa ạ, tôi đáp', ten: 'chưa, nhưng sạc đầy rồi', ai: 'quy', phong: CAN, nguoi: {quy: {nhin: 0.8, bieu: 'vui', noi: ['Chưa ạ, tôi đáp'], cui: [[0, 0], [0.9, 0], [1.1, 0.35], [1.4, 0]]}}})),
   o(BenBan, canVat({neo: 'Câu cuối bảo kể ca', ten: 'ca thành công nhất: chính tôi, ba năm', phong: TOAN, vat: [node(<BaiThi dong={[[-60, 'Câu 1. Pháp khí sở trường:', 'Dùi cui điện'], [92, 'Câu 10. Ca thành công nhất:', 'Chính tôi. Ba năm.']]} />)]})),
-  o(BenBan, canMat({neo: 'Ông Tiêu đọc tới đó', ten: 'ngẩng lên nhìn thẳng mặt Quý', ai: 'tieu', phong: CAN, nguoi: {tieu: {nhin: -0.5, nhinY: [[0, 0.9], [1.0, 0.9], [1.4, 0]], cui: [[0, 0.5], [1.0, 0.5], [1.4, 0]], bieu: [[0, 'thuong'], [1.4, 'dutKhoat']]}}})),
+  o(BenBan, canMat({neo: 'Ông Tiêu đọc tới đó', ten: 'ngẩng lên nhìn thẳng mặt Quý', cuMay: {di: [[1.4, 1, 960, 540], [2.7, 1.3, 960, 500]]}, ai: 'tieu', phong: CAN, nguoi: {tieu: {nhin: -0.5, nhinY: [[0, 0.9], [1.0, 0.9], [1.4, 0]], cui: [[0, 0.5], [1.0, 0.5], [1.4, 0]], bieu: [[0, 'thuong'], [1.4, 'dutKhoat']]}}})),
   o(BenBan, dungNoi({neo: 'Ba năm, ông nhắc lại', ten: 'như nhẩm một con số trên sổ nợ', tam: ['quy', 'tieu'], phong: [1.25, 1.25], nguoi: {tieu: {noi: [['Ba năm, ông nhắc lại', 0, -2.6]], bieu: 'dutKhoat', tayP: [[0, 8], [1.3, 40], [1.5, 30], [1.8, 40], [2.0, 30], [2.3, 40]]}, quy: {bieu: [[0, 'vui'], [1.8, 'nghiNgo']]}}})),
 ];
 export const Canh9: React.FC = () => <CanhNhip dan={BenBan} nhip={NHIP9} />;
@@ -334,9 +335,9 @@ const NHIP10: Nhip[] = [
 export const Canh10: React.FC = () => <CanhNhip dan={BenBan} nhip={NHIP10} />;
 
 // ======================================================================== cảnh 11
-const AT = 'hm001-quy-ao-thun';
+export const AT = 'hm001-quy-ao-thun';
 // áo khoác Quý quấn bụng Khang: vòng không kín, hở một khoảng ở giữa
-const AoQuan: React.FC<{x: number; y: number; s?: number; ho?: number; dy?: number}> = ({x, y, s = 1.08, ho = 34, dy = 0}) => (
+export const AoQuan: React.FC<{x: number; y: number; s?: number; ho?: number; dy?: number}> = ({x, y, s = 1.08, ho = 34, dy = 0}) => (
   <Dat x={x} y={y + dy} s={s}><g stroke="#1b1414" strokeWidth={5} strokeLinejoin="round">
     <path d={`M -116 -132 Q -70 -112 ${-ho} -108 L ${-ho - 8} -38 Q -80 -42 -122 -62 Z`} fill="#262833" /><path d={`M 116 -132 Q 70 -112 ${ho} -108 L ${ho + 8} -38 Q 80 -42 122 -62 Z`} fill="#262833" />
     <path d={`M -114 -122 Q -70 -104 ${-ho} -100 M 114 -122 Q 70 -104 ${ho} -100`} stroke="#f4c531" strokeWidth={9} fill="none" />
@@ -357,7 +358,7 @@ const NHIP11: Nhip[] = [
   o(sanThuong({quy: {vai: QUY, x: 700, h: 1, tu: 'bet'}, khang: {vai: DUNG, x: 1010, h: -1}}, {binh: BINH_ST}), dungNoi({neo: 'Tới nửa đêm thì tôi', ten: 'ngồi bệt vắt ống quần cho cậu ấm', tam: [900, 700], phong: [1.25, 1.25], giua: <>{nuocQuan}<GiotNuoc x={930} y={968} /></>, nguoi: {quy: {nhin: 1, nhinY: 0.4, bieu: 'met', tayP: [[0, 72], [0.4, 60], [0.8, 76], [1.2, 60], [1.6, 76], [2, 60], [2.4, 76], [2.8, 60]]}, khang: {nhin: 0, bieu: 'soLang', liec: [[0, 1], [1.5, -1], [2.5, 1]]}}})),
   o(sanThuong({quy: {vai: QUY, x: 760, h: 0, tu: 'bet'}}), canMat({neo: 'Bị điện giật thì người', ten: 'ai cũng vậy thôi', ai: 'quy', phong: CAN, nguoi: {quy: {nhin: 0, bieu: [[0, 'thuong'], [1.6, 'cuoiGuong']], noi: ['Bị điện giật thì người'], liec: [[0, 0], [1.6, 0], [1.9, 1]]}}})),
   o(sanThuong({quy: {vai: QUY, x: 720, h: 1}, khang: {vai: DUNG, x: 1120, h: -1}}, {binh: BINH_ST}), dungNoi({neo: 'Nhưng Khang nhất định', ten: 'Khang lắc đầu không chịu xuống', tam: ['quy', 'khang'], phong: TRUNG, nguoi: {khang: {bieu: 'soLang', liec: [[0, -1], [0.3, 1], [0.6, -1], [0.9, 1], [1.2, -1]], tayT: -30, tayP: -30, run: [[0, 1.2]]}, quy: {bieu: 'met', tayP: [[0, 8], [0.5, 70], [1.6, 70]]}}})),
-  o(hopDem({}), dungNoi({neo: 'Nhưng Khang nhất định', lech: 1.9, ten: 'dưới kia là cả một hộp đêm', tam: [960, 600], phong: TOAN, giua: <Nhay x={800} y={1010} s={1} vai="hm001-tiep-vien-1" seed="tv" pha={3} />, them: [lop(() => <NotNhac x={960} y={400} n={7} />)]})),
+  o(hopDem({}), dungNoi({neo: 'Nhưng Khang nhất định', lech: 1.9, ten: 'dưới kia là cả một hộp đêm', cuMay: {nhac: 0.02}, tam: [960, 600], phong: TOAN, giua: <Nhay x={800} y={1010} s={1} vai="hm001-tiep-vien-1" seed="tv" pha={3} />, them: [lop(() => <NotNhac x={960} y={400} n={7} />)]})),
   o(sanThuong({quy: {vai: AT, x: 740, h: 1}, khang: {vai: DUNG, x: 1100, h: -1}}, {binh: BINH_ST}), dungNoi({neo: 'Tôi đành cởi áo khoác', ten: 'cởi áo khoác quấn cho cậu', tam: ['quy', 'khang'], phong: TRUNG, nguoi: {quy: {bieu: 'met', tayP: [[0, 40], [0.5, 70], [1.0, 58], [1.5, 72]]}, khang: {nhin: -1, nhinY: 0.6, bieu: 'soLang', anTay: {T: true, P: true}}}, giua: <AoQuan x={1100} y={1010} ho={70} />})),
   o(sanThuong({quy: {vai: AT, x: 700, h: 1}, khang: {vai: DUNG, x: 1100, h: 0}}, {binh: BINH_ST}), dungNoi({neo: 'Chưa được nửa vòng', ten: 'hết áo, tự giữ hai vạt', tam: [1100, 790], phong: [1.75, 1.75], an: ['quy'], nguoi: {khang: {nhin: 0, nhinY: 0.7, bieu: [[0, 'nghiNgo'], [1.2, 'cuoiGuong']], anTay: {T: true, P: true}}}, them: [lop(() => { const f = useCurrentFrame(); return <AoQuan x={1100} y={1010} ho={46 + Math.sin(f / 6) * 14} />; })]})),
   o(sanThuong({quy: {vai: AT, x: 780, h: 1}, khang: {vai: DUNG, x: 1180, h: 1}}, {binh: BINH_ST}), dungNoi({neo: 'Đi ngang cái bình cứu', ten: 'cúi đầu xin lỗi cái bình', tam: [1160, 700], phong: [1.25, 1.25], nguoi: {khang: {nhin: 1, nhinY: 0.4, bieu: 'soLang', noi: [['Đi ngang cái bình cứu', 1.1, 0]], cui: [[0, 0], [0.8, 0], [1.2, 0.8], [2.0, 0.8], [2.4, 0], [2.9, 0.8], [3.6, 0.8]], anTay: {T: true, P: true}}, quy: {nhin: 1, bieu: [[0, 'thuong'], [1.4, 'met']], tayMat: {P: [[0, 0], [2.0, 0], [2.4, 1]]}}}, giua: <AoQuan x={1180} y={1010} />, them: [thoai('Xin lỗi nhé…|tôi chưa kịp hỏi tên.', 1.3, 4.2, 1130, 190)]})),
@@ -370,14 +371,14 @@ export const Canh11: React.FC = () => <CanhNhip dan={sanThuong({})} nhip={NHIP11
 
 // ======================================================================== cảnh 12: bóng sáu tay (dùng lại đúng góc ở chương 10)
 const BONG_K: [number, number] = [1080, 830];
-const Tuong: React.FC<{tay?: number[]; di?: [number, number][]; quay?: number}> = ({tay, di, quay = 0}) => {
+export const Tuong: React.FC<{tay?: number[]; di?: [number, number][]; quay?: number}> = ({tay, di, quay = 0}) => {
   const f = useCurrentFrame(), k = di ? theoMoc(f, di) : 1;
   return <Svg o={0.72}><g transform="translate(580 800) scale(1.18)"><Bong gay /></g><g transform={`translate(${900 + (BONG_K[0] - 900) * k} ${800 + (BONG_K[1] + 40 - 800) * k - Math.abs(Math.sin(k * Math.PI * 2)) * 14}) scale(1.22)`}><Bong tay={tay ?? [0 - 30, -30]} quay={quay} /></g></Svg>;
 };
 const LUNG = (xoay = true): DanCanh => ({nen: 'hm001-tuong-bong', gio: 'ngay', y: 1330, s: 1.35, nguoi: {quy: {vai: AT, x: 560, lung: xoay}, khang: {vai: DUNG, x: 1010, lung: xoay}}});
-const SauLung: React.FC = () => <><NguoiPhang x={520} y={1400} s={1.3} vai={AT} seed="quy" lung /><Svg><path d="M 838 1010 L 830 850 L 878 912 L 900 838 L 932 906 L 964 838 L 988 912 L 1034 856 L 1024 1010 Z" fill="#1d1b24" stroke="#1b1414" strokeWidth={5} strokeLinejoin="round" /></Svg><NguoiPhang x={930} y={1400} s={1.25} vai={DUNG} seed="khang" lung /></>;
+export const SauLung: React.FC = () => <><NguoiPhang x={520} y={1400} s={1.3} vai={AT} seed="quy" lung /><Svg><path d="M 838 1010 L 830 850 L 878 912 L 900 838 L 932 906 L 964 838 L 988 912 L 1034 856 L 1024 1010 Z" fill="#1d1b24" stroke="#1b1414" strokeWidth={5} strokeLinejoin="round" /></Svg><NguoiPhang x={930} y={1400} s={1.25} vai={DUNG} seed="khang" lung /></>;
 const MAT = {...cauThang({quy: {vai: AT, x: B(2)[0], y: B(2)[1], h: -1}, khang: {vai: DUNG, x: B(4)[0], y: B(4)[1], h: -1}}, [true, true, true], [[0, 0]], false)};
-const TB: DanCanh = {...LUNG(), nguoi: {}};
+export const TB: DanCanh = {...LUNG(), nguoi: {}};
 const taySau = (t: Tg[]): Them => lop(({at}) => <Tuong tay={[-30, -30, ...t.map(at)]} quay={-1} />);
 // @@canh 12
 const NHIP12: Nhip[] = [
@@ -389,8 +390,8 @@ const NHIP12: Nhip[] = [
   o(MAT, dungNoi({neo: 'Đại sư, Khang hỏi, sao', ten: 'sao anh đếm lại từ đầu', tam: ['quy', 'khang'], phong: TRUNG, giua: AO4, nguoi: {khang: {anTay: {T: true, P: true}, nhin: -1, bieu: 'nghiNgo', noi: ['Đại sư, Khang hỏi, sao']}, quy: {nhin: -1, bieu: 'hoangSo', moHoi: true}}})),
   o(MAT, dungNoi({neo: 'Ba.', ten: 'ba, bốn, anh đếm gì thế', tam: ['quy', 'khang'], phong: TRUNG, giua: AO4, nguoi: {khang: {anTay: {T: true, P: true}, nhin: -1, bieu: 'lo', noi: ['Anh đếm gì thế']}, quy: {nhin: -1, bieu: 'hoangSo', moHoi: true, noi: ['Ba.', 'Bốn.']}}, them: [dem([[0, '3'], ['Bốn.', '4']])]})),
   o(MAT, canMat({neo: 'Tôi không trả lời cậu', ten: 'Quý không trả lời, mắt dán vào tường', ai: 'quy', phong: [2.3, 2.3], nguoi: {quy: {nhin: -0.5, bieu: 'kinhHai', moHoi: true}}, them: [dem([[0, '4']])]})),
-  o(TB, dungNoi({neo: 'Từ hai bên sườn', ten: 'những cánh tay lần lượt dang ra', tam: [960, 600], phong: TOAN, giua: <SauLung />, them: [taySau([1.4, 2.4, 'Năm.', 'Sáu.']), lop(() => <SauLung />), dem([[0, '4'], ['Năm.', '5'], ['Sáu.', '6']])]})),
-  o(TB, dungNoi({neo: 'Còn đêm đầu tiên', ten: 'mới qua được một phát điện', tam: [960, 600], phong: TOAN, giua: <><Tuong tay={[-30, -30, -30, -30, -30, -30]} quay={-1} /><SauLung /></>, them: [phuToi([[0, 0], [2.2, 0.35]]), demChich(1, 1.3)]})),
+  o(TB, dungNoi({neo: 'Từ hai bên sườn', ten: 'những cánh tay lần lượt dang ra', cuMay: {di: [[1.2, 1, 960, 540], ['Sáu.', 1.4, 1080, 480]]}, tam: [960, 600], phong: TOAN, giua: <SauLung />, them: [taySau([1.4, 2.4, 'Năm.', 'Sáu.']), lop(() => <SauLung />), dem([[0, '4'], ['Năm.', '5'], ['Sáu.', '6']])]})),
+  o(TB, dungNoi({neo: 'Còn đêm đầu tiên', ten: 'mới qua được một phát điện', cuMay: {di: [[0, 1.4, 1080, 480]]}, tam: [960, 600], phong: TOAN, giua: <><Tuong tay={[-30, -30, -30, -30, -30, -30]} quay={-1} /><SauLung /></>, them: [phuToi([[0, 0], [2.2, 0.35]]), demChich(1, 1.3)]})),
 ];
 export const Canh12: React.FC = () => <CanhNhip dan={TB} nhip={NHIP12} mo={[false, true]} />;
 void TiaDien; void chupT;

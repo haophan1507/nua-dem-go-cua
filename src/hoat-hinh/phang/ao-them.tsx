@@ -7,7 +7,7 @@ import type {VaiPhang} from './vai';
 import type {HinhHoc} from './ao';
 import {VIEN} from './toc';
 
-type C = {mau: string; phu: string; ca: string; da: string; s: number; h: number; H: number; E: number; w: number};
+type C = {hinh?: string; mau: string; phu: string; ca: string; da: string; s: number; h: number; H: number; E: number; w: number};
 
 const net = (d: string, o: number = 0.5, w: number = 3, extra: React.SVGProps<SVGPathElement> = {}) =>
   <path d={d} fill="none" stroke={VIEN} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={o} {...extra} />;
@@ -25,7 +25,35 @@ const sao = (x: number, y: number, r: number, fill: string) => {
 // x đi từ a tới b cách nhau d
 const day = (a: number, b: number, d: number) => { const r: number[] = []; for (let x = a; x <= b + 0.01; x += d) r.push(x); return r; };
 
+// hình in áo thun, gốc giữa ngực, vừa khung 80 × 80
+const set = (x: number, y: number, k: number, f: string) => <path transform={`translate(${x} ${y}) scale(${k})`} d="M 6 -30 L -15 5 L -2 5 L -8 30 L 15 -8 L 2 -8 Z" fill={f} stroke={VIEN} strokeWidth={3.5 / k} strokeLinejoin="round" />;
+const HINH_AO: Record<string, (c: C, k: number) => React.ReactNode> = {
+  baSet: (c, k) => <>{set(-27 * k, 5 * k, 0.72 * k, c.ca)}{set(0, -2 * k, 0.95 * k, c.ca)}{set(27 * k, 5 * k, 0.72 * k, c.ca)}</>,
+  setLon: (c, k) => set(0, 6 * k, 1.5 * k, c.ca),
+  keNgang: (c) => <>{[-34, -8, 18, 44, 70].map((y) => <rect key={y} x={-120} y={y} width={240} height={13} fill={c.ca} />)}</>,
+  pinCan: (c, k) => <g transform={`scale(${k})`}><rect x={-32} y={-17} width={58} height={34} rx={6} fill="#f7f3e8" stroke={VIEN} strokeWidth={4} /><rect x={27} y={-8} width={8} height={16} rx={2} fill={VIEN} /><rect x={-26} y={-11} width={11} height={22} rx={2} fill={c.ca} /></g>,
+};
+
 const CHI: Record<string, (c: C) => React.ReactNode> = {
+  // áo thun in hình: ao.hinh chọn hình, ao.caVat màu hình, ao.phu màu cổ áo
+  thunIn: (c) => (
+    <g>
+      <g transform={`translate(0 ${c.H * 0.54})`}>{c.hinh ? HINH_AO[c.hinh](c, 1) : null}</g>
+      {khoi('M -26 -6 Q 0 30 26 -6 L 18 -6 Q 0 18 -18 -6 Z', c.phu, 3.5)}
+      <path d="M -18 -6 Q 0 18 18 -6 Z" fill={c.da} />
+    </g>
+  ),
+  // áo khoác mở, lộ áo thun in hình bên trong: ao.phu là màu áo thun
+  khoacMoAo: (c) => (
+    <g>
+      <path d={`M -30 -14 L 30 -14 L 27 ${c.H + 16} L -27 ${c.H + 16} Z`} fill={c.phu} />
+      <clipPath id={`ao-mo-${c.hinh}`}><path d={`M -30 -14 L 30 -14 L 27 ${c.H + 16} L -27 ${c.H + 16} Z`} /></clipPath>
+      <g clipPath={`url(#ao-mo-${c.hinh})`}><g transform={`translate(0 ${c.H * 0.54})`}>{c.hinh ? HINH_AO[c.hinh](c, 0.74) : null}</g></g>
+      <path d="M -17 -6 Q 0 16 17 -6 Z" fill={c.da} />{net('M -17 -6 Q 0 16 17 -6', 0.9, 4)}
+      {net(`M -30 -14 L -27 ${c.H + 16} M 30 -14 L 27 ${c.H + 16}`, 1, 4.5)}
+      {khoi('M -20 -8 L -30 26 L -44 4 Z', c.mau, 3.5)}{khoi('M 20 -8 L 30 26 L 44 4 Z', c.mau, 3.5)}
+    </g>
+  ),
   // áo nâu sồng: vải dày, cổ tròn, vá hai miếng, đường chỉ thô
   aoNauSong: (c) => (
     <g>
@@ -337,6 +365,6 @@ export const chiTietAoMoi = (vai: VaiPhang, g: HinhHoc): React.ReactNode => {
   const ao = vai.ao, f = CHI[ao.kieu];
   if (!f) return null;
   const H = g.bY - g.sY, E = g.dai ? g.hem - g.sY : H;
-  const c: C = {mau: ao.mau, phu: ao.phu ?? '#e8e2d0', ca: ao.caVat ?? '#3a3028', da: vai.da, s: g.sw, h: g.hw, H, E, w: g.w};
+  const c: C = {hinh: ao.hinh, mau: ao.mau, phu: ao.phu ?? '#e8e2d0', ca: ao.caVat ?? '#3a3028', da: vai.da, s: g.sw, h: g.hw, H, E, w: g.w};
   return <g transform={`translate(0 ${g.sY})`}>{f(c)}</g>;
 };

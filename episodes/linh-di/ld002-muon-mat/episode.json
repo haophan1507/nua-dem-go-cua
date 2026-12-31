@@ -79,6 +79,8 @@
   "thumbText": "Mượn *mặt*",
   "thumbFocus": "50% 30%",
   "introSec": 0,
+  "tiktokGiuKhung": {"2": 4, "3": 2},
+  "nhacTiktok": "sfx/drone-toi/drone-toi.mp3",
   "thumbCode": "ld002",
   "thumbMau": "#7FE0BE",
   "thumbVat": "guongDong"

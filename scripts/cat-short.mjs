@@ -26,7 +26,7 @@ const khung = path.join(E.tmp, `short-${ten}.png`);
 const ra = path.join(E.out, 'short', `${ten}.mp4`);
 for (const f of [khung, ra]) fs.mkdirSync(path.dirname(f), {recursive: true});
 sh(process.execPath, [path.join(ROOT, 'node_modules', '@remotion', 'cli', 'remotion-cli.js'), 'still', 'TikTokKhung', khung,
-  `--props=${JSON.stringify({text: ep.thumbText || ep.title, part: 1, total: 1, nhan: opt('nhan') ?? 'Nghe trọn truyện trên kênh', theLoai: code.slice(0, 2), thumbMau: ep.thumbMau, thumbVat: ep.thumbVat})}`]);
+  `--props=${JSON.stringify({text: ep.thumbText || ep.title, part: 1, total: 1, nhan: opt('nhan') ?? 'Nghe trọn truyện trên kênh', theLoai: code.slice(0, 2), thumbMau: ep.thumbMau, thumbDuoi: ep.thumbDuoi, thumbVat: ep.thumbVat})}`]);
 
 const MO_VAO = 0.7; // đầu tập mờ từ màn đen: giữ khung sáng thay vào, để Short không mở bằng màn đen
 const fc = [];

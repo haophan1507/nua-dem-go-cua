@@ -100,7 +100,15 @@ Truyện kinh dị kể chậm 30–60 phút, nên chuyển động phải chậ
 |---|---|
 | Đường cong | Không dùng chuyển động tuyến tính. Mọi `interpolate()` có easing và `extrapolateLeft/Right: "clamp"`; nhân vật vào cảnh dùng `spring()` tắt dần, không nảy. |
 | Máy quay | **Mặc định đứng yên** (mọi tập mới, `mayTinh: true` ở dàn cảnh), chỉ nhân vật chuyển động. Muốn đổi cỡ hình thì **cắt cứng** giữa ba cỡ: toàn (1,0), trung (1,3 đến 1,5), cận (1,8 đến 2,2). Khung nhìn ngang tầm mắt, bố cục phẳng như phim hoạt hình truyền hình; người đi vào, đi ra, đi ngang khung, máy thường không bám theo. |
-| Cú máy | Điểm nhấn trên nền khung tĩnh: thường **2 đến 4 cú mỗi chương**, chương yên tĩnh có thể không có cú nào. Tránh đặt ở hai nhịp liền nhau và tránh lặp một kiểu. Mỗi cú phải có lý do trong truyện (bảng "Các cú máy" bên dưới); không có lý do thì để tĩnh. Máy bắt đầu và dừng êm, dừng rồi giữ yên ít nhất nửa giây mới cắt; riêng phóng giật và quất ngang thì nhanh. |
+| Cú máy | Đa số nhịp đứng yên, nhưng **hành động mạnh và chỗ cần nhấn thì phải có máy động**: điện giật, va đập, rượt chạy, hộp đêm có nhạc, câu dọa. Số cú theo truyện: chương yên tĩnh 0 đến 4, chương nhiều hành động tới khoảng 1 trong 7 nhịp (hm001 chương 1: 19 trong 144). Hạn chế đặt ở hai nhịp liền nhau, trừ một pha hành động liền mạch, và tránh lặp một kiểu. Mỗi cú phải có lý do trong truyện (bảng "Các cú máy" bên dưới); không có lý do thì để tĩnh. Máy bắt đầu và dừng êm, dừng rồi giữ yên ít nhất nửa giây mới cắt; riêng phóng giật và quất ngang thì nhanh. |
+| Khung đứng yên lâu | Nhịp từ 2,7 giây mà không ai đi lại thì máy tự phóng chậm, kéo lùi hoặc lướt nhẹ (`cuMayNhe` trong `nhip.tsx`, không tính vào số cú mạnh); người nói tự vung tay, người nghe tự gật (`dienNhe` trong `khuon.tsx`). Muốn đứng yên hẳn thì khai `cuMay: {}`. |
+| Nối chương | Không để khoảng trống: chương sau vào sau 0,7 giây, bằng quãng nghỉ giữa hai đoạn (`NGHI` trong `moc-cau.mjs`). |
+| Cỡ người | Trong cùng một chỗ, một người giữ nguyên cỡ; không thu nhỏ để nói bóng. |
+| Cảnh đi bộ | Máy chỉ phóng (zoom) chậm, không rung, không lắc. Rung chỉ dành cho chạy, va đập, điện giật. |
+| Mùi hương | Vẽ bằng dải khói mềm, rộng, mờ, lượn ngang qua mặt người ngửi; người ấy đưa tay lên mũi hoặc hít vào. Không vẽ bằng nét mảnh. Mẫu: hm001 cảnh 22; trong code là `loai: 'mui'` với `day` 40 đến 60, `mo` khoảng 0,3. |
+| Hàng người | Nhìn chéo thì chỉ vẽ một hàng, không để đầu hàng sau ló ra. Lời kể nói hai hàng thì dùng góc nhìn thẳng. |
+| Hiện nguyên hình | Để chậm cho rợn: giữ mặt hiền, mắt mở lần lượt từng con, rồi miệng mới từ từ rách ra trong khoảng một giây. |
+| Miệng khi nói | Khớp tiếng: `khau-hinh.mjs` đọc chữ và giọng, `mieng-noi.tsx` vẽ. Bốn hình (há to, tròn, chúm, hé ngang), viền như nét mặt, trong đỏ sẫm, lưỡi hồng, **không răng, không môi trên hai múi**. Đổi thưa, khoảng 4 hình mỗi giây nói. Chỉ mở miệng trong khoảng `noi`; cụm dẫn lời ("tôi đáp") thì ngậm. |
 | Khung tĩnh | Hình sống nhờ nhân vật: đi, vung tay, quay đầu, liếc, đổi nét mặt, đồ vật rơi, đèn tắt. Khung nào giữ quá 4 giây thì trong khung phải có một động tác. Góc máy dùng lại nhiều lần thì giữ đúng góc cũ để người xem nhận ra chỗ. |
 | Thị sai | Chỉ dùng khi máy có chuyển động (tập cũ, nhịp `dayMay`). Máy tĩnh thì mọi lớp cùng tỉ lệ, chân người khớp với bậc thang và đồ vật trên nền. |
 | Liền mạch | Cùng một địa điểm thì giữ một khung liền, không cắt sang khung khác chỉ để giới thiệu vật mới. Vật vốn có trong không gian (kiệu trong kho) có mặt từ đầu, chìm trong tối, rồi lộ ra bằng ánh sáng khi lời kể nhắc tới. Vật hoặc người mới tới thì đi vào khung hoặc hiện dần, không bật ra đột ngột. |
@@ -128,7 +136,7 @@ Bảng này là **gợi ý, không phải danh sách đóng**: người dựng �
 
 Nền chỉ rộng bằng khung hình nên lướt và quất cần phóng từ 1,35 trở lên mới có chỗ đi. Muốn lướt dài hơn thì vẽ nền rộng riêng, chỉ làm khi cảnh đáng công.
 
-Code hiện có: `dayMay: true` ở nhịp cho máy chạy, kèm `phong` (độ phóng đầu, cuối) để phóng hoặc kéo lùi, `tam` và `tam1` (tâm đầu, tâm cuối) để lướt, `theo` để bám người. Rung khung là `rung`, không cần `dayMay`. Phóng giật và quất ngang nhanh, nghiêng, lật **(cần mới)**: viết khi có cảnh đầu tiên dùng tới.
+Code hiện có: `dayMay: true` ở nhịp cho máy chạy, kèm `phong` (độ phóng đầu, cuối) để phóng hoặc kéo lùi, `tam` và `tam1` (tâm đầu, tâm cuối) để lướt, `theo` để bám người. Từ hm001 dùng `cuMay` ở nhịp (`src/hoat-hinh/cu-may.tsx`), không cần `dayMay`: `di` là các mốc [lúc, độ phóng, tâm x, tâm y] trên khung đang thấy (phóng, kéo lùi, lướt, bám; hai mốc cách 0,15 giây là phóng giật hoặc quất), `lac` là rung [từ, đến, biên px, đều?] (va đập 16 đến 24 tắt dần, điện giật 16 đến 18 đều, chạy 4), `nhac` là nhún theo phách nhạc (0,012 đến 0,02). Chữ phủ đứng yên khi máy chạy, nên kiểm tra chữ không đè biển hiệu. Nghiêng, lật **(cần mới)**: viết khi có cảnh đầu tiên dùng tới.
 
 ## Dựng cảnh
 
@@ -163,6 +171,7 @@ Cách viết code Remotion: dùng skill `remotion-best-practices`. Cập nhật 
   - **Truyện chọn màu nhấn và vật trung tâm** (`episode.json`): `thumbMau` (một mã màu, lấy từ vật hoặc cảnh chính của truyện) tô cụm `*nhấn*` của tên truyện và quầng sau vật; `thumbVat` (tên đồ trong kho code: đồ lớn hoặc đạo cụ) vẽ thành bóng tối lớn, viền sáng màu nhấn, nằm sau tên truyện. Bỏ trống thì dùng màu nhấn của thể loại và không có vật.
   - Màu nhấn phải đọc rõ trên nền tối; không rõ thì quay về đỏ của thể loại.
   - Cả tập dùng chung: bìa YouTube, bìa phần TikTok, khung TikTok. Ảnh bìa kênh giữ đỏ xanh.
+  - `thumbDuoi` (một mã màu, không bắt buộc): thay ánh nền dưới của thể loại cho riêng một truyện. hm001 dùng xanh dương thay vàng (người dùng chọn 2026-12-30).
   - Chọn `thumbMau`, `thumbVat` ở bước 2 cùng lúc với tiêu đề.
 - Font chữ bìa: **Freeman** (không chân, khổ hẹp, nét đậm sẵn, đủ dấu tiếng Việt), một nét 400. Dùng cho cả YouTube và TikTok.
 - **Ảnh nhân vật trên bìa vẽ bằng code**: `"thumbCode": "<mã>"` trong `episode.json`, một component trong `src/tap/bia-code.tsx`. Tiêu chí: `dang-bai.md` mục 2.
@@ -199,3 +208,6 @@ Mỗi dòng một quyết định đang áp dụng.
 - 2026-12-23: bỏ nút SUBSCRIBE trên bìa; thêm thẻ nhãn thể loại ngay trên tên truyện; tiêu đề theo khuôn mới, đưa thể loại lên đầu (`dang-bai.md` mục 1). Số nền trước khi đổi: ld003 có tỉ lệ nhấp 1,3% trên 35.900 lượt hiển thị, quan sát 2026-12-21.
 - 2026-12-29: máy quay đứng yên, đổi cỡ hình bằng cắt cứng, chỉ nhân vật chuyển động (mục Chuyển động); trong code là `mayTinh: true` ở dàn cảnh. Áp dụng từ hm001, các tập đã đăng giữ nguyên.
 - 2026-12-29 (cùng ngày, chốt lại): khung tĩnh vẫn là mặc định, thêm các cú máy có chủ đích ở cảnh phù hợp (mục Các cú máy, bảng gợi ý mở), thay cho giới hạn đẩy máy một lần. Áp dụng cho mọi tập dựng từ nay; các tập đã đăng giữ nguyên.
+- 2026-12-29 (sau khi xem hm001 cả tập): vẫn bị chê nhiều khung tĩnh; thêm cú máy nhẹ và cử động nhẹ tự động, bỏ khoảng trống giữa chương, giữ nguyên cỡ người.
+- 2026-12-29 (sau khi xem hm001 chương 1): chương 1 bản toàn tĩnh bị chê tĩnh quá; cảnh hành động mạnh, cần nhấn và hộp đêm phải có cú máy, đa số nhịp vẫn đứng yên. Miệng nói khớp tiếng, nét kênh, không răng.
+- 2026-12-29 (xem hm001 chương 1 đến 3 bản mới): cảnh đi bộ chỉ zoom, không rung; mùi hương vẽ bằng dải khói mềm; hàng người nhìn chéo chỉ một hàng; quái vật hiện hình chậm lại.

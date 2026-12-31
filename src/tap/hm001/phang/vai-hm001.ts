@@ -14,7 +14,7 @@ const khang: VaiPhang = {
   ...DOAN['dv-chang-trai-quyen-quy'], ten: 'Khang: mập trắng, áo thun chữ to', da: '#fbe0c8', kieuToc: 'ngan', mat: 'cham', maHong: true,
   phuThan: ['chuHieu', 'dongHo'], mauPhu: undefined,
   ao: {kieu: 'thun', mau: '#d8413c'}, quan: {mau: '#3a3f52', kieu: 'sooc'}, giay: 'giay', mauGiay: '#f1eee6',
-  dang: {cao: 0.98, rong: 1.5, chan: 0.74, dauCao: 32},
+  dang: {cao: 0.98, rong: 1.5, chan: 0.74, dauCao: 14},
 };
 const ongTieu: VaiPhang = {
   ...DOAN['dv-dai-gia'], ten: 'Ông Tiêu: tóc đen vuốt, kính gọng vàng', toc: DEN, tuoi: 1, phuDau: ['kinhVang'],
@@ -58,7 +58,7 @@ const VAI: Record<string, VaiPhang> = {
     mu: 'baoHiem', mauMu: '#e0a21f', quan: {mau: '#3f4250'}, mauGiay: '#4a4038', ao: {kieu: 'aoKhoacGio', mau: '#e8a81f', phu: '#3a3030'},
   },
   // chương 1, cảnh 11: đã cởi áo khoác quấn cho Khang
-  'hm001-quy-ao-thun': {...quy, ten: 'Quý mặc áo thun, không áo khoác', ao: {kieu: 'thun', mau: '#8b93a3', phu: '#8b93a3', tayNgan: true}},
+  'hm001-quy-ao-thun': {...quy, ten: 'Quý mặc áo thun, không áo khoác', ao: {kieu: 'thunIn', hinh: 'baSet', mau: '#8b93a3', phu: '#f4c531', caVat: '#f4c531', tayNgan: true}}, // áo xanh xám gốc, thêm ba tia sét: người dùng chốt 2026-12-29
   'hm001-khang': khang,
   // chương 1: áo khoác navy trước khi cởi choàng cho bình
   'hm001-khang-ao-khoac': {...khang, ten: 'Khang mặc áo khoác navy', phuThan: ['khoacMo', 'chuHieu'], ao: {kieu: 'thun', mau: '#25365e'}},
@@ -83,7 +83,7 @@ const VAI: Record<string, VaiPhang> = {
     ao: {kieu: 'thun', mau: '#8f8a9c', phu: '#7a7588', tayNgan: true}, quan: {mau: '#5d5869'}, giay: 'chanTran', phuDau: undefined,
   },
   'hm001-manocanh-moi': {
-    ...dieu, ten: 'Ma nơ canh mới, đủ tay', da: '#f8f6f1', toc: '#b9b3a8', kieuToc: 'troc', maHong: false, phuThan: ['vongPhai'],
+    ...dieu, ten: 'Ma nơ canh mới, đủ tay', da: '#f8f6f1', toc: '#3a2620', kieuToc: 'bob', maHong: false, phuThan: ['vongPhai'],
     ao: {kieu: 'vayLien', mau: '#7fb3c9', phu: '#f4f1ea'}, quan: {mau: '#7fb3c9', kieu: 'vayDai'}, giay: 'giay', mauGiay: '#e8e2d6', phuDau: undefined,
   },
   'hm001-trac': trac,

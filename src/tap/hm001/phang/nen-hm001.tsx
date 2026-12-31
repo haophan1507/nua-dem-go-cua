@@ -124,7 +124,7 @@ const sanh = (xanh: boolean): BoiCanh => ({
       {/* cửa chính hai cánh, ngoài là phố đêm */}
       <Hcn x={720} y={200} w={480} h={590} f="#c9a23a" />
       <Hcn x={744} y={224} w={432} h={566} f="#131a30" sang />
-      <DayNhaXa x0={750} x1={1170} y={720} cao={200} seed="hm-sanh" />
+      <clipPath id="hm-sanh-cua"><rect x={744} y={224} width={432} height={566} /></clipPath><g clipPath="url(#hm-sanh-cua)"><DayNhaXa x0={750} x1={1170} y={790} cao={230} seed="hm-sanh" /></g>
       <Ke d="M 960 224 V 790" w={14} f="#c9a23a" o={1} />
       {[930, 990].map((x) => <Tron key={x} cx={x} cy={520} r={10} f="#f1d884" />)}
       <Neon x={960} y={170} chu="KIM ĐỈNH" mau={xanh ? '#2b6b52' : '#ff4fa8'} s={70} />
@@ -163,7 +163,7 @@ const MaiNgoi: React.FC<{y: number; x0: number; x1: number}> = ({y, x0, x1}) => 
 const BienQuan: React.FC<{x: number; y: number}> = ({x, y}) => (
   <g>
     <Hcn x={x - 190} y={y} w={380} h={92} r={8} f="#3a2a20" />
-    <text x={x} y={y + 62} textAnchor="middle" fontFamily={PHONT} fontWeight={900} fontSize={46} fill="#e9c25a">BÍCH VÂN QUÁN</text>
+    <text x={x} y={y + 59} textAnchor="middle" fontFamily={PHONT} fontWeight={900} fontSize={38} fill="#e9c25a">BÍCH VÂN QUÁN</text>
   </g>
 );
 const CayThong: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
@@ -191,7 +191,7 @@ const SanQuan: BoiCanh = {
         <Hcn x={-90} y={-170} w={180} h={170} r={8} f="#8a2a20" />
         <Hcn x={-100} y={-190} w={200} h={28} r={6} f={M.goToi} />
         <Hcn x={-40} y={-184} w={80} h={10} f="#160f0c" net={2} />
-        <text x={0} y={-70} textAnchor="middle" fontFamily={PHONT} fontWeight={900} fontSize={30} fill="#e9c25a">CÔNG ĐỨC</text>
+        <text x={0} y={-70} textAnchor="middle" fontFamily={PHONT} fontWeight={900} fontSize={24} fill="#e9c25a">CÔNG ĐỨC</text>
       </Dat>
       <Dat x={470} y={SAN + 40} xoay={12}><Hcn x={-7} y={-300} w={14} h={220} f={M.tre} /><K d="M -10 -90 L 10 -90 L 44 0 L -44 0 Z" f={M.giayToi} /></Dat>
     </g>

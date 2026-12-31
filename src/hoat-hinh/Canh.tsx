@@ -1,8 +1,9 @@
 // Khung một cảnh hoạt hình: nền, máy quay trôi có thị sai, chỉnh màu, cận cảnh chèn, góc tối và hạt nhiễu.
 // Thứ tự lớp (edit-yeu-cau.md, Chuyển động): nền, nhân vật và đạo cụ (children), hiệu ứng trước mặt (truoc), chỉnh màu, cận cảnh, hạt nhiễu và góc tối.
-import React from 'react';
+import React, {useContext} from 'react';
 import {AbsoluteFill, interpolate, random, useCurrentFrame} from 'remotion';
 import {useCanh} from './cau';
+import {CuMayCtx, bienDoiMay} from './cu-may';
 import {clamp, ease} from './dong';
 import {NenCode} from './phang/canh/NenCode';
 import {laBoiCanhCode} from './phang/canh/ds-canh';
@@ -69,6 +70,7 @@ export const Canh: React.FC<{
 }> = ({nen, gio = 'dem', thoiTiet = 'quang', locNen = '', moc, phangLop = false, rung = [], toi, canCanh = [], truoc, tuong, sau, man, mo: moVR = [true, true], children}) => {
   const frame = useCurrentFrame();
   const {dur} = useCanh();
+  const cu = useContext(CuMayCtx);
   const m = may(frame, moc ?? [[0, 1, 960, 540], [dur, 1.06, 900, 520]]);
   const r = rung.reduce((a, f) => a + (frame >= f && frame < f + 6 ? (random(`rung-${f}-${frame}`) - 0.5) * 12 * (1 - (frame - f) / 6) : 0), 0);
   const code = laBoiCanhCode(nen);
@@ -81,6 +83,7 @@ export const Canh: React.FC<{
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{opacity: mo}}>
         <AbsoluteFill style={{filter: tg.loc}}>
+          <AbsoluteFill style={{transformOrigin: '0 0', transform: cu ? bienDoiMay(cu, frame) : undefined}}>
           <Lop d={phangLop ? 1 : 0.75} m={m} rung={r * 0.8}>
             <div style={{position: 'absolute', inset: 0, filter: locCode(locNen)}}><NenCode ma={nen} gio={gio} tt={thoiTiet} /></div>
             {tuong ? <div style={{position: 'absolute', inset: 0, filter: locCode(locNen)}}><BangMau gio={gio} tt={thoiTiet}>{tuong}</BangMau></div> : null}
@@ -89,6 +92,7 @@ export const Canh: React.FC<{
           <Lop d={1} m={m} rung={r}><BangMau gio={gio} tt={thoiTiet}>{children}</BangMau></Lop>
           {code ? <Lop d={1} m={m} rung={r}><NenCode ma={nen} gio={gio} tt={thoiTiet} lop="truoc" /></Lop> : null}
           <Lop d={phangLop ? 1 : 1.25} m={m} rung={r * 1.2}>{truoc}</Lop>
+          </AbsoluteFill>
           <AbsoluteFill style={{background: '#000', opacity: den}} />
           <AbsoluteFill style={{background: tg.lop, opacity: tg.mo, mixBlendMode: 'multiply'}} />
         </AbsoluteFill>

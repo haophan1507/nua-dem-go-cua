@@ -211,7 +211,7 @@ export const LaBaiSon: React.FC = () => (
     <rect x={-74} y={-104} width={148} height={208} rx={13} fill="#fbf8ee" {...V} />
     <rect x={-60} y={-90} width={120} height={180} rx={7} fill="none" stroke="#3f5a9a" strokeWidth={5} />
     <rect x={-50} y={-80} width={100} height={160} rx={4} fill="none" stroke="#3f5a9a" strokeWidth={2} strokeDasharray="6 6" />
-    <g transform="rotate(-8)"><Son y={-4} s={27}>Mai, đếm</Son><Son y={32} s={27}>to lên.</Son></g>
+    <g transform="rotate(-8)"><Son y={-4} s={20}>Mai, đếm</Son><Son y={26} s={20}>to lên.</Son></g>
   </g>
 );
 export const SoTuLanh: React.FC = () => (
@@ -359,7 +359,7 @@ export const HomCongDuc: React.FC = () => (
     <rect x={-110} y={-200} width={220} height={200} rx={10} fill="#8a2a20" {...V} />
     <rect x={-124} y={-226} width={248} height={34} rx={8} fill="#5e3d24" {...V} />
     <rect x={-48} y={-216} width={96} height={12} rx={4} fill="#160f0c" />
-    <Chu x={0} y={-86} s={38} f="#e9c25a">CÔNG ĐỨC</Chu>
+    <Chu x={0} y={-86} s={30} f="#e9c25a">CÔNG ĐỨC</Chu>
   </g>
 );
 

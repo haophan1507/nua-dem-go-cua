@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Gen giọng hàng loạt qua API GenMax (https://genmax.io/docs).
 // Dùng: node scripts/gen-voice.mjs ld001|channel [--only 1,3] [--force] [--dry-run]
-//        [--speed 1.2] [--voice <voice_id>] [--provider minimax|elevenlabs|capcut] [--model <model_id>] [--lang Vietnamese]
+//        [--speed 1.2] [--voice nam|nu|<voice_id>] [--provider minimax|elevenlabs|capcut] [--model <model_id>] [--lang Vietnamese]
 //        [--bo-qua-soat]
 // Chốt chặn: tập chưa soát sạch (soat.md, references/soat-truoc-giong.md) thì không gen, để khỏi tốn credit cho kịch bản
 // còn lỗi. Bỏ qua khi: "channel", episode.json có "soat": "mien", hoặc --bo-qua-soat. --dry-run chỉ cảnh báo rồi liệt kê tiếp.
 // Cài đặt giọng lấy theo thứ tự: tham số dòng lệnh > "voice" trong episode.json (với "channel": trong channel/channel.json)
-//   > VOICE_ID trong .env và mặc định (minimax, speech-2.8-hd, tốc độ 1.0).
+//   > VOICE_ID_NU trong .env và mặc định (minimax, speech-2.8-hd, tốc độ 1.0).
 // Tập (ld001): đọc episodes/<tập>/script/chNN.tts.txt, ghi episodes/<tập>/audio/chNN.mp3.
 // Tập: gen thêm lời chuyển phần TikTok (part-in-NN, part-out-NN, part-end) theo số phần trong episode.json, chữ ở channel.json.
 // Tập có script/loi-dan.tts.txt thì gen thêm audio/loi-dan.mp3 (lời dẫn đầu bản YouTube).
@@ -52,11 +52,16 @@ const saved = savedJson.voice ?? {};
 const provider = opt("provider") ?? saved.provider ?? "minimax";
 const model = opt("model") ?? saved.model ?? (provider === "minimax" ? "speech-2.8-hd" : undefined);
 const lang = opt("lang") ?? saved.language ?? (provider === "minimax" ? "Vietnamese" : "vi");
-const voice = opt("voice") || saved.voiceId || process.env.VOICE_ID;
+// "--voice nam" / "--voice nu" lấy mã từ .env; VOICE_ID là tên cũ, giữ để .env cũ vẫn chạy
+const giongNu = process.env.VOICE_ID_NU || process.env.VOICE_ID;
+const tat = {nam: process.env.VOICE_ID_NAM, nu: giongNu};
+const chon = opt("voice");
+if (chon in tat && !tat[chon]) { console.error(`Chưa đặt VOICE_ID_${chon.toUpperCase()} trong .env`); process.exit(1); }
+const voice = tat[chon] || chon || saved.voiceId || giongNu;
 const speedGiven = opt("speed") ?? saved.speed;
 const speed = Number(speedGiven ?? 1.0);
 if (!Number.isFinite(speed) || speed <= 0) { console.error(`Tốc độ không hợp lệ: ${speedGiven}`); process.exit(1); }
-if (!voice) { console.error("Thiếu giọng: đặt VOICE_ID trong .env, hoặc voice.voiceId trong episode.json, hoặc --voice <id>"); process.exit(1); }
+if (!voice) { console.error("Thiếu giọng: đặt VOICE_ID_NU trong .env, hoặc voice.voiceId trong episode.json, hoặc --voice <id>"); process.exit(1); }
 const key = process.env.GENMAX_API_KEY;
 if (!key && !dryRun) { console.error("Thiếu GENMAX_API_KEY (đặt trong .env hoặc biến môi trường)"); process.exit(1); }
 if (speedGiven === undefined) console.warn("Chưa đặt tốc độ (voice.speed trong episode.json hoặc --speed): dùng 1.0");

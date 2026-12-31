@@ -46,7 +46,7 @@ node scripts/gen-voice.mjs ld001 --dry-run    # xem việc sẽ làm và số k�
 node scripts/gen-voice.mjs ld001 --only 1     # gen chương 1 để nghe duyệt
 node scripts/gen-voice.mjs ld001              # gen phần còn lại (chỉ chương đã đổi chữ hoặc cài đặt) và lời chuyển phần TikTok
 ```
-- Dịch vụ GenMax, khóa `GENMAX_API_KEY` trong `.env`. Cài đặt giọng ghi ở `voice` trong `episode.json` (`provider`, `model`, `voiceId`, `speed`, `tempo`). Ưu tiên: tham số dòng lệnh > `episode.json` > `VOICE_ID` trong `.env`.
+- Dịch vụ GenMax, khóa `GENMAX_API_KEY` trong `.env`. Cài đặt giọng ghi ở `voice` trong `episode.json` (`provider`, `model`, `voiceId`, `speed`, `tempo`). Ưu tiên: tham số dòng lệnh > `episode.json` > `VOICE_ID_NU` trong `.env`. `--voice nam` hoặc `--voice nu` lấy `VOICE_ID_NAM`, `VOICE_ID_NU`.
 - **Lời chuyển phần TikTok**: `gen-voice` gen thêm `audio/part-in-NN.mp3` ("Tiếp tục với phần NN."), `part-out-NN.mp3` ("Mời bạn sang phần NN để nghe tiếp."), `part-end.mp3` theo số `parts` trong `episode.json`; chữ ở `channel.json` (`partIntro`, `partOutro`, `partEnd`). Đổi số phần thì chạy lại `gen-voice` rồi `build-audio`.
 - Tốc độ: gen ở `speed` 1,0, `moc-cau --giong-that` (và `build-audio` cho lời chuyển phần) tăng lên `tempo` 1,2. Đổi `tempo` không tốn credit. Nghe đúng tốc độ phát: `ffplay -af atempo=1.1 audio/ch01.mp3`. Gen xong chương 1 thì đo chữ/phút thật, lệch hơn 5% so với 268 thì sửa số chữ ở `edit-yeu-cau.md` và `normalize-vi.mjs`.
 - `--force` gen lại hết. Một chương quá 15 phút chưa xong thì dừng, kiểm lịch sử trên GenMax trước khi gen lại.
